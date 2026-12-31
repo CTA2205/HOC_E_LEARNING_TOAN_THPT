@@ -1,0 +1,1707 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CHUYÊN ĐỀ 6: TƯƠNG GIAO ĐỒ THỊ & SỐ NGHIỆM PHƯƠNG TRÌNH • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15.5px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,19px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10px;font-weight:950;padding:2px 6px;border-radius:5px;background:#083147;color:#55e6ff;border:1px solid #1f5f84}
+.goal-text{font-size:12.5px;margin:0;line-height:1.4;color:#d8ebf9}
+
+.progress{background:#081c2f;border:1px solid #1f496b;border-radius:999px;overflow:hidden;height:10px}
+.progress>div{background:linear-gradient(90deg,#199db6,#22e3be);height:100%;transition:width .3s ease}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-top:6px}
+
+.unit-card{
+  background:linear-gradient(145deg,#0a223a,#071a2d);border:1px solid #214868;
+  border-radius:16px;margin:12px 0;overflow:hidden;transition:all .25s ease
+}
+.unit-card.passed{border-color:#2ed2a1;box-shadow:0 0 15px rgba(46,210,161,.15)}
+.unit-head{
+  padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+  background:#091f34;border-bottom:1px solid #1a3c58
+}
+.unit-title{font-size:15px;font-weight:900;color:#f0f8ff}
+.unit-badge{font-size:11.5px;padding:3px 9px;border-radius:6px;font-weight:850;background:#08283d;color:#50d7f5;border:1px solid #1f5b7f}
+.unit-body{padding:18px;display:none}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:13.5px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.tf-grid{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;background:#07192a;border-radius:8px;margin:5px 0}
+.tf-btns{display:flex;gap:6px}
+.tf-btn{padding:5px 12px;border-radius:6px;border:1px solid #2d5573;background:#0d2943;color:#fff;font-weight:900;font-size:12px}
+.tf-btn.selected-t{background:#168058;border-color:#39df9f;color:#fff}
+.tf-btn.selected-f{background:#8a2034;border-color:#f85172;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+.math-lab-box{
+  background:#040d18;border:1px solid #1f4769;border-radius:16px;padding:16px;margin:14px 0
+}
+.lab-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.lab-select{background:#092138;color:#fff;border:1px solid #295579;padding:6px 12px;border-radius:8px}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900;display:flex;align-items:center;gap:4px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TOÁN 12 • TỔNG ÔN TỐT NGHIỆP THPT</div>
+      <div class="course-meta">CHƯƠNG I: ỨNG DỤNG ĐẠO HÀM KHẢO SÁT HÀM SỐ<br><b style="color:#fff">CHUYÊN ĐỀ 6: TƯƠNG GIAO ĐỒ THỊ & SỐ NGHIỆM</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ CHUYÊN ĐỀ</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC BÀI HỌC</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động thực tế</span>
+          <span class="toc-status" id="st_warmup">8 tình huống</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập vận dụng</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">TOÁN 12 • CHƯƠNG I: ỨNG DỤNG ĐẠO HÀM • TỔNG ÔN TN THPT 2026</div>
+          <div class="lesson-num-line">CHUYÊN ĐỀ 06</div>
+          <h1 class="lesson-title-line">TƯƠNG GIAO ĐỒ THỊ & BIỆN LUẬN SỐ NGHIỆM PHƯƠNG TRÌNH</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 12A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu chuyên đề</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 1</span></div>
+                <p class="goal-text">Hiểu nguyên lý tương giao: Số nghiệm của phương trình \(f(x) = g(x)\) bằng số giao điểm của hai đồ thị \(y = f(x)\) và \(y = g(x)\).</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 2</span></div>
+                <p class="goal-text">Biện luận số nghiệm phương trình \(f(x) = m\) bằng phương pháp kẻ đường thẳng song song trục hoành cắt đồ thị hoặc BBT.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 3</span></div>
+                <p class="goal-text">Biện luận tương giao đường thẳng \(d: y = kx + m\) với đồ thị phân thức hữu tỉ và tam thức bậc hai.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 4</span></div>
+                <p class="goal-text">Giải quyết bài toán tương giao đồ thị hàm số chứa giá trị tuyệt đối \(|f(x)| = m\) và phương trình hàm hợp \(f(u(x)) = m\).</p>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành chuyên đề</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Nhận biết nhanh (8 Câu)</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống về tương giao đồ thị dưới đây.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+        <!-- MATH LAB VISUALIZATION -->
+        <div class="panel math-lab-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+            <div>
+              <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:1px">INTERACTIVE MATH LAB</div>
+              <h2 style="margin:2px 0 0;font-size:18px;color:#fff">Phòng Thí Nghiệm Toán Học: Biện Luận Tương Giao Đường Thẳng \(y = m\)</h2>
+            </div>
+            <div class="lab-controls">
+              <label style="font-size:13px;font-weight:850;color:var(--gold)">Giá trị tham số \(m\): <span id="labMVal">0</span></label>
+              <input type="range" id="labSliderM" min="-4" max="4" step="0.2" value="0" style="width:200px" oninput="document.getElementById('labMVal').innerText=this.value; updateMathLab()">
+            </div>
+          </div>
+          <p class="muted" style="font-size:13px;margin:0 0 10px">Di chuyển thanh trượt \(m\) để quan sát số giao điểm của đường thẳng nằm ngang \(y = m\) với đồ thị hàm bậc ba \(y = x^3 - 3x\).</p>
+          
+          <canvas id="labCanvas" width="900" height="320" style="width:100%;height:320px;background:#030b14;border:1px solid #1a3c5a;border-radius:12px"></canvas>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, 4 ví dụ step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để mở khóa hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn biện luận tương giao và số nghiệm phương trình.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Chuẩn cấu trúc Đề thi Tốt nghiệp THPT mới (Phần I: 3.0đ • Phần II: 4.0đ • Phần III: 3.0đ).</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN -->
+          <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+
+          <!-- PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • 2 ý = 0.25đ • 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+
+          <!-- PHẦN III: TRẢ LỜI NGẮN -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <!-- BẢNG CÔNG THỨC VÀ GHI NHỚ -->
+          <div class="callout ok" style="margin:20px 0">
+            <h3 style="margin:0 0 6px;color:#54e3b4">📌 NGUYÊN LÝ TƯƠNG GIAO & BIỆN LUẬN SỐ NGHIỆM</h3>
+            <ul style="margin:0;padding-left:20px;line-height:1.7">
+              <li>Số nghiệm của phương trình \(f(x) = m\) bằng số giao điểm của đồ thị \(y = f(x)\) với đường thẳng nằm ngang \(y = m\).</li>
+              <li>Hàm bậc ba có 2 cực trị \(y_{CT} < y_{CĐ}\):
+                <ul>
+                  <li>\(m < y_{CT}\) hoặc \(m > y_{CĐ} \Rightarrow\) Phương trình có đúng 1 nghiệm thực.</li>
+                  <li>\(m = y_{CT}\) hoặc \(m = y_{CĐ} \Rightarrow\) Phương trình có đúng 2 nghiệm thực (1 nghiệm kép là hoành độ cực trị).</li>
+                  <li>\(y_{CT} < m < y_{CĐ} \Rightarrow\) Phương trình có đúng 3 nghiệm thực phân biệt.</li>
+                </ul>
+              </li>
+              <li>Tương giao đường thẳng \(y = kx+m\) với hàm phân thức: Quy về phương trình bậc hai \(g(x) = 0\) kèm điều kiện khác nghiệm của mẫu số.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại chuyên đề</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== CONFIG & STORAGE ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+const STORAGE = {
+  profile: 'pqc_t12_cd6_profile',
+  warmup: 'pqc_t12_cd6_warmup',
+  units: 'pqc_t12_cd6_units',
+  practice: 'pqc_t12_cd6_practice',
+  quiz: 'pqc_t12_cd6_quiz'
+};
+
+/* ==================== DATA SOURCES ==================== */
+const WARMUPS = [
+  {
+    q: "Số giao điểm của đồ thị hàm số \\(y = f(x)\\) và đường thẳng \\(y = m\\) chính là:",
+    o: [
+      "Số nghiệm thực của phương trình \\(f(x) = m\\).",
+      "Số điểm cực trị của hàm số \\(y = f(x)\\).",
+      "Giá trị lớn nhất của hàm số.",
+      "Số đường tiệm cận của hàm số."
+    ],
+    a: 0,
+    exp: "Theo định lý tương giao, số giao điểm của 2 đồ thị bằng số nghiệm của phương trình hoành độ giao điểm."
+  },
+  {
+    q: "Đồ thị hàm số \\(y = x^3 - 3x\\) cắt trục hoành tại bao nhiêu điểm phân biệt?",
+    o: ["3", "2", "1", "0"],
+    a: 0,
+    exp: "\\(x^3 - 3x = 0 \\Leftrightarrow x(x^2 - 3) = 0 \\Leftrightarrow x = 0, x = \\pm \\sqrt{3}\\) (3 điểm)."
+  },
+  {
+    q: "Cho hàm số \\(y = f(x)\\) có bảng biến thiên với giá trị cực đại \\(y_{CĐ} = 3\\) và giá trị cực tiểu \\(y_{CT} = -1\\). Phương trình \\(f(x) = 2\\) có bao nhiêu nghiệm?",
+    o: ["3", "2", "1", "0"],
+    a: 0,
+    exp: "Vì \\(-1 < 2 < 3\\) (nằm giữa cực tiểu và cực đại) nên phương trình có 3 nghiệm thực phân biệt."
+  },
+  {
+    q: "Phương trình \\(f(x) = m\\) có nghiệm kép khi đường thẳng \\(y = m\\):",
+    o: [
+      "Đi qua điểm cực đại hoặc điểm cực tiểu của đồ thị hàm số.",
+      "Cắt trục hoành.",
+      "Cắt trục tung.",
+      "Song song với tiệm cận đứng."
+    ],
+    a: 0,
+    exp: "Tại điểm cực trị, tiếp tuyến nằm ngang nên đường thẳng \\(y = m\\) tiếp xúc với đồ thị sinh ra nghiệm kép."
+  },
+  {
+    q: "Giao điểm của đồ thị \\(y = \\dfrac{2x - 1}{x + 1}\\) với trục hoành có hoành độ là:",
+    o: ["\\(x = 0.5\\)", "\\(x = -1\\)", "\\(x = 2\\)", "\\(x = 1\\)"],
+    a: 0,
+    exp: "Cho \\(y = 0 \\Leftrightarrow 2x - 1 = 0 \\Leftrightarrow x = 0.5\\)."
+  },
+  {
+    q: "Đường thẳng \\(y = 2x + 1\\) cắt trục tung tại điểm có tọa độ:",
+    o: ["\\((0; 1)\\)", "\\((1; 0)\\)", "\\((0; 2)\\)", "\\((-0.5; 0)\\)"],
+    a: 0,
+    exp: "Cho \\(x = 0 \\Rightarrow y = 1\\)."
+  },
+  {
+    q: "Cho hàm số \\(y = f(x)\\) liên tục trên \\(\\mathbb{R}\\) có đồ thị cắt đường thẳng \\(y = 4\\) tại 3 điểm phân biệt. Phương trình \\(f(x) - 4 = 0\\) có:",
+    o: ["3 nghiệm thực phân biệt", "2 nghiệm", "1 nghiệm", "4 nghiệm"],
+    a: 0,
+    exp: "\\(f(x) - 4 = 0 \\Leftrightarrow f(x) = 4\\) có 3 giao điểm nên có 3 nghiệm phân biệt."
+  },
+  {
+    q: "Hai đồ thị hàm số \\(y = f(x)\\) và \\(y = g(x)\\) tiếp xúc nhau tại điểm có hoành độ \\(x_0\\) khi và chỉ khi:",
+    o: [
+      "\\(\\begin{cases} f(x_0) = g(x_0) \\\\ f'(x_0) = g'(x_0) \\end{cases}\\)",
+      "\\(f(x_0) = g(x_0)\\)",
+      "\\(f'(x_0) = g'(x_0)\\)",
+      "\\(f(x_0) \\cdot g(x_0) = 0\\)"
+    ],
+    a: 0,
+    exp: "Hệ điều kiện tiếp xúc của hai đường cong gồm phương trình hoành độ và phương trình đạo hàm."
+  }
+];
+
+const UNITS = [
+  {
+    id: "unit1",
+    title: "Đơn vị 1: Khái niệm Tương giao & Phương trình Hoành độ Giao điểm",
+    formula: "\\[ (C_1): y = f(x), \\; (C_2): y = g(x) \\implies f(x) = g(x) \\]",
+    examples: [
+      {
+        q: "Tìm tọa độ giao điểm của đồ thị \\(y = x^3 - 2x^2 + 1\\) và đường thẳng \\(y = x - 1\\).",
+        sol: "Phương trình hoành độ: \\(x^3 - 2x^2 + 1 = x - 1 \\Leftrightarrow x^3 - 2x^2 - x + 2 = 0\\).<br>\\(\\Leftrightarrow (x - 1)(x + 1)(x - 2) = 0 \\Leftrightarrow x = 1, x = -1, x = 2\\).<br>Tọa độ các giao điểm: \\((1; 0), (-1; -2), (2; 1)\\)."
+      },
+      {
+        q: "Tìm giao điểm của đồ thị \\(y = \\dfrac{2x + 1}{x - 1}\\) và đường thẳng \\(y = x + 2\\).",
+        sol: "Phương trình: \\(\\dfrac{2x+1}{x-1} = x + 2 \\Leftrightarrow 2x + 1 = (x-1)(x+2) = x^2 + x - 2\\) (với \\(x \\ne 1\\)).<br>\\(\\Leftrightarrow x^2 - x - 3 = 0 \\Leftrightarrow x = \\dfrac{1 \\pm \\sqrt{13}}{2}\\)."
+      },
+      {
+        q: "Chứng minh đồ thị hàm số \\(y = x^3 + 3x + 1\\) luôn cắt trục hoành tại duy nhất 1 điểm.",
+        sol: "\\(y' = 3x^2 + 3 > 0, \\forall x \\in \\mathbb{R} \\Rightarrow\\) Hàm số luôn đồng biến trên \\(\\mathbb{R}\\).<br>Mặt khác \\(\\lim\\limits_{x \\to -\\infty} y = -\\infty, \\lim\\limits_{x \\to +\\infty} y = +\\infty\\) nên đồ thị cắt trục hoành tại đúng 1 điểm duy nhất."
+      },
+      {
+        q: "Tìm giao điểm của đồ thị hàm phân thức bậc 2/1 \\(y = \\dfrac{x^2 - x + 1}{x - 1}\\) với trục tung.",
+        sol: "Cho \\(x = 0 \\Rightarrow y = \\dfrac{1}{-1} = -1\\). Giao điểm là \\((0; -1)\\)."
+      }
+    ],
+    qc: [
+      { q: "Số giao điểm của đồ thị \\(y = x^4 - 2x^2\\) với trục hoành là:", o: ["3", "4", "2", "1"], a: 0, exp: "\\(x^2(x^2-2) = 0 \\Leftrightarrow x = 0, x = \\pm \\sqrt{2}\\) (3 điểm)." },
+      { q: "Đường thẳng \\(y = 3\\) cắt đồ thị \\(y = x^3 - 3x + 1\\) tại bao nhiêu điểm?", o: ["2", "3", "1", "0"], a: 0, exp: "\\(y_{CĐ} = 3\\) nên tiếp xúc tại cực đại, cắt tại 2 điểm." },
+      { q: "Giao điểm của \\(y = \\dfrac{x+3}{x-1}\\) và \\(y = 2x\\) có hoành độ thỏa mãn:", o: ["\\(2x^2 - 3x - 3 = 0\\)", "\\(2x^2 - x - 3 = 0\\)", "\\(x^2 - 3x + 3 = 0\\)", "\\(2x^2 + x + 3 = 0\\)"], a: 0, exp: "\\(x + 3 = 2x(x - 1) = 2x^2 - 2x \\Leftrightarrow 2x^2 - 3x - 3 = 0\\)." },
+      { q: "Hai đồ thị cắt nhau tại điểm \\(M(2; 5)\\) thì tọa độ điểm \\(M\\):", o: ["Thỏa mãn cả hai phương trình hàm số", "Chỉ thỏa mãn phương trình thứ nhất", "Làm đạo hàm bằng 0", "Là điểm cực trị"], a: 0, exp: "Điểm chung thuộc cả 2 đồ thị." },
+      { q: "Số nghiệm của phương trình \\(x^3 - 3x^2 + 4 = 0\\) bằng:", o: ["2", "3", "1", "0"], a: 0, exp: "\\((x + 1)(x - 2)^2 = 0 \\Leftrightarrow x = -1, x = 2\\) (2 nghiệm)." }
+    ]
+  },
+  {
+    id: "unit2",
+    title: "Đơn vị 2: Biện luận Số nghiệm Phương trình f(x) = m từ Đồ thị & BBT",
+    formula: "\\[ \\text{Kẻ đường thẳng nằm ngang } y = m \\text{ song song } Ox, \\text{ đếm số giao điểm} \\]",
+    examples: [
+      {
+        q: "Cho hàm số \\(y = f(x)\\) có bảng biến thiên với \\(y_{CĐ} = 4\\) tại \\(x = -1\\) và \\(y_{CT} = -2\\) tại \\(x = 2\\). Tìm \\(m\\) để phương trình \\(f(x) = m\\) có 3 nghiệm phân biệt.",
+        sol: "Đường thẳng \\(y = m\\) cắt 3 nhánh của BBT khi và chỉ khi \\(y_{CT} < m < y_{CĐ} \\Leftrightarrow -2 < m < 4\\)."
+      },
+      {
+        q: "Tìm \\(m\\) để phương trình \\(x^3 - 3x^2 + 2 - m = 0\\) có đúng 2 nghiệm thực phân biệt.",
+        sol: "Biến đổi: \\(x^3 - 3x^2 + 2 = m\\).<br>Hàm số \\(f(x) = x^3 - 3x^2 + 2\\) có cực đại \\(y(0) = 2\\) và cực tiểu \\(y(2) = -2\\).<br>Phương trình có 2 nghiệm khi \\(m = y_{CĐ} = 2\\) hoặc \\(m = y_{CT} = -2\\)."
+      },
+      {
+        q: "Tìm \\(m\\) để phương trình \\(f(x) = m\\) có đúng 1 nghiệm thực với \\(f(x)\\) là hàm bậc ba có \\(y_{CT} = -3, y_{CĐ} = 1\\).",
+        sol: "Phương trình có 1 nghiệm khi đường thẳng \\(y = m\\) nằm ngoài khoảng 2 cực trị: \\(m < -3\\) hoặc \\(m > 1\\)."
+      },
+      {
+        q: "Tìm \\(m\\) để phương trình \\(f(x) = 2m + 1\\) có 3 nghiệm phân biệt biết \\(y_{CT} = -1, y_{CĐ} = 5\\).",
+        sol: "Điều kiện: \\(-1 < 2m + 1 < 5 \\Leftrightarrow -2 < 2m < 4 \\Leftrightarrow -1 < m < 2\\)."
+      }
+    ],
+    qc: [
+      { q: "Cho hàm bậc ba có \\(y_{CĐ} = 2, y_{CT} = -2\\). Phương trình \\(f(x) = 0\\) có số nghiệm là:", o: ["3", "2", "1", "0"], a: 0, exp: "\\(-2 < 0 < 2\\) nên có 3 nghiệm phân biệt." },
+      { q: "Phương trình \\(f(x) = m\\) có 3 nghiệm phân biệt khi \\(m \\in (-4; 2)\\). Giá trị cực đại của hàm số là:", o: ["2", "-4", "0", "3"], a: 0, exp: "Đầu mút trên là giá trị cực đại \\(y_{CĐ} = 2\\)." },
+      { q: "Tìm \\(m\\) để \\(x^3 - 3x = m\\) có 3 nghiệm phân biệt:", o: ["\\(-2 < m < 2\\)", "\\(m > 2\\)", "\\(m < -2\\)", "\\(m = \\pm 2\\)"], a: 0, exp: "\\(y_{CT} = -2, y_{CĐ} = 2 \\Rightarrow -2 < m < 2\\)." },
+      { q: "Để phương trình \\(f(x) = m\\) có nghiệm duy nhất với hàm phân thức bậc 1/1 có TCN \\(y = 2\\):", o: ["\\(m \\ne 2\\)", "\\(m = 2\\)", "\\(m > 0\\)", "Mọi \\(m\\)"], a: 0, exp: "Đường thẳng \\(y = m\\) luôn cắt đồ thị tại 1 điểm khi \\(m \\ne TCN = 2\\)." },
+      { q: "Số nghiệm của phương trình \\(2f(x) - 3 = 0\\) khi \\(y_{CT} = 0, y_{CĐ} = 3\\) là:", o: ["3", "2", "1", "0"], a: 0, exp: "\\(f(x) = 1.5\\); vì \\(0 < 1.5 < 3\\) nên có 3 nghiệm." }
+    ]
+  },
+  {
+    id: "unit3",
+    title: "Đơn vị 3: Tương giao của Đường thẳng y = kx + m với Đồ thị Phân thức",
+    formula: "\\[ \\dfrac{ax+b}{cx+d} = kx + m \\implies k c x^2 + (k d + m c - a)x + (m d - b) = 0 \\quad (x \\ne -d/c) \\]",
+    examples: [
+      {
+        q: "Tìm \\(m\\) để đường thẳng \\(d: y = x + m\\) cắt đồ thị \\(y = \\dfrac{2x + 1}{x - 1}\\) tại 2 điểm phân biệt.",
+        sol: "Phương trình hoành độ: \\(\\dfrac{2x+1}{x-1} = x + m \\Leftrightarrow x^2 + (m - 3)x - m - 1 = 0\\) (với \\(x \\ne 1\\)).<br>Điều kiện cắt tại 2 điểm phân biệt:<br>\\(\\begin{cases} \\Delta = (m-3)^2 - 4(-m-1) = m^2 - 2m + 13 > 0 \\; (\\forall m) \\\\ g(1) = 1 + m - 3 - m - 1 = -3 \\ne 0 \\end{cases}\\).<br>Vậy đường thẳng luôn cắt đồ thị tại 2 điểm phân biệt với mọi \\(m \\in \\mathbb{R}\\)."
+      },
+      {
+        q: "Tìm tọa độ trung điểm \\(I\\) của đoạn thẳng nối 2 giao điểm của \\(y = \\dfrac{2x+1}{x-1}\\) và \\(y = x + m\\).",
+        sol: "Phương trình hoành độ có \\(x_1 + x_2 = 3 - m\\).<br>Hoành độ trung điểm: \\(x_I = \\dfrac{x_1+x_2}{2} = \\dfrac{3-m}{2}\\).<br>Tung độ trung điểm: \\(y_I = x_I + m = \\dfrac{3-m}{2} + m = \\dfrac{m+3}{2}\\)."
+      },
+      {
+        q: "Tìm \\(m\\) để đường thẳng \\(y = -x + m\\) tiếp xúc với đồ thị \\(y = \\dfrac{x+1}{x-1}\\).",
+        sol: "Phương trình hoành độ có \\(\\Delta = 0 \\Leftrightarrow (m-2)^2 - 4(-m-1) = 0\\)."
+      },
+      {
+        q: "Chứng minh đường thẳng đi qua tâm đối xứng luôn cắt đồ thị hàm nhất biến tại 2 điểm phân biệt.",
+        sol: "Mọi đường thẳng có hệ số góc \\(k > 0\\) (hoặc cùng dấu với \\(y'\\)) đi qua tâm đối xứng đều cắt đồ thị tại 2 điểm đối xứng nhau qua tâm."
+      }
+    ],
+    qc: [
+      { q: "Phương trình hoành độ giao điểm của \\(y = \\dfrac{x-1}{x+1}\\) và \\(y = x\\) có bao nhiêu nghiệm?", o: ["0 (vô nghiệm)", "2", "1", "3"], a: 0, exp: "\\(x^2 + x = x - 1 \\Leftrightarrow x^2 = -1\\) (vô nghiệm)." },
+      { q: "Đường thẳng \\(y = 2x + m\\) cắt đồ thị hàm phân thức tại tối đa bao nhiêu điểm?", o: ["2", "1", "3", "4"], a: 0, exp: "Quy về phương trình bậc hai nên tối đa 2 giao điểm." },
+      { q: "Định lý Vi-ét cho 2 giao điểm \\(x_1, x_2\\) giúp xác định:", o: ["Tọa độ trung điểm và độ dài đoạn thẳng nối 2 giao điểm", "Số tiệm cận", "Tâm đối xứng", "Cực trị"], a: 0, exp: "\\(x_I = (x_1+x_2)/2\\) và \\(AB = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}\\)." },
+      { q: "Tìm \\(m\\) để \\(y = x + m\\) đi qua giao điểm của 2 đường tiệm cận của \\(y = \\dfrac{3x-1}{x-2}\\):", o: ["\\(m = 1\\)", "\\(m = -1\\)", "\\(m = 5\\)", "\\(m = 3\\)"], a: 0, exp: "Tâm đối xứng \\(I(2; 3) \\Rightarrow 3 = 2 + m \\Leftrightarrow m = 1\\)." },
+      { q: "Điều kiện cần và đủ để đường thẳng cắt đồ thị tại 2 điểm thuộc 2 nhánh khác nhau là:", o: ["\\(x_1 < x_0 < x_2\\) (với \\(x_0\\) là TCĐ)", "\\(x_1 > 0, x_2 > 0\\)", "\\(x_1 x_2 < 0\\)", "\\(y_1 y_2 < 0\\)"], a: 0, exp: "Hai điểm thuộc 2 nhánh khi nằm về 2 phía của tiệm cận đứng \\(x_0\\)." }
+    ]
+  },
+  {
+    id: "unit4",
+    title: "Đơn vị 4: Tương giao Đồ thị Hàm số Chứa Dấu Giá trị Tuyệt đối",
+    formula: "\\[ |f(x)| = m \\quad (m > 0) \\iff f(x) = m \\text{ hoặc } f(x) = -m \\]",
+    examples: [
+      {
+        q: "Cho hàm số \\(y = f(x)\\) có đồ thị như hình vẽ với cực đại \\((0; 2)\\) và cực tiểu \\((2; -2)\\). Tìm số nghiệm của phương trình \\(|f(x)| = 1\\).",
+        sol: "\\(|f(x)| = 1 \\Leftrightarrow f(x) = 1\\) hoặc \\(f(x) = -1\\).<br>- Phương trình \\(f(x) = 1\\) có 3 nghiệm phân biệt (vì \\(-2 < 1 < 2\\)).<br>- Phương trình \\(f(x) = -1\\) có 3 nghiệm phân biệt (vì \\(-2 < -1 < 2\\)).<br>Tổng cộng phương trình có \\(3 + 3 = 6\\) nghiệm phân biệt."
+      },
+      {
+        q: "Tìm \\(m\\) để phương trình \\(|x^3 - 3x| = m\\) có đúng 4 nghiệm phân biệt.",
+        sol: "Vẽ đồ thị \\(y = |x^3 - 3x|\\). Điểm cực đại là \\(y = 2\\), các điểm chạm \\(Ox\\) là \\(y = 0\\).<br>Đường thẳng \\(y = m\\) cắt đồ thị tại đúng 4 điểm khi \\(m = 2\\) hoặc \\(m > 2\\) (tại \\(m > 2\\) chỉ có 2 nghiệm; tại \\(m = 2\\) có 4 nghiệm: 2 đỉnh cực đại và 2 nhánh ngoài).<br>Vậy \\(m = 2\\)."
+      },
+      {
+        q: "Phương trình \\(|f(x)| = m\\) có nghiệm khi và chỉ khi điều kiện nào của \\(m\\)?",
+        sol: "Vì \\(|f(x)| \\ge 0, \\forall x\\) nên phương trình có nghiệm khi và chỉ khi \\(m \\ge 0\\)."
+      },
+      {
+        q: "Tìm số nghiệm của phương trình \\(f(|x|) = 1\\) biết \\(f(x) = 1\\) có 3 nghiệm là \\(x = -2, x = 1, x = 3\\).",
+        sol: "\\(f(|x|) = 1 \\Leftrightarrow |x| = -2\\) (vô nghiệm) hoặc \\(|x| = 1 \\Rightarrow x = \\pm 1\\) hoặc \\(|x| = 3 \\Rightarrow x = \\pm 3\\).<br>Tổng cộng có 4 nghiệm thực phân biệt."
+      }
+    ],
+    qc: [
+      { q: "Phương trình \\(|f(x)| = -2\\) có bao nhiêu nghiệm?", o: ["0 (vô nghiệm)", "2", "4", "1"], a: 0, exp: "Giá trị tuyệt đối luôn không âm nên vô nghiệm với \\(m < 0\\)." },
+      { q: "Phương trình \\(|f(x)| = 0\\) có số nghiệm bằng:", o: ["Số giao điểm của đồ thị f(x) với trục hoành Ox", "Số điểm cực trị", "2 lần số nghiệm f(x)=0", "Vô số nghiệm"], a: 0, exp: "\\(|f(x)| = 0 \\Leftrightarrow f(x) = 0\\)." },
+      { q: "Cho \\(f(x)\\) có BBT với \\(y_{CĐ} = 3, y_{CT} = -1\\). Số nghiệm của \\(|f(x)| = 2\\) là:", o: ["4", "6", "3", "2"], a: 0, exp: "\\(f(x) = 2\\) (3 nghiệm) và \\(f(x) = -2\\) (1 nghiệm) \\(\\Rightarrow 3 + 1 = 4\\) nghiệm." },
+      { q: "Đồ thị \\(y = |f(x)|\\) có thể cắt đường thẳng \\(y = m\\) tại tối đa bao nhiêu điểm với \\(f(x)\\) là hàm bậc ba?", o: ["6 điểm", "4 điểm", "3 điểm", "8 điểm"], a: 0, exp: "Tối đa \\(3 + 3 = 6\\) giao điểm." },
+      { q: "Nếu \\(f(x) = m\\) có 2 nghiệm dương và 1 nghiệm âm thì \\(f(|x|) = m\\) có bao nhiêu nghiệm?", o: ["4 nghiệm", "5 nghiệm", "3 nghiệm", "2 nghiệm"], a: 0, exp: "Mỗi nghiệm dương sinh ra 2 giá trị \\(x = \\pm x_0\\), nghiệm âm loại \\(\\Rightarrow 2 \\times 2 = 4\\) nghiệm." }
+    ]
+  },
+  {
+    id: "unit5",
+    title: "Đơn vị 5: Tương giao Phương trình Hàm hợp f(u(x)) = m",
+    formula: "\\[ f(u(x)) = m \\iff u(x) = t_i \\quad (t_i \\text{ là các nghiệm của } f(t) = m) \\]",
+    examples: [
+      {
+        q: "Cho hàm số \\(y = f(x)\\) có đồ thị như hình vẽ. Biết phương trình \\(f(t) = 0\\) có 3 nghiệm \\(t = -1, t = 1, t = 2\\). Tìm số nghiệm của phương trình \\(f(x^2 - 1) = 0\\).",
+        sol: "Đặt \\(u = x^2 - 1\\). Phương trình trở thành:<br>1) \\(x^2 - 1 = -1 \\Leftrightarrow x^2 = 0 \\Leftrightarrow x = 0\\) (1 nghiệm).<br>2) \\(x^2 - 1 = 1 \\Leftrightarrow x^2 = 2 \\Leftrightarrow x = \\pm \\sqrt{2}\\) (2 nghiệm).<br>3) \\(x^2 - 1 = 2 \\Leftrightarrow x^2 = 3 \\Leftrightarrow x = \\pm \\sqrt{3}\\) (2 nghiệm).<br>Tổng cộng có \\(1 + 2 + 2 = 5\\) nghiệm thực phân biệt."
+      },
+      {
+        q: "Tìm số nghiệm của phương trình \\(f(\\sin x) = 1\\) trên đoạn \\([0; 2\\pi]\\) biết \\(f(t) = 1\\) có 2 nghiệm \\(t = -0.5\\) và \\(t = 0.5\\).",
+        sol: "1) \\(\\sin x = -0.5\\) trên \\([0; 2\\pi]\\) có 2 nghiệm (\\(7\\pi/6, 11\\pi/6\\)).<br>2) \\(\\sin x = 0.5\\) trên \\([0; 2\\pi]\\) có 2 nghiệm (\\(\\pi/6, 5\\pi/6\\)).<br>Tổng cộng có 4 nghiệm thực phân biệt."
+      },
+      {
+        q: "Nguyên tắc giải bài toán phương trình hàm hợp \\(f(u(x)) = m\\):",
+        sol: "Bước 1: Giải phương trình ngoài \\(f(t) = m\\) tìm các nghiệm \\(t_1, t_2, ...\\).<br>Bước 2: Giải các phương trình con \\(u(x) = t_i\\).<br>Bước 3: Tổng hợp số nghiệm không trùng lặp."
+      },
+      {
+        q: "Tìm số nghiệm của phương trình \\(f(f(x)) = 0\\) biết \\(f(t) = 0\\) có nghiệm \\(t = 2\\) và phương trình \\(f(x) = 2\\) có 3 nghiệm.",
+        sol: "\\(f(f(x)) = 0 \\Leftrightarrow f(x) = 2\\). Phương trình này có 3 nghiệm nên phương trình ban đầu có 3 nghiệm."
+      }
+    ],
+    qc: [
+      { q: "Phương trình \\(f(x^2) = 2\\) có tối đa bao nhiêu nghiệm nếu \\(f(t) = 2\\) có 2 nghiệm dương?", o: ["4", "2", "3", "5"], a: 0, exp: "Mỗi nghiệm dương \\(t > 0\\) cho 2 nghiệm \\(x = \\pm \\sqrt{t}\\) \\(\\Rightarrow 2 \\times 2 = 4\\)." },
+      { q: "Nếu \\(f(t) = 0\\) có nghiệm âm duy nhất \\(t = -3\\) thì \\(f(x^2+1) = 0\\) có bao nhiêu nghiệm?", o: ["0 (vô nghiệm)", "1", "2", "3"], a: 0, exp: "\\(x^2 + 1 = -3 \\Leftrightarrow x^2 = -4\\) (vô nghiệm)." },
+      { q: "Số nghiệm của \\(f(\\cos x) = 0\\) trên \\([0; \\pi]\\) nếu \\(f(t)=0\\) có nghiệm \\(t = 0.5\\) là:", o: ["1", "2", "0", "3"], a: 0, exp: "Trên \\([0; \\pi]\\), \\(\\cos x = 0.5\\) có đúng 1 nghiệm \\(x = \\pi/3\\)." },
+      { q: "Tìm số nghiệm của \\(f(e^x) = 1\\) nếu \\(f(t) = 1\\) có 2 nghiệm \\(t_1 = -2, t_2 = 3\\):", o: ["1", "2", "0", "3"], a: 0, exp: "\\(e^x = -2\\) (loại), \\(e^x = 3 \\Leftrightarrow x = \\ln 3\\) (1 nghiệm)." },
+      { q: "Phương trình \\(f(|x|) = 0\\) có bao nhiêu nghiệm nếu \\(f(t) = 0\\) có 3 nghiệm \\(t = -2, t = 0, t = 3\\)?", o: ["3", "5", "4", "2"], a: 0, exp: "\\(|x| = -2\\) (loại), \\(|x| = 0 \\Rightarrow x = 0\\) (1), \\(|x| = 3 \\Rightarrow x = \\pm 3\\) (2) \\(\\Rightarrow 1 + 2 = 3\\) nghiệm." }
+    ]
+  },
+  {
+    id: "unit6",
+    title: "Đơn vị 6: Tương giao Đồ thị Hàm số Mũ & Logarit",
+    formula: "\\[ a^x = b \\iff x = \\log_a b \\quad (b > 0), \\quad \\log_a x = b \\iff x = a^b \\]",
+    examples: [
+      {
+        q: "Tìm số giao điểm của đồ thị hàm số \\(y = 2^x\\) và đường thẳng \\(y = 3 - x\\).",
+        sol: "Xét phương trình \\(2^x + x - 3 = 0\\).<br>Hàm số \\(f(x) = 2^x + x - 3\\) có \\(f'(x) = 2^x \\ln 2 + 1 > 0, \\forall x\\) nên luôn đồng biến.<br>Nhận thấy \\(f(1) = 2^1 + 1 - 3 = 0\\).<br>Vậy phương trình có nghiệm duy nhất \\(x = 1\\), hai đồ thị cắt nhau tại 1 điểm duy nhất \\((1; 2)\\)."
+      },
+      {
+        q: "Tìm giao điểm của đồ thị hàm số \\(y = \\log_2 x\\) và đường thẳng \\(y = 3\\).",
+        sol: "\\(\\log_2 x = 3 \\Leftrightarrow x = 2^3 = 8\\). Giao điểm là \\((8; 3)\\)."
+      },
+      {
+        q: "Tìm số nghiệm của phương trình \\(e^x = x + 1\\).",
+        sol: "Ta luôn có bất đẳng thức \\(e^x \\ge x + 1, \\forall x\\). Dấu bằng xảy ra duy nhất tại \\(x = 0\\).<br>Do đó đồ thị hàm số \\(y = e^x\\) tiếp xúc với đường thẳng \\(y = x + 1\\) tại điểm \\((0; 1)\\)."
+      },
+      {
+        q: "Tìm số giao điểm của \\(y = \\log_3 x\\) và \\(y = -x + 4\\).",
+        sol: "\\(f(x) = \\log_3 x + x - 4\\) đồng biến trên \\((0; +\\infty)\\) và \\(f(3) = 1 + 3 - 4 = 0\\). Có đúng 1 giao điểm tại \\(x = 3\\)."
+      }
+    ],
+    qc: [
+      { q: "Số giao điểm của đồ thị \\(y = 5^x\\) và trục hoành là:", o: ["0", "1", "2", "Vô số"], a: 0, exp: "\\(5^x > 0, \\forall x\\) nên không bao giờ cắt trục hoành." },
+      { q: "Giao điểm của \\(y = \\log_2(x - 1)\\) với trục hoành có hoành độ là:", o: ["2", "1", "0", "3"], a: 0, exp: "\\(\\log_2(x - 1) = 0 \\Leftrightarrow x - 1 = 1 \\Leftrightarrow x = 2\\)." },
+      { q: "Phương trình \\(2^x = -x + 6\\) có bao nhiêu nghiệm thực?", o: ["1", "2", "0", "3"], a: 0, exp: "Vế trái đồng biến, vế phải nghịch biến nên có tối đa 1 nghiệm (tại \\(x = 2\\))." },
+      { q: "Đường thẳng \\(y = 8\\) cắt đồ thị \\(y = 2^x\\) tại điểm có hoành độ:", o: ["3", "4", "2", "1"], a: 0, exp: "\\(2^x = 8 \\Leftrightarrow x = 3\\)." },
+      { q: "Số giao điểm của \\(y = \\ln x\\) và \\(y = -x\\) là:", o: ["1", "0", "2", "3"], a: 0, exp: "\\(\\ln x + x = 0\\) đồng biến và có nghiệm duy nhất." }
+    ]
+  },
+  {
+    id: "unit7",
+    title: "Đơn vị 7: Ứng dụng Tương giao Giải Bất phương trình f(x) > g(x)",
+    formula: "\\[ f(x) > g(x) \\iff \\text{Phần đồ thị } y = f(x) \\text{ nằm phía TRÊN đồ thị } y = g(x) \\]",
+    examples: [
+      {
+        q: "Dựa vào đồ thị hàm số, nêu cách tìm tập nghiệm của bất phương trình \\(f(x) > 0\\).",
+        sol: "Tập nghiệm là tập hợp các khoảng giá trị của \\(x\\) mà tại đó đồ thị hàm số \\(y = f(x)\\) nằm hoàn toàn phía trên trục hoành \\(Ox\\)."
+      },
+      {
+        q: "Tìm tập nghiệm của bất phương trình \\(f(x) \\le g(x)\\) từ đồ thị.",
+        sol: "Chiếu phần đồ thị \\(y = f(x)\\) nằm phía dưới hoặc cắt đồ thị \\(y = g(x)\\) xuống trục hoành \\(Ox\\)."
+      },
+      {
+        q: "Cho hàm số \\(y = f'(x)\\) có đồ thị cắt \\(Ox\\) tại \\(-1, 1, 4\\). Tìm khoảng nghịch biến của \\(f(x)\\).",
+        sol: "Hàm số nghịch biến khi \\(f'(x) < 0\\), tức phần đồ thị \\(y = f'(x)\\) nằm phía dưới trục hoành \\(Ox\\)."
+      },
+      {
+        q: "Giải bất phương trình \\(x^3 - 3x < 0\\) dựa vào đồ thị.",
+        sol: "Đồ thị cắt \\(Ox\\) tại \\(-\\sqrt{3}, 0, \\sqrt{3}\\). Phần nằm dưới \\(Ox\\) ứng với \\(x \\in (-\\infty; -\\sqrt{3}) \\cup (0; \\sqrt{3})\\)."
+      }
+    ],
+    qc: [
+      { q: "Nghiệm của bất phương trình \\(f(x) < 0\\) ứng với phần đồ thị f(x):", o: ["Nằm phía dưới trục hoành Ox", "Nằm phía trên trục hoành Ox", "Nằm bên trái trục tung", "Nằm bên phải trục tung"], a: 0, exp: "\\(f(x) < 0\\) có tung độ âm nên nằm phía dưới Ox." },
+      { q: "Bất phương trình \\(f(x) \\ge m\\) đúng với mọi \\(x \\in [a; b]\\) khi và chỉ khi:", o: ["\\(m \\le \\min\\limits_{[a; b]} f(x)\\)", "\\(m \\le \\max\\limits_{[a; b]} f(x)\\)", "\\(m \\ge \\min\\limits_{[a; b]} f(x)\\)", "\\(m = f(a)\\)"], a: 0, exp: "Đường thẳng \\(y = m\\) phải nằm dưới hoặc bằng điểm thấp nhất." },
+      { q: "Bất phương trình \\(f(x) \\le m\\) có nghiệm trên \\([a; b]\\) khi và chỉ khi:", o: ["\\(m \\ge \\min\\limits_{[a; b]} f(x)\\)", "\\(m \\ge \\max\\limits_{[a; b]} f(x)\\)", "\\(m \\le \\min\\limits_{[a; b]} f(x)\\)", "\\(m = f(b)\\)"], a: 0, exp: "Chỉ cần chạm được điểm thấp nhất của đồ thị." },
+      { q: "Cho đồ thị \\(f'(x)\\) nằm trên \\(Ox\\) với mọi \\(x \\in (1; 3)\\). Khi đó trên \\((1; 3)\\):", o: ["f(x) đồng biến", "f(x) nghịch biến", "f(x) đạt cực trị", "f(x) không đổi"], a: 0, exp: "\\(f'(x) > 0 \\Rightarrow f(x)\\) đồng biến." },
+      { q: "Tập nghiệm của \\(2^x > 4\\) là:", o: ["\\((2; +\\infty)\\)", "\\((-\\infty; 2)\\)", "\\([2; +\\infty)\\)", "\\((0; 2)\\)"], a: 0, exp: "\\(2^x > 2^2 \\Leftrightarrow x > 2\\)." }
+    ]
+  },
+  {
+    id: "unit8",
+    title: "Đơn vị 8: Bài toán Tương giao Chứa Tham số m Nâng cao",
+    formula: "\\[ \\text{Cô lập tham số } m = g(x) \\text{ hoặc dùng định lý Vi-ét cho phương trình bậc hai} \\]",
+    examples: [
+      {
+        q: "Tìm tất cả các giá trị của \\(m\\) để đồ thị hàm số \\(y = x^3 - 3mx + 2\\) cắt trục hoành tại 3 điểm phân biệt.",
+        sol: "Hàm số cắt trục hoành tại 3 điểm phân biệt khi và chỉ khi có 2 cực trị nằm về 2 phía trục hoành:<br>1) \\(y' = 3x^2 - 3m = 0\\) có 2 nghiệm phân biệt \\(\\Leftrightarrow m > 0\\). Khi đó \\(x = \\pm \\sqrt{m}\\).<br>2) \\(y_{CĐ} \\cdot y_{CT} < 0 \\Leftrightarrow (2 - 2m\\sqrt{m})(2 + 2m\\sqrt{m}) < 0 \\Leftrightarrow 4 - 4m^3 < 0 \\Leftrightarrow m^3 > 1 \\Leftrightarrow m > 1\\).<br>Vậy kết quả là \\(m > 1\\)."
+      },
+      {
+        q: "Tìm \\(m\\) để đường thẳng \\(y = -2x + m\\) cắt \\(y = \\dfrac{x+1}{x-1}\\) tại 2 điểm \\(A, B\\) sao cho \\(AB = \\sqrt{10}\\).",
+        sol: "Phương trình hoành độ: \\(\\dfrac{x+1}{x-1} = -2x + m \\Leftrightarrow 2x^2 - (m+1)x + m + 1 = 0\\).<br>Áp dụng Vi-ét và công thức khoảng cách \\(AB^2 = (x_2-x_1)^2 + (y_2-y_1)^2 = (1 + k^2)(x_2-x_1)^2 = 5[(x_1+x_2)^2 - 4x_1 x_2] = 10\\)."
+      },
+      {
+        q: "Tìm \\(m\\) để phương trình \\(x^3 - 3x^2 + m = 0\\) có 3 nghiệm phân biệt thỏa mãn \\(x_1 < 1 < x_2 < x_3\\).",
+        sol: "Dựa vào BBT của \\(y = -x^3 + 3x^2\\), ta thấy tại \\(x = 1\\) có \\(y = 2\\). Để đường \\(y = m\\) cắt thỏa mãn điều kiện thì \\(0 < m < 2\\)."
+      },
+      {
+        q: "Tìm \\(m\\) để phương trình \\(f(x) = m\\) có 4 nghiệm phân biệt với hàm trùng phương \\(y = x^4 - 2x^2 - 1\\).",
+        sol: "\\(y_{CT} = -2, y_{CĐ} = -1\\). Để có 4 nghiệm phân biệt thì \\(y_{CT} < m < y_{CĐ} \\Leftrightarrow -2 < m < -1\\)."
+      }
+    ],
+    qc: [
+      { q: "Tìm \\(m\\) để \\(x^4 - 4x^2 + m = 0\\) có đúng 4 nghiệm phân biệt:", o: ["\\(0 < m < 4\\)", "\\(m < 0\\)", "\\(m > 4\\)", "\\(-4 < m < 0\\)"], a: 0, exp: "\\(x^4 - 4x^2 = -m\\). Đồ thị có \\(y_{CT} = -4, y_{CĐ} = 0 \\Rightarrow -4 < -m < 0 \\Leftrightarrow 0 < m < 4\\)." },
+      { q: "Số giá trị nguyên của \\(m \\in [-5; 5]\\) để \\(x^3 - 3x^2 - m = 0\\) có 3 nghiệm phân biệt:", o: ["3", "4", "5", "2"], a: 0, exp: "\\(y_{CT} = -4, y_{CĐ} = 0 \\Rightarrow -4 < m < 0\\). Các số nguyên: \\(-3, -2, -1\\) (3 số)." },
+      { q: "Để đường thẳng \\(y = m\\) cắt đồ thị \\(y = x^3 - 3x + 1\\) tại 3 điểm phân biệt thì:", o: ["\\(-1 < m < 3\\)", "\\(m > 3\\)", "\\(m < -1\\)", "\\(-3 < m < 1\\)"], a: 0, exp: "Cực trị là \\(y(1) = -1\\) và \\(y(-1) = 3 \\Rightarrow -1 < m < 3\\)." },
+      { q: "Tìm \\(m\\) để \\(y = x + m\\) cắt \\(y = \\dfrac{2x-1}{x+1}\\) tại 2 điểm phân biệt thuộc 2 nhánh đồ thị:", o: ["\\(m > -1\\)", "\\(m < -1\\)", "\\(m > 0\\)", "Mọi \\(m\\)"], a: 0, exp: "Tích \\((x_1 - x_0)(x_2 - x_0) < 0\\) với \\(x_0 = -1\\)." },
+      { q: "Tìm \\(m\\) để phương trình \\(f(x^2 - 2x) = m\\) có nghiệm khi \\(\\min f(t) = -3\\):", o: ["\\(m \\ge -3\\)", "\\(m \\le -3\\)", "\\(m > 0\\)", "Mọi \\(m\\)"], a: 0, exp: "Tập giá trị của \\(t = x^2 - 2x\\) là \\([-1; +\\infty)\\)." }
+    ]
+  }
+];
+
+const PRACTICE = [
+  {
+    q: "Số giao điểm của đồ thị hàm số \\(y = x^3 - 3x^2 + 2\\) và đường thẳng \\(y = 2\\) là:",
+    o: ["2", "3", "1", "0"],
+    a: 0,
+    exp: "\\(x^3 - 3x^2 + 2 = 2 \\Leftrightarrow x^2(x - 3) = 0 \\Leftrightarrow x = 0, x = 3\\) (2 điểm)."
+  },
+  {
+    q: "Cho hàm số \\(y = f(x)\\) có bảng biến thiên với \\(y_{CĐ} = 5, y_{CT} = 1\\). Phương trình \\(f(x) = 3\\) có bao nhiêu nghiệm?",
+    o: ["3", "2", "1", "0"],
+    a: 0,
+    exp: "\\(1 < 3 < 5\\) nên cắt tại 3 điểm phân biệt."
+  },
+  {
+    q: "Tìm tất cả các giá trị của \\(m\\) để phương trình \\(x^3 - 3x + 1 - m = 0\\) có 3 nghiệm phân biệt:",
+    o: ["\\(-1 < m < 3\\)", "\\(m > 3\\)", "\\(m < -1\\)", "\\(-3 < m < 1\\)"],
+    a: 0,
+    exp: "\\(x^3 - 3x + 1 = m\\). \\(y_{CT} = -1, y_{CĐ} = 3 \\Rightarrow -1 < m < 3\\)."
+  },
+  {
+    q: "Đồ thị hàm số \\(y = \\dfrac{2x - 1}{x + 1}\\) cắt đường thẳng \\(y = x - 1\\) tại bao nhiêu điểm?",
+    o: ["2", "1", "0", "3"],
+    a: 0,
+    exp: "\\(2x - 1 = (x-1)(x+1) = x^2 - 1 \\Leftrightarrow x^2 - 2x = 0 \\Leftrightarrow x = 0, x = 2\\) (2 điểm)."
+  },
+  {
+    q: "Tìm số giao điểm của đồ thị hàm số \\(y = x^4 - 4x^2 + 3\\) với trục hoành:",
+    o: ["4", "2", "3", "0"],
+    a: 0,
+    exp: "\\((x^2 - 1)(x^2 - 3) = 0 \\Leftrightarrow x = \\pm 1, x = \\pm \\sqrt{3}\\) (4 điểm)."
+  },
+  {
+    q: "Phương trình \\(|f(x)| = 3\\) có bao nhiêu nghiệm nếu \\(f(x) = 3\\) có 2 nghiệm và \\(f(x) = -3\\) có 1 nghiệm?",
+    o: ["3", "4", "2", "1"],
+    a: 0,
+    exp: "\\(2 + 1 = 3\\) nghiệm thực phân biệt."
+  },
+  {
+    q: "Đường thẳng \\(y = m\\) tiếp xúc với đồ thị \\(y = x^3 - 3x\\) khi:",
+    o: ["\\(m = \\pm 2\\)", "\\(m = 0\\)", "\\(m = \\pm 1\\)", "\\(m = 3\\)"],
+    a: 0,
+    exp: "Tiếp xúc tại các điểm cực trị \\(y = \\pm 2\\)."
+  },
+  {
+    q: "Tìm \\(m\\) để đồ thị \\(y = x^3 - 3x^2\\) cắt đường thẳng \\(y = m\\) tại duy nhất 1 điểm:",
+    o: ["\\(m < -4\\) hoặc \\(m > 0\\)", "\\(-4 < m < 0\\)", "\\(m = -4\\)", "\\(m = 0\\)"],
+    a: 0,
+    exp: "Nằm ngoài khoảng cực trị \\((-4; 0)\\)."
+  },
+  {
+    q: "Số nghiệm của phương trình \\(2^{x} = 4 - x\\) là:",
+    o: ["1", "2", "0", "3"],
+    a: 0,
+    exp: "Vế trái đồng biến, vế phải nghịch biến nên có đúng 1 nghiệm (tại \\(x = 2\\))."
+  },
+  {
+    q: "Cho hàm số \\(f(x)\\) có đồ thị như hình vẽ. Số nghiệm của phương trình \\(2f(x) - 5 = 0\\) khi \\(y_{CĐ} = 4, y_{CT} = 0\\) là:",
+    o: ["3", "2", "1", "0"],
+    a: 0,
+    exp: "\\(f(x) = 2.5\\). Vì \\(0 < 2.5 < 4\\) nên có 3 nghiệm."
+  },
+  {
+    q: "Đồ thị \\(y = \\dfrac{x+1}{x-1}\\) cắt trục tung và trục hoành lần lượt tại \\(A\\) và \\(B\\). Độ dài đoạn thẳng \\(AB\\) bằng:",
+    o: ["\\(\\sqrt{2}\\)", "2", "1", "\\(\\sqrt{5}\\)"],
+    a: 0,
+    exp: "\\(A(0; -1), B(-1; 0) \\Rightarrow AB = \\sqrt{(-1)^2 + 1^2} = \\sqrt{2}\\)."
+  },
+  {
+    q: "Tìm \\(m\\) để phương trình \\(x^4 - 2x^2 + 1 = m\\) có đúng 3 nghiệm thực phân biệt:",
+    o: ["\\(m = 1\\)", "\\(m = 0\\)", "\\(m = -1\\)", "\\(0 < m < 1\\)"],
+    a: 0,
+    exp: "Đường \\(y = m\\) đi qua điểm cực đại \\((0; 1)\\) thì tiếp xúc tại cực đại và cắt 2 nhánh ngoài \\(\\Rightarrow m = 1\\)."
+  }
+];
+
+const QUIZ_P1 = [
+  {
+    q: "Số giao điểm của đồ thị hàm số \\(y = x^3 - 3x\\) và trục hoành là:",
+    o: ["3", "2", "1", "0"],
+    a: 0,
+    exp: "\\(x(x^2-3) = 0 \\Leftrightarrow x = 0, x = \\pm \\sqrt{3}\\)."
+  },
+  {
+    q: "Phương trình \\(f(x) = m\\) có 3 nghiệm phân biệt khi \\(y_{CT} = -3, y_{CĐ} = 2\\) thì:",
+    o: ["\\(-3 < m < 2\\)", "\\(m > 2\\)", "\\(m < -3\\)", "\\(m = \\pm 3\\)"],
+    a: 0,
+    exp: "\\(y_{CT} < m < y_{CĐ} \\Leftrightarrow -3 < m < 2\\)."
+  },
+  {
+    q: "Giao điểm của đồ thị hàm số \\(y = \\dfrac{2x - 4}{x + 1}\\) với trục hoành là:",
+    o: ["\\((2; 0)\\)", "\\((-1; 0)\\)", "\\((0; -4)\\)", "\\((0; 2)\\)"],
+    a: 0,
+    exp: "\\(2x - 4 = 0 \\Leftrightarrow x = 2\\)."
+  },
+  {
+    q: "Số nghiệm của phương trình \\(|f(x)| = 4\\) khi \\(f(x) = 4\\) có 2 nghiệm và \\(f(x) = -4\\) vô nghiệm là:",
+    o: ["2", "4", "1", "0"],
+    a: 0,
+    exp: "\\(2 + 0 = 2\\) nghiệm."
+  },
+  {
+    q: "Tìm số giao điểm của đồ thị hàm số \\(y = x^4 - 2x^2 - 3\\) với trục hoành:",
+    o: ["2", "4", "3", "0"],
+    a: 0,
+    exp: "\\((x^2 + 1)(x^2 - 3) = 0 \\Leftrightarrow x = \\pm \\sqrt{3}\\) (2 nghiệm)."
+  },
+  {
+    q: "Đường thẳng \\(y = 2x + 1\\) cắt đồ thị \\(y = x^3 + 1\\) tại bao nhiêu điểm?",
+    o: ["3", "2", "1", "0"],
+    a: 0,
+    exp: "\\(x^3 + 1 = 2x + 1 \\Leftrightarrow x(x^2 - 2) = 0 \\Leftrightarrow x = 0, x = \\pm \\sqrt{2}\\) (3 điểm)."
+  },
+  {
+    q: "Đồ thị hàm số \\(y = 3^x\\) cắt đường thẳng \\(y = 9\\) tại điểm có hoành độ:",
+    o: ["2", "3", "1", "0"],
+    a: 0,
+    exp: "\\(3^x = 9 \\Leftrightarrow x = 2\\)."
+  },
+  {
+    q: "Phương trình \\(f(x) = m\\) có đúng 2 nghiệm thực phân biệt khi:",
+    o: ["\\(m = y_{CĐ}\\) hoặc \\(m = y_{CT}\\)", "\\(y_{CT} < m < y_{CĐ}\\)", "\\(m > y_{CĐ}\\)", "\\(m < y_{CT}\\)"],
+    a: 0,
+    exp: "Đường thẳng tiếp xúc tại cực trị."
+  },
+  {
+    q: "Tọa độ giao điểm của đồ thị \\(y = \\dfrac{x+1}{x-1}\\) và trục tung là:",
+    o: ["\\((0; -1)\\)", "\\((0; 1)\\)", "\\((-1; 0)\\)", "\\((1; 0)\\)"],
+    a: 0,
+    exp: "Tại \\(x = 0, y = 1/(-1) = -1\\)."
+  },
+  {
+    q: "Số nghiệm thực của phương trình \\(x^3 - 3x^2 + 1 = 0\\) là:",
+    o: ["3", "2", "1", "0"],
+    a: 0,
+    exp: "\\(y_{CĐ} = 1 > 0, y_{CT} = -3 < 0 \\Rightarrow y_{CĐ} \\cdot y_{CT} < 0\\) nên có 3 nghiệm."
+  },
+  {
+    q: "Đồ thị \\(y = \\log_3 x\\) cắt đường thẳng \\(y = 2\\) tại điểm có tọa độ:",
+    o: ["\\((9; 2)\\)", "\\((6; 2)\\)", "\\((8; 2)\\)", "\\((2; 9)\\)"],
+    a: 0,
+    exp: "\\(x = 3^2 = 9\\)."
+  },
+  {
+    q: "Tìm \\(m\\) để phương trình \\(x^3 - 3x = 2m\\) có 3 nghiệm phân biệt biết \\(y_{CT} = -2, y_{CĐ} = 2\\):",
+    o: ["\\(-1 < m < 1\\)", "\\(-2 < m < 2\\)", "\\(m > 1\\)", "\\(m < -1\\)"],
+    a: 0,
+    exp: "\\(-2 < 2m < 2 \\Leftrightarrow -1 < m < 1\\)."
+  }
+];
+
+const QUIZ_P2 = [
+  {
+    intro: "Cho hàm số bậc ba \\(y = f(x) = x^3 - 3x^2 + 2\\) có đồ thị là \\((C)\\). Xét tính Đúng / Sai của các mệnh đề sau:",
+    sub: [
+      { q: "a) Đồ thị \\((C)\\) cắt trục hoành tại 3 điểm phân biệt.", a: true },
+      { q: "b) Phương trình \\(f(x) = 2\\) có đúng 2 nghiệm thực phân biệt.", a: true },
+      { q: "c) Phương trình \\(f(x) = -3\\) có 3 nghiệm thực phân biệt.", a: false },
+      { q: "d) Với mọi \\(m \\in (-2; 2)\\), phương trình \\(f(x) = m\\) luôn có 3 nghiệm phân biệt.", a: true }
+    ]
+  },
+  {
+    intro: "Cho hàm số \\(y = f(x) = \\dfrac{2x - 1}{x + 1}\\) có đồ thị là \\((H)\\) và đường thẳng \\(d: y = x + m\\). Xét tính Đúng / Sai của các mệnh đề:",
+    sub: [
+      { q: "a) Đồ thị \\((H)\\) cắt trục tung tại điểm \\((0; -1)\\).", a: true },
+      { q: "b) Phương trình hoành độ giao điểm của \\((H)\\) và \\(d\\) luôn là phương trình bậc hai với mọi \\(m\\).", a: true },
+      { q: "c) Đường thẳng \\(d\\) luôn cắt \\((H)\\) tại 2 điểm phân biệt với mọi giá trị của \\(m\\).", a: true },
+      { q: "d) Khi \\(m = 1\\), khoảng cách giữa 2 giao điểm bằng \\(\\sqrt{10}\\).", a: false }
+    ]
+  },
+  {
+    intro: "Cho hàm số \\(y = f(x)\\) có đồ thị như hình vẽ với \\(y_{CĐ} = 3\\) và \\(y_{CT} = -1\\). Xét phương trình \\(|f(x)| = m\\):",
+    sub: [
+      { q: "a) Khi \\(m < 0\\), phương trình luôn vô nghiệm.", a: true },
+      { q: "b) Khi \\(m = 0\\), phương trình có đúng 3 nghiệm thực phân biệt.", a: true },
+      { q: "c) Khi \\(m = 3\\), phương trình có đúng 4 nghiệm thực phân biệt.", a: false },
+      { q: "d) Khi \\(0 < m < 1\\), phương trình có đúng 6 nghiệm thực phân biệt.", a: true }
+    ]
+  },
+  {
+    intro: "Cho hàm số \\(y = f(x)\\) có bảng biến thiên với 3 nghiệm của \\(f(t) = 0\\) là \\(t = -2, t = 1, t = 3\\). Xét phương trình hàm hợp \\(f(x^2 - 1) = 0\\):",
+    sub: [
+      { q: "a) Phương trình \\(x^2 - 1 = -2\\) vô nghiệm trên tập số thực.", a: true },
+      { q: "b) Phương trình \\(x^2 - 1 = 1\\) có đúng 2 nghiệm thực phân biệt.", a: true },
+      { q: "c) Phương trình \\(x^2 - 1 = 3\\) có 2 nghiệm thực là \\(x = \\pm 2\\).", a: true },
+      { q: "d) Tổng số nghiệm thực phân biệt của phương trình \\(f(x^2 - 1) = 0\\) bằng 5.", a: false }
+    ]
+  }
+];
+
+const QUIZ_P3 = [
+  {
+    q: "Tìm số giao điểm của đồ thị hàm số \\(y = x^3 - 4x\\) với trục hoành.",
+    a: "3"
+  },
+  {
+    q: "Cho hàm số \\(y = x^3 - 3x^2\\). Tìm giá trị của \\(m\\) để phương trình \\(x^3 - 3x^2 = m\\) có nghiệm kép dương.",
+    a: "-4"
+  },
+  {
+    q: "Tìm hoành độ giao điểm của đồ thị \\(y = 2^x\\) và đường thẳng \\(y = 8\\).",
+    a: "3"
+  },
+  {
+    q: "Tìm số nghiệm thực của phương trình \\(x^4 - 4x^2 + 3 = 0\\).",
+    a: "4"
+  },
+  {
+    q: "Tìm tung độ giao điểm của đồ thị hàm số \\(y = \\dfrac{3x - 6}{x + 2}\\) với trục tung.",
+    a: "-3"
+  },
+  {
+    q: "Có bao nhiêu giá trị nguyên của \\(m \\in [-5; 5]\\) để phương trình \\(x^3 - 3x = m\\) có đúng 3 nghiệm thực phân biệt?",
+    a: "3"
+  }
+];
+
+/* ==================== STATE MANAGEMENT ==================== */
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || '{}'); } catch { return {}; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const className = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    alert('Vui lòng nhập họ và tên học sinh!');
+    return;
+  }
+  const prof = { name, className, school, savedAt: new Date().toISOString() };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(prof));
+  document.getElementById('profileMsg').innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+  updateProgress();
+  renderSidebar();
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p.name) document.getElementById('studentName').value = p.name;
+  if(p.className) document.getElementById('studentClass').value = p.className;
+  if(p.school) document.getElementById('studentSchool').value = p.school;
+}
+
+function goTab(tabName){
+  document.querySelectorAll('.tabs button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-tab') === tabName);
+  });
+  document.querySelectorAll('.section').forEach(s => {
+    s.style.display = (s.id === tabName) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.toc-item').forEach(t => {
+    t.classList.toggle('active', t.id === `toc_${tabName}`);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if(tabName === 'learn') updateMathLab();
+}
+
+function updateProgress(){
+  let pCount = 0;
+  const prof = getProfile();
+  if(prof.name) pCount += 10;
+
+  const wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}');
+  if(Object.keys(wSaved).length >= 8) pCount += 15;
+
+  const uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}');
+  let passedUnits = 0;
+  UNITS.forEach((u, i) => {
+    let qcCorrect = 0;
+    u.qc.forEach((q, qi) => {
+      if(uSaved[`${i}_${qi}`] === q.a) qcCorrect++;
+    });
+    if(qcCorrect >= 4) passedUnits++;
+  });
+  pCount += Math.round((passedUnits / 8) * 35);
+
+  const prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}');
+  if(Object.keys(prSaved).length >= 12) pCount += 20;
+
+  const qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}');
+  if(qSaved.score !== undefined) pCount += 20;
+
+  pCount = Math.min(100, pCount);
+  document.getElementById('progressBar').style.width = `${pCount}%`;
+  document.getElementById('progressText').innerText = `${pCount}%`;
+  document.getElementById('sideProgressBar').style.width = `${pCount}%`;
+  document.getElementById('sideProgressText').innerText = `${pCount}%`;
+
+  document.getElementById('sumUnits').innerText = `${passedUnits}/8 ĐẠT`;
+  if(prSaved && Object.keys(prSaved).length > 0){
+    let prCorrect = 0;
+    PRACTICE.forEach((p, i) => { if(prSaved[i] === p.a) prCorrect++; });
+    document.getElementById('sumPractice').innerText = `${prCorrect}/12 CÂU`;
+  }
+  if(qSaved.score !== undefined){
+    document.getElementById('sumQuiz').innerText = `${qSaved.score}/10.0 ĐIỂM`;
+  }
+}
+
+function renderSidebar(){
+  const prof = getProfile();
+  document.getElementById('st_profile').innerText = prof.name ? prof.name : 'Chưa lưu';
+
+  const wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}');
+  const wDone = Object.keys(wSaved).length;
+  document.getElementById('st_warmup').innerText = wDone >= 8 ? 'Đã hoàn thành' : `${wDone}/8 câu`;
+
+  const uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}');
+  let passedUnits = 0;
+  const subBox = document.getElementById('tocSubUnits');
+  subBox.innerHTML = UNITS.map((u, i) => {
+    let qcCorrect = 0;
+    u.qc.forEach((q, qi) => {
+      if(uSaved[`${i}_${qi}`] === q.a) qcCorrect++;
+    });
+    const isPassed = qcCorrect >= 4;
+    if(isPassed) passedUnits++;
+    return `<button class="toc-sub-btn ${isPassed ? 'passed' : ''}" onclick="goTab('learn'); scrollToUnit(${i})">ĐV ${i+1}</button>`;
+  }).join('');
+  document.getElementById('st_learn').innerText = `${passedUnits}/8 ĐV đạt`;
+
+  const prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}');
+  document.getElementById('st_practice').innerText = Object.keys(prSaved).length >= 12 ? 'Đã nộp bài' : `${Object.keys(prSaved).length}/12 câu`;
+
+  const qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}');
+  document.getElementById('st_quiz').innerText = qSaved.score !== undefined ? `${qSaved.score} điểm` : 'Chưa làm';
+}
+
+/* ==================== SECTION 1: WARMUP ==================== */
+function renderWarmup(){
+  const box = document.getElementById('warmupBox');
+  const saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}');
+  box.innerHTML = WARMUPS.map((w, i) => {
+    const userAns = saved[i];
+    return `<div class="card" style="margin:12px 0">
+      <b>Câu ${i+1}: ${w.q}</b>
+      <div style="margin-top:8px">
+        ${w.o.map((opt, oi) => {
+          const isSel = userAns === oi;
+          return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i}, ${oi})">
+            <span class="letter">${String.fromCharCode(65+oi)}</span>
+            <span class="text">${opt}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(box);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}');
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  renderSidebar();
+  updateProgress();
+}
+
+function checkWarmup(){
+  const saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}');
+  let correct = 0;
+  WARMUPS.forEach((w, i) => { if(saved[i] === w.a) correct++; });
+  const msg = document.getElementById('warmupMsg');
+  msg.innerHTML = `<div class="callout ok">✓ Kết quả Khởi động: <b>${correct}/8 câu đúng</b>. Hãy tiếp tục qua mục Học bài!</div>`;
+}
+
+/* ==================== SECTION 2: LEARN & UNITS ==================== */
+function renderUnits(){
+  const box = document.getElementById('unitBox');
+  const uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}');
+
+  box.innerHTML = UNITS.map((u, i) => {
+    let qcCorrect = 0;
+    u.qc.forEach((q, qi) => {
+      if(uSaved[`${i}_${qi}`] === q.a) qcCorrect++;
+    });
+    const isPassed = qcCorrect >= 4;
+
+    return `<div class="unit-card ${isPassed ? 'passed' : ''}" id="unit_card_${i}">
+      <div class="unit-head" onclick="toggleUnit(${i})">
+        <div class="unit-title">📘 ${u.title}</div>
+        <div class="unit-badge">${isPassed ? '✓ ĐÃ ĐẠT (' + qcCorrect + '/5)' : qcCorrect + '/5 QC'}</div>
+      </div>
+      <div class="unit-body">
+        <div class="formula">${u.formula}</div>
+        
+        <h4 style="color:var(--gold);margin:14px 0 8px">📚 4 Ví dụ mẫu (Step-by-step):</h4>
+        <div class="examples">
+          ${u.examples.map((ex, ei) => `<div class="example">
+            <b>Ví dụ ${ei+1}: ${ex.q}</b>
+            <p><strong>Lời giải:</strong><br>${ex.sol}</p>
+          </div>`).join('')}
+        </div>
+
+        <h4 style="color:var(--cyan);margin:18px 0 8px">⚡ 5 Câu Kiểm tra nhanh (Quick Check):</h4>
+        <div class="qc-list">
+          ${u.qc.map((q, qi) => {
+            const userAns = uSaved[`${i}_${qi}`];
+            return `<div class="card" style="margin:8px 0;padding:12px">
+              <b>QC ${qi+1}: ${q.q}</b>
+              <div style="margin-top:6px">
+                ${q.o.map((opt, oi) => {
+                  const isSel = userAns === oi;
+                  return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectQC(${i}, ${qi}, ${oi})">
+                    <span class="letter">${String.fromCharCode(65+oi)}</span>
+                    <span class="text">${opt}</span>
+                  </label>`;
+                }).join('')}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  typeset(box);
+}
+
+function toggleUnit(idx){
+  const el = document.getElementById(`unit_card_${idx}`);
+  if(el) el.classList.toggle('open');
+}
+
+function selectQC(uIdx, qIdx, optIdx){
+  let uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}');
+  uSaved[`${uIdx}_${qIdx}`] = optIdx;
+  localStorage.setItem(STORAGE.units, JSON.stringify(uSaved));
+  renderUnits();
+  renderSidebar();
+  updateProgress();
+}
+
+/* ==================== MATH LAB CANVAS ==================== */
+function updateMathLab(){
+  const canvas = document.getElementById('labCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const ox = w / 2, oy = h / 2;
+  const scale = 40;
+
+  // Grid
+  ctx.strokeStyle = '#0d253d';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for(let x = 0; x < w; x += scale){ ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+  for(let y = 0; y < h; y += scale){ ctx.moveTo(0, y); ctx.lineTo(w, y); }
+  ctx.stroke();
+
+  // Axes
+  ctx.strokeStyle = '#275276';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(ox, 0); ctx.lineTo(ox, h);
+  ctx.moveTo(0, oy); ctx.lineTo(w, oy);
+  ctx.stroke();
+
+  // Curve y = x³ - 3x
+  ctx.strokeStyle = '#55e6ff';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  let first = true;
+  for(let px = 0; px < w; px += 2){
+    const x = (px - ox) / scale;
+    const y = x*x*x - 3*x;
+    const py = oy - y * scale;
+    if(first){ ctx.moveTo(px, py); first = false; }
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Line y = m
+  const m = parseFloat(document.getElementById('labSliderM').value);
+  const my = oy - m * scale;
+  ctx.strokeStyle = '#ffd45b';
+  ctx.lineWidth = 2.5;
+  ctx.setLineDash([6, 6]);
+  ctx.beginPath();
+  ctx.moveTo(0, my);
+  ctx.lineTo(w, my);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Find and draw intersections
+  let roots = [];
+  // Solve x³ - 3x - m = 0 approximately
+  for(let x = -3; x <= 3; x += 0.01){
+    const y1 = x*x*x - 3*x - m;
+    const xNext = x + 0.01;
+    const y2 = xNext*xNext*xNext - 3*xNext - m;
+    if(y1 * y2 <= 0){
+      roots.push((x + xNext)/2);
+    }
+  }
+
+  roots.forEach(r => {
+    const rx = ox + r * scale;
+    const ry = my;
+    ctx.fillStyle = '#ff8095';
+    ctx.beginPath();
+    ctx.arc(rx, ry, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  });
+
+  ctx.fillStyle = '#ffd45b';
+  ctx.font = 'bold 13px Inter, sans-serif';
+  ctx.fillText(`Đường thẳng y = ${m}  (Số giao điểm: ${roots.length})`, 20, 30);
+}
+
+/* ==================== SECTION 3: PRACTICE ==================== */
+function renderPractice(){
+  const box = document.getElementById('practiceBox');
+  const saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}');
+  box.innerHTML = PRACTICE.map((p, i) => {
+    const userAns = saved[i];
+    return `<div class="card" style="margin:12px 0">
+      <b>Câu ${i+1}: ${p.q}</b>
+      <div style="margin-top:8px">
+        ${p.o.map((opt, oi) => {
+          const isSel = userAns === oi;
+          return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectPractice(${i}, ${oi})">
+            <span class="letter">${String.fromCharCode(65+oi)}</span>
+            <span class="text">${opt}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(box);
+}
+
+function selectPractice(qIdx, optIdx){
+  let saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}');
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice();
+  renderSidebar();
+  updateProgress();
+}
+
+function checkPractice(){
+  const saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}');
+  let correct = 0;
+  PRACTICE.forEach((p, i) => { if(saved[i] === p.a) correct++; });
+  const msg = document.getElementById('practiceMsg');
+  msg.innerHTML = `<div class="callout ok">✓ Kết quả Luyện tập: <b>${correct}/12 câu đúng</b> (Điểm: <b>${(correct/12*10).toFixed(1)}/10.0</b>).</div>`;
+}
+
+/* ==================== SECTION 4: QUIZ ==================== */
+function renderQuiz(){
+  const qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}');
+
+  // P1
+  document.getElementById('quizP1Box').innerHTML = QUIZ_P1.map((q, i) => {
+    const isSel = qSaved.p1 && qSaved.p1[i];
+    return `<div class="card" style="margin:10px 0">
+      <b>Câu ${i+1}: ${q.q}</b>
+      <div style="margin-top:6px">
+        ${q.o.map((opt, oi) => {
+          const sel = isSel === oi;
+          return `<label class="option ${sel ? 'selected' : ''}" onclick="selectQuizP1(${i}, ${oi})">
+            <span class="letter">${String.fromCharCode(65+oi)}</span>
+            <span class="text">${opt}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  // P2
+  document.getElementById('quizP2Box').innerHTML = QUIZ_P2.map((q, qi) => `<div class="card" style="margin:12px 0">
+    <b style="color:var(--gold)">Câu ${qi+1}: ${q.intro}</b>
+    <div style="margin-top:8px">
+      ${q.sub.map((s, si) => {
+        const curAns = qSaved.p2 && qSaved.p2[qi] ? qSaved.p2[qi][si] : undefined;
+        return `<div class="tf-grid">
+          <div>${s.q}</div>
+          <div class="tf-btns">
+            <button class="tf-btn ${curAns === true ? 'selected-t' : ''}" onclick="selectQuizP2(${qi}, ${si}, true)">Đúng</button>
+            <button class="tf-btn ${curAns === false ? 'selected-f' : ''}" onclick="selectQuizP2(${qi}, ${si}, false)">Sai</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+
+  // P3
+  document.getElementById('quizP3Box').innerHTML = QUIZ_P3.map((q, i) => {
+    const curVal = qSaved.p3 ? (qSaved.p3[i] || '') : '';
+    return `<div class="card" style="margin:10px 0">
+      <b>Câu ${i+1}: ${q.q}</b>
+      <div style="margin-top:8px;display:flex;align-items:center;gap:10px">
+        <label style="font-size:13px;color:var(--muted)">Đáp án điền số:</label>
+        <input type="text" style="width:180px;background:#051322;border:1px solid #285478;color:#fff;padding:6px 12px;border-radius:8px" value="${curVal}" oninput="inputQuizP3(${i}, this.value)" placeholder="Nhập số...">
+      </div>
+    </div>`;
+  }).join('');
+
+  typeset(document.getElementById('quizP1Box'));
+  typeset(document.getElementById('quizP2Box'));
+  typeset(document.getElementById('quizP3Box'));
+}
+
+function selectQuizP1(qIdx, optIdx){
+  let qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}');
+  if(!qSaved.p1) qSaved.p1 = {};
+  qSaved.p1[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(qSaved));
+  renderQuiz();
+}
+
+function selectQuizP2(qIdx, sIdx, val){
+  let qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}');
+  if(!qSaved.p2) qSaved.p2 = {};
+  if(!qSaved.p2[qIdx]) qSaved.p2[qIdx] = {};
+  qSaved.p2[qIdx][sIdx] = val;
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(qSaved));
+  renderQuiz();
+}
+
+function inputQuizP3(qIdx, val){
+  let qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}');
+  if(!qSaved.p3) qSaved.p3 = {};
+  qSaved.p3[qIdx] = val.trim();
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(qSaved));
+}
+
+function submitQuiz(){
+  let qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}');
+  
+  let p1Score = 0;
+  QUIZ_P1.forEach((q, i) => {
+    if(qSaved.p1 && qSaved.p1[i] === q.a) p1Score += 0.25;
+  });
+
+  let p2Score = 0;
+  const tfPoints = [0, 0.1, 0.25, 0.5, 1.0];
+  QUIZ_P2.forEach((q, qi) => {
+    let rightCount = 0;
+    q.sub.forEach((s, si) => {
+      if(qSaved.p2 && qSaved.p2[qi] && qSaved.p2[qi][si] === s.a) rightCount++;
+    });
+    p2Score += tfPoints[rightCount];
+  });
+
+  let p3Score = 0;
+  QUIZ_P3.forEach((q, i) => {
+    const userVal = (qSaved.p3 ? qSaved.p3[i] || '' : '').replace(/\s+/g, '').toLowerCase();
+    const correctVal = q.a.replace(/\s+/g, '').toLowerCase();
+    if(userVal === correctVal) p3Score += 0.5;
+  });
+
+  const totalScore = parseFloat((p1Score + p2Score + p3Score).toFixed(2));
+  qSaved.score = totalScore;
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(qSaved));
+  updateProgress();
+  renderSidebar();
+
+  document.getElementById('quizMsg').innerHTML = `<div class="callout ok">
+    <h3 style="margin:0 0 6px;color:#54e3b4">🎉 KẾT QUẢ ĐỀ KIỂM TRA: ${totalScore}/10.0 ĐIỂM</h3>
+    <p style="margin:0">Phần I: <b>${p1Score.toFixed(2)}/3.0đ</b> • Phần II: <b>${p2Score.toFixed(2)}/4.0đ</b> • Phần III: <b>${p3Score.toFixed(2)}/3.0đ</b>.</p>
+  </div>`;
+  goTab('summary');
+}
+
+function sendToGoogleSheets(note = ''){
+  const p = getProfile();
+  if(!p || !p.name){
+    document.getElementById('summarySyncMsg').innerHTML = '<div class="callout danger">Vui lòng nhập họ tên ở mục Bắt đầu trước khi nộp bài!</div>';
+    return;
+  }
+  const qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}');
+  const payload = {
+    timestamp: new Date().toLocaleString('vi-VN'),
+    name: p.name,
+    className: p.className || '',
+    school: p.school || '',
+    lesson: 'Chuyên đề 6: Tương giao đồ thị & Số nghiệm phương trình',
+    quizScore: qSaved.score !== undefined ? qSaved.score : 'Chưa làm',
+    note: note
+  };
+
+  document.getElementById('summarySyncMsg').innerHTML = '<div class="callout warn">⏳ Đang gửi dữ liệu lên Google Sheets...</div>';
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    document.getElementById('summarySyncMsg').innerHTML = '<div class="callout ok">✓ Đã đồng bộ kết quả thành công vào Sổ điểm của Thầy!</div>';
+  }).catch(err => {
+    document.getElementById('summarySyncMsg').innerHTML = '<div class="callout danger">Không thể kết nối internet. Vui lòng kiểm tra lại mạng!</div>';
+  });
+}
+
+function resetAllData(){
+  if(confirm('Bạn có chắc chắn muốn xóa toàn bộ dữ liệu tiến trình học tập của chuyên đề này không?')){
+    Object.values(STORAGE).forEach(k => localStorage.removeItem(k));
+    location.reload();
+  }
+}
+
+function typeset(element){
+  if(window.MathJax && MathJax.typesetPromise){
+    if(element) MathJax.typesetPromise([element]).catch(err => console.log(err));
+    else MathJax.typesetPromise().catch(err => console.log(err));
+  }
+}
+
+/* ==================== INIT ==================== */
+window.addEventListener('DOMContentLoaded', () => {
+  applyProfile();
+  renderSidebar();
+  renderWarmup();
+  renderUnits();
+  renderPractice();
+  renderQuiz();
+  updateProgress();
+  setTimeout(() => typeset(), 100);
+});
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BÀI 5: ỨNG DỤNG ĐẠO HÀM ĐỂ GIẢI QUYẾT BÀI TOÁN THỰC TIỄN • TOÁN 12 • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:13px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15.5px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:14px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+.qa-pass{color:#54e3b4;font-weight:800}
+.qa-fail{color:#ff8095;font-weight:800}
+
+.lab-panel{background:linear-gradient(145deg,#081c30,#061525);border:1px solid #1c4566;border-radius:18px;padding:18px;margin:14px 0}
+.lab-canvas-container{display:flex;flex-direction:column;align-items:center;background:#040e1a;border:1px solid #173854;border-radius:14px;padding:14px}
+canvas{background:#030a12;border:1px solid #132f48;border-radius:10px;width:100%;max-width:720px;height:320px}
+.slider-group{width:100%;max-width:720px;margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.slider-item{background:#071b2d;border:1px solid #1b3d5b;padding:8px 12px;border-radius:8px;font-size:13px}
+.slider-item label{display:flex;justify-content:space-between;margin-bottom:4px;color:#9ec2dd}
+.slider-item input[type=range]{width:100%;accent-color:var(--cyan)}
+
+.badge{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:900;margin-bottom:6px}
+.badge.gold{background:#332608;color:var(--gold);border:1px solid #6b5014}
+.badge.cyan{background:#0b2b3b;color:var(--cyan);border:1px solid #1b5b75}
+.badge.green{background:#0a2920;color:var(--green);border:1px solid #1a5744}
+
+.quiz-meta-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:15px}
+.quiz-meta-card{background:#071c2e;border:1px solid #1e4566;border-radius:12px;padding:12px;text-align:center}
+.quiz-meta-card b{display:block;font-size:18px;color:var(--cyan);margin-top:4px}
+.quiz-meta-card span{font-size:12px;color:var(--muted)}
+
+.tf-item{background:#071b2c;border:1px solid #1b3e5c;border-radius:10px;padding:10px 12px;margin:8px 0}
+.tf-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tf-btns{display:flex;gap:6px}
+.tf-btn{
+  border:1px solid #234c6e;background:#0b243b;color:#d7e7f4;border-radius:8px;
+  padding:5px 12px;font-size:12px;font-weight:900;transition:.15s
+}
+.tf-btn.selected-true{background:#114d3a;border-color:#35d69f;color:#7bf5c8}
+.tf-btn.selected-false{background:#4d1927;border-color:#f5456e;color:#ff9db2}
+
+.sa-box{margin-top:10px;display:flex;gap:10px;align-items:center}
+.sa-input{flex:1;max-width:240px;background:#061625;border:1px solid #214b70;border-radius:8px;padding:8px 12px;color:#fff;font-weight:700}
+.sa-input:focus{border-color:var(--cyan);outline:none}
+
+.explain{
+  background:#071828;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;
+  padding:10px 14px;margin-top:10px;font-size:13.5px;line-height:1.55;color:#cfe3f5
+}
+
+.summary-score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}
+.summary-score-card{
+  background:linear-gradient(135deg,#09233a,#081b2e);border:1px solid #204c70;
+  border-radius:14px;padding:14px;text-align:center
+}
+.summary-score-card .val{font-size:24px;font-weight:950;color:var(--cyan);margin:6px 0}
+.summary-score-card .lbl{font-size:12px;color:var(--muted);font-weight:800}
+
+@media(max-width:980px){
+  .sidebar{position:relative;width:100%;height:auto}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+  .summary-score-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* === INTERACTIVE SELECTION & OPTION STYLES (MASTER TEMPLATE V4 STANDARD) === */
+.option{transition:all .18s ease}
+.option:hover{background:#0d2944;border-color:#4895c9;transform:translateY(-1px)}
+.option:has(input:checked),
+.option.selected,
+.opt.selected,
+.opt-item.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  box-shadow:0 0 12px rgba(80,220,250,.25)!important
+}
+.option:has(input:checked) .letter,
+.option.selected .letter,
+.opt.selected .letter,
+.opt-item.selected .letter{
+  background:#1cb2d4!important;
+  color:#03141f!important;
+  border-color:#7be8ff!important;
+  font-weight:950!important
+}
+.tf-choices label, .tf-row label, .tf-btns button, .tf-btn{
+  transition:all .18s ease;cursor:pointer
+}
+.tf-choices label:hover, .tf-row label:hover, .tf-btns button:hover, .tf-btn:hover{
+  border-color:#4895c9;background:#0d2944
+}
+.tf-choices label:has(input:checked),
+.tf-row label:has(input:checked),
+.tf-btns button.active,
+.tf-btn.active,
+.tf-btn.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  color:#55e6ff!important;
+  font-weight:800!important;
+  box-shadow:0 0 10px rgba(80,220,250,.22)!important
+}
+
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="course-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="brand">PQC.E-LEARNING</span>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng chính">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH ➔</span>
+          </span>
+        </a>
+      </div>
+      <div style="font-size:11.5px;color:#7eeeff;font-weight:900;border-bottom:1px solid #1f4562;padding-bottom:6px;margin-bottom:6px">
+        👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG<br>
+        🏫 TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)
+      </div>
+      <div class="course-name">TOÁN 12 • HỌC KỲ I</div>
+      <div class="course-meta">Chương I: Ứng dụng đạo hàm để khảo sát & vẽ đồ thị hàm số<br><b>Bài 5: Ứng dụng đạo hàm giải bài toán thực tiễn</b></div>
+    </div>
+
+    <div class="side-progress-card">
+      <div class="side-head">
+        <b>Tiến độ bài học</b>
+        <span id="sideProgressText">0%</span>
+      </div>
+      <div class="progress">
+        <div id="sideProgressBar"></div>
+      </div>
+    </div>
+
+    <div class="lesson-toc-list">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <span class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status">Khởi đầu bài học</span>
+        </span>
+      </button>
+
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <span class="toc-info">
+          <span class="toc-title">Khởi động gợi mở</span>
+          <span class="toc-status" id="tocWarmupStatus">8 tình huống</span>
+        </span>
+      </button>
+
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <span class="toc-info">
+          <span class="toc-title">Bài học trọng tâm & Lab</span>
+          <span class="toc-status" id="tocLearnStatus">8 ĐVKT • 40 Quick Checks</span>
+        </span>
+      </button>
+
+      <div class="toc-sub-list" id="tocSubUnits">
+        <!-- 8 Sub-unit jump buttons -->
+      </div>
+
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <span class="toc-info">
+          <span class="toc-title">Luyện tập vận dụng</span>
+          <span class="toc-status" id="tocPracticeStatus">12 câu trắc nghiệm</span>
+        </span>
+      </button>
+
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <span class="toc-info">
+          <span class="toc-title">Kiểm tra đánh giá</span>
+          <span class="toc-status" id="tocQuizStatus">Đề thi chuẩn 10đ</span>
+        </span>
+      </button>
+
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <span class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="tocSummaryStatus">Báo cáo kết quả</span>
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- HERO & STICKY NAV -->
+      <div class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG I: ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT VÀ VẼ ĐỒ THỊ CỦA HÀM SỐ • TOÁN 12 • HỌC KỲ I</div>
+          <div class="lesson-num-line">BÀI 5</div>
+          <h1 class="lesson-title-line">ỨNG DỤNG ĐẠO HÀM ĐỂ GIẢI QUYẾT MỘT SỐ BÀI TOÁN THỰC TIỄN</h1>
+        </div>
+        <div class="tabs" id="tabs">
+          <button class="active" onclick="goTab('start')" data-tab="start">Hồ sơ & Mục tiêu</button>
+          <button onclick="goTab('warmup')" data-tab="warmup">1. Khởi động</button>
+          <button onclick="goTab('learn')" data-tab="learn">2. Bài học trọng tâm</button>
+          <button onclick="goTab('practice')" data-tab="practice">3. Luyện tập</button>
+          <button onclick="goTab('quiz')" data-tab="quiz">4. Đề kiểm tra</button>
+          <button onclick="goTab('summary')" data-tab="summary">5. Tổng kết</button>
+        </div>
+      </div>
+
+      <!-- TAB 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <div>
+              <h2>Hồ sơ học sinh</h2>
+              <p class="muted">Nhập chính xác thông tin để lưu bài và ghi nhận điểm số vào hệ thống Google Sheets của lớp.</p>
+              <label for="studentName">Họ và tên học sinh:</label>
+              <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An">
+              <label for="studentClass">Lớp học:</label>
+              <input type="text" id="studentClass" placeholder="Ví dụ: 12A1">
+              <label for="studentSchool">Trường THPT:</label>
+              <input type="text" id="studentSchool" value="Trường PT Thực hành Sư phạm (ĐH An Giang)">
+            </div>
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu hồ sơ</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">Bắt đầu học ➔</button>
+              <button class="btn-compact danger" onclick="resetAllProgress()">🔄 Đặt lại</button>
+            </div>
+          </div>
+
+          <div class="panel goal-panel">
+            <h2>Mục tiêu bài học (YCCĐ GDPT 2018)</h2>
+            <div class="goal-grid" id="goalGrid">
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 1</span></div>
+                <p class="goal-text">Nhận biết & xây dựng mô hình toán học (hàm số mục tiêu) cho các bài toán tối ưu hóa trong thực tế.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 2</span></div>
+                <p class="goal-text">Vận dụng thành thạo đạo hàm, GTLN - GTNN để tìm phương án tối ưu (chi phí min, lợi nhuận max, thể tích max).</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 3</span></div>
+                <p class="goal-text">Phân tích ý nghĩa kinh tế & vật lý: doanh thu cận biên, chi phí cận biên \(MR=MC\), vận tốc & gia tốc tức thời.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 4</span></div>
+                <p class="goal-text">Giải quyết các bài toán liên môn: sinh học, y học liều lượng thuốc, khoảng cách di chuyển và định luật khúc xạ.</p>
+              </div>
+            </div>
+            <div style="margin-top:10px">
+              <div class="progress"><div id="progressBar"></div></div>
+              <div class="progress-meta"><span>Tiến độ tổng thể</span><span id="progressText">0%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: WARMUP -->
+      <section class="section hidden" id="warmup">
+        <div class="panel">
+          <h2>1. Khởi động gợi mở (8 Tình huống thực tiễn)</h2>
+          <p class="muted">Hãy cùng giải quyết 8 câu hỏi tình huống thực tế để nhận thức vai trò tối thượng của đạo hàm trong việc tối ưu hóa cuộc sống.</p>
+          <div id="warmupBox"></div>
+          <div style="margin-top:15px;display:flex;gap:10px;justify-content:flex-end">
+            <button class="btn primary" onclick="submitWarmup()">Khóa kết quả khởi động & Tiếp tục ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LEARN -->
+      <section class="section hidden" id="learn">
+        <!-- MATH LAB -->
+        <div class="lab-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <span class="badge cyan">MATH LAB SIMULATOR</span>
+              <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+
+          <!-- PHẦN I -->
+          <div id="quizP1Sec">
+            <!-- PHẦN II -->
+          <div id="quizP2Sec">
+            <!-- PHẦN III -->
+          <div id="quizP3Sec">
+            <h3 style="margin:2px 0 0;font-size:18px;color:var(--cyan)">Mô phỏng 3D: Cắt góc tấm tôn để gập thành hộp có thể tích lớn nhất</h3>
+            </div>
+            <div style="font-size:12px;color:var(--gold)">Kéo thanh trượt để quan sát độ cao \(x\) làm thay đổi thể tích \(V(x)\)</div>
+          </div>
+          <div class="lab-canvas-container" style="margin-top:12px">
+            <canvas id="optCanvas" width="700" height="300"></canvas>
+            <div class="slider-group">
+              <div class="slider-item">
+                <label><span>Cạnh tấm tôn vuông \(L\) (cm):</span><b id="lblL">60</b></label>
+                <input type="range" id="rngL" min="20" max="100" value="60" oninput="updateOptLab()">
+              </div>
+              <div class="slider-item">
+                <label><span>Độ dài cạnh cắt \(x\) (cm):</span><b id="lblX">10.0</b></label>
+                <input type="range" id="rngX" min="1" max="29" value="10" step="0.5" oninput="updateOptLab()">
+              </div>
+            </div>
+            <div id="optLabStats" class="callout ok" style="width:100%;max-width:720px;margin-top:10px;font-size:13px"></div>
+          </div>
+        </div>
+
+        <!-- 8 UNITS -->
+        <div id="unitBox"></div>
+      </section>
+
+      <!-- TAB 3: PRACTICE -->
+      <section class="section hidden" id="practice">
+        <div class="panel">
+          <h2>3. Luyện tập vận dụng chuyên sâu (12 Câu)</h2>
+          <p class="muted">Hệ thống bài tập vận dụng cao kết hợp hình học, kinh tế học, vật lý và sinh học. Bạn có thể bấm Xem giải thích ngay sau khi làm.</p>
+          <div id="practiceBox"></div>
+          <div style="margin-top:15px;display:flex;gap:10px;justify-content:flex-end">
+            <button class="btn primary" onclick="submitPractice()">Chấm điểm Luyện tập ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUIZ -->
+      <section class="section hidden" id="quiz">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực</h2>
+              <span class="badge gold">CHUẨN CẤU TRÚC ĐỀ BỘ GD&ĐT • THANG ĐIỂM 10.0</span>
+            </div>
+            <div id="quizTimer" style="font-size:16px;font-weight:950;color:var(--cyan);background:#071d30;padding:6px 14px;border-radius:10px;border:1px solid #1c4566">
+              ⏱️ 45:00
+            </div>
+          </div>
+
+          <div class="quiz-meta-box" style="margin-top:14px">
+            <div class="quiz-meta-card"><span>Phần I: Trắc nghiệm 4 LC</span><b>12 câu • 3.0đ</b></div>
+            <div class="quiz-meta-card"><span>Phần II: Đúng / Sai</span><b>4 câu (16 ý) • 4.0đ</b></div>
+            <div class="quiz-meta-card"><span>Phần III: Trả lời ngắn</span><b>6 câu • 3.0đ</b></div>
+            <div class="quiz-meta-card"><span>Thời gian làm bài</span><b>45 Phút</b></div>
+          </div>
+
+          <h3 style="color:var(--gold);border-bottom:1px solid #244b6a;padding-bottom:6px;margin-top:20px">PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <div id="quizP1Box"></div>
+          </div>
+
+          <h3 style="color:var(--gold);border-bottom:1px solid #244b6a;padding-bottom:6px;margin-top:25px">PHẦN II: CÂU HỎI ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <div id="quizP2Box"></div>
+          </div>
+
+          <h3 style="color:var(--gold);border-bottom:1px solid #244b6a;padding-bottom:6px;margin-top:25px">PHẦN III: CÂU HỎI TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <div id="quizP3Box"></div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;justify-content:flex-end">
+            <button class="btn primary" id="btnSubmitQuiz" onclick="submitQuiz()">Nộp bài Kiểm tra & Chấm điểm ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SUMMARY -->
+      <section class="section hidden" id="summary">
+        <div class="panel">
+          <h2>5. Tổng kết & Báo cáo kết quả</h2>
+          
+          <div class="summary-score-grid">
+            <div class="summary-score-card">
+              <div class="lbl">1. Khởi động</div>
+              <div class="val" id="sumWarmup">0/8</div>
+            </div>
+            <div class="summary-score-card">
+              <div class="lbl">2. Quick Checks</div>
+              <div class="val" id="sumLearn">0/40</div>
+            </div>
+            <div class="summary-score-card">
+              <div class="lbl">3. Luyện tập</div>
+              <div class="val" id="sumPractice">0/12</div>
+            </div>
+            <div class="summary-score-card">
+              <div class="lbl">4. Đề kiểm tra (Hệ 10)</div>
+              <div class="val" id="sumQuiz" style="color:var(--gold)">0.0/10</div>
+            </div>
+          </div>
+
+          <div class="callout ok">
+            <b style="font-size:15px;display:block;margin-bottom:6px">📌 CẨM NANG CỐT LÕI BÀI 5: TỐI ƯU HÓA THỰC TIỄN</b>
+            • <b>Quy trình 4 bước:</b> (1) Chọn biến số & đặt điều kiện thực tế \(\rightarrow\) (2) Thiết lập hàm mục tiêu \(f(x)\) \(\rightarrow\) (3) Khảo sát \(f'(x)=0\) trên khoảng xác định \(\rightarrow\) (4) Kết luận nghiệm thực tế.<br>
+            • <b>Kinh tế học:</b> Lợi nhuận cực đại khi Doanh thu cận biên bằng Chi phí cận biên: \(MR(x) = MC(x) \Leftrightarrow R'(x) = C'(x)\).<br>
+            • <b>Lon nước hình trụ:</b> Tiết kiệm kim loại nhất khi Chiều cao bằng Đường kính đáy: \(h = 2r\).<br>
+            • <b>Vật lý:</b> Vận tốc tức thời \(v(t) = s'(t)\), Gia tốc tức thời \(a(t) = v'(t) = s''(t)\).
+          </div>
+
+          <div class="callout warn" style="margin-top:10px">
+            <b>⚠️ CÁC SAI LẦM KINH ĐIỂN CẦN TRÁNH:</b><br>
+            1. Quên tìm khoảng xác định thực tế của biến số (ví dụ cắt góc tấm tôn vuông cạnh \(L\) thì \(0 < x < L/2\)).<br>
+            2. Nhầm lẫn giữa <i>Doanh thu</i> \(R(x)\) và <i>Lợi nhuận</i> \(\pi(x) = R(x) - C(x)\).<br>
+            3. Nhầm lẫn giữa <i>Chi phí trung bình</i> \(\bar{C}(x) = \frac{C(x)}{x}\) và <i>Chi phí cận biên</i> \(C'(x)\).
+          </div>
+
+          <div style="margin-top:20px;border-top:1px solid #1e4566;padding-top:15px">
+            <h3>Đồng bộ & Nộp bài về Google Sheets</h3>
+            <p class="muted">Nhấn nút bên dưới để gửi kết quả bài học vào trang quản lý điểm số của Thầy Phạm Quốc Cường.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="btn primary" onclick="sendToGoogleSheets()">📤 Gửi kết quả về Google Sheets</button>
+              <button class="btn secondary" onclick="window.print()">🖨️ In / Xuất báo cáo PDF</button>
+            </div>
+            <div id="syncStatus" style="margin-top:10px;font-size:13.5px"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- JAVASCRIPT DATA & ENGINE -->
+<script>
+const STORAGE = 'pqc_t12_c1_b05_state';
+const LESSON_KEY = 'pqc_t12_c1_b05_';
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+// DATA ARRAYS
+const WARMUPS = [
+  {
+    q: "Một bác nông dân có 60 m lưới thép muốn rào một mảnh vườn hình chữ nhật giáp bờ tường thẳng (không cần rào phía bờ tường). Diện tích lớn nhất của mảnh vườn đó là bao nhiêu?",
+    o: ["\\(450\\text{ m}^2\\)", "\\(400\\text{ m}^2\\)", "\\(500\\text{ m}^2\\)", "\\(600\\text{ m}^2\\)"],
+    a: 0,
+    e: "Gọi chiều rộng là \\(x\\) (m) (\\(0 < x < 30\\)), chiều dài là \\(60 - 2x\\). Diện tích \\(S(x) = x(60 - 2x) = -2x^2 + 60x\\). Đỉnh parabol tại \\(x = 15 \\Rightarrow S_{\\max} = 15 \\times 30 = 450\\text{ m}^2\\)."
+  },
+  {
+    q: "Một xưởng sản xuất lon nước ngọt hình trụ dung tích \\(V = 330\\text{ ml} = 330\\text{ cm}^3\\). Để tiết kiệm vật liệu nhôm nhất (diện tích toàn phần nhỏ nhất) thì mối quan hệ giữa chiều cao \\(h\\) và bán kính đáy \\(r\\) là gì?",
+    o: ["\\(h = 2r\\)", "\\(h = r\\)", "\\(h = 3r\\)", "\\(h = 4r\\)"],
+    a: 0,
+    e: "Ta có \\(S_{tp} = 2\\pi r^2 + 2\\pi rh = 2\\pi r^2 + \\frac{2V}{r}\\). Lấy đạo hàm \\(S'(r) = 4\\pi r - \\frac{2V}{r^2} = 0 \\Leftrightarrow V = 2\\pi r^3 \\Leftrightarrow \\pi r^2 h = 2\\pi r^3 \\Leftrightarrow h = 2r\\)."
+  },
+  {
+    q: "Một công ty sản xuất một loại sản phẩm với hàm tổng chi phí \\(C(x) = x^2 + 50x + 10000\\) (nghìn đồng). Chi phí trung bình cho mỗi đơn vị sản phẩm nhỏ nhất khi sản xuất bao nhiêu sản phẩm?",
+    o: ["\\(100\\) sản phẩm", "\\(50\\) sản phẩm", "\\(200\\) sản phẩm", "\\(150\\) sản phẩm"],
+    a: 0,
+    e: "Chi phí trung bình \\(\\bar{C}(x) = \\frac{C(x)}{x} = x + 50 + \\frac{10000}{x}\\). Áp dụng AM-GM: \\(\\bar{C}(x) \\ge 50 + 2\\sqrt{x \\cdot \\frac{10000}{x}} = 250\\). Dấu bằng xảy ra khi \\(x = \\frac{10000}{x} \\Rightarrow x = 100\\)."
+  },
+  {
+    q: "Độ cao \\(h(t)\\) (mét) của một quả tên lửa nước sau khi phóng được tính theo thời gian \\(t\\) (giây) bởi công thức \\(h(t) = -5t^2 + 40t + 2\\). Vận tốc tức thời của tên lửa tại thời điểm chạm đỉnh cao nhất bằng:",
+    o: ["\\(0\\text{ m/s}\\)", "\\(40\\text{ m/s}\\)", "\\(20\\text{ m/s}\\)", "\\(82\\text{ m/s}\\)"],
+    a: 0,
+    e: "Vận tốc tức thời \\(v(t) = h'(t) = -10t + 40\\). Khi chạm đỉnh cao nhất thì \\(v(t) = 0 \\Leftrightarrow t = 4\\text{ s}\\)."
+  },
+  {
+    q: "Doanh thu \\(R(x)\\) và chi phí \\(C(x)\\) của một doanh nghiệp là các hàm khả vi theo sản lượng \\(x\\). Lợi nhuận \\(\\pi(x) = R(x) - C(x)\\) đạt cực đại tại điểm thỏa mãn điều kiện nào?",
+    o: ["\\(R'(x) = C'(x)\\) (Doanh thu cận biên = Chi phí cận biên)", "\\(R(x) = C(x)\\)", "\\(R'(x) = 0\\)", "\\(C'(x) = 0\\)"],
+    a: 0,
+    e: "Lợi nhuận \\(\\pi(x) = R(x) - C(x)\\) đạt cực trị khi \\(\\pi'(x) = 0 \\Leftrightarrow R'(x) - C'(x) = 0 \\Leftrightarrow R'(x) = C'(x)\\) (tức \\(MR = MC\\))."
+  },
+  {
+    q: "Sau khi uống một liều thuốc kháng sinh, nồng độ thuốc trong máu sau \\(t\\) giờ được mô hình hóa bởi \\(C(t) = \\frac{2t}{t^2 + 4}\\) (mg/L). Nồng độ thuốc trong máu đạt mức cao nhất sau bao lâu?",
+    o: ["\\(2\\) giờ", "\\(1\\) giờ", "\\(4\\) giờ", "\\(0.5\\) giờ"],
+    a: 0,
+    e: "\\(C'(t) = \\frac{2(t^2 + 4) - 2t(2t)}{(t^2 + 4)^2} = \\frac{8 - 2t^2}{(t^2 + 4)^2} = 0 \\Rightarrow t = 2\\) (vì \\(t > 0\\)). Nồng độ cao nhất là \\(C(2) = 0.5\\text{ mg/L}\\)."
+  },
+  {
+    q: "Một đoạn dây kim loại dài 100 cm được chia làm hai phần: một phần uốn thành hình vuông, một phần uốn thành hình tròn. Để tổng diện tích hai hình nhỏ nhất thì tỉ số cạnh hình vuông trên bán kính hình tròn là:",
+    o: ["\\(2\\)", "\\(\\pi\\)", "\\(4\\)", "\\(\\frac{\\pi}{2}\\)"],
+    a: 0,
+    e: "Gọi cạnh hình vuông là \\(x\\), bán kính tròn là \\(r\\). Ta có \\(4x + 2\\pi r = 100 \\Rightarrow r = \\frac{100 - 4x}{2\\pi}\\). Tổng diện tích \\(S(x) = x^2 + \\pi r^2\\). Đạo hàm cho nghiệm \\(x = 2r \\Rightarrow \\frac{x}{r} = 2\\)."
+  },
+  {
+    q: "Một chiếc bè trôi trên sông từ điểm A đến điểm B cách nhau 12 km. Tốc độ dòng nước là 3 km/h. Vận tốc của bè so với bờ sông là:",
+    o: ["\\(3\\text{ km/h}\\)", "\\(4\\text{ km/h}\\)", "\\(0\\text{ km/h}\\)", "\\(12\\text{ km/h}\\)"],
+    a: 0,
+    e: "Bè trôi tự do theo dòng nước nên vận tốc của bè chính bằng vận tốc dòng nước là \\(3\\text{ km/h}\\)."
+  }
+];
+
+const UNITS = [
+  {
+    id: "u1",
+    title: "ĐV 1: Quy trình 4 bước giải bài toán tối ưu hóa thực tế",
+    src: "GDPT 2018 - Nền tảng phương pháp luận",
+    core: "Mọi bài toán thực tế tối ưu hóa đều được giải quyết chuẩn mực qua 4 bước: (1) Xác định biến số và tập xác định thực tế; (2) Thiết lập hàm số mục tiêu; (3) Khảo sát tìm GTLN/GTNN bằng đạo hàm; (4) Kết luận và đối chiếu thực tế.",
+    formula: "\\[\\begin{aligned} \\text{Bước 1: } & x \\in (a; b) \\text{ (Điều kiện hình học / kinh tế)} \\\\ \\text{Bước 2: } & y = f(x) \\text{ (Hàm mục tiêu: Thể tích, Diện tích, Chi phí, Lợi nhuận)} \\\\ \\text{Bước 3: } & f'(x) = 0 \\Rightarrow x_0 \\in (a; b), \\text{ lập bảng biến thiên} \\\\ \\text{Bước 4: } & \\text{Kết luận phương án tối ưu: } \\max f(x) = f(x_0) \\text{ hoặc } \\min f(x) = f(x_0) \\end{aligned}\\]",
+    note: "Lưu ý sống còn: Tập xác định luôn bị giới hạn bởi các điều kiện vật lý hoặc thực tế (ví dụ độ dài > 0, xác suất trong [0,1], sản lượng nguyên dương...).",
+    ex: [
+      ["Ví dụ 1: Tối ưu hàng rào", "Rào mảnh đất 100 m dây lưới cạnh tường. \\(S(x) = x(100 - 2x)\\). \\(S'(x) = 100 - 4x = 0 \\Rightarrow x = 25\\text{ m} \\Rightarrow S_{\\max} = 1250\\text{ m}^2\\)."],
+      ["Ví dụ 2: Cắt góc tấm bìa vuông", "Tấm bìa \\(a = 30\\text{ cm}\\), cắt 4 góc vuông cạnh \\(x\\). \\(V(x) = x(30 - 2x)^2\\) với \\(x \\in (0; 15)\\). \\(V'(x) = (30 - 2x)(30 - 6x) = 0 \\Rightarrow x = 5\\text{ cm} \\Rightarrow V_{\\max} = 2000\\text{ cm}^3\\)."],
+      ["Ví dụ 3: Đăng ký tour du lịch", "Giá vé 2 triệu/người nếu đoàn 20 người. Cứ thêm 1 người thì giá mỗi vé giảm 50 nghìn đồng. Doanh thu \\(R(x) = (20 + x)(2000 - 50x) = -50x^2 + 1000x + 40000\\). Đạt đỉnh khi \\(x = 10\\) người."],
+      ["Ví dụ 4: Tiết kiệm nhiên liệu tàu thủy", "Chi phí trên 1 giờ gồm cố định 120 triệu và biến đổi \\(2v^2\\). Chi phí trên 1 km là \\(C(v) = \\frac{120 + 2v^2}{v} = \\frac{120}{v} + 2v\\). \\(C_{\\min}\\) khi \\(v = \\sqrt{60} \\approx 7.75\\text{ hải lý/h}\\)."]
+    ],
+    checks: [
+      {
+        q: "Điều kiện xác định của biến số \\(x\\) khi cắt 4 góc của tấm tôn hình chữ nhật kích thước \\(40\\text{ cm} \\times 60\\text{ cm}\\) để gập thành hộp không nắp là:",
+        o: ["\\(0 < x < 20\\)", "\\(0 < x < 30\\)", "\\(0 < x < 40\\)", "\\(0 < x < 60\\)"],
+        a: 0,
+        e: "Vì cạnh ngắn là 40 cm nên sau khi cắt 2 góc, cạnh đáy là \\(40 - 2x > 0 \\Leftrightarrow x < 20\\). Do đó \\(0 < x < 20\\)."
+      },
+      {
+        q: "Khi giải bài toán tìm giá trị tối ưu trên một khoảng mở \\((a; b)\\), nếu hàm số \\(f(x)\\) liên tục và chỉ có duy nhất một điểm cực trị \\(x_0\\) là điểm cực đại thì:",
+        o: ["\\(\\max\\limits_{(a; b)} f(x) = f(x_0)\\)", "\\(\\min\\limits_{(a; b)} f(x) = f(x_0)\\)", "Không tồn tại GTLN", "Cần tính thêm giới hạn tại hai đầu mút"],
+        a: 0,
+        e: "Hàm liên tục trên khoảng mở có duy nhất một điểm cực đại thì điểm cực đại đó đồng thời là giá trị lớn nhất trên khoảng đó."
+      },
+      {
+        q: "Một sợi dây dài 20 m được uốn thành một hình chữ nhật. Diện tích lớn nhất có thể đạt được là:",
+        o: ["\\(25\\text{ m}^2\\)", "\\(20\\text{ m}^2\\)", "\\(100\\text{ m}^2\\)", "\\(50\\text{ m}^2\\)"],
+        a: 0,
+        e: "Nửa chu vi \\(p = 10\\). Hình chữ nhật có chu vi không đổi đạt diện tích lớn nhất khi là hình vuông cạnh \\(x = 5\\text{ m} \\Rightarrow S = 25\\text{ m}^2\\)."
+      },
+      {
+        q: "Tổng hai số dương \\(x + y = 12\\). Tích \\(P = x^2 y\\) đạt giá trị lớn nhất khi \\(x\\) bằng:",
+        o: ["\\(8\\)", "\\(6\\)", "\\(4\\)", "\\(9\\)"],
+        a: 0,
+        e: "\\(P(x) = x^2(12 - x) = 12x^2 - x^3\\). \\(P'(x) = 24x - 3x^2 = 0 \\Rightarrow x = 8\\) (vì \\(x > 0\\))."
+      },
+      {
+        q: "Một bể nước hình hộp chữ nhật có đáy vuông và không nắp, thể tích \\(V = 4\\text{ m}^3\\). Diện tích tôn cần dùng ít nhất là:",
+        o: ["\\(12\\text{ m}^2\\)", "\\(16\\text{ m}^2\\)", "\\(8\\text{ m}^2\\)", "\\(10\\text{ m}^2\\)"],
+        a: 0,
+        e: "\\(S = x^2 + 4xh = x^2 + \\frac{16}{x}\\). Áp dụng AM-GM cho 3 số: \\(x^2 + \\frac{8}{x} + \\frac{8}{x} \\ge 3\\sqrt[3]{64} = 12\\text{ m}^2\\)."
+      }
+    ]
+  },
+  {
+    id: "u2",
+    title: "ĐV 2: Bài toán tối ưu hóa trong Hình học & Thiết kế sản phẩm",
+    src: "Ứng dụng Kỹ thuật & Đóng gói công nghiệp",
+    core: "Tối ưu hóa hình học liên quan đến việc cực tiểu hóa chi phí vật liệu (diện tích toàn phần) khi dung tích cho trước, hoặc cực đại hóa dung tích khi diện tích vật liệu cho trước.",
+    formula: "\\[\\begin{aligned} &\\text{Lon hình trụ dung tích } V: S_{tp} = 2\\pi r^2 + \\frac{2V}{r} \\Rightarrow S_{tp\\min} \\Leftrightarrow h = 2r \\\\ &\\text{Hộp chữ nhật đáy vuông dung tích } V \\text{ không nắp}: S = x^2 + \\frac{4V}{x} \\Rightarrow S_{\\min} \\Leftrightarrow h = \\frac{x}{2} \\\\ &\\text{Khối nón nội tiếp mặt cầu bán kính } R: V_{\\text{nón}\\max} \\Leftrightarrow h = \\frac{4}{3}R \\end{aligned}\\]",
+    note: "Tỉ lệ vàng: Đối với hình trụ 2 đáy có thể tích cố định, hình dạng tối ưu vật liệu luôn là khối trụ nội tiếp trong hình lập phương (chiều cao bằng đường kính đáy).",
+    ex: [
+      ["Ví dụ 1: Lon nước hình trụ 500 ml", "Bán kính tối ưu \\(r = \\sqrt[3]{\\frac{V}{2\\pi}} = \\sqrt[3]{\\frac{500}{2\\pi}} \\approx 4.3\\text{ cm}\\), chiều cao \\(h = 2r \\approx 8.6\\text{ cm}\\)."],
+      ["Ví dụ 2: Cửa sổ vòm hình bán nguyệt", "Chu vi cửa sổ gồm hình chữ nhật và nửa đường tròn bằng 6 m. Diện tích lấy sáng cực đại khi \\(r = \\frac{6}{\\pi + 4} \\approx 0.84\\text{ m}\\)."],
+      ["Ví dụ 3: Máng dẫn nước hình thang", "Mép tôn rộng 30 cm gấp thành 3 đoạn mỗi đoạn 10 cm. Góc nghiêng \\(\\alpha\\) để tiết diện lớn nhất là \\(\\alpha = 60^\\circ\\)."],
+      ["Ví dụ 4: Trụ cầu bắc qua sông", "Đáy hình elip có trục lớn \\(2a = 10\\text{ m}\\), trục bé \\(2b = 4\\text{ m}\\), chịu lực cản nước nhỏ nhất khi định hướng song song trục dòng chảy."]
+    ],
+    checks: [
+      {
+        q: "Một hộp sữa hình trụ có nắp dung tích \\(1000\\text{ cm}^3\\). Để tốn ít vỏ hộp nhất thì tỉ số \\(\\frac{h}{r}\\) bằng:",
+        o: ["\\(2\\)", "\\(1\\)", "\\(\\pi\\)", "\\(\\frac{1}{2}\\)"],
+        a: 0,
+        e: "Định lý tối ưu lon nước có nắp: \\(h = 2r \\Rightarrow \\frac{h}{r} = 2\\)."
+      },
+      {
+        q: "Người ta muốn làm một chiếc bồn chứa nước hình trụ không có nắp đậy với thể tích \\(V = 16\\pi\\text{ m}^3\\). Diện tích tôn nhỏ nhất khi bán kính \\(r\\) bằng:",
+        o: ["\\(2\\sqrt[3]{2}\\text{ m}\\)", "\\(2\\text{ m}\\)", "\\(4\\text{ m}\\)", "\\(\\sqrt{2}\\text{ m}\\)"],
+        a: 0,
+        e: "\\(S = \\pi r^2 + \\frac{2V}{r} = \\pi r^2 + \\frac{32\\pi}{r}\\). \\(S'(r) = 2\\pi r - \\frac{32\\pi}{r^2} = 0 \\Leftrightarrow r^3 = 16 \\Rightarrow r = \\sqrt[3]{16} = 2\\sqrt[3]{2}\\text{ m}\\)."
+      },
+      {
+        q: "Cho một tấm nhôm hình vuông cạnh 12 cm. Cắt 4 góc 4 hình vuông bằng nhau cạnh \\(x\\) rồi gấp lại thành một cái hộp không nắp. Thể tích lớn nhất của hộp là:",
+        o: ["\\(128\\text{ cm}^3\\)", "\\(144\\text{ cm}^3\\)", "\\(100\\text{ cm}^3\\)", "\\(256\\text{ cm}^3\\)"],
+        a: 0,
+        e: "\\(V(x) = x(12 - 2x)^2\\). \\(V'(x) = 0 \\Rightarrow x = 2\\text{ cm}\\). \\(V(2) = 2 \\times 8^2 = 128\\text{ cm}^3\\)."
+      },
+      {
+        q: "Người ta uốn một sợi dây thép 12 m thành khung một hình chữ nhật có diện tích lớn nhất. Chiều dài các cạnh là:",
+        o: ["\\(3\\text{ m} \\times 3\\text{ m}\\)", "\\(2\\text{ m} \\times 4\\text{ m}\\)", "\\(1\\text{ m} \\times 5\\text{ m}\\)", "\\(2.5\\text{ m} \\times 3.5\\text{ m}\\)"],
+        a: 0,
+        e: "Chu vi 12 m nên cạnh hình vuông là \\(12 / 4 = 3\\text{ m}\\)."
+      },
+      {
+        q: "Trong các tam giác vuông có cạnh huyền bằng \\(a\\sqrt{2}\\), tam giác có diện tích lớn nhất là tam giác vuông cân có diện tích bằng:",
+        o: ["\\(\\frac{a^2}{2}\\)", "\\(a^2\\)", "\\(2a^2\\)", "\\(\\frac{a^2\\sqrt{2}}{2}\\)"],
+        a: 0,
+        e: "\\(x^2 + y^2 = 2a^2\\). \\(S = \\frac{1}{2}xy \\le \\frac{x^2 + y^2}{4} = \\frac{2a^2}{4} = \\frac{a^2}{2}\\). Dấu bằng khi \\(x = y = a\\)."
+      }
+    ]
+  },
+  {
+    id: "u3",
+    title: "ĐV 3: Tối ưu hóa Kinh tế học: Doanh thu, Chi phí & Lợi nhuận",
+    src: "Kinh tế vi mô & Quản trị kinh doanh",
+    core: "Hàm cầu \\(p(x)\\) xác định đơn giá theo sản lượng \\(x\\). Hàm doanh thu \\(R(x) = x \\cdot p(x)\\). Hàm chi phí \\(C(x)\\). Hàm lợi nhuận \\(\\pi(x) = R(x) - C(x)\\). Lợi nhuận tối đa khi Doanh thu cận biên bằng Chi phí cận biên: \\(MR(x) = MC(x)\\).",
+    formula: "\\[\\begin{aligned} &\\text{Doanh thu: } R(x) = x \\cdot p(x), \\quad \\text{Doanh thu cận biên: } MR(x) = R'(x) \\\\ &\\text{Chi phí cận biên: } MC(x) = C'(x) \\\\ &\\text{Lợi nhuận: } \\pi(x) = R(x) - C(x) \\Rightarrow \\pi'(x) = 0 \\Leftrightarrow R'(x) = C'(x) \\end{aligned}\\]",
+    note: "Chi phí cận biên \\(C'(x)\\) biểu thị chi phí phát sinh xấp xỉ khi doanh nghiệp sản xuất thêm 1 đơn vị sản phẩm tiếp theo.",
+    ex: [
+      ["Ví dụ 1: Tối đa hóa lợi nhuận độc quyền", "Hàm cầu \\(p(x) = 120 - 0.5x\\), chi phí \\(C(x) = 20x + 500\\). Lợi nhuận \\(\\pi(x) = x(120 - 0.5x) - (20x + 500) = -0.5x^2 + 100x - 500\\). \\(\\pi'(x) = -x + 100 = 0 \\Rightarrow x = 100\\)."],
+      ["Ví dụ 2: Đặt giá vé rạp chiếu phim", "Giá 100 nghìn có 300 khách. Giảm 5 nghìn có thêm 30 khách. \\(R(k) = (100 - 5k)(300 + 30k)\\). \\(R'(k) = 0 \\Rightarrow k = 5\\) (giá vé 75 nghìn)."],
+      ["Ví dụ 3: Thuế và chính sách giá", "Nhà nước đánh thuế \\(t\\) đồng/sản phẩm. Chi phí mới \\(C_t(x) = C(x) + tx\\). Điểm cân bằng chuyển dịch theo thuế suất."],
+      ["Ví dụ 4: Điểm hòa vốn", "Doanh thu bằng Chi phí: \\(R(x) = C(x) \\Leftrightarrow \\pi(x) = 0\\)."]
+    ],
+    checks: [
+      {
+        q: "Cho hàm cầu \\(p(x) = 200 - 2x\\) và hàm chi phí \\(C(x) = x^2 + 20x + 100\\). Mức sản lượng \\(x\\) để lợi nhuận tối đa là:",
+        o: ["\\(30\\)", "\\(45\\)", "\\(60\\)", "\\(25\\)"],
+        a: 0,
+        e: "\\(R(x) = 200x - 2x^2\\). \\(\\pi(x) = 200x - 2x^2 - (x^2 + 20x + 100) = -3x^2 + 180x - 100\\). \\(\\pi'(x) = -6x + 180 = 0 \\Rightarrow x = 30\\)."
+      },
+      {
+        q: "Chi phí cận biên khi sản xuất \\(x\\) sản phẩm của hàm \\(C(x) = 0.01x^3 - 0.6x^2 + 15x + 500\\) tại mức \\(x = 50\\) là:",
+        o: ["\\(30\\)", "\\(45\\)", "\\(15\\)", "\\(50\\)"],
+        a: 0,
+        e: "\\(C'(x) = 0.03x^2 - 1.2x + 15\\). Tại \\(x = 50\\): \\(C'(50) = 0.03(2500) - 1.2(50) + 15 = 75 - 60 + 15 = 30\\)."
+      },
+      {
+        q: "Một khách sạn có 50 phòng. Nếu giá thuê mỗi phòng là 400 nghìn đồng/ngày thì thuê hết. Cứ tăng 20 nghìn đồng thì trống 1 phòng. Giá thuê phòng để doanh thu lớn nhất là:",
+        o: ["\\(700\\) nghìn đồng", "\\(600\\) nghìn đồng", "\\(500\\) nghìn đồng", "\\(800\\) nghìn đồng"],
+        a: 0,
+        e: "Gọi số phòng trống là \\(x\\). Giá vé \\(400 + 20x\\), số phòng thuê \\(50 - x\\). \\(R(x) = (400 + 20x)(50 - x) = -20x^2 + 600x + 20000\\). \\(x = 15 \\Rightarrow\\) Giá phòng là \\(400 + 20(15) = 700\\) nghìn."
+      },
+      {
+        q: "Hàm doanh thu \\(R(x) = -0.5x^2 + 80x\\). Doanh thu đạt giá trị lớn nhất tại mức sản lượng \\(x\\) bằng:",
+        o: ["\\(80\\)", "\\(160\\)", "\\(40\\)", "\\(100\\)"],
+        a: 0,
+        e: "\\(R'(x) = -x + 80 = 0 \\Rightarrow x = 80\\)."
+      },
+      {
+        q: "Ý nghĩa của đạo hàm \\(R'(x_0)\\) trong kinh tế học là:",
+        o: ["Doanh thu tăng thêm khi bán thêm 1 đơn vị sản phẩm từ mức \\(x_0\\)", "Tổng doanh thu tại \\(x_0\\)", "Lợi nhuận ròng tại \\(x_0\\)", "Chi phí sản xuất tại \\(x_0\\)"],
+        a: 0,
+        e: "\\(R'(x_0)\\) là Doanh thu cận biên, xấp xỉ doanh thu tăng thêm khi sản xuất và tiêu thụ thêm 1 đơn vị sản phẩm."
+      }
+    ]
+  },
+  {
+    id: "u4",
+    title: "ĐV 4: Tối ưu hóa Chi phí trung bình & Chi phí sản xuất",
+    src: "Kinh tế công nghiệp & Tối ưu hóa vận hành",
+    core: "Chi phí trung bình trên mỗi sản phẩm là \\(\\bar{C}(x) = \\frac{C(x)}{x}\\). Chi phí trung bình đạt cực tiểu tại điểm mà Chi phí trung bình bằng Chi phí cận biên: \\(\\bar{C}(x) = C'(x)\\).",
+    formula: "\\[\\begin{aligned} &\\bar{C}(x) = \\frac{C(x)}{x} \\\\ &\\bar{C}'(x) = \\frac{C'(x) \\cdot x - C(x)}{x^2} = 0 \\Leftrightarrow C'(x) = \\frac{C(x)}{x} = \\bar{C}(x) \\end{aligned}\\]",
+    note: "Đồ thị đường chi phí cận biên luôn cắt đường chi phí trung bình tại điểm cực tiểu của đường chi phí trung bình.",
+    ex: [
+      ["Ví dụ 1: Chi phí trung bình hàm bậc 2", "\\(C(x) = 2x^2 + 50x + 1800\\). \\(\\bar{C}(x) = 2x + 50 + \\frac{1800}{x}\\). \\(\\bar{C}_{\\min}\\) khi \\(2x = \\frac{1800}{x} \\Rightarrow x = 30\\)."],
+      ["Ví dụ 2: Chi phí trung bình hàm bậc 3", "\\(C(x) = x^3 - 6x^2 + 15x\\). \\(\\bar{C}(x) = x^2 - 6x + 15 = (x - 3)^2 + 6 \\Rightarrow x = 3\\)."],
+      ["Ví dụ 3: Đặt hàng tối ưu (Mô hình EOQ)", "Chi phí lưu kho và đặt hàng \\(C(q) = \\frac{a}{q} + bq\\). Lô hàng tối ưu \\(q^* = \\sqrt{\\frac{a}{b}}\\)."],
+      ["Ví dụ 4: Vận chuyển đường bộ vs đường sắt", "So sánh hàm chi phí đa phương thức để chọn cự ly chuyển giao tối ưu."]
+    ],
+    checks: [
+      {
+        q: "Chi phí để sản xuất \\(x\\) tấn thép là \\(C(x) = x^2 + 40x + 2500\\) (triệu đồng). Chi phí trung bình trên mỗi tấn thép nhỏ nhất khi sản xuất bao nhiêu tấn?",
+        o: ["\\(50\\) tấn", "\\(40\\) tấn", "\\(25\\) tấn", "\\(100\\) tấn"],
+        a: 0,
+        e: "\\(\\bar{C}(x) = x + 40 + \\frac{2500}{x} \\ge 40 + 2\\sqrt{2500} = 140\\). Dấu bằng khi \\(x = 50\\)."
+      },
+      {
+        q: "Tại điểm mà chi phí trung bình \\(\\bar{C}(x)\\) đạt giá trị nhỏ nhất, mối quan hệ giữa \\(\\bar{C}(x)\\) và chi phí cận biên \\(C'(x)\\) là:",
+        o: ["\\(\\bar{C}(x) = C'(x)\\)", "\\(\\bar{C}(x) > C'(x)\\)", "\\(\\bar{C}(x) < C'(x)\\)", "\\(C'(x) = 0\\)"],
+        a: 0,
+        e: "Ta có \\(\\bar{C}'(x) = \\frac{x C'(x) - C(x)}{x^2} = 0 \\Leftrightarrow C'(x) = \\frac{C(x)}{x} = \\bar{C}(x)\\)."
+      },
+      {
+        q: "Cho hàm chi phí \\(C(x) = 0.05x^2 + 10x + 2000\\). Chi phí trung bình nhỏ nhất là:",
+        o: ["\\(30\\)", "\\(20\\)", "\\(40\\)", "\\(10\\)"],
+        a: 0,
+        e: "\\(\\bar{C}(x) = 0.05x + 10 + \\frac{2000}{x} \\ge 10 + 2\\sqrt{0.05 \\times 2000} = 10 + 20 = 30\\)."
+      },
+      {
+        q: "Hàm chi phí cố định (FC) là phần chi phí:",
+        o: ["Không phụ thuộc vào mức sản lượng \\(x\\) (chính là \\(C(0)\\))", "Tăng tuyến tính theo \\(x\\)", "Bằng đạo hàm \\(C'(x)\\)", "Bằng 0 khi \\(x > 0\\)"],
+        a: 0,
+        e: "Chi phí cố định \\(FC = C(0)\\) là chi phí ban đầu phát sinh ngay cả khi chưa sản xuất sản phẩm nào."
+      },
+      {
+        q: "Một nhà máy có hàm chi phí \\(C(x) = 3x^2 + 1200\\). Chi phí trung bình \\(\\bar{C}(x)\\) đạt cực tiểu tại sản lượng \\(x\\) bằng:",
+        o: ["\\(20\\)", "\\(40\\)", "\\(10\\)", "\\(30\\)"],
+        a: 0,
+        e: "\\(\\bar{C}(x) = 3x + \\frac{1200}{x}\\). Cực tiểu khi \\(3x = \\frac{1200}{x} \\Leftrightarrow x^2 = 400 \\Rightarrow x = 20\\)."
+      }
+    ]
+  },
+  {
+    id: "u5",
+    title: "ĐV 5: Ứng dụng trong Vật lý & Chuyển động cơ học",
+    src: "Cơ học cổ điển & Động học",
+    core: "Vận tốc tức thời là đạo hàm cấp 1 của phương trình chuyển động theo thời gian: \\(v(t) = s'(t)\\). Gia tốc tức thời là đạo hàm cấp 2 của quãng đường (hoặc đạo hàm cấp 1 của vận tốc): \\(a(t) = v'(t) = s''(t)\\).",
+    formula: "\\[\\begin{aligned} &v(t) = s'(t) \\quad (\\text{Vận tốc tức thời, đơn vị: m/s}) \\\\ &a(t) = v'(t) = s''(t) \\quad (\\text{Gia tốc tức thời, đơn vị: m/s}^2) \\\\ &\\text{Vật dừng lại / đổi chiều khi: } v(t) = 0 \\\\ &\\text{Vật đạt vận tốc cực đại khi: } a(t) = v'(t) = 0 \\end{aligned}\\]",
+    note: "Vận tốc triệt tiêu \\(v(t)=0\\) tại điểm cao nhất của vật chuyển động ném đứng trong trọng trường.",
+    ex: [
+      ["Ví dụ 1: Ném vật lên cao", "\\(s(t) = -4.9t^2 + 29.4t\\). Vận tốc \\(v(t) = -9.8t + 29.4 = 0 \\Rightarrow t = 3\\text{ s}\\). Độ cao cực đại \\(s(3) = 44.1\\text{ m}\\)."],
+      ["Ví dụ 2: Chuyển động của piston động cơ", "\\(x(t) = A\\cos(\\omega t + \\varphi)\\). Gia tốc \\(a(t) = -\\omega^2 x(t)\\)."],
+      ["Ví dụ 3: Xe phanh gấp", "\\(s(t) = 20t - 2.5t^2\\). Xe dừng lại khi \\(v(t) = 20 - 5t = 0 \\Rightarrow t = 4\\text{ s}\\). Quãng đường trượt \\(s(4) = 40\\text{ m}\\)."],
+      ["Ví dụ 4: Vận tốc góc & dòng điện", "Cường độ dòng điện tức thời là đạo hàm của điện tích: \\(i(t) = q'(t)\\)."]
+    ],
+    checks: [
+      {
+        q: "Một vật chuyển động theo quy luật \\(s(t) = -t^3 + 6t^2 + 2t\\) (với \\(t\\) tính bằng giây, \\(s\\) tính bằng mét). Vận tốc của vật đạt giá trị lớn nhất tại thời điểm nào?",
+        o: ["\\(t = 2\\text{ s}\\)", "\\(t = 3\\text{ s}\\)", "\\(t = 4\\text{ s}\\)", "\\(t = 1\\text{ s}\\)"],
+        a: 0,
+        e: "\\(v(t) = s'(t) = -3t^2 + 12t + 2\\). Parabol đạt cực đại tại đỉnh \\(t = -\\frac{12}{2(-3)} = 2\\text{ s}\\)."
+      },
+      {
+        q: "Gia tốc của chuyển động \\(s(t) = t^3 - 3t^2 + 5t + 1\\) tại thời điểm \\(t = 3\\text{ s}\\) bằng:",
+        o: ["\\(12\\text{ m/s}^2\\)", "\\(6\\text{ m/s}^2\\)", "\\(14\\text{ m/s}^2\\)", "\\(18\\text{ m/s}^2\\)"],
+        a: 0,
+        e: "\\(v(t) = 3t^2 - 6t + 5\\), \\(a(t) = 6t - 6\\). Tại \\(t = 3\\): \\(a(3) = 6(3) - 6 = 12\\text{ m/s}^2\\)."
+      },
+      {
+        q: "Một ô tô đang chạy với vận tốc \\(15\\text{ m/s}\\) thì hãm phanh chuyển động chậm dần đều với phương trình \\(s(t) = 15t - 1.5t^2\\). Từ lúc hãm phanh đến khi dừng hẳn, ô tô đi được quãng đường là:",
+        o: ["\\(37.5\\text{ m}\\)", "\\(30\\text{ m}\\)", "\\(45\\text{ m}\\)", "\\(25\\text{ m}\\)"],
+        a: 0,
+        e: "\\(v(t) = 15 - 3t = 0 \\Rightarrow t = 5\\text{ s}\\). Quãng đường \\(s(5) = 15(5) - 1.5(25) = 37.5\\text{ m}\\)."
+      },
+      {
+        q: "Điện tích truyền trong một dây dẫn có biểu thức \\(q(t) = 3t^2 + 2t + 1\\) (Culông). Cường độ dòng điện tức thời tại \\(t = 2\\text{ s}\\) là:",
+        o: ["\\(14\\text{ A}\\)", "\\(12\\text{ A}\\)", "\\(17\\text{ A}\\)", "\\(10\\text{ A}\\)"],
+        a: 0,
+        e: "\\(i(t) = q'(t) = 6t + 2\\). Tại \\(t = 2\\): \\(i(2) = 6(2) + 2 = 14\\text{ A}\\)."
+      },
+      {
+        q: "Một hòn sỏi được ném thẳng đứng lên trên với vận tốc ban đầu \\(20\\text{ m/s}\\), bỏ qua sức cản không khí, lấy \\(g = 10\\text{ m/s}^2\\). Phương trình độ cao \\(h(t) = 20t - 5t^2\\). Độ cao lớn nhất hòn sỏi đạt được là:",
+        o: ["\\(20\\text{ m}\\)", "\\(25\\text{ m}\\)", "\\(15\\text{ m}\\)", "\\(40\\text{ m}\\)"],
+        a: 0,
+        e: "\\(v(t) = 20 - 10t = 0 \\Rightarrow t = 2\\text{ s}\\). \\(h(2) = 20(2) - 5(4) = 20\\text{ m}\\)."
+      }
+    ]
+  },
+  {
+    id: "u6",
+    title: "ĐV 6: Ứng dụng trong Y học, Sinh học & Dịch tễ",
+    src: "Dược động học & Mô hình hóa sinh thái",
+    core: "Mô hình dược động học mô tả nồng độ thuốc trong huyết tương theo thời gian. Tốc độ lây lan của dịch bệnh là đạo hàm của số ca nhiễm theo thời gian.",
+    formula: "\\[\\begin{aligned} &C(t) = A \\cdot t \\cdot e^{-k t} \\quad (\\text{Mô hình nồng độ thuốc Bateman}) \\\\ &C'(t) = A e^{-k t}(1 - k t) = 0 \\Rightarrow t_{\\max} = \\frac{1}{k} \\\\ &I'(t) = r I(t)\\left(1 - \\frac{I(t)}{K}\\right) \\quad (\\text{Tốc độ lây lan lớn nhất khi } I = K/2) \\end{aligned}\\]",
+    note: "Thời điểm nồng độ thuốc đạt cực đại có ý nghĩa quyết định trong việc chỉ định thời gian uống liều tiếp theo để duy trì cửa sổ điều trị hiệu quả.",
+    ex: [
+      ["Ví dụ 1: Nồng độ cồn trong máu", "\\(C(t) = 0.8t e^{-0.5t}\\). Nồng độ cồn lớn nhất sau \\(t = 1/0.5 = 2\\) giờ kể từ khi uống."],
+      ["Ví dụ 2: Tốc độ tăng trưởng vi khuẩn", "Quần thể \\(N(t) = \\frac{10000}{1 + 9e^{-0.2t}}\\). Tốc độ tăng trưởng cực đại khi quần thể đạt một nửa sức chứa \\(N = 5000\\)."],
+      ["Ví dụ 3: Hiệu lực của thuốc tiêm", "Phản ứng thuốc \\(R(x) = x^2\\left(\\frac{C}{2} - \\frac{x}{3}\\right)\\). Liều lượng nhạy cảm nhất khi \\(R''(x) = 0\\)."],
+      ["Ví dụ 4: Kháng sinh trong thận", "Mô hình thanh thải thuốc qua đường bài tiết."]
+    ],
+    checks: [
+      {
+        q: "Nồng độ một loại thuốc trong máu sau khi tiêm \\(t\\) giờ là \\(C(t) = \\frac{4t}{t^2 + 9}\\) (mg/L). Nồng độ thuốc cao nhất là:",
+        o: ["\\(\\frac{2}{3}\\text{ mg/L}\\)", "\\(1\\text{ mg/L}\\)", "\\(\\frac{4}{9}\\text{ mg/L}\\)", "\\(2\\text{ mg/L}\\)"],
+        a: 0,
+        e: "\\(C'(t) = \\frac{4(9 - t^2)}{(t^2 + 9)^2} = 0 \\Rightarrow t = 3\\text{ h}\\). Khi đó \\(C(3) = \\frac{12}{18} = \\frac{2}{3}\\text{ mg/L}\\)."
+      },
+      {
+        q: "Số ca nhiễm một loại virus cúm sau \\(t\\) ngày được cho bởi \\(N(t) = -t^3 + 12t^2 + 100\\) (với \\(0 \\le t \\le 10\\)). Tốc độ lây nhiễm \\(N'(t)\\) lớn nhất vào ngày thứ mấy?",
+        o: ["Ngày thứ 4", "Ngày thứ 6", "Ngày thứ 8", "Ngày thứ 2"],
+        a: 0,
+        e: "Tốc độ lây nhiễm \\(v(t) = N'(t) = -3t^2 + 24t\\). Đạt đỉnh khi \\(t = -\\frac{24}{2(-3)} = 4\\)."
+      },
+      {
+        q: "Một quần thể cá trong hồ phát triển theo hàm \\(P(t) = \\frac{50000}{1 + 4e^{-0.1t}}\\). Quần thể cá phát triển nhanh nhất (tốc độ gia tăng số lượng cá lớn nhất) khi số lượng cá đạt:",
+        o: ["\\(25000\\) con", "\\(50000\\) con", "\\(10000\\) con", "\\(12500\\) con"],
+        a: 0,
+        e: "Với mô hình logistic \\(P(t) = \\frac{K}{1 + A e^{-rt}}\\), tốc độ tăng trưởng cực đại khi \\(P = \\frac{K}{2} = \\frac{50000}{2} = 25000\\) con."
+      },
+      {
+        q: "Để thuốc phát huy tác dụng an toàn và hiệu quả, nồng độ thuốc \\(C(t)\\) trong máu phải nằm trong:",
+        o: ["Khoảng điều trị (giữa nồng độ hiệu quả tối thiểu và nồng độ gây độc tối thiểu)", "Lớn hơn nồng độ gây độc", "Càng nhỏ càng tốt", "Bằng 0"],
+        a: 0,
+        e: "Khoảng điều trị (therapeutic window) là khoảng nồng độ an toàn trên mức hiệu quả tối thiểu (MEC) và dưới mức độc tính tối thiểu (MTC)."
+      },
+      {
+        q: "Lượng oxy hòa tan trong một hồ nước sau khi xả chất thải hữu cơ được cho bởi \\(f(t) = 1 - \\frac{t}{t^2 + 1}\\). Mức oxy giảm xuống thấp nhất sau thời gian bao lâu?",
+        o: ["\\(t = 1\\)", "\\(t = 2\\)", "\\(t = 0.5\\)", "\\(t = 3\\)"],
+        a: 0,
+        e: "\\(f(t)\\) nhỏ nhất khi \\(g(t) = \\frac{t}{t^2 + 1}\\) lớn nhất. \\(g'(t) = 0 \\Rightarrow t = 1\\)."
+      }
+    ]
+  },
+  {
+    id: "u7",
+    title: "ĐV 7: Tối ưu hóa Khoảng cách & Đường truyền (Định luật Snell)",
+    src: "Vật lý quang học & Kỹ thuật xây dựng hạ tầng",
+    core: "Bài toán chọn vị trí đặt trạm bơm, lắp đặt đường ống dẫn dầu từ biển vào bờ, hoặc nguyên lý Fermat: Ánh sáng truyền giữa hai điểm theo con đường tốn ít thời gian nhất.",
+    formula: "\\[\\begin{aligned} &\\text{Thời gian: } T(x) = \\frac{\\sqrt{a^2 + x^2}}{v_1} + \\frac{\\sqrt{b^2 + (d - x)^2}}{v_2} \\\\ &T'(x) = 0 \\Leftrightarrow \\frac{\\sin \\theta_1}{v_1} = \\frac{\\sin \\theta_2}{v_2} \\quad (\\text{Định luật khúc xạ Snell}) \\\\ &\\text{Bài toán ống dẫn dầu chi phí min: } C(x) = c_1 \\sqrt{h^2 + x^2} + c_2 (L - x) \\end{aligned}\\]",
+    note: "Nguyên lý Fermat là một trong những minh chứng đẹp nhất về việc tự nhiên luôn vận hành theo quy luật tối ưu hóa toán học.",
+    ex: [
+      ["Ví dụ 1: Đường ống dẫn dầu từ biển vào đất liền", "Mỏ dầu cách bờ biển 3 km. Nhà máy lọc dầu cách hình chiếu mỏ dầu trên bờ 8 km. Chi phí dưới biển 5 tỉ/km, trên cạn 3 tỉ/km. \\(C(x) = 5\\sqrt{9 + x^2} + 3(8 - x)\\). \\(C'(x) = 0 \\Rightarrow x = 2.25\\text{ km}\\)."],
+      ["Ví dụ 2: Người cứu hộ trên bãi biển", "Chạy trên cát nhanh hơn bơi dưới nước. Đường đi tối ưu là đường gãy khúc thỏa mãn định luật khúc xạ."],
+      ["Ví dụ 3: Xây dựng trạm biến áp chung", "Tìm điểm trên đường cao thế sao cho tổng chiều dài dây dẫn đến 2 thị trấn nhỏ nhất."],
+      ["Ví dụ 4: Chiều dài thang ngắn nhất qua tường", "Thang tựa vào tường qua hàng rào cao \\(h\\) cách tường \\(d\\): \\(L_{\\min} = (h^{2/3} + d^{2/3})^{3/2}\\)."]
+    ],
+    checks: [
+      {
+        q: "Một người ở điểm A trên bờ muốn đến điểm B dưới nước. Tốc độ chạy trên bờ là \\(v_1 = 5\\text{ m/s}\\), tốc độ bơi dưới nước là \\(v_2 = 3\\text{ m/s}\\). Thời gian di chuyển ngắn nhất thỏa mãn:",
+        o: ["\\(\\frac{\\sin \\alpha}{\\sin \\beta} = \\frac{5}{3}\\)", "\\(\\frac{\\sin \\alpha}{\\sin \\beta} = \\frac{3}{5}\\)", "\\(\\sin \\alpha = \\sin \\beta\\)", "\\(\\cos \\alpha = \\cos \\beta\\)"],
+        a: 0,
+        e: "Theo định luật Snell / nguyên lý Fermat: \\(\\frac{\\sin \\alpha}{v_1} = \\frac{\\sin \\beta}{v_2} \\Rightarrow \\frac{\\sin \\alpha}{\\sin \\beta} = \\frac{v_1}{v_2} = \\frac{5}{3}\\)."
+      },
+      {
+        q: "Một mỏ dầu ngoài khơi cách bờ biển điểm A một khoảng 4 km. Trạm lọc dầu B nằm trên bờ biển cách A một khoảng 9 km. Chi phí đặt 1 km ống ngầm dưới biển là 500 triệu đồng, trên đất liền là 300 triệu đồng. Điểm nối C trên bờ biển cách A một khoảng \\(x\\) để chi phí nhỏ nhất là:",
+        o: ["\\(3\\text{ km}\\)", "\\(4\\text{ km}\\)", "\\(2.5\\text{ km}\\)", "\\(5\\text{ km}\\)"],
+        a: 0,
+        e: "\\(C(x) = 500\\sqrt{16 + x^2} + 300(9 - x)\\). \\(C'(x) = \\frac{500x}{\\sqrt{16 + x^2}} - 300 = 0 \\Leftrightarrow 5x = 3\\sqrt{16 + x^2} \\Leftrightarrow 25x^2 = 9(16 + x^2) \\Rightarrow 16x^2 = 144 \\Rightarrow x = 3\\text{ km}\\)."
+      },
+      {
+        q: "Cho hai điểm \\(A(1; 3)\\) và \\(B(5; 1)\\). Điểm \\(M(x; 0)\\) trên trục \\(Ox\\) sao cho tổng khoảng cách \\(MA + MB\\) nhỏ nhất là:",
+        o: ["\\(M(4; 0)\\)", "\\(M(3; 0)\\)", "\\(M(3.5; 0)\\)", "\\(M(2; 0)\\)"],
+        a: 0,
+        e: "Lấy đối xứng \\(A\\) qua \\(Ox\\) được \\(A'(1; -3)\\). \\(MA + MB = MA' + MB \\ge A'B\\). Đường thẳng \\(A'B\\) có phương trình \\(y = x - 4\\). Cắt \\(Ox\\) tại \\(M(4; 0)\\)."
+      },
+      {
+        q: "Một bức tường rào cao 2 m song song và cách một tòa nhà 1 m. Chiều dài ngắn nhất của chiếc thang bắc từ mặt đất qua hàng rào để tựa vào tường nhà là:",
+        o: ["\\((1 + 2^{2/3})^{3/2} \\approx 4.16\\text{ m}\\)", "\\(3\\text{ m}\\)", "\\(5\\text{ m}\\)", "\\(3.5\\text{ m}\\)"],
+        a: 0,
+        e: "Công thức chiều dài thang tối thiểu qua tường rào cao \\(a\\) cách tường \\(b\\): \\(L = (a^{2/3} + b^{2/3})^{3/2} = (2^{2/3} + 1^{2/3})^{3/2} \\approx 4.16\\text{ m}\\)."
+      },
+      {
+        q: "Để tiết kiệm thời gian nhất khi di chuyển giữa hai môi trường có vận tốc khác nhau, người ta luôn chọn:",
+        o: ["Đường đi gấp khúc thỏa mãn định luật khúc xạ ánh sáng", "Đường thẳng nối trực tiếp hai điểm", "Đường vuông góc với bờ", "Đường dài nhất"],
+        a: 0,
+        e: "Đường thẳng có độ dài ngắn nhất nhưng không tối ưu về thời gian do vận tốc ở 2 môi trường khác nhau. Đường gãy khúc tối ưu theo định luật Snell."
+      }
+    ]
+  },
+  {
+    id: "u8",
+    title: "ĐV 8: Kỹ thuật Casio & Các công thức giải nhanh tối ưu hóa",
+    src: "Kỹ năng thực chiến thi Tốt nghiệp THPT",
+    core: "Tổng hợp các công thức giải nhanh cho các mô hình cực trị kinh điển giúp tiết kiệm 80% thời gian làm bài trắc nghiệm.",
+    formula: "\\[\\begin{aligned} &\\text{1. Cắt 4 góc tôn vuông cạnh } a: x = \\frac{a}{6} \\Rightarrow V_{\\max} = \\frac{2a^3}{27} \\\\ &\\text{2. Cắt 4 góc tôn chữ nhật } a \\times b: x = \\frac{(a+b) - \\sqrt{a^2 - ab + b^2}}{6} \\\\ &\\text{3. Lon bia hình trụ } V: h = 2r = 2\\sqrt[3]{\\frac{V}{2\\pi}} \\\\ &\\text{4. Bất đẳng thức AM-GM: } a + b \\ge 2\\sqrt{ab} \\quad (\\text{Dấu bằng khi } a = b) \\end{aligned}\\]",
+    note: "Kỹ thuật dùng Casio Table [MODE 8] / [MENU 8]: Nhập hàm mục tiêu f(x), Start = a, End = b, Step = (b - a)/29 để quét nhanh GTLN / GTNN.",
+    ex: [
+      ["Ví dụ 1: Công thức cắt góc tôn chữ nhật 50x80 cm", "\\(x = \\frac{130 - \\sqrt{2500 - 4000 + 6400}}{6} = \\frac{130 - \\sqrt{4900}}{6} = \\frac{130 - 70}{6} = 10\\text{ cm}\\)."],
+      ["Ví dụ 2: Khảo sát Table Casio", "Nhập hàm \\(f(x) = x(50-2x)(80-2x)\\) trên \\([0; 25]\\), tìm được \\(V_{\\max} = 18000\\text{ cm}^3\\) tại \\(x = 10\\)."],
+      ["Ví dụ 3: Đặt ẩn phụ góc lượng giác", "Khi bài toán có điều kiện \\(x^2 + y^2 = R^2\\), đặt \\(x = R\\cos t, y = R\\sin t\\)."],
+      ["Ví dụ 4: Kiểm tra nhanh phương án trắc nghiệm", "Thế trực tiếp 4 giá trị của phương án A, B, C, D vào hàm mục tiêu."]
+    ],
+    checks: [
+      {
+        q: "Một tấm bìa hình vuông cạnh 18 cm. Cắt 4 góc 4 hình vuông cạnh \\(x\\) rồi gập thành hộp không nắp. Độ dài \\(x\\) để thể tích hộp lớn nhất theo công thức nhanh là:",
+        o: ["\\(3\\text{ cm}\\)", "\\(4\\text{ cm}\\)", "\\(2\\text{ cm}\\)", "\\(4.5\\text{ cm}\\)"],
+        a: 0,
+        e: "Công thức nhanh: \\(x = \\frac{a}{6} = \\frac{18}{6} = 3\\text{ cm}\\)."
+      },
+      {
+        q: "Một tấm tôn hình chữ nhật kích thước \\(30\\text{ cm} \\times 80\\text{ cm}\\). Cắt 4 góc 4 hình vuông cạnh \\(x\\) để gấp hộp không nắp. Độ dài cạnh cắt \\(x\\) là:",
+        o: ["\\(6.07\\text{ cm}\\)", "\\(5\\text{ cm}\\)", "\\(7.5\\text{ cm}\\)", "\\(10\\text{ cm}\\)"],
+        a: 0,
+        e: "Áp dụng công thức: \\(x = \\frac{110 - \\sqrt{30^2 - 30(80) + 80^2}}{6} = \\frac{110 - \\sqrt{900 - 2400 + 6400}}{6} = \\frac{110 - \\sqrt{4900}}{6} = \\frac{110 - 70}{6} \\approx 6.67\\text{ cm}\\)."
+      },
+      {
+        q: "Khi dùng tính năng Table (Bảng giá trị) trên Casio để tìm GTLN của \\(f(x)\\) trên đoạn \\([1; 5]\\), bước nhảy Step tối ưu nên chọn là:",
+        o: ["\\((5 - 1)/29 = 4/29\\)", "\\(1\\)", "\\(0.5\\)", "\\(2\\)"],
+        a: 0,
+        e: "Để quét mịn và chính xác nhất trên máy tính cầm tay 29/39 giá trị, bước nhảy chuẩn là \\(\\text{Step} = \\frac{\\text{End} - \\text{Start}}{29}\\)."
+      },
+      {
+        q: "Cho \\(x, y > 0\\) thỏa mãn \\(x + 2y = 8\\). Giá trị lớn nhất của \\(P = xy\\) là:",
+        o: ["\\(8\\)", "\\(16\\)", "\\(4\\)", "\\(12\\)"],
+        a: 0,
+        e: "Theo AM-GM: \\(8 = x + 2y \\ge 2\\sqrt{2xy} \\Rightarrow \\sqrt{2xy} \\le 4 \\Rightarrow 2xy \\le 16 \\Rightarrow xy \\le 8\\). Dấu bằng khi \\(x = 2y = 4 \\Rightarrow x = 4, y = 2\\)."
+      },
+      {
+        q: "Một hình lăng trụ lục giác đều có thể tích \\(V\\) không đổi. Diện tích toàn phần nhỏ nhất khi tỉ số giữa chiều cao \\(h\\) và cạnh đáy \\(a\\) là:",
+        o: ["\\(\\sqrt{3}\\)", "\\(2\\)", "\\(1\\)", "\\(\\frac{\\sqrt{3}}{2}\\)"],
+        a: 0,
+        e: "Khảo sát hàm diện tích theo cạnh đáy \\(a\\) cho kết quả \\(h = a\\sqrt{3} \\Rightarrow \\frac{h}{a} = \\sqrt{3}\\)."
+      }
+    ]
+  }
+];
+
+const PRACTICE = [
+  {
+    tag: "Hình học tối ưu",
+    q: "Một mảnh đất hình chữ nhật có diện tích \\(720\\text{ m}^2\\). Người ta muốn rào quanh mảnh đất và chia mảnh đất thành hai phần bằng một hàng rào song song với một cạnh. Tổng chiều dài hàng rào ngắn nhất là bao nhiêu mét?",
+    o: ["\\(120\\text{ m}\\)", "\\(96\\text{ m}\\)", "\\(144\\text{ m}\\)", "\\(108\\text{ m}\\)"],
+    a: 0,
+    e: "Gọi cạnh có hàng rào chia là \\(x\\) (có 3 đoạn dài \\(x\\)), cạnh kia là \\(y = \\frac{720}{x}\\) (có 2 đoạn dài \\(y\\)). Tổng chiều dài hàng rào \\(L(x) = 3x + \\frac{1440}{x} \\ge 2\\sqrt{3 \\times 1440} = 2\\sqrt{4320} = 2 \\times 60\\sqrt{1.2} \\approx 120\\text{ m}\\) (tại \\(3x = 1440/x \\Rightarrow x = \\sqrt{480} \\approx 21.9\\text{ m}\\))."
+  },
+  {
+    tag: "Đóng gói công nghiệp",
+    q: "Một nhà máy sản xuất thùng carton hình hộp chữ nhật không nắp có đáy là hình vuông, thể tích \\(500\\text{ dm}^3\\). Giá bìa làm đáy là 3000 đ/\\(\\text{dm}^2\\), giá bìa làm thành bên là 2000 đ/\\(\\text{dm}^2\\). Chi phí làm thùng nhỏ nhất là:",
+    o: ["\\(300.000\\) đồng", "\\(240.000\\) đồng", "\\(360.000\\) đồng", "\\(450.000\\) đồng"],
+    a: 0,
+    e: "Gọi cạnh đáy là \\(x\\) (dm), chiều cao \\(h = \\frac{500}{x^2}\\). Chi phí \\(C(x) = 3000 x^2 + 2000(4xh) = 3000 x^2 + \\frac{4000000}{x}\\). Đạo hàm: \\(6000x - \\frac{4000000}{x^2} = 0 \\Rightarrow x^3 = \\frac{2000}{3} \\Rightarrow C_{\\min} \\approx 300.000\\) đ."
+  },
+  {
+    tag: "Kinh tế - Độc quyền",
+    q: "Một nhà sản xuất độc quyền có hàm chi phí \\(C(x) = 2x^2 + 60x + 500\\) và hàm cầu \\(p(x) = 300 - x\\). Để tối đa hóa lợi nhuận thì giá bán mỗi đơn vị sản phẩm phải là:",
+    o: ["\\(260\\)", "\\(240\\)", "\\(280\\)", "\\(220\\)"],
+    a: 0,
+    e: "Doanh thu \\(R(x) = 300x - x^2\\). Lợi nhuận \\(\\pi(x) = R(x) - C(x) = -3x^2 + 240x - 500\\). \\(\\pi'(x) = -6x + 240 = 0 \\Rightarrow x = 40\\). Giá bán \\(p(40) = 300 - 40 = 260\\)."
+  },
+  {
+    tag: "Dược động học",
+    q: "Sau khi uống thuốc, nồng độ thuốc trong máu thay đổi theo thời gian \\(t\\) (giờ) bởi \\(C(t) = 0.5t^2 e^{-0.5t}\\) (mg/L). Nồng độ thuốc lớn nhất đạt được là:",
+    o: ["\\(8e^{-2} \\approx 1.08\\text{ mg/L}\\)", "\\(4e^{-1} \\approx 1.47\\text{ mg/L}\\)", "\\(2e^{-1}\\text{ mg/L}\\)", "\\(0.5\\text{ mg/L}\\)"],
+    a: 0,
+    e: "\\(C'(t) = t e^{-0.5t} - 0.25 t^2 e^{-0.5t} = t e^{-0.5t}(1 - 0.25t) = 0 \\Rightarrow t = 4\\text{ h}\\). \\(C(4) = 0.5(16)e^{-2} = 8e^{-2}\\text{ mg/L}\\)."
+  },
+  {
+    tag: "Quang học tối ưu",
+    q: "Ánh sáng truyền từ không khí (chiết suất \\(n_1 = 1\\)) vào nước (chiết suất \\(n_2 = 1.33\\)). Nếu góc tới là \\(45^\\circ\\) thì góc khúc xạ \\(r\\) thỏa mãn \\(\\sin r\\) bằng:",
+    o: ["\\(\\frac{\\sqrt{2}}{2 \\times 1.33} \\approx 0.53\\)", "\\(0.75\\)", "\\(0.45\\)", "\\(0.65\\)"],
+    a: 0,
+    e: "Theo định luật Snell: \\(n_1 \\sin i = n_2 \\sin r \\Rightarrow \\sin r = \\frac{1 \\cdot \\sin 45^\\circ}{1.33} = \\frac{\\sqrt{2}/2}{1.33} \\approx 0.53\\)."
+  },
+  {
+    tag: "Vật lý chuyển động",
+    q: "Một chuyển động xác định bởi phương trình \\(s(t) = t^3 - 6t^2 + 9t + 2\\) (m). Trong khoảng thời gian từ \\(t = 0\\) đến \\(t = 4\\) giây, vận tốc của chuyển động đạt giá trị nhỏ nhất tại thời điểm nào?",
+    o: ["\\(t = 2\\text{ s}\\)", "\\(t = 1\\text{ s}\\)", "\\(t = 3\\text{ s}\\)", "\\(t = 0\\text{ s}\\)"],
+    a: 0,
+    e: "\\(v(t) = s'(t) = 3t^2 - 12t + 9\\). Parabol có bề lõm quay lên, đỉnh tại \\(t = -\\frac{-12}{2(3)} = 2\\text{ s}\\). Tại đó \\(v_{\\min} = v(2) = -3\\text{ m/s}\\)."
+  },
+  {
+    tag: "Tối ưu hóa kinh tế",
+    q: "Hàm chi phí sản xuất \\(x\\) chiếc áo là \\(C(x) = 5000 + 20x + 0.05x^2\\) (nghìn đồng). Mức sản xuất \\(x\\) để chi phí trung bình một chiếc áo thấp nhất là:",
+    o: ["\\(316\\) chiếc", "\\(250\\) chiếc", "\\(500\\) chiếc", "\\(200\\) chiếc"],
+    a: 0,
+    e: "\\(\\bar{C}(x) = \\frac{5000}{x} + 20 + 0.05x\\). Cực tiểu khi \\(0.05x = \\frac{5000}{x} \\Rightarrow x^2 = 100000 \\Rightarrow x = \\sqrt{100000} \\approx 316.2\\) chiếc."
+  },
+  {
+    tag: "Hình học không gian",
+    q: "Cho một hình nón có bán kính đáy \\(R = 6\\text{ cm}\\), chiều cao \\(h = 8\\text{ cm}\\). Một hình trụ nội tiếp hình nón có đáy nằm trên đáy hình nón. Thể tích lớn nhất của khối trụ là:",
+    o: ["\\(\\frac{128\\pi}{3}\\text{ cm}^3\\)", "\\(32\\pi\\text{ cm}^3\\)", "\\(64\\pi\\text{ cm}^3\\)", "\\(48\\pi\\text{ cm}^3\\)"],
+    a: 0,
+    e: "Gọi bán kính đáy hình trụ là \\(r\\) (\\(0 < r < 6\\)), chiều cao trụ là \\(y\\). Ta có \\(\\frac{y}{h} = \\frac{R - r}{R} \\Rightarrow y = 8\\left(1 - \\frac{r}{6}\\right)\\). \\(V_{\\text{trụ}} = \\pi r^2 y = 8\\pi r^2\\left(1 - \\frac{r}{6}\\right)\\). Đạo hàm cho \\(r = 4\\text{ cm}\\). Khi đó \\(V = 8\\pi (16)(1/3) = \\frac{128\\pi}{3}\\text{ cm}^3\\)."
+  },
+  {
+    tag: "Dịch tễ học",
+    q: "Tốc độ lây lan của một căn bệnh truyền nhiễm trong một thành phố 100.000 dân được mô hình hóa bởi \\(v(x) = 0.0001 x(100000 - x)\\), trong đó \\(x\\) là số người đã nhiễm bệnh. Tốc độ lây lan lớn nhất khi số ca nhiễm là:",
+    o: ["\\(50.000\\) người", "\\(25.000\\) người", "\\(100.000\\) người", "\\(75.000\\) người"],
+    a: 0,
+    e: "Hàm \\(v(x) = -0.0001 x^2 + 10x\\) là parabol đạt đỉnh tại \\(x = 50.000\\) người."
+  },
+  {
+    tag: "Xây dựng hạ tầng",
+    q: "Một đường dây điện nối từ nhà máy điện A trên đất liền đến một hòn đảo C ngoài khơi. Đảo C cách bờ biển khoảng ngắn nhất \\(CD = 6\\text{ km}\\). Nhà máy A cách D một khoảng \\(AD = 10\\text{ km}\\). Chi phí lắp cáp trên đất liền là 30 triệu/km, dưới biển là 50 triệu/km. Điểm S trên bờ biển cách D một đoạn \\(x\\) để tổng chi phí nhỏ nhất là:",
+    o: ["\\(4.5\\text{ km}\\)", "\\(3\\text{ km}\\)", "\\(5\\text{ km}\\)", "\\(4\\text{ km}\\)"],
+    a: 0,
+    e: "\\(C(x) = 30(10 - x) + 50\\sqrt{36 + x^2}\\). \\(C'(x) = -30 + \\frac{50x}{\\sqrt{36 + x^2}} = 0 \\Leftrightarrow 5x = 3\\sqrt{36 + x^2} \\Leftrightarrow 16x^2 = 324 \\Rightarrow x = 4.5\\text{ km}\\)."
+  },
+  {
+    tag: "Khí động học",
+    q: "Hiệu suất tiêu thụ nhiên liệu \\(E\\) (km/lít) của một xe ô tô chạy ở tốc độ \\(v\\) (km/h) được xấp xỉ bởi \\(E(v) = -0.002v^2 + 0.32v - 2.8\\) (với \\(40 \\le v \\le 120\\)). Vận tốc tiết kiệm xăng nhất là:",
+    o: ["\\(80\\text{ km/h}\\)", "\\(70\\text{ km/h}\\)", "\\(90\\text{ km/h}\\)", "\\(60\\text{ km/h}\\)"],
+    a: 0,
+    e: "\\(E'(v) = -0.004v + 0.32 = 0 \\Rightarrow v = \\frac{0.32}{0.004} = 80\\text{ km/h}\\)."
+  },
+  {
+    tag: "Nông nghiệp công nghệ cao",
+    q: "Người ta trồng cây cam trên một khu vườn. Nếu trồng 30 cây/ha thì mỗi cây cho năng suất 500 quả/năm. Cứ trồng thêm 1 cây/ha thì năng suất mỗi cây giảm 10 quả/năm. Để tổng sản lượng cam thu hoạch trên 1 ha đạt cực đại thì số cây cam cần trồng là:",
+    o: ["\\(40\\) cây", "\\(35\\) cây", "\\(45\\) cây", "\\(50\\) cây"],
+    a: 0,
+    e: "Gọi số cây trồng thêm là \\(x\\). Tổng sản lượng \\(P(x) = (30 + x)(500 - 10x) = -10x^2 + 200x + 15000\\). Đỉnh parabol tại \\(x = 10\\). Vậy số cây cần trồng là \\(30 + 10 = 40\\) cây/ha."
+  }
+];
+
+const QUIZ_MC = [
+  {
+    q: "Người ta muốn uốn một tấm tôn phẳng dài 2 m thành một máng nước mặt cắt ngang là hình chữ nhật. Diện tích mặt cắt ngang lớn nhất là:",
+    o: ["\\(0.25\\text{ m}^2\\)", "\\(0.5\\text{ m}^2\\)", "\\(1\\text{ m}^2\\)", "\\(0.125\\text{ m}^2\\)"],
+    a: 0,
+    e: "Mặt cắt có 2 thành cao \\(x\\) và đáy rộng \\(2 - 2x\\). \\(S(x) = x(2 - 2x) = 2x - 2x^2\\). Đạt cực đại tại \\(x = 0.5\\text{ m} \\Rightarrow S_{\\max} = 0.25\\text{ m}^2\\)."
+  },
+  {
+    q: "Một doanh nghiệp có hàm cầu \\(p(x) = 100 - 0.2x\\). Doanh thu lớn nhất doanh nghiệp có thể đạt được là:",
+    o: ["\\(12500\\)", "\\(25000\\)", "\\(50000\\)", "\\(10000\\)"],
+    a: 0,
+    e: "\\(R(x) = 100x - 0.2x^2\\). Đạt đỉnh tại \\(x = 250\\). \\(R_{\\max} = 100(250) - 0.2(62500) = 12500\\)."
+  },
+  {
+    q: "Chi phí để sản xuất \\(x\\) sản phẩm là \\(C(x) = 2x^2 + 80x + 3200\\). Chi phí trung bình nhỏ nhất trên mỗi sản phẩm là:",
+    o: ["\\(240\\)", "\\(160\\)", "\\(320\\)", "\\(200\\)"],
+    a: 0,
+    e: "\\(\\bar{C}(x) = 2x + 80 + \\frac{3200}{x} \\ge 80 + 2\\sqrt{6400} = 80 + 160 = 240\\)."
+  },
+  {
+    q: "Chuyển động của một hạt bụi được cho bởi \\(s(t) = t^3 - 9t^2 + 15t + 10\\). Hạt bụi dừng lại lần đầu tiên tại thời điểm:",
+    o: ["\\(t = 1\\text{ s}\\)", "\\(t = 5\\text{ s}\\)", "\\(t = 3\\text{ s}\\)", "\\(t = 0\\text{ s}\\)"],
+    a: 0,
+    e: "\\(v(t) = s'(t) = 3t^2 - 18t + 15 = 0 \\Leftrightarrow t^2 - 6t + 5 = 0 \\Rightarrow t = 1\\) hoặc \\(t = 5\\). Dừng lại lần đầu lúc \\(t = 1\\text{ s}\\)."
+  },
+  {
+    q: "Một lon nước ngọt hình trụ có thể tích \\(V\\). Để tiết kiệm vật liệu làm vỏ lon nhất thì chiều cao \\(h\\) phải gấp mấy lần bán kính đáy \\(r\\)?",
+    o: ["\\(2\\) lần", "\\(1\\) lần", "\\(3\\) lần", "\\(4\\) lần"],
+    a: 0,
+    e: "Tỉ lệ tối ưu: \\(h = 2r\\)."
+  },
+  {
+    q: "Nồng độ thuốc trong máu sau \\(t\\) giờ là \\(C(t) = \\frac{6t}{t^2 + 1}\\) (mg/L). Nồng độ thuốc cao nhất là:",
+    o: ["\\(3\\text{ mg/L}\\)", "\\(6\\text{ mg/L}\\)", "\\(2\\text{ mg/L}\\)", "\\(1.5\\text{ mg/L}\\)"],
+    a: 0,
+    e: "\\(C'(t) = 0 \\Rightarrow t = 1\\). \\(C(1) = 3\\text{ mg/L}\\)."
+  },
+  {
+    q: "Tập xác định thực tế của cạnh cắt \\(x\\) khi cắt 4 góc vuông của tấm tôn \\(20\\text{ cm} \\times 30\\text{ cm}\\) để gập hộp không nắp là:",
+    o: ["\\((0; 10)\\)", "\\((0; 15)\\)", "\\((0; 20)\\)", "\\((0; 30)\\)"],
+    a: 0,
+    e: "\\(2x < 20 \\Leftrightarrow x < 10\\). Kết hợp \\(x > 0 \\Rightarrow x \\in (0; 10)\\)."
+  },
+  {
+    q: "Độ cao của vật ném lên thẳng đứng là \\(h(t) = 30t - 5t^2\\) (m). Thời gian vật bay lơ lửng trên không trước khi rơi chạm đất là:",
+    o: ["\\(6\\text{ s}\\)", "\\(3\\text{ s}\\)", "\\(4.5\\text{ s}\\)", "\\(5\\text{ s}\\)"],
+    a: 0,
+    e: "Vật chạm đất khi \\(h(t) = 0 \\Leftrightarrow 30t - 5t^2 = 0 \\Rightarrow t = 6\\text{ s}\\)."
+  },
+  {
+    q: "Công ty giảm giá phòng khách sạn. Hàm lợi nhuận \\(\\pi(x) = -5x^2 + 100x + 2000\\). Lợi nhuận cực đại đạt được là:",
+    o: ["\\(2500\\)", "\\(2250\\)", "\\(3000\\)", "\\(2000\\)"],
+    a: 0,
+    e: "Đỉnh parabol tại \\(x = 10\\). \\(\\pi(10) = -500 + 1000 + 2000 = 2500\\)."
+  },
+  {
+    q: "Khi đạo hàm của chi phí \\(C'(x) = 15\\) tại \\(x = 100\\), con số 15 có nghĩa là:",
+    o: ["Chi phí tăng thêm khoảng 15 đơn vị tiền tệ khi sản xuất thêm sản phẩm thứ 101", "Chi phí trung bình là 15", "Tổng chi phí là 15", "Lợi nhuận là 15"],
+    a: 0,
+    e: "Chi phí cận biên \\(C'(x_0)\\) là chi phí sản xuất thêm 1 đơn vị sản phẩm tiếp theo."
+  },
+  {
+    q: "Để chu vi hình chữ nhật có diện tích \\(S = 100\\text{ m}^2\\) nhỏ nhất thì các kích thước phải là:",
+    o: ["Hình vuông cạnh \\(10\\text{ m}\\)", "Hình chữ nhật \\(5\\text{ m} \\times 20\\text{ m}\\)", "Hình chữ nhật \\(4\\text{ m} \\times 25\\text{ m}\\)", "Hình chữ nhật \\(2\\text{ m} \\times 50\\text{ m}\\)"],
+    a: 0,
+    e: "Hình chữ nhật có diện tích cố định có chu vi nhỏ nhất khi nó là hình vuông."
+  },
+  {
+    q: "Gia tốc tức thời \\(a(t)\\) của một vật chuyển động có phương trình quãng đường \\(s(t)\\) được tính bằng:",
+    o: ["\\(s''(t)\\)", "\\(s'(t)\\)", "\\(\\frac{s(t)}{t}\\)", "\\([s'(t)]^2\\)"],
+    a: 0,
+    e: "Gia tốc tức thời là đạo hàm cấp 2 của quãng đường: \\(a(t) = s''(t)\\)."
+  }
+];
+
+const QUIZ_TF = [
+  {
+    context: "Một công ty dự định sản xuất vỏ hộp sữa tươi dạng khối hộp chữ nhật có đáy hình vuông và thể tích \\(V = 500\\text{ cm}^3\\). Gọi \\(x\\) (cm) là độ dài cạnh đáy và \\(h\\) (cm) là chiều cao của hộp sữa.",
+    items: [
+      { text: "Chiều cao của hộp sữa biểu diễn theo cạnh đáy là \\(h = \\frac{500}{x^2}\\).", ans: 1, e: "Đúng. Thể tích \\(V = x^2 h = 500 \\Rightarrow h = \\frac{500}{x^2}\\)." },
+      { text: "Diện tích toàn phần của hộp sữa là \\(S_{tp}(x) = 2x^2 + \\frac{2000}{x}\\).", ans: 1, e: "Đúng. \\(S_{tp} = 2x^2 + 4xh = 2x^2 + \\frac{2000}{x}\\)." },
+      { text: "Đạo hàm \\(S'_{tp}(x) = 4x - \\frac{2000}{x^2}\\).", ans: 1, e: "Đúng. \\((2x^2)' = 4x\\), \\((2000/x)' = -2000/x^2\\)." },
+      { text: "Để tiết kiệm vật liệu nhất thì hộp sữa phải là hình lập phương (tức \\(x = h = 10\\text{ cm}\\)).", ans: 0, e: "Sai. Giải \\(S'=0 \\Rightarrow 4x^3 = 2000 \\Rightarrow x^3 = 500 \\Rightarrow x = \\sqrt[3]{500} \\approx 7.94\\text{ cm} \\ne 10\\)." }
+    ]
+  },
+  {
+    context: "Một người nông dân có 120 m rào chắn muốn rào một khu đất hình chữ nhật sát bờ sông thẳng để làm vườn ươm cây (không cần rào phía bờ sông). Gọi \\(x\\) (m) là chiều rộng (cạnh vuông góc với bờ sông, \\(0 < x < 60\\)).",
+    items: [
+      { text: "Chiều dài cạnh song song với bờ sông là \\(120 - 2x\\) (m).", ans: 1, e: "Đúng. Chu vi rào gồm 2 cạnh rộng \\(x\\) và 1 cạnh dài nên cạnh dài là \\(120 - 2x\\)." },
+      { text: "Diện tích khu đất là hàm số \\(S(x) = 120x - 2x^2\\).", ans: 1, e: "Đúng. \\(S(x) = x(120 - 2x) = 120x - 2x^2\\)." },
+      { text: "Diện tích khu đất lớn nhất khi \\(x = 40\\text{ m}\\).", ans: 0, e: "Sai. \\(S'(x) = 120 - 4x = 0 \\Rightarrow x = 30\\text{ m}\\)." },
+      { text: "Diện tích lớn nhất mà người nông dân có thể rào được là \\(1800\\text{ m}^2\\).", ans: 1, e: "Đúng. \\(S(30) = 30 \\times 60 = 1800\\text{ m}^2\\)." }
+    ]
+  },
+  {
+    context: "Một xưởng mộc sản xuất bàn học sinh. Chi phí sản xuất \\(x\\) chiếc bàn trong một tháng là \\(C(x) = x^2 + 50x + 6400\\) (nghìn đồng). Giá bán mỗi chiếc bàn là 450 nghìn đồng.",
+    items: [
+      { text: "Chi phí cố định hàng tháng của xưởng mộc là 6.400.000 đồng.", ans: 1, e: "Đúng. \\(C(0) = 6400\\) nghìn đồng." },
+      { text: "Chi phí trung bình trên mỗi chiếc bàn nhỏ nhất khi xưởng sản xuất 80 chiếc bàn.", ans: 1, e: "Đúng. \\(\\bar{C}(x) = x + 50 + \\frac{6400}{x}\\). Đạt min khi \\(x = \\sqrt{6400} = 80\\)." },
+      { text: "Hàm lợi nhuận hàng tháng là \\(\\pi(x) = -x^2 + 400x - 6400\\).", ans: 1, e: "Đúng. \\(\\pi(x) = 450x - (x^2 + 50x + 6400) = -x^2 + 400x - 6400\\)." },
+      { text: "Lợi nhuận lớn nhất của xưởng mộc đạt được khi sản xuất 80 chiếc bàn.", ans: 0, e: "Sai. Lợi nhuận max khi \\(\\pi'(x) = -2x + 400 = 0 \\Rightarrow x = 200\\) chiếc (khác với mức chi phí trung bình min)." }
+    ]
+  },
+  {
+    context: "Một vật chuyển động thẳng với phương trình độ cao \\(h(t) = -4.9t^2 + 39.2t + 5\\) (m), trong đó \\(t\\) tính bằng giây kể từ thời điểm phóng.",
+    items: [
+      { text: "Vận tốc tức thời của vật sau 2 giây là \\(19.6\\text{ m/s}\\).", ans: 1, e: "Đúng. \\(v(t) = -9.8t + 39.2\\). Tại \\(t=2\\): \\(v(2) = -19.6 + 39.2 = 19.6\\text{ m/s}\\)." },
+      { text: "Vật đạt độ cao lớn nhất sau 4 giây.", ans: 1, e: "Đúng. \\(v(t) = 0 \\Leftrightarrow -9.8t + 39.2 = 0 \\Rightarrow t = 4\\text{ s}\\)." },
+      { text: "Độ cao lớn nhất vật đạt được là \\(83.4\\text{ m}\\).", ans: 1, e: "Đúng. \\(h(4) = -4.9(16) + 39.2(4) + 5 = -78.4 + 156.8 + 5 = 83.4\\text{ m}\\)." },
+      { text: "Gia tốc của chuyển động biến đổi theo thời gian.", ans: 0, e: "Sai. Gia tốc \\(a(t) = v'(t) = -9.8\\text{ m/s}^2\\) là một hằng số (gia tốc trọng trường)." }
+    ]
+  }
+];
+
+const QUIZ_SA = [
+  {
+    q: "Một tấm tôn hình vuông cạnh 60 cm được cắt bỏ 4 hình vuông ở 4 góc rồi gập thành một hộp không nắp. Thể tích lớn nhất của hộp là bao nhiêu \\(\\text{dm}^3\\)? (Nhập số thập phân hoặc nguyên).",
+    accepted: ["16", "16.0", "16 dm3"],
+    e: "Cạnh cắt \\(x = a/6 = 10\\text{ cm} = 1\\text{ dm}\\). Đáy hộp \\(40\\text{ cm} = 4\\text{ dm}\\). \\(V = 4 \\times 4 \\times 1 = 16\\text{ dm}^3\\)."
+  },
+  {
+    q: "Doanh nghiệp độc quyền có hàm chi phí \\(C(x) = x^2 + 20x + 100\\) và hàm cầu \\(p(x) = 140 - x\\). Mức sản lượng \\(x\\) để tối đa hóa lợi nhuận là bao nhiêu?",
+    accepted: ["30", "30 sp"],
+    e: "\\(\\pi(x) = x(140 - x) - (x^2 + 20x + 100) = -2x^2 + 120x - 100\\). \\(\\pi'(x) = -4x + 120 = 0 \\Rightarrow x = 30\\)."
+  },
+  {
+    q: "Một người chèo thuyền từ vị trí A trên biển cách bờ biển 3 km đến một điểm trên bờ biển cách điểm chiếu B một khoảng 8 km. Vận tốc chèo thuyền là 3 km/h, vận tốc đi bộ trên bờ là 5 km/h. Thời gian di chuyển ngắn nhất là bao nhiêu giờ?",
+    accepted: ["2.6", "2,6", "2.6h"],
+    e: "Điểm cập bờ cách B một đoạn \\(x\\): \\(T(x) = \\frac{\\sqrt{9 + x^2}}{3} + \\frac{8 - x}{5}\\). \\(T'(x) = 0 \\Rightarrow x = 2.25\\text{ km}\\). \\(T(2.25) = \\frac{3.75}{3} + \\frac{5.75}{5} = 1.25 + 1.15 = 2.6\\text{ giờ}\\)."
+  },
+  {
+    q: "Một sợi dây thép dài 48 m được uốn thành một hình chữ nhật có diện tích lớn nhất. Diện tích lớn nhất đó bằng bao nhiêu mét vuông?",
+    accepted: ["144", "144 m2"],
+    e: "Cạnh hình vuông \\(x = 48 / 4 = 12\\text{ m}\\). Diện tích \\(S = 12^2 = 144\\text{ m}^2\\)."
+  },
+  {
+    q: "Sau khi tiêm thuốc kháng sinh, nồng độ thuốc trong máu sau \\(t\\) giờ là \\(C(t) = \\frac{8t}{t^2 + 16}\\) (mg/L). Nồng độ thuốc cao nhất là bao nhiêu mg/L?",
+    accepted: ["1", "1.0", "1 mg/L"],
+    e: "\\(C'(t) = \\frac{8(16 - t^2)}{(t^2 + 16)^2} = 0 \\Rightarrow t = 4\\text{ h}\\). \\(C(4) = \\frac{32}{32} = 1\\text{ mg/L}\\)."
+  },
+  {
+    q: "Một vật chuyển động có phương trình quãng đường \\(s(t) = -t^3 + 9t^2 + 2t\\). Vận tốc lớn nhất của vật đạt được là bao nhiêu m/s?",
+    accepted: ["29", "29 m/s"],
+    e: "\\(v(t) = s'(t) = -3t^2 + 18t + 2\\). Đạt đỉnh tại \\(t = 3\\text{ s}\\). \\(v(3) = -3(9) + 18(3) + 2 = 29\\text{ m/s}\\)."
+  }
+];
+
+// STATE
+let state = {
+  profile: { name: '', class: '', school: 'Trường PT Thực hành Sư phạm (ĐH An Giang)' },
+  warmupAnswers: {},
+  warmupSubmitted: false,
+  unitOpen: { u1: true },
+  unitChecks: {},
+  practiceAnswers: {},
+  practiceSubmitted: false,
+  quizP1: {},
+  quizP2: {},
+  quizP3: {},
+  quizSubmitted: false,
+  quizScore: 0,
+  quizTimerSec: 45 * 60
+};
+
+// STORAGE
+function loadState(){
+  try{
+    const saved = localStorage.getItem(LESSON_KEY + 'state');
+    if(saved) state = Object.assign(state, JSON.parse(saved));
+  }catch(e){ console.error(e); }
+}
+function saveState(){
+  try{
+    localStorage.setItem(LESSON_KEY + 'state', JSON.stringify(state));
+  }catch(e){ console.error(e); }
+  updateProgress();
+}
+
+function applyProfile(){
+  document.getElementById('studentName').value = state.profile.name || '';
+  document.getElementById('studentClass').value = state.profile.class || '';
+  document.getElementById('studentSchool').value = state.profile.school || 'Trường PT Thực hành Sư phạm (ĐH An Giang)';
+}
+function saveProfile(){
+  state.profile.name = document.getElementById('studentName').value.trim();
+  state.profile.class = document.getElementById('studentClass').value.trim();
+  state.profile.school = document.getElementById('studentSchool').value.trim();
+  saveState();
+  alert('Đã lưu hồ sơ học sinh thành công!');
+}
+
+function resetAllProgress(){
+  if(confirm('Bạn có chắc chắn muốn đặt lại toàn bộ kết quả bài học để học lại từ đầu?')){
+    localStorage.removeItem(LESSON_KEY + 'state');
+    location.reload();
+  }
+}
+
+// TABS & NAVIGATION
+function goTab(tabId){
+  document.querySelectorAll('.section').forEach(sec => sec.classList.add('hidden'));
+  const target = document.getElementById(tabId);
+  if(target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.tabs button').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+  });
+
+  document.querySelectorAll('.toc-item').forEach(btn => {
+    btn.classList.toggle('active', btn.id === 'toc_' + tabId);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  typeset();
+}
+
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  }
+}
+document.addEventListener('change', e => {
+  if (e.target && e.target.type === 'radio' && e.target.name) {
+    const groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(r => {
+      const opt = r.closest('.option, .tf-pill');
+      if (opt) opt.classList.toggle('selected', r.checked);
+    });
+  }
+});
+function fitMath(){
+  document.querySelectorAll('mjx-container svg').forEach(svg => {
+    svg.style.maxWidth = '100%';
+    svg.style.height = 'auto';
+  });
+}
+function autoFitGoals(){
+  const g = document.getElementById('goalGrid');
+  if(g && window.innerWidth > 768){
+    g.style.gridTemplateColumns = '1fr 1fr';
+  }
+}
+
+// SIDEBAR SUB-UNITS
+function renderSidebar(){
+  const box = document.getElementById('tocSubUnits');
+  if(!box) return;
+  box.innerHTML = UNITS.map((u, idx) => `
+    <button class="toc-sub-btn" id="tocSub_${u.id}" onclick="jumpToUnit('${u.id}')">ĐV ${idx + 1}</button>
+  `).join('');
+}
+function jumpToUnit(uid){
+  goTab('learn');
+  UNITS.forEach(u => state.unitOpen[u.id] = (u.id === uid));
+  renderUnits();
+  setTimeout(() => {
+    const el = document.getElementById('unit_card_' + uid);
+    if(el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// WARMUP
+function renderWarmup(){
+  const box = document.getElementById('warmupBox');
+  if(!box) return;
+  box.innerHTML = WARMUPS.map((item, idx) => {
+    const sel = state.warmupAnswers[idx];
+    const isSub = state.warmupSubmitted;
+    return `
+      <div class="card">
+        <div style="font-weight:900;color:var(--cyan);margin-bottom:8px">Tình huống ${idx + 1}:</div>
+        <div style="font-size:14.5px;line-height:1.55;color:#e7f3fd">${item.q}</div>
+        <div style="margin-top:10px">
+          ${item.o.map((opt, oIdx) => {
+            let cls = 'option';
+            if(sel === oIdx) cls += ' selected';
+            if(isSub){
+              if(oIdx === item.a) cls += ' correct';
+              else if(sel === oIdx) cls += ' wrong';
+            }
+            return `
+              <div class="${cls}" onclick="selectWarmup(${idx}, ${oIdx})">
+                <span class="letter">${String.fromCharCode(65 + oIdx)}</span>
+                <span style="font-size:14px;color:#d8ecfb">${opt}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        ${isSub ? `<div class="explain"><b>Lời giải & Nhận xét:</b> ${item.e}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+function selectWarmup(qIdx, oIdx){
+  if(state.warmupSubmitted) return;
+  state.warmupAnswers[qIdx] = oIdx;
+  saveState();
+  renderWarmup();
+  typeset();
+}
+function submitWarmup(){
+  const answered = Object.keys(state.warmupAnswers).length;
+  if(answered < WARMUPS.length){
+    if(!confirm(`Bạn mới trả lời ${answered}/${WARMUPS.length} câu. Bạn có chắc muốn khóa kết quả?`)) return;
+  }
+  state.warmupSubmitted = true;
+  saveState();
+  renderWarmup();
+  typeset();
+  alert('Đã khóa kết quả Khởi động! Chuyển sang Bài học trọng tâm.');
+  goTab('learn');
+}
+
+// UNITS
+function renderUnits(){
+  const box = document.getElementById('unitBox') || document.getElementById('unitsBox');
+  if(!box) return;
+  box.innerHTML = UNITS.map((u, idx) => {
+    const isOpen = !!state.unitOpen[u.id];
+    return `
+      <div class="card unit-card ${isOpen ? 'open' : ''}" id="unit_card_${u.id}">
+        <div class="unit-head" onclick="toggleUnit('${u.id}')">
+          <div class="unit-no">${idx + 1}</div>
+          <div class="title">
+            <b>${u.title}</b>
+            <small>${u.src}</small>
+          </div>
+          <span class="unit-state">${isOpen ? '▲ Thu gọn' : '▼ Chi tiết'}</span>
+        </div>
+        <div class="unit-body">
+          <div class="callout ok"><b>Trọng tâm cốt lõi:</b> ${u.core}</div>
+          <div class="formula"><b>Công thức tối ưu chuẩn:</b> ${u.formula}</div>
+          <div class="callout warn" style="font-size:13px">💡 <b>Bí quyết sư phạm:</b> ${u.note}</div>
+          
+          <h4 style="color:var(--gold);margin:14px 0 8px">4 VÍ DỤ MINH HỌA ĐIỂN HÌNH:</h4>
+          <div class="examples">
+            ${u.ex.map((exItem, eIdx) => `
+              <div class="example">
+                <b>Ví dụ ${idx + 1}.${eIdx + 1}: ${exItem[0]}</b>
+                <p>${exItem[1]}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <h4 style="color:var(--cyan);margin:16px 0 8px">5 CÂU QUICK CHECK (KIỂM TRA NHANH ĐƠN VỊ ${idx + 1}):</h4>
+          <div class="checks">
+            ${u.checks.map((cItem, cIdx) => {
+              const qKey = `${u.id}_${cIdx}`;
+              const sel = state.unitChecks[qKey];
+              const isAnswered = (sel !== undefined);
+              return `
+                <div class="card" style="background:#061525;border-color:#1c3f5d;margin:8px 0">
+                  <div style="font-size:13.5px;color:#f0f8ff"><b>Câu ${idx + 1}.${cIdx + 1}:</b> ${cItem.q}</div>
+                  <div style="margin-top:8px">
+                    ${cItem.o.map((opt, oIdx) => {
+                      let cls = 'option';
+                      if(sel === oIdx) cls += ' selected';
+                      if(isAnswered){
+                        if(oIdx === cItem.a) cls += ' correct';
+                        else if(sel === oIdx) cls += ' wrong';
+                      }
+                      return `
+                        <div class="${cls}" onclick="selectUnitCheck('${u.id}', ${cIdx}, ${oIdx})">
+                          <span class="letter">${String.fromCharCode(65 + oIdx)}</span>
+                          <span style="font-size:13.5px">${opt}</span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${isAnswered ? `<div class="explain"><b>Giải thích:</b> ${cItem.e}</div>` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // update sub unit button state
+  UNITS.forEach(u => {
+    let passed = 0;
+    u.checks.forEach((c, cIdx) => {
+      if(state.unitChecks[`${u.id}_${cIdx}`] === c.a) passed++;
+    });
+    const btn = document.getElementById('tocSub_' + u.id);
+    if(btn) btn.classList.toggle('passed', passed === u.checks.length);
+  });
+}
+function toggleUnit(uid){
+  state.unitOpen[uid] = !state.unitOpen[uid];
+  renderUnits();
+  typeset();
+}
+function selectUnitCheck(uid, cIdx, oIdx){
+  const qKey = `${uid}_${cIdx}`;
+  state.unitChecks[qKey] = oIdx;
+  saveState();
+  renderUnits();
+  typeset();
+}
+
+// PRACTICE
+function renderPractice(showExplains = false){
+  const box = document.getElementById('practiceBox');
+  if(!box) return;
+  box.innerHTML = PRACTICE.map((item, idx) => {
+    const sel = state.practiceAnswers[idx];
+    const isSub = state.practiceSubmitted || showExplains;
+    return `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span style="font-weight:900;color:var(--gold)">Câu ${idx + 1}</span>
+          <span class="badge cyan">${item.tag}</span>
+        </div>
+        <div style="font-size:14.5px;line-height:1.55;color:#f1f7fe">${item.q}</div>
+        <div style="margin-top:10px">
+          ${item.o.map((opt, oIdx) => {
+            let cls = 'option';
+            if(sel === oIdx) cls += ' selected';
+            if(isSub){
+              if(oIdx === item.a) cls += ' correct';
+              else if(sel === oIdx) cls += ' wrong';
+            }
+            return `
+              <div class="${cls}" onclick="selectPractice(${idx}, ${oIdx})">
+                <span class="letter">${String.fromCharCode(65 + oIdx)}</span>
+                <span style="font-size:14px">${opt}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+        ${isSub ? `<div class="explain"><b>Phương pháp & Lời giải:</b> ${item.e}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+function selectPractice(qIdx, oIdx){
+  if(state.practiceSubmitted) return;
+  state.practiceAnswers[qIdx] = oIdx;
+  saveState();
+  renderPractice(false);
+  typeset();
+}
+function submitPractice(){
+  const count = Object.keys(state.practiceAnswers).length;
+  if(count < PRACTICE.length){
+    if(!confirm(`Bạn mới làm ${count}/${PRACTICE.length} câu. Bạn có muốn nộp bài chấm điểm?`)) return;
+  }
+  state.practiceSubmitted = true;
+  saveState();
+  renderPractice(true);
+  typeset();
+  alert('Đã chấm điểm phần Luyện tập vận dụng!');
+}
+
+// QUIZ
+function renderQuiz(showExplains = false){
+  const isSub = state.quizSubmitted || showExplains;
+
+  // Part 1
+  const p1Box = document.getElementById('quizP1Box');
+  if(p1Box){
+    p1Box.innerHTML = QUIZ_MC.map((item, idx) => {
+      const sel = state.quizP1[idx];
+      return `
+        <div class="card">
+          <div style="font-weight:900;color:var(--cyan);margin-bottom:6px">Câu I.${idx + 1} (0.25 điểm):</div>
+          <div style="font-size:14px;color:#e8f4fc">${item.q}</div>
+          <div style="margin-top:8px">
+            ${item.o.map((opt, oIdx) => {
+              let cls = 'option';
+              if(sel === oIdx) cls += ' selected';
+              if(isSub){
+                if(oIdx === item.a) cls += ' correct';
+                else if(sel === oIdx) cls += ' wrong';
+              }
+              return `
+                <div class="${cls}" onclick="selectQuizP1(${idx}, ${oIdx})">
+                  <span class="letter">${String.fromCharCode(65 + oIdx)}</span>
+                  <span style="font-size:13.5px">${opt}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+          ${isSub ? `<div class="explain"><b>Lời giải:</b> ${item.e}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Part 2
+  const p2Box = document.getElementById('quizP2Box');
+  if(p2Box){
+    p2Box.innerHTML = QUIZ_TF.map((group, gIdx) => `
+      <div class="card">
+        <div style="font-weight:900;color:var(--gold);margin-bottom:6px">Câu II.${gIdx + 1} (Tối đa 1.0 điểm):</div>
+        <div style="font-size:14px;color:#d5e9f8;line-height:1.5">${group.context}</div>
+        <div style="margin-top:10px">
+          ${group.items.map((it, iIdx) => {
+            const key = `${gIdx}_${iIdx}`;
+            const userAns = state.quizP2[key];
+            return `
+              <div class="tf-item">
+                <div class="tf-head">
+                  <div style="font-size:13.5px;color:#f0f8ff"><b>${String.fromCharCode(97 + iIdx)})</b> ${it.text}</div>
+                  <div class="tf-btns">
+                    <button class="tf-btn ${userAns === 1 ? 'selected-true' : ''}" onclick="selectQuizP2(${gIdx}, ${iIdx}, 1)">Đúng</button>
+                    <button class="tf-btn ${userAns === 0 ? 'selected-false' : ''}" onclick="selectQuizP2(${gIdx}, ${iIdx}, 0)">Sai</button>
+                  </div>
+                </div>
+                ${isSub ? `
+                  <div style="margin-top:6px;font-size:12.5px" class="${userAns === it.ans ? 'qa-pass' : 'qa-fail'}">
+                    Đáp án: <b>${it.ans === 1 ? 'Đúng' : 'Sai'}</b> • ${it.e}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Part 3
+  const p3Box = document.getElementById('quizP3Box');
+  if(p3Box){
+    p3Box.innerHTML = QUIZ_SA.map((item, idx) => {
+      const userAns = state.quizP3[idx] || '';
+      return `
+        <div class="card">
+          <div style="font-weight:900;color:var(--cyan);margin-bottom:6px">Câu III.${idx + 1} (0.5 điểm):</div>
+          <div style="font-size:14px;color:#e8f4fc">${item.q}</div>
+          <div class="sa-box">
+            <span style="font-size:13px;color:var(--muted)">Đáp số của bạn:</span>
+            <input type="text" class="sa-input" id="quizSA_${idx}" value="${userAns}" oninput="changeQuizSA(${idx}, this.value)" placeholder="Nhập kết quả..." ${isSub ? 'disabled' : ''}>
+          </div>
+          ${isSub ? `
+            <div class="explain">
+              Đáp án chấp nhận: <b>${item.accepted.join(' hoặc ')}</b><br>
+              <b>Phương pháp giải:</b> ${item.e}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+}
+
+function selectQuizP1(qIdx, oIdx){
+  if(state.quizSubmitted) return;
+  state.quizP1[qIdx] = oIdx;
+  saveState();
+  renderQuiz(false);
+  typeset();
+}
+function selectQuizP2(gIdx, iIdx, val){
+  if(state.quizSubmitted) return;
+  state.quizP2[`${gIdx}_${iIdx}`] = val;
+  saveState();
+  renderQuiz(false);
+  typeset();
+}
+function changeQuizSA(qIdx, val){
+  if(state.quizSubmitted) return;
+  state.quizP3[qIdx] = val.trim();
+  saveState();
+}
+
+function submitQuiz(){
+  if(!confirm('Bạn có chắc chắn muốn nộp bài kiểm tra 10 điểm để khóa và ghi nhận điểm số?')) return;
+  
+  state.quizSubmitted = true;
+
+  // Calculate scores
+  let p1Score = 0;
+  QUIZ_MC.forEach((item, idx) => {
+    if(state.quizP1[idx] === item.a) p1Score += 0.25;
+  });
+
+  let p2Score = 0;
+  const tfProgression = [0, 0.1, 0.25, 0.5, 1.0];
+  QUIZ_TF.forEach((group, gIdx) => {
+    let correctCount = 0;
+    group.items.forEach((it, iIdx) => {
+      if(state.quizP2[`${gIdx}_${iIdx}`] === it.ans) correctCount++;
+    });
+    p2Score += tfProgression[correctCount];
+  });
+
+  let p3Score = 0;
+  QUIZ_SA.forEach((item, idx) => {
+    const uVal = (state.quizP3[idx] || '').trim().toLowerCase().replace(',', '.');
+    const isOk = item.accepted.some(acc => {
+      const aVal = acc.toLowerCase().replace(',', '.');
+      return uVal === aVal || parseFloat(uVal) === parseFloat(aVal);
+    });
+    if(isOk) p3Score += 0.5;
+  });
+
+  state.quizScore = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+  saveState();
+  renderQuiz(true);
+  typeset();
+  alert(`Chúc mừng bạn đã hoàn thành bài kiểm tra!\nĐiểm số đạt được: ${state.quizScore} / 10.0 Điểm\n(Phần I: ${p1Score.toFixed(2)}đ, Phần II: ${p2Score.toFixed(2)}đ, Phần III: ${p3Score.toFixed(2)}đ)`);
+  goTab('summary');
+}
+
+// PROGRESS CALCULATION
+function updateProgress(){
+  // Warmup: 8
+  const wDone = Object.keys(state.warmupAnswers).length;
+  // Learn: 40 checks
+  const lDone = Object.keys(state.unitChecks).length;
+  // Practice: 12
+  const pDone = Object.keys(state.practiceAnswers).length;
+  // Quiz: 12 + 16 + 6 = 34
+  const q1Done = Object.keys(state.quizP1).length;
+  const q2Done = Object.keys(state.quizP2).length;
+  const q3Done = Object.keys(state.quizP3).length;
+  const qDone = q1Done + q2Done + q3Done;
+
+  const totalTasks = 8 + 40 + 12 + 34; // 94
+  const completedTasks = wDone + lDone + pDone + qDone;
+  const percent = Math.min(100, Math.round((completedTasks / totalTasks) * 100));
+
+  const pBar = document.getElementById('progressBar');
+  const pText = document.getElementById('progressText');
+  const spBar = document.getElementById('sideProgressBar');
+  const spText = document.getElementById('sideProgressText');
+
+  if(pBar) pBar.style.width = percent + '%';
+  if(pText) pText.innerText = percent + '%';
+  if(spBar) spBar.style.width = percent + '%';
+  if(spText) spText.innerText = percent + '%';
+
+  // Summary scores
+  const sumW = document.getElementById('sumWarmup');
+  const sumL = document.getElementById('sumLearn');
+  const sumP = document.getElementById('sumPractice');
+  const sumQ = document.getElementById('sumQuiz');
+
+  if(sumW){
+    let wCorrect = 0;
+    WARMUPS.forEach((w, idx) => { if(state.warmupAnswers[idx] === w.a) wCorrect++; });
+    sumW.innerText = `${wCorrect}/${WARMUPS.length}`;
+  }
+  if(sumL){
+    let lCorrect = 0;
+    UNITS.forEach(u => {
+      u.checks.forEach((c, cIdx) => {
+        if(state.unitChecks[`${u.id}_${cIdx}`] === c.a) lCorrect++;
+      });
+    });
+    sumL.innerText = `${lCorrect}/40`;
+  }
+  if(sumP){
+    let pCorrect = 0;
+    PRACTICE.forEach((p, idx) => { if(state.practiceAnswers[idx] === p.a) pCorrect++; });
+    sumP.innerText = `${pCorrect}/${PRACTICE.length}`;
+  }
+  if(sumQ){
+    sumQ.innerText = `${state.quizScore.toFixed(1)}/10`;
+  }
+}
+
+// GOOGLE SHEETS SUBMISSION
+function sendToGoogleSheets(){
+  const statusBox = document.getElementById('syncStatus');
+  if(!state.profile.name){
+    alert('Vui lòng nhập Họ tên học sinh tại Tab 0 (Hồ sơ) trước khi gửi kết quả!');
+    goTab('start');
+    return;
+  }
+  if(statusBox) statusBox.innerHTML = '<span style="color:var(--cyan)">⏳ Đang đồng bộ kết quả lên Google Sheets...</span>';
+
+  const payload = {
+    lesson: "TOÁN 12 - CHƯƠNG I - BÀI 5: ỨNG DỤNG ĐẠO HÀM GIẢI BÀI TOÁN THỰC TIỄN",
+    studentName: state.profile.name,
+    studentClass: state.profile.class,
+    studentSchool: state.profile.school,
+    timestamp: new Date().toLocaleString('vi-VN'),
+    warmupScore: document.getElementById('sumWarmup') ? document.getElementById('sumWarmup').innerText : '',
+    learnScore: document.getElementById('sumLearn') ? document.getElementById('sumLearn').innerText : '',
+    practiceScore: document.getElementById('sumPractice') ? document.getElementById('sumPractice').innerText : '',
+    quizScore: state.quizScore,
+    totalProgress: document.getElementById('progressText') ? document.getElementById('progressText').innerText : '0%'
+  };
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    if(statusBox) statusBox.innerHTML = '<span class="qa-pass">✅ Đã gửi thành công kết quả bài học về hệ thống Google Sheets của lớp!</span>';
+    alert('Đã gửi bài thành công vào Google Sheets!');
+  }).catch(err => {
+    if(statusBox) statusBox.innerHTML = '<span class="qa-fail">❌ Có lỗi khi gửi kết quả. Vui lòng kiểm tra lại đường truyền.</span>';
+    console.error(err);
+  });
+}
+
+// MATH LAB 3D BOX OPTIMIZATION SIMULATOR
+function updateOptLab(){
+  const L = parseFloat(document.getElementById('rngL').value);
+  const x = parseFloat(document.getElementById('rngX').value);
+
+  // constraint
+  const maxCut = L / 2 - 0.5;
+  document.getElementById('rngX').max = maxCut.toFixed(1);
+  const actualX = Math.min(x, maxCut);
+
+  document.getElementById('lblL').innerText = L;
+  document.getElementById('lblX').innerText = actualX.toFixed(1);
+
+  const canvas = document.getElementById('optCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Draw 2D cut sheet on the left
+  const sheetSize = 140;
+  const scale = sheetSize / L;
+  const cx = 110, cy = 150;
+  const half = sheetSize / 2;
+  const cut = actualX * scale;
+
+  // Background sheet
+  ctx.fillStyle = '#103350';
+  ctx.fillRect(cx - half, cy - half, sheetSize, sheetSize);
+  ctx.strokeStyle = '#3875a0';
+  ctx.strokeRect(cx - half, cy - half, sheetSize, sheetSize);
+
+  // Cut corner rectangles
+  ctx.fillStyle = '#ff8095';
+  ctx.fillRect(cx - half, cy - half, cut, cut);
+  ctx.fillRect(cx + half - cut, cy - half, cut, cut);
+  ctx.fillRect(cx - half, cy + half - cut, cut, cut);
+  ctx.fillRect(cx + half - cut, cy + half - cut, cut, cut);
+
+  // Fold lines
+  ctx.strokeStyle = '#ffd45b';
+  ctx.setLineDash([4, 3]);
+  ctx.strokeRect(cx - half + cut, cy - half + cut, sheetSize - 2 * cut, sheetSize - 2 * cut);
+  ctx.setLineDash([]);
+
+  // Draw Volume graph V(x) on the right
+  const gx = 250, gy = 30, gw = 410, gh = 230;
+  ctx.fillStyle = '#061727';
+  ctx.fillRect(gx, gy, gw, gh);
+  ctx.strokeStyle = '#1d486e';
+  ctx.strokeRect(gx, gy, gw, gh);
+
+  // Axes
+  ctx.strokeStyle = '#4a7a9e';
+  ctx.beginPath();
+  ctx.moveTo(gx + 30, gy + gh - 20); ctx.lineTo(gx + gw - 15, gy + gh - 20); // Ox
+  ctx.moveTo(gx + 30, gy + gh - 20); ctx.lineTo(gx + 30, gy + 15); // Oy
+  ctx.stroke();
+
+  // Theoretical max
+  const optX = L / 6;
+  const maxV = optX * Math.pow(L - 2 * optX, 2);
+  const curV = actualX * Math.pow(L - 2 * actualX, 2);
+
+  // Plot Curve
+  ctx.strokeStyle = '#55e6ff';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  let first = true;
+  for(let px = 0; px <= maxCut; px += 0.5){
+    const vVal = px * Math.pow(L - 2 * px, 2);
+    const plotX = gx + 30 + (px / maxCut) * (gw - 60);
+    const plotY = (gy + gh - 20) - (vVal / maxV) * (gh - 50);
+    if(first){ ctx.moveTo(plotX, plotY); first = false; }
+    else { ctx.lineTo(plotX, plotY); }
+  }
+  ctx.stroke();
+
+  // Highlight current point
+  const curPlotX = gx + 30 + (actualX / maxCut) * (gw - 60);
+  const curPlotY = (gy + gh - 20) - (curV / maxV) * (gh - 50);
+  ctx.fillStyle = '#ffd45b';
+  ctx.beginPath();
+  ctx.arc(curPlotX, curPlotY, 6, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Highlight optimal point
+  const optPlotX = gx + 30 + (optX / maxCut) * (gw - 60);
+  const optPlotY = (gy + gh - 20) - (maxV / maxV) * (gh - 50);
+  ctx.fillStyle = '#54e3b4';
+  ctx.beginPath();
+  ctx.arc(optPlotX, optPlotY, 5, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = '#9fb7ca'; ctx.font = '11px Inter';
+  ctx.fillText('0', gx + 25, gy + gh - 8);
+  ctx.fillText(`L/2=${(L/2).toFixed(0)}`, gx + gw - 35, gy + gh - 8);
+  ctx.fillText('V(x)', gx + 8, gy + 22);
+
+  document.getElementById('optLabStats').innerHTML = `
+    • <b>Kích thước tấm tôn:</b> \\(L = ${L}\\text{ cm}\\) | <b>Cắt góc hiện tại:</b> \\(x = ${actualX.toFixed(1)}\\text{ cm}\\)<br>
+    • <b>Thể tích hộp hiện tại:</b> \\(V(x) = x(L-2x)^2 = \\mathbf{${Math.round(curV).toLocaleString('vi-VN')}}\\text{ cm}^3\\)<br>
+    • <b>Điểm cực đại lý thuyết:</b> \\(x_{\\text{opt}} = \\frac{L}{6} = \\mathbf{${optX.toFixed(2)}}\\text{ cm} \\Rightarrow V_{\\max} = \\mathbf{${Math.round(maxV).toLocaleString('vi-VN')}}\\text{ cm}^3\\).
+  `;
+  typeset();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  autoFitGoals();
+  setTimeout(() => {
+    updateOptLab();
+    typeset();
+    autoFitGoals();
+  }, 120);
+});
+window.addEventListener('resize', autoFitGoals);
+</script>
+</body>
+</html>

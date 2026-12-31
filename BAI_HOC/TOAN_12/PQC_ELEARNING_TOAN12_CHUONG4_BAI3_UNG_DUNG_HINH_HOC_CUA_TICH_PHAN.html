@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BÀI 3: ỨNG DỤNG HÌNH HỌC CỦA TÍCH PHÂN • TOÁN 12 • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.studentbar{
+  position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:9px 18px;background:rgba(5,17,30,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid #29485f;font-size:13px
+}
+.studentbar .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+.studentbar button{border:1px solid #345a74;background:#0c2238;color:#dff5ff;border-radius:9px;padding:7px 10px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:13px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;align-items:center;gap:12px;cursor:pointer}
+.unit-no{
+  width:34px;height:34px;border-radius:10px;background:#10314f;border:1px solid #2a587d;
+  display:grid;place-items:center;font-weight:950;color:#55e6ff;flex-shrink:0
+}
+.unit-head .title{flex:1}
+.unit-head .title b{display:block;font-size:15.5px}
+.unit-head .title small{color:var(--muted);font-size:12.5px}
+.unit-state{font-size:11.5px;font-weight:900;padding:5px 10px;border-radius:8px;background:#172b3c;color:#9ebfd7}
+.unit-body{display:none;margin-top:16px;padding-top:16px;border-top:1px solid #214460}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051422;border:1px dashed #285b82;border-radius:12px;padding:14px;margin:12px 0;
+  color:#ffd45b;overflow-x:auto
+}
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+.example{background:#081b2e;border:1px solid #1e4566;border-radius:12px;padding:12px}
+.example b{color:var(--cyan);display:block;margin-bottom:6px;font-size:14px}
+.example p{margin:0;font-size:13.5px;line-height:1.55}
+
+.micro{background:#07192a;border:1px solid #1c3e5c;border-radius:14px;padding:14px;margin:14px 0}
+.micro-msg{margin-top:6px;font-size:13px}
+.qa-pass{color:#54e3b4;font-weight:900}
+.qa-fail{color:#ff8095;font-weight:900}
+
+.option{
+  display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border:1px solid #21435f;
+  background:#081a2b;border-radius:10px;margin:6px 0;cursor:pointer;transition:.15s
+}
+.option:hover{background:#0d263d;border-color:#396e95}
+.option.selected{border-color:#55e6ff;background:#0d2f4d}
+.option.correct{border-color:#29b98d;background:#072e23}
+.option.wrong{border-color:#c83b54;background:#2d0f17}
+.option input[type="radio"]{display:none}
+.option .letter{
+  width:24px;height:24px;border-radius:7px;background:#0e2840;border:1px solid #275276;
+  display:grid;place-items:center;font-weight:900;font-size:12px;color:var(--cyan);flex-shrink:0
+}
+.option.selected .letter{background:var(--cyan);color:#041624}
+.option.correct .letter{background:#30cca0;color:#041e17}
+.option.wrong .letter{background:#e04662;color:#fff}
+.option .text{font-size:14.5px;line-height:1.45;flex:1}
+
+.btn{
+  border:none;border-radius:12px;padding:10px 18px;font-weight:900;font-size:14px;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s
+}
+.btn.primary{background:linear-gradient(135deg,#1da899,#45d8f6);color:#041623;box-shadow:0 4px 14px rgba(69,216,246,.3)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(69,216,246,.45)}
+.btn.secondary{background:#0d2842;color:#d5ebf9;border:1px solid #2a567c}
+.btn.secondary:hover{background:#12375a;border-color:#48a2d8}
+.btn.danger{background:#2f1019;color:#ff9cb0;border:1px solid #732335}
+.btn.danger:hover{background:#451423;border-color:#b53954}
+
+.interactive-lab-container{background:#061626;border:1px solid #1c4263;border-radius:16px;padding:16px;margin:12px 0}
+.canvas-holder{position:relative;background:#040d16;border-radius:12px;overflow:hidden;border:1px solid #18334b}
+.lab-ctrl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.ctrl-item{background:#071b2d;border:1px solid #1b3d5b;padding:10px 12px;border-radius:10px}
+.ctrl-item label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;margin-bottom:6px}
+.ctrl-item input[type="range"]{width:100%;accent-color:var(--cyan);cursor:pointer}
+
+mjx-container[jax="SVG"]{max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;vertical-align:middle!important}
+
+@media(max-width:1024px){
+  .sidebar{position:static;width:100%;inset:auto;border-right:none;border-bottom:1px solid #244761}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+  .wrap{padding:12px 14px 40px}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+}
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="course-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="font-size:12px;font-weight:950;color:#ffd45b;margin-top:6px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+      <div style="font-size:11px;color:#85a6c0;margin-top:2px;line-height:1.35">🏫 TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      <div class="course-name" style="margin-top:8px;color:#d8edff">TOÁN 12 • HỌC KỲ II</div>
+      <div class="course-meta">CHƯƠNG 4: Nguyên hàm - Tích phân và Ứng dụng<br><b>BÀI 3: ỨNG DỤNG HÌNH HỌC CỦA TÍCH PHÂN</b></div>
+    </div>
+
+    <div class="side-progress-card">
+      <div class="side-head">
+        <b>Tiến độ bài học</b>
+        <span id="sideProgressText">0%</span>
+      </div>
+      <div class="progress"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="lesson-toc-list">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Bắt đầu & Hồ sơ</span>
+          <span class="toc-status">Mục tiêu bài học</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động gợi mở</span>
+          <span class="toc-status" id="st_warmup">8 câu tình huống</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập tương tác</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG 4: Nguyên hàm - Tích phân và Ứng dụng • TOÁN 12 • HỌC KỲ II</div>
+          <div class="lesson-num-line">BÀI 3</div>
+          <h1 class="lesson-title-line">ỨNG DỤNG HÌNH HỌC CỦA TÍCH PHÂN</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 12A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường PT Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu bài học</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+              
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 4.3.1</span>
+                  <span style="font-size:11px;color:#54e3b4">DIỆN TÍCH 1 ĐỒ THỊ</span>
+                </div>
+                <p class="goal-text">Tính diện tích hình phẳng giới hạn bởi đồ thị \(y = f(x)\), trục hoành \(Ox\) và hai đường thẳng \(x=a, x=b\): \(S = \int_a^b |f(x)|dx\).</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 4.3.2</span>
+                  <span style="font-size:11px;color:#54e3b4">DIỆN TÍCH 2 ĐỒ THỊ</span>
+                </div>
+                <p class="goal-text">Tính diện tích giới hạn bởi 2 đồ thị: \(S = \int_a^b |f_1(x) - f_2(x)|dx\), thành thạo phá dấu GTTĐ qua nghiệm hoành độ giao điểm.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 4.3.3</span>
+                  <span style="font-size:11px;color:#54e3b4">THỂ TÍCH VẬT THỂ</span>
+                </div>
+                <p class="goal-text">Tính thể tích vật thể bất kỳ có diện tích thiết diện \(S(x)\) vuông góc với trục Ox: \(V = \int_a^b S(x)dx\).</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 4.3.4</span>
+                  <span style="font-size:11px;color:#54e3b4">KHỐI TRÒN XOAY</span>
+                </div>
+                <p class="goal-text">Tính thể tích khối tròn xoay tạo thành khi quay hình phẳng quanh trục Ox: \(V = \pi \int_a^b f^2(x)dx\) và bài toán thực tế.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành bài học</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Dự đoán tình huống thực tế</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống thực tế và nhận biết trực quan dưới đây để kích hoạt tư duy Toán học.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+        <!-- MATH LAB -->
+        
+<div class="panel">
+  <h2>🔬 Math Lab: Khám phá Trực quan Diện tích Hình phẳng & Khối tròn xoay 3D</h2>
+  <p class="muted">Tùy chỉnh các tham số parabol và đường thẳng để quan sát miền diện tích tô màu \(S\) và mặt cắt khối tròn xoay \(V = \pi \int f^2(x)dx\) được tính toán thời gian thực.</p>
+  <div class="interactive-lab-container">
+    <div class="canvas-holder">
+      <canvas id="mathLabCanvas" width="900" height="380" style="width:100%;max-width:900px;display:block"></canvas>
+    </div>
+    <div class="lab-ctrl-grid">
+      <div class="ctrl-item">
+        <label><span>Hàm \(f(x) = -x^2 + k\): k = </span> <b id="valK" style="color:var(--cyan)">4.0</b></label>
+        <input type="range" id="slK" min="1" max="9" step="0.5" value="4" oninput="updateLab()">
+      </div>
+      <div class="ctrl-item">
+        <label><span>Cận trái a = </span> <b id="valA" style="color:var(--gold)">-2.0</b></label>
+        <input type="range" id="slA" min="-3" max="0" step="0.2" value="-2" oninput="updateLab()">
+      </div>
+      <div class="ctrl-item">
+        <label><span>Cận phải b = </span> <b id="valB" style="color:var(--green)">2.0</b></label>
+        <input type="range" id="slB" min="0" max="3" step="0.2" value="2" oninput="updateLab()">
+      </div>
+    </div>
+    <div id="labStats" class="callout" style="margin-top:12px;background:#051726;border-color:#204f75">
+      Đang tải mô phỏng ứng dụng hình học...
+    </div>
+  </div>
+</div>
+
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, công thức đóng khung, 4 ví dụ minh họa step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn được biên soạn chuẩn theo các cấp độ Nhận biết, Thông hiểu, Vận dụng của Kỳ thi Tốt nghiệp THPT.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Cấu trúc chuẩn Đề thi Tốt nghiệp THPT theo định hướng GDPT 2018 của Bộ GD&ĐT.</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+
+          <!-- PHẦN I -->
+          <div id="quizP1Sec">
+            <!-- PHẦN II -->
+          <div id="quizP2Sec">
+            <!-- PHẦN III -->
+          <div id="quizP3Sec">
+            <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+          </div>
+
+          <!-- PHẦN II -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • Đúng 2 ý = 0.25đ • Đúng 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+          </div>
+
+          <!-- PHẦN III -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+          </div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div class="card" style="background:#071c2e;border-color:#1e4c70;margin-top:16px">
+            <h3 style="color:#ffd45b;margin:0 0 10px">📌 BẢNG TỔNG HỢP CÔNG THỨC VÀ GHI NHỚ CỐT LÕI BÀI 3</h3>
+            
+<ul style="line-height:1.75;padding-left:20px;color:#d8ecfb;font-size:14.5px">
+  <li><b>Diện tích 1 đồ thị:</b> \[S = \int_a^b |f(x)|dx\]</li>
+  <li><b>Diện tích 2 đồ thị:</b> \[S = \int_a^b |f_1(x) - f_2(x)|dx\]</li>
+  <li><b>Thể tích vật thể thiết diện S(x):</b> \[V = \int_a^b S(x)dx\]</li>
+  <li><b>Thể tích tròn xoay quanh Ox:</b> \[V = \pi \int_a^b f^2(x)dx\]</li>
+  <li><b>Thể tích tròn xoay quanh Oy:</b> \[V_y = \pi \int_c^d g^2(y)dy\]</li>
+</ul>
+
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại bài học</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+const STORAGE = {
+  profile: 'pqc_t12_c4_b03_profile',
+  warmup: 'pqc_t12_c4_b03_warmup',
+  units: 'pqc_t12_c4_b03_units',
+  practice: 'pqc_t12_c4_b03_practice',
+  quiz: 'pqc_t12_c4_b03_quiz'
+};
+
+/* ==================== MATH DATA ==================== */
+const WARMUPS = [
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi đồ thị \\(y = f(x)\\) liên tục, trục hoành và hai đường thẳng \\(x=a, x=b\\) là:",
+    "o": [
+      "\\(S = \\int_a^b |f(x)|dx\\)",
+      "\\(S = \\int_a^b f(x)dx\\)",
+      "\\(S = \\pi \\int_a^b f^2(x)dx\\)",
+      "\\(S = |\\int_a^b f(x)dx|\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi hai đường \\(y = f(x)\\) và \\(y = g(x)\\) liên tục trên \\([a; b]\\) là:",
+    "o": [
+      "\\(S = \\int_a^b |f(x) - g(x)|dx\\)",
+      "\\(S = \\int_a^b [f(x) - g(x)]dx\\)",
+      "\\(S = \\pi \\int_a^b [f(x) - g(x)]^2 dx\\)",
+      "\\(S = \\int_a^b f(x)dx - \\int_a^b g(x)dx\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Thể tích vật thể bất kỳ có diện tích thiết diện \\(S(x)\\) vuông góc với trục Ox (với \\(a \\le x \\le b\\)) là:",
+    "o": [
+      "\\(V = \\int_a^b S(x)dx\\)",
+      "\\(V = \\pi \\int_a^b S(x)dx\\)",
+      "\\(V = \\int_a^b S^2(x)dx\\)",
+      "\\(V = \\pi^2 \\int_a^b S(x)dx\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Thể tích khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi \\(y = f(x)\\), trục \\(Ox\\), \\(x=a, x=b\\) quanh \\(Ox\\) là:",
+    "o": [
+      "\\(V = \\pi \\int_a^b f^2(x)dx\\)",
+      "\\(V = \\int_a^b f^2(x)dx\\)",
+      "\\(V = \\pi \\int_a^b |f(x)|dx\\)",
+      "\\(V = 2\\pi \\int_a^b f(x)dx\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi parabol \\(y = x^2\\), trục hoành và 2 đường thẳng \\(x=0, x=3\\) bằng:",
+    "o": [
+      "9",
+      "3",
+      "27",
+      "18"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Để tính diện tích hình phẳng giới hạn bởi hai đồ thị khi chưa cho cận \\(a, b\\), ta làm gì trước tiên?",
+    "o": [
+      "Giải phương trình hoành độ giao điểm \\(f(x) = g(x)\\) để tìm các nghiệm cận",
+      "Vẽ đồ thị chính xác tuyệt đối",
+      "Tính tích phân từ 0 đến vô cùng",
+      "Đổi biến số lượng giác"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi \\(y = \\sqrt{x}\\), \\(Ox\\), \\(x=0, x=4\\) quanh trục Ox bằng:",
+    "o": [
+      "\\(8\\pi\\)",
+      "\\(4\\pi\\)",
+      "\\(16\\pi\\)",
+      "\\(8\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Công thức tính diện tích hình elip \\(\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\) bằng tích phân cho kết quả là:",
+    "o": [
+      "\\(S = \\pi a b\\)",
+      "\\(S = 2\\pi a b\\)",
+      "\\(S = \\pi (a^2+b^2)\\)",
+      "\\(S = 4ab\\)"
+    ],
+    "a": 0
+  }
+];
+const UNITS = [
+  {
+    "title": "Diện tích hình phẳng giới hạn bởi 1 đường cong và trục hoành",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Diện tích hình phẳng giới hạn bởi đồ thị hàm số \\(y = f(x)\\) liên tục trên \\([a; b]\\), trục hoành \\(Ox\\) và hai đường thẳng \\(x=a, x=b\\) được tính theo công thức: \\[S = \\int_a^b |f(x)|dx\\] Cách phá dấu GTTĐ: Tìm các nghiệm \\(x_i \\in (a; b)\\) của \\(f(x) = 0\\), chia đoạn và đưa dấu GTTĐ ra ngoài: \\[S = |\\int_a^{x_1} f(x)dx| + |\\int_{x_1}^b f(x)dx|\\]",
+    "formula": "\\[S = \\int_a^b |f(x)|dx\\]",
+    "note": "Nếu f(x) không đổi dấu trên [a; b] thì S = |int_a^b f(x)dx|.",
+    "ex": [
+      [
+        "Ví dụ 1: Hàm số không đổi dấu trên đoạn",
+        "Tính diện tích hình phẳng giới hạn bởi \\(y = x^2 - 2x\\), trục hoành, \\(x = 0, x = 2\\).<br><b>Lời giải:</b> Trên \\([0; 2]\\), \\(x^2 - 2x \\le 0\\). Do đó \\(S = -\\int_0^2 (x^2-2x)dx = -\\left. (\\frac{x^3}{3} - x^2) \\right|_0^2 = -(\\frac{8}{3} - 4) = \\frac{4}{3}\\)."
+      ],
+      [
+        "Ví dụ 2: Hàm số đổi dấu trên đoạn lấy tích phân",
+        "Tính diện tích giới hạn bởi \\(y = x^3 - x\\), \\(Ox\\), \\(x = 0, x = 2\\).<br><b>Lời giải:</b> \\(x^3 - x = 0 \\iff x = 0, x = 1, x = -1\\). Trên \\([0; 1]\\), \\(y \\ge 0\\); trên \\([1; 2]\\), \\(y \\ge 0\\). \\(S = \\int_0^1 (x-x^3)dx + \\int_1^2 (x^3-x)dx = [\\frac{x^2}{2} - \\frac{x^4}{4}]_0^1 + [\\frac{x^4}{4} - \\frac{x^2}{2}]_1^2 = \\frac{1}{4} + \\frac{9}{4} = 2.5\\)."
+      ],
+      [
+        "Ví dụ 3: Diện tích giới hạn bởi đồ thị lượng giác",
+        "Tính diện tích giới hạn bởi \\(y = \\sin x\\), \\(Ox\\), \\(x=0, x=\\pi\\). \\(S = \\int_0^\\pi \\sin x dx = 2\\)."
+      ],
+      [
+        "Ví dụ 4: Diện tích giới hạn bởi đồ thị hàm mũ",
+        "Tính diện tích giới hạn bởi \\(y = e^x\\), \\(Ox\\), \\(x=0, x=1\\). \\(S = e - 1\\)."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Diện tích hình phẳng giới hạn bởi \\(y = 3x^2\\), \\(Ox\\), \\(x=0, x=2\\) là:",
+        "o": [
+          "8",
+          "12",
+          "6",
+          "4"
+        ],
+        "a": 0,
+        "e": "\\(\\int_0^2 3x^2 dx = [x^3]_0^2 = 8\\)."
+      },
+      {
+        "q": "Diện tích hình phẳng giới hạn bởi \\(y = \\cos x\\), \\(Ox\\), \\(x=0, x=\\pi/2\\) là:",
+        "o": [
+          "1",
+          "0",
+          "2",
+          "\\(\\pi\\)"
+        ],
+        "a": 0,
+        "e": "\\(\\int_0^{\\pi/2} \\cos x dx = 1\\)."
+      },
+      {
+        "q": "Diện tích giới hạn bởi \\(y = -x^2+4\\) và trục hoành \\(Ox\\) là:",
+        "o": [
+          "\\(\\frac{32}{3}\\)",
+          "\\(\\frac{16}{3}\\)",
+          "8",
+          "16"
+        ],
+        "a": 0,
+        "e": "Nghiệm \\(x = \\pm 2\\). \\(\\int_{-2}^2 (4-x^2)dx = [4x - x^3/3]_{-2}^2 = 32/3\\)."
+      },
+      {
+        "q": "Diện tích hình phẳng giới hạn bởi \\(y = e^{2x}\\), \\(Ox\\), \\(x=0, x=1\\) là:",
+        "o": [
+          "\\(\\frac{e^2-1}{2}\\)",
+          "\\(e^2 - 1\\)",
+          "\\(e^2\\)",
+          "\\(\\frac{e^2}{2}\\)"
+        ],
+        "a": 0,
+        "e": "\\([\\frac{1}{2}e^{2x}]_0^1 = \\frac{e^2-1}{2}\\)."
+      },
+      {
+        "q": "Khẳng định nào đúng khi \\(f(x) \\le 0, \\forall x \\in [a; b]\\)?",
+        "o": [
+          "\\(S = -\\int_a^b f(x)dx\\)",
+          "\\(S = \\int_a^b f(x)dx\\)",
+          "\\(S = 0\\)",
+          "\\(S = \\pi \\int_a^b f(x)dx\\)"
+        ],
+        "a": 0,
+        "e": "Vì \\(f(x) \\le 0\\) nên \\(|f(x)| = -f(x)\\)."
+      }
+    ]
+  },
+  {
+    "title": "Diện tích hình phẳng giới hạn bởi hai đồ thị hàm số",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Diện tích hình phẳng giới hạn bởi hai đồ thị \\(y = f_1(x)\\), \\(y = f_2(x)\\) liên tục và hai đường thẳng \\(x=a, x=b\\) là: \\[S = \\int_a^b |f_1(x) - f_2(x)|dx\\] Nếu chưa cho cận \\(a, b\\), ta giải phương trình \\(f_1(x) = f_2(x)\\) tìm các nghiệm cận nhỏ nhất và lớn nhất.",
+    "formula": "\\[S = \\int_a^b |f_1(x) - f_2(x)|dx\\]",
+    "note": "Vẽ phác đồ thị giúp xác định đường nằm trên (lớn hơn) để phá dấu trị tuyệt đối trực tiếp.",
+    "ex": [
+      [
+        "Ví dụ 1: Diện tích giới hạn bởi parabol và đường thẳng",
+        "Tính diện tích hình phẳng giới hạn bởi \\(y = x^2\\) và \\(y = 2x\\).<br><b>Lời giải:</b> Phương trình hoành độ giao điểm: \\(x^2 = 2x \\iff x^2 - 2x = 0 \\iff x = 0\\) hoặc \\(x = 2\\). Trên \\([0; 2]\\), đường thẳng nằm trên parabol (\\(2x \\ge x^2\\)). \\(S = \\int_0^2 (2x - x^2)dx = \\left. (x^2 - \\frac{x^3}{3}) \\right|_0^2 = 4 - \\frac{8}{3} = \\frac{4}{3}\\)."
+      ],
+      [
+        "Ví dụ 2: Giới hạn bởi 2 parabol",
+        "Tính diện tích giới hạn bởi \\(y = x^2\\) và \\(y = -x^2 + 2x\\).<br><b>Lời giải:</b> \\(x^2 = -x^2 + 2x \\iff 2x^2 - 2x = 0 \\iff x = 0, x = 1\\). \\(S = \\int_0^1 (2x - 2x^2)dx = [x^2 - \\frac{2x^3}{3}]_0^1 = 1 - \\frac{2}{3} = \\frac{1}{3}\\)."
+      ],
+      [
+        "Ví dụ 3: Cắt nhau tại 3 điểm",
+        "Tính diện tích giới hạn bởi \\(y = x^3\\) và \\(y = x\\). Cắt nhau tại \\(x = -1, 0, 1\\). \\(S = \\int_{-1}^0 (x^3-x)dx + \\int_0^1 (x-x^3)dx = \\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}\\)."
+      ],
+      [
+        "Ví dụ 4: Bài toán trang trí logo hình phẳng",
+        "Tính diện tích cánh hoa hình phẳng tạo bởi hai nhánh parabol đối xứng."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Diện tích hình phẳng giới hạn bởi \\(y = x^2\\) và \\(y = x\\) là:",
+        "o": [
+          "\\(\\frac{1}{6}\\)",
+          "\\(\\frac{1}{3}\\)",
+          "\\(\\frac{1}{2}\\)",
+          "\\(\\frac{1}{12}\\)"
+        ],
+        "a": 0,
+        "e": "\\(\\int_0^1 (x-x^2)dx = [x^2/2 - x^3/3]_0^1 = 1/6\\)."
+      },
+      {
+        "q": "Diện tích giới hạn bởi \\(y = x^2 - 4x + 3\\) và \\(y = 0\\) là:",
+        "o": [
+          "\\(\\frac{4}{3}\\)",
+          "\\(\\frac{2}{3}\\)",
+          "\\(\\frac{8}{3}\\)",
+          "2"
+        ],
+        "a": 0,
+        "e": "Nghiệm \\(x = 1, x = 3\\). \\(\\int_1^3 -(x^2-4x+3)dx = 4/3\\)."
+      },
+      {
+        "q": "Giao điểm của \\(y = x^2\\) và \\(y = 4\\) là:",
+        "o": [
+          "\\(x = -2\\) và \\(x = 2\\)",
+          "\\(x = 0\\) và \\(x = 4\\)",
+          "\\(x = 2\\)",
+          "\\(x = -4\\) và \\(x = 4\\)"
+        ],
+        "a": 0,
+        "e": "\\(x^2 = 4 \\iff x = \\pm 2\\)."
+      },
+      {
+        "q": "Diện tích giới hạn bởi \\(y = x^2\\) và \\(y = 4\\) bằng:",
+        "o": [
+          "\\(\\frac{32}{3}\\)",
+          "\\(\\frac{16}{3}\\)",
+          "16",
+          "8"
+        ],
+        "a": 0,
+        "e": "\\(\\int_{-2}^2 (4-x^2)dx = 32/3\\)."
+      },
+      {
+        "q": "Nếu hai đồ thị cắt nhau tại 3 điểm \\(x = a < b < c\\), công thức diện tích đúng là:",
+        "o": [
+          "\\(S = \\int_a^b |f_1-f_2|dx + \\int_b^c |f_1-f_2|dx\\)",
+          "\\(S = \\int_a^c (f_1-f_2)dx\\)",
+          "\\(S = |\\int_a^c (f_1-f_2)dx|\\)",
+          "\\(S = \\int_a^b f_1 dx - \\int_b^c f_2 dx\\)"
+        ],
+        "a": 0,
+        "e": "Chia thành 2 miền tích phân liên tiếp."
+      }
+    ]
+  },
+  {
+    "title": "Thể tích của vật thể bất kỳ (Mặt cắt thiết diện S(x))",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Cho một vật thể giới hạn bởi hai mặt phẳng vuông góc với trục Ox tại \\(x=a\\) và \\(x=b\\) (\\(a < b\\)). Cắt vật thể bởi mặt phẳng vuông góc với Ox tại điểm có hoành độ \\(x\\) (\\(a \\le x \\le b\\)) thu được thiết diện có diện tích là \\(S(x)\\). Nếu \\(S(x)\\) liên tục trên \\([a; b]\\) thì thể tích \\(V\\) của vật thể là: \\[V = \\int_a^b S(x)dx\\]",
+    "formula": "\\[V = \\int_a^b S(x)dx\\]",
+    "note": "Chú ý công thức tính diện tích thiết diện: hình vuông (cạnh a: S = a^2), hình tròn (bán kính R: S = pi R^2), tam giác đều (cạnh a: S = a^2 sqrt(3)/4).",
+    "ex": [
+      [
+        "Ví dụ 1: Thiết diện là hình vuông",
+        "Một vật thể có đáy là hình phẳng giới hạn bởi \\(y = \\sqrt{x}\\), \\(Ox\\), \\(x=4\\). Thiết diện vuông góc với Ox là hình vuông có cạnh là tung độ của điểm thuộc đường cong. Tính thể tích.<br><b>Lời giải:</b> Cạnh hình vuông là \\(y = \\sqrt{x} \\Rightarrow S(x) = y^2 = (\\sqrt{x})^2 = x\\). Cận từ \\(x=0\\) đến \\(x=4\\). \\(V = \\int_0^4 x dx = \\left. \\frac{x^2}{2} \\right|_0^4 = 8\\)."
+      ],
+      [
+        "Ví dụ 2: Thiết diện là hình tam giác đều",
+        "Thiết diện vuông góc với Ox là tam giác đều cạnh \\(y = 2\\sqrt{\\sin x}\\) với \\(x \\in [0; \\pi]\\).<br><b>Lời giải:</b> \\(S(x) = \\frac{\\sqrt{3}}{4} a^2 = \\frac{\\sqrt{3}}{4} (4\\sin x) = \\sqrt{3}\\sin x\\). \\(V = \\int_0^\\pi \\sqrt{3}\\sin x dx = \\sqrt{3} [-\\cos x]_0^\\pi = 2\\sqrt{3}\\)."
+      ],
+      [
+        "Ví dụ 3: Thiết diện là hình tròn",
+        "Chứng minh thể tích hình chóp cụt hoặc hình nón bằng tích phân thiết diện tròn."
+      ],
+      [
+        "Ví dụ 4: Thể tích khối lăng trụ và khối chóp",
+        "Áp dụng \\(S(x) = \\text{const}\\) (lăng trụ \\(V = Bh\\)) hoặc \\(S(x) = B(x/h)^2\\) (khối chóp \\(V = \\frac{1}{3}Bh\\))."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Công thức tính thể tích vật thể có diện tích thiết diện \\(S(x)\\) vuông góc Ox từ \\(a\\) đến \\(b\\) là:",
+        "o": [
+          "\\(V = \\int_a^b S(x)dx\\)",
+          "\\(V = \\pi \\int_a^b S(x)dx\\)",
+          "\\(V = \\int_a^b S^2(x)dx\\)",
+          "\\(V = \\pi \\int_a^b S^2(x)dx\\)"
+        ],
+        "a": 0,
+        "e": "Công thức cơ bản không có hệ số \\(\\pi\\) nếu \\(S(x)\\) đã là diện tích thiết diện."
+      },
+      {
+        "q": "Thiết diện vuông góc với Ox là hình vuông cạnh \\(y = 2x\\) với \\(x \\in [0; 3]\\). Thể tích vật thể là:",
+        "o": [
+          "36",
+          "18",
+          "72",
+          "12"
+        ],
+        "a": 0,
+        "e": "\\(S(x) = 4x^2 \\Rightarrow V = \\int_0^3 4x^2 dx = [4x^3/3]_0^3 = 36\\)."
+      },
+      {
+        "q": "Thiết diện là hình chữ nhật có hai kích thước \\(x\\) và \\(\\sqrt{1-x^2}\\) với \\(x \\in [0; 1]\\). Thể tích bằng:",
+        "o": [
+          "\\(\\frac{1}{3}\\)",
+          "\\(\\frac{1}{2}\\)",
+          "\\(\\frac{2}{3}\\)",
+          "1"
+        ],
+        "a": 0,
+        "e": "\\(S(x) = x\\sqrt{1-x^2} \\Rightarrow V = \\int_0^1 x\\sqrt{1-x^2}dx = 1/3\\)."
+      },
+      {
+        "q": "Thiết diện là tam giác vuông cân có cạnh góc vuông \\(y = \\sqrt{x}\\) với \\(x \\in [0; 2]\\). Thể tích là:",
+        "o": [
+          "1",
+          "2",
+          "0.5",
+          "4"
+        ],
+        "a": 0,
+        "e": "\\(S(x) = \\frac{1}{2}(\\sqrt{x})^2 = x/2 \\Rightarrow V = \\int_0^2 x/2 dx = 1\\)."
+      },
+      {
+        "q": "Nếu diện tích thiết diện \\(S(x) = 10\\) không đổi với mọi \\(x \\in [0; 5]\\) thì thể tích vật thể là:",
+        "o": [
+          "50",
+          "25",
+          "100",
+          "10"
+        ],
+        "a": 0,
+        "e": "\\(V = 10 \\times 5 = 50\\) (vật thể hình trụ/lăng trụ)."
+      }
+    ]
+  },
+  {
+    "title": "Thể tích khối tròn xoay quay quanh trục hoành Ox",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Hình phẳng giới hạn bởi \\(y = f(x)\\) liên tục, trục hoành \\(Ox\\) và hai đường thẳng \\(x=a, x=b\\) khi quay quanh trục \\(Ox\\) tạo thành một khối tròn xoay có thể tích: \\[V = \\pi \\int_a^b f^2(x)dx\\] Mở rộng: Giới hạn bởi 2 đồ thị \\(y = f_1(x)\\) và \\(y = f_2(x)\\) cùng phía so với Ox: \\[V = \\pi \\int_a^b |f_1^2(x) - f_2^2(x)|dx\\]",
+    "formula": "\\[V = \\pi \\int_a^b f^2(x)dx\\]",
+    "note": "BẮT BUỘC PHẢI CÓ SỐ PI trong công thức thể tích khối tròn xoay.",
+    "ex": [
+      [
+        "Ví dụ 1: Khối tròn xoay cơ bản",
+        "Tính thể tích khối tròn xoay sinh ra khi quay hình phẳng giới hạn bởi \\(y = x^2\\), \\(Ox\\), \\(x=0, x=2\\) quanh trục Ox.<br><b>Lời giải:</b> \\(V = \\pi \\int_0^2 (x^2)^2 dx = \\pi \\int_0^2 x^4 dx = \\pi \\left. \\frac{x^5}{5} \\right|_0^2 = \\frac{32\\pi}{5}\\)."
+      ],
+      [
+        "Ví dụ 2: Quay nửa đường tròn tạo khối cầu",
+        "Quay hình phẳng giới hạn bởi nửa đường tròn \\(y = \\sqrt{R^2 - x^2}\\) quanh Ox từ \\(-R\\) đến \\(R\\).<br><b>Lời giải:</b> \\(V = \\pi \\int_{-R}^R (R^2 - x^2)dx = \\pi [R^2 x - \\frac{x^3}{3}]_{-R}^R = \\frac{4}{3}\\pi R^3\\) (Công thức chuẩn thể tích khối cầu!)."
+      ],
+      [
+        "Ví dụ 3: Quay hàm số mũ",
+        "Quay \\(y = e^x\\), \\(Ox\\), \\(x=0, x=1\\) quanh Ox. \\(V = \\pi \\int_0^1 e^{2x}dx = \\pi [\\frac{e^{2x}}{2}]_0^1 = \\frac{\\pi(e^2-1)}{2}\\)."
+      ],
+      [
+        "Ví dụ 4: Giới hạn bởi 2 đường cong quay quanh Ox",
+        "Quay hình phẳng giới hạn bởi \\(y = \\sqrt{x}\\) và \\(y = x\\) quanh Ox. Giao điểm \\(x=0, x=1\\). \\(V = \\pi \\int_0^1 [(\\sqrt{x})^2 - x^2]dx = \\pi \\int_0^1 (x - x^2)dx = \\frac{\\pi}{6}\\)."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Thể tích khối tròn xoay tạo bởi \\(y = 2x\\), \\(Ox\\), \\(x=0, x=3\\) quay quanh Ox là:",
+        "o": [
+          "\\(36\\pi\\)",
+          "\\(18\\pi\\)",
+          "\\(12\\pi\\)",
+          "\\(36\\)"
+        ],
+        "a": 0,
+        "e": "\\(V = \\pi \\int_0^3 4x^2 dx = \\pi [4x^3/3]_0^3 = 36\\pi\\)."
+      },
+      {
+        "q": "Thể tích khối tròn xoay khi quay \\(y = \\sqrt{x}\\), \\(Ox\\), \\(x=0, x=4\\) quanh Ox là:",
+        "o": [
+          "\\(8\\pi\\)",
+          "\\(4\\pi\\)",
+          "\\(16\\pi\\)",
+          "\\(8\\)"
+        ],
+        "a": 0,
+        "e": "\\(V = \\pi \\int_0^4 x dx = \\pi [x^2/2]_0^4 = 8\\pi\\)."
+      },
+      {
+        "q": "Thể tích khối tròn xoay khi quay \\(y = \\sin x\\), \\(Ox\\), \\(x=0, x=\\pi\\) quanh Ox là:",
+        "o": [
+          "\\(\\frac{\\pi^2}{2}\\)",
+          "\\(\\pi^2\\)",
+          "\\(2\\pi\\)",
+          "\\(\\pi\\)"
+        ],
+        "a": 0,
+        "e": "\\(V = \\pi \\int_0^\\pi \\sin^2 x dx = \\pi \\int_0^\\pi \\frac{1-\\cos 2x}{2}dx = \\pi^2/2\\)."
+      },
+      {
+        "q": "Công thức tính thể tích khối cầu bán kính R chứng minh bằng tích phân là:",
+        "o": [
+          "\\(V = \\frac{4}{3}\\pi R^3\\)",
+          "\\(V = 4\\pi R^2\\)",
+          "\\(V = \\pi R^3\\)",
+          "\\(V = \\frac{1}{3}\\pi R^3\\)"
+        ],
+        "a": 0,
+        "e": "Kết quả tích phân của nửa đường tròn \\(y = \\sqrt{R^2-x^2}\\)."
+      },
+      {
+        "q": "Yếu tố nào bắt buộc phải có trong công thức thể tích khối tròn xoay quanh Ox?",
+        "o": [
+          "Số \\(\\pi\\) và bình phương hàm số \\(f^2(x)\\)",
+          "Dấu giá trị tuyệt đối",
+          "Đạo hàm f'(x)",
+          "Không có số pi"
+        ],
+        "a": 0,
+        "e": "\\(V = \\pi \\int f^2(x)dx\\)."
+      }
+    ]
+  },
+  {
+    "title": "Mô hình hóa và bài toán ứng dụng thực tế",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Quy trình giải bài toán ứng dụng: 1. Chọn hệ trục tọa độ Oxy thích hợp (đặt gốc O tại tâm đối xứng hoặc đỉnh parabol). 2. Xác định phương trình các đường biên (parabol, elip, đường thẳng). 3. Lập công thức tích phân tính diện tích (chi phí trồng hoa, làm cỏ, ốp gạch) hoặc thể tích (bình chứa, thùng rượu, bồn xăng). 4. Tính toán và nhân với đơn giá thực tế.",
+    "formula": "\\[\\text{Tổng chi phí} = S \\times \\text{Đơn giá/m}^2, \\quad \\text{Tổng dung tích} = V \\times 1000 \\text{ (Lít)}\\]",
+    "note": "Đặt gốc tọa độ O ở vị trí đối xứng sẽ giúp các phương trình hàm số đơn giản nhất.",
+    "ex": [
+      [
+        "Ví dụ 1: Tính diện tích cổng vòm parabol",
+        "Một cổng trường hình parabol cao 4m, rộng 4m tại chân cổng. Tính diện tích mặt phẳng cổng vòm.<br><b>Lời giải:</b> Chọn hệ trục Oxy với O là trung điểm chân cổng. Đỉnh parabol là \\(I(0; 4)\\), đi qua \\((\\pm 2; 0)\\). Phương trình: \\(y = -x^2 + 4\\). Diện tích: \\(S = \\int_{-2}^2 (4 - x^2)dx = \\frac{32}{3} \\approx 10.67\\text{ m}^2\\)."
+      ],
+      [
+        "Ví dụ 2: Thiết kế bồn hoa công viên",
+        "Bồn hoa có dạng hình phẳng giới hạn bởi \\(y = 2 - 0.5x^2\\) và trục hoành. Giá trồng hoa là 200.000 đ/m\\(^2\\). Tính tổng chi phí.<br><b>Lời giải:</b> Nghiệm \\(x = \\pm 2\\). \\(S = \\int_{-2}^2 (2 - 0.5x^2)dx = \\frac{16}{3}\\text{ m}^2\\). Chi phí \\(= \\frac{16}{3} \\times 200.000 \\approx 1.066.667\\) đồng."
+      ],
+      [
+        "Ví dụ 3: Thể tích thùng rượu gỗ hình elip",
+        "Thùng rượu có dạng khối tròn xoay khi quay một cung parabol/elip quanh trục. Áp dụng \\(V = \\pi \\int f^2(x)dx\\)."
+      ],
+      [
+        "Ví dụ 4: Thể tích bồn chứa xăng dầu",
+        "Tính dung tích thực tế theo lít (1 m\\(^3\\) = 1000 lít)."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Diện tích cổng vòm parabol cao 6m và rộng chân cổng 4m là:",
+        "o": [
+          "16 m\\(^2\\)",
+          "24 m\\(^2\\)",
+          "12 m\\(^2\\)",
+          "18 m\\(^2\\)"
+        ],
+        "a": 0,
+        "e": "\\(y = -1.5x^2 + 6\\). \\(S = \\int_{-2}^2 (6 - 1.5x^2)dx = [6x - 0.5x^3]_{-2}^2 = 16\\text{ m}^2\\)."
+      },
+      {
+        "q": "Mẹo tính nhanh diện tích hình phẳng giới hạn bởi parabol và dây cung vuông góc trục đối xứng (công thức Archimedes) là:",
+        "o": [
+          "\\(S = \\frac{2}{3} \\times \\text{Đáy} \\times \\text{Chiều cao}\\)",
+          "\\(S = \\frac{1}{2} \\times \\text{Đáy} \\times \\text{Chiều cao}\\)",
+          "\\(S = \\text{Đáy} \\times \\text{Chiều cao}\\)",
+          "\\(S = \\frac{4}{3} \\times \\text{Đáy} \\times \\text{Chiều cao}\\)"
+        ],
+        "a": 0,
+        "e": "Định lý Archimedes: \\(S = \\frac{2}{3} b h\\)."
+      },
+      {
+        "q": "Một cái ly có dạng khối tròn xoay khi quay \\(y = \\sqrt{x}\\) từ \\(x=0\\) đến \\(x=4\\text{ (cm)}\\). Dung tích của ly là:",
+        "o": [
+          "\\(8\\pi\\text{ cm}^3\\)",
+          "\\(16\\pi\\text{ cm}^3\\)",
+          "\\(4\\pi\\text{ cm}^3\\)",
+          "\\(8\\text{ cm}^3\\)"
+        ],
+        "a": 0,
+        "e": "\\(V = \\pi \\int_0^4 x dx = 8\\pi\\text{ cm}^3\\)."
+      },
+      {
+        "q": "Khi tính toán chi phí lát gạch sân vườn hình phẳng, bước cuối cùng là:",
+        "o": [
+          "Lấy diện tích S nhân với đơn giá tiền trên một mét vuông",
+          "Tính tích phân của giá tiền",
+          "Lấy thể tích nhân giá tiền",
+          "Chia cho chu vi"
+        ],
+        "a": 0,
+        "e": "Tổng tiền = Diện tích S * Đơn giá/m2."
+      },
+      {
+        "q": "Đổi 2.5 m\\(^3\\) thể tích nước sang lít ta được:",
+        "o": [
+          "2500 lít",
+          "250 lít",
+          "25000 lít",
+          "25 lít"
+        ],
+        "a": 0,
+        "e": "\\(1\\text{ m}^3 = 1000\\text{ lít} \\Rightarrow 2.5\\text{ m}^3 = 2500\\text{ lít}\\)."
+      }
+    ]
+  },
+  {
+    "title": "Kỹ năng tính diện tích và thể tích theo trục tung Oy",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Khi hàm số cho dưới dạng \\(x = g(y)\\) với \\(c \\le y \\le d\\): 1. Diện tích giới hạn bởi \\(x = g(y)\\), trục tung Oy và \\(y=c, y=d\\): \\[S = \\int_c^d |g(y)|dy\\] 2. Thể tích khối tròn xoay khi quay hình phẳng quanh trục Oy: \\[V_y = \\pi \\int_c^d g^2(y)dy\\]",
+    "formula": "\\[S = \\int_c^d |g(y)|dy, \\quad V_y = \\pi \\int_c^d g^2(y)dy\\]",
+    "note": "Chuyển đổi linh hoạt giữa x = g(y) và y = f(x) tùy theo độ phức tạp của bài toán.",
+    "ex": [
+      [
+        "Ví dụ 1: Diện tích theo trục Oy",
+        "Tính diện tích giới hạn bởi \\(x = y^2\\), trục Oy, \\(y=0, y=2\\).<br><b>Lời giải:</b> \\(S = \\int_0^2 y^2 dy = \\left. \\frac{y^3}{3} \\right|_0^2 = \\frac{8}{3}\\)."
+      ],
+      [
+        "Ví dụ 2: Thể tích khối tròn xoay quanh trục Oy",
+        "Quay hình phẳng giới hạn bởi \\(y = x^2\\), trục Oy, \\(y=0, y=4\\) quanh trục Oy.<br><b>Lời giải:</b> Từ \\(y = x^2 \\implies x = \\sqrt{y}\\). \\(V_y = \\pi \\int_0^4 (\\sqrt{y})^2 dy = \\pi \\int_0^4 y dy = \\pi \\left. \\frac{y^2}{2} \\right|_0^4 = 8\\pi\\)."
+      ],
+      [
+        "Ví dụ 3: So sánh quay quanh Ox và quay quanh Oy",
+        "Cùng một hình phẳng tam giác khi quay quanh Ox và Oy sẽ tạo ra hai khối nón có thể tích khác nhau."
+      ],
+      [
+        "Ví dụ 4: Ứng dụng vẽ bồn hoa elip"
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Thể tích khối tròn xoay khi quay \\(x = g(y)\\), trục Oy từ \\(y=c\\) đến \\(y=d\\) quanh Oy là:",
+        "o": [
+          "\\(V = \\pi \\int_c^d g^2(y)dy\\)",
+          "\\(V = \\int_c^d g^2(y)dy\\)",
+          "\\(V = \\pi \\int_c^d |g(y)|dy\\)",
+          "\\(V = 2\\pi \\int_c^d g(y)dy\\)"
+        ],
+        "a": 0,
+        "e": "Công thức chuẩn quay quanh trục tung Oy."
+      },
+      {
+        "q": "Quay hình phẳng giới hạn bởi \\(y = \\sqrt{x}\\), trục Oy, \\(y=0, y=2\\) quanh Oy. Thể tích \\(V_y\\) là:",
+        "o": [
+          "\\(\\frac{32\\pi}{5}\\)",
+          "\\(\\frac{16\\pi}{5}\\)",
+          "\\(8\\pi\\)",
+          "\\(4\\pi\\)"
+        ],
+        "a": 0,
+        "e": "\\(y = \\sqrt{x} \\Rightarrow x = y^2 \\Rightarrow V_y = \\pi \\int_0^2 y^4 dy = 32\\pi/5\\)."
+      },
+      {
+        "q": "Diện tích giới hạn bởi \\(x = 2y\\), trục Oy, \\(y=1, y=3\\) bằng:",
+        "o": [
+          "8",
+          "4",
+          "16",
+          "6"
+        ],
+        "a": 0,
+        "e": "\\(\\int_1^3 2y dy = [y^2]_1^3 = 9 - 1 = 8\\)."
+      },
+      {
+        "q": "Khối tròn xoay tạo bởi hình chữ nhật cạnh 2 và 3 khi quay quanh cạnh 3 có thể tích là:",
+        "o": [
+          "\\(12\\pi\\)",
+          "\\(18\\pi\\)",
+          "\\(6\\pi\\)",
+          "\\(24\\pi\\)"
+        ],
+        "a": 0,
+        "e": "\\(V = \\pi R^2 h = \\pi (2^2)(3) = 12\\pi\\)."
+      },
+      {
+        "q": "Khi đổi biến tích phân từ trục Ox sang Oy, ta cần:",
+        "o": [
+          "Biểu diễn biến x theo y và đổi cận từ x sang y",
+          "Giữ nguyên hàm số",
+          "Không cần đổi biến",
+          "Nhân thêm số 2"
+        ],
+        "a": 0,
+        "e": "Rút x = g(y) và xác định cận y."
+      }
+    ]
+  },
+  {
+    "title": "Kỹ năng tổng hợp và các bài toán trắc nghiệm nâng cao",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "1. Kỹ năng bấm máy Casio tích phân diện tích: Nhập \\(\\int_a^b |f_1(x) - f_2(x)|dx\\) với phím trị tuyệt đối Abs (SHIFT \\()\\)). 2. Phân chia hình phẳng phức tạp thành các miền đơn giản. 3. Bài toán cực trị diện tích/thể tích chứa tham số \\(m\\).",
+    "formula": "\\[S(m) \\to \\text{Tìm } m \\text{ để } S(m) \\text{ đạt Min/Max}\\]",
+    "note": "Sử dụng phím Abs trên máy tính Casio để tính trực tiếp diện tích hình phẳng trong 5 giây.",
+    "ex": [
+      [
+        "Ví dụ 1: Bấm máy tính diện tích hình phẳng",
+        "Tính diện tích giới hạn bởi \\(y = x^3 - 3x\\) và \\(y = x\\). Nhập máy: \\(\\int_{-2}^2 |x^3 - 4x|dx = 8\\)."
+      ],
+      [
+        "Ví dụ 2: Tìm tham số m để diện tích bằng k",
+        "Tìm \\(m > 0\\) để diện tích giới hạn bởi \\(y = mx^2\\) và \\(y = m\\) bằng 4.<br><b>Lời giải:</b> Nghiệm \\(x = \\pm 1\\). \\(S = \\int_{-1}^1 (m - mx^2)dx = m [x - \\frac{x^3}{3}]_{-1}^1 = \\frac{4m}{3} = 4 \\Rightarrow m = 3\\)."
+      ],
+      [
+        "Ví dụ 3: Bài toán tối ưu hóa chi phí làm bồn chứa",
+        "Tìm kích thước để thể tích lớn nhất với diện tích tôn cho trước."
+      ],
+      [
+        "Ví dụ 4: Bài toán chia đôi diện tích",
+        "Đường thẳng \\(x = c\\) chia đôi diện tích hình phẳng."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Phím bấm trị tuyệt đối Abs trên Casio fx-580VN X là:",
+        "o": [
+          "SHIFT -> ( (hoặc phím Abs)",
+          "SHIFT -> AC",
+          "ALPHA -> X",
+          "OPTN -> 1"
+        ],
+        "a": 0,
+        "e": "Phím Abs nằm ở phím mở ngoặc đơn."
+      },
+      {
+        "q": "Diện tích giới hạn bởi \\(y = x^3 - 3x\\) và \\(y = x\\) bằng:",
+        "o": [
+          "8",
+          "4",
+          "16",
+          "0"
+        ],
+        "a": 0,
+        "e": "\\(\\int_{-2}^2 |x^3-4x|dx = 8\\)."
+      },
+      {
+        "q": "Tìm \\(m > 0\\) để diện tích giới hạn bởi \\(y = x^2\\) và \\(y = m^2\\) bằng \\(\\frac{32}{3}\\):",
+        "o": [
+          "\\(m = 2\\)",
+          "\\(m = 4\\)",
+          "\\(m = 1\\)",
+          "\\(m = 3\\)"
+        ],
+        "a": 0,
+        "e": "\\(S = \\frac{4m^3}{3} = 32/3 \\Rightarrow m^3 = 8 \\Rightarrow m = 2\\)."
+      },
+      {
+        "q": "Đường thẳng \\(x = k\\) chia hình chữ nhật \\([0; 4] \\times [0; 2]\\) thành 2 phần bằng nhau thì \\(k\\) bằng:",
+        "o": [
+          "2",
+          "1",
+          "3",
+          "0.5"
+        ],
+        "a": 0,
+        "e": "\\(k = 4/2 = 2\\)."
+      },
+      {
+        "q": "Để diện tích hình phẳng giới hạn bởi \\(y = e^x, y = 1, x = a (a>0)\\) bằng \\(e - 2\\) thì \\(a\\) bằng:",
+        "o": [
+          "1",
+          "2",
+          "\\(\\ln 2\\)",
+          "e"
+        ],
+        "a": 0,
+        "e": "\\(S = \\int_0^a (e^x-1)dx = e^a - a - 1 = e - 2 \\Rightarrow a = 1\\)."
+      }
+    ]
+  },
+  {
+    "title": "Tổng kết toàn bộ ứng dụng hình học của tích phân",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Bảng tổng hợp 4 công thức kim cương: 1. \\(S = \\int_a^b |f_1(x) - f_2(x)|dx\\). 2. \\(V = \\int_a^b S(x)dx\\). 3. \\(V_{Ox} = \\pi \\int_a^b f^2(x)dx\\). 4. \\(V_{Oy} = \\pi \\int_c^d g^2(y)dy\\).",
+    "formula": "\\[S = \\int |f|dx, \\quad V = \\int S(x)dx, \\quad V_{Ox} = \\pi \\int f^2(x)dx\\]",
+    "note": "Luôn kiểm tra đơn vị: diện tích (đvdt / m^2), thể tích (đvtt / m^3 / lít).",
+    "ex": [
+      [
+        "Ví dụ 1: Phân biệt rõ ràng giữa S và V",
+        "Diện tích có trị tuyệt đối, thể tích vật thể không có pi, thể tích tròn xoay có pi và bình phương."
+      ],
+      [
+        "Ví dụ 2: Luyện đề tổng hợp",
+        "Giải quyết bài toán ứng dụng kết hợp cả diện tích và thể tích."
+      ],
+      [
+        "Ví dụ 3: Kiểm tra các bẫy thường gặp",
+        "Bẫy quên pi, bẫy quên bình phương, bẫy nhầm cận hoành độ."
+      ],
+      [
+        "Ví dụ 4: Hoàn thành mục tiêu bài học",
+        "Nắm chắc 100% ứng dụng tích phân."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Công thức nào sau đây tính THỂ TÍCH KHỐI TRÒN XOAY quanh Ox?",
+        "o": [
+          "\\(V = \\pi \\int_a^b f^2(x)dx\\)",
+          "\\(V = \\int_a^b f^2(x)dx\\)",
+          "\\(V = \\pi \\int_a^b |f(x)|dx\\)",
+          "\\(V = \\int_a^b S(x)dx\\)"
+        ],
+        "a": 0,
+        "e": "Có hệ số pi và f bình phương."
+      },
+      {
+        "q": "Công thức tính THỂ TÍCH VẬT THỂ có thiết diện \\(S(x)\\) là:",
+        "o": [
+          "\\(V = \\int_a^b S(x)dx\\)",
+          "\\(V = \\pi \\int_a^b S(x)dx\\)",
+          "\\(V = \\int_a^b S^2(x)dx\\)",
+          "\\(V = \\pi^2 \\int_a^b S(x)dx\\)"
+        ],
+        "a": 0,
+        "e": "Không có pi trong công thức thiết diện."
+      },
+      {
+        "q": "Diện tích hình phẳng luôn nhận giá trị:",
+        "o": [
+          "Không âm (\\(S \\ge 0\\))",
+          "Có thể âm",
+          "Luôn bằng 0",
+          "Luôn là số nguyên"
+        ],
+        "a": 0,
+        "e": "Diện tích hình học không thể âm."
+      },
+      {
+        "q": "Thể tích khối tròn xoay luôn nhận giá trị:",
+        "o": [
+          "Không âm (\\(V \\ge 0\\))",
+          "Có thể âm",
+          "Bằng 0 khi a = b",
+          "Cả A và C đều đúng"
+        ],
+        "a": 3,
+        "e": "\\(V \\ge 0\\) và bằng 0 khi cận trên bằng cận dưới."
+      },
+      {
+        "q": "Để tính diện tích hình elip \\(S = \\pi a b\\), ta sử dụng ứng dụng nào?",
+        "o": [
+          "Ứng dụng tích phân tính diện tích hình phẳng",
+          "Tính đạo hàm",
+          "Hình học không gian cổ điển",
+          "Quy tắc đếm"
+        ],
+        "a": 0,
+        "e": "Chứng minh chuẩn mực bằng tích phân đổi biến lượng giác."
+      }
+    ]
+  }
+];
+const PRACTICE = [
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi đồ thị \\(y = 3x^2\\), trục hoành \\(Ox\\) và hai đường thẳng \\(x=1, x=2\\) bằng:",
+    "o": [
+      "7",
+      "8",
+      "6",
+      "9"
+    ],
+    "a": 0,
+    "e": "\\(\\int_1^2 3x^2 dx = [x^3]_1^2 = 8 - 1 = 7\\).",
+    "tag": "Nhận biết"
+  },
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi \\(y = \\sin x\\), \\(Ox\\), \\(x=0, x=\\pi/2\\) là:",
+    "o": [
+      "1",
+      "0",
+      "2",
+      "\\(\\pi\\)"
+    ],
+    "a": 0,
+    "e": "\\(\\int_0^{\\pi/2} \\sin x dx = [-\\cos x]_0^{\\pi/2} = 0 - (-1) = 1\\).",
+    "tag": "Nhận biết"
+  },
+  {
+    "q": "Thể tích khối tròn xoay tạo thành khi quay hình phẳng giới hạn bởi \\(y = 2x\\), \\(Ox\\), \\(x=0, x=2\\) quanh trục Ox là:",
+    "o": [
+      "\\(\\frac{32\\pi}{3}\\)",
+      "\\(16\\pi\\)",
+      "\\(8\\pi\\)",
+      "\\(4\\pi\\)"
+    ],
+    "a": 0,
+    "e": "\\(V = \\pi \\int_0^2 4x^2 dx = \\pi [4x^3/3]_0^2 = 32\\pi/3\\).",
+    "tag": "Nhận biết"
+  },
+  {
+    "q": "Thể tích vật thể có diện tích thiết diện \\(S(x) = x + 1\\) với \\(0 \\le x \\le 2\\) là:",
+    "o": [
+      "4",
+      "3",
+      "6",
+      "2"
+    ],
+    "a": 0,
+    "e": "\\(V = \\int_0^2 (x+1)dx = [x^2/2 + x]_0^2 = 2 + 2 = 4\\).",
+    "tag": "Nhận biết"
+  },
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi parabol \\(y = -x^2 + 2x\\) và trục hoành \\(Ox\\) là:",
+    "o": [
+      "\\(\\frac{4}{3}\\)",
+      "\\(\\frac{2}{3}\\)",
+      "2",
+      "\\(\\frac{8}{3}\\)"
+    ],
+    "a": 0,
+    "e": "Nghiệm \\(x = 0, x = 2\\). \\(\\int_0^2 (-x^2+2x)dx = [-x^3/3+x^2]_0^2 = -8/3+4 = 4/3\\).",
+    "tag": "Thông hiểu"
+  },
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi \\(y = x^2\\) và \\(y = 2x\\) bằng:",
+    "o": [
+      "\\(\\frac{4}{3}\\)",
+      "\\(\\frac{2}{3}\\)",
+      "\\(\\frac{1}{3}\\)",
+      "2"
+    ],
+    "a": 0,
+    "e": "\\(\\int_0^2 (2x-x^2)dx = 4/3\\).",
+    "tag": "Thông hiểu"
+  },
+  {
+    "q": "Thể tích khối tròn xoay khi quay \\(y = \\sqrt{x}\\), \\(Ox\\), \\(x=0, x=3\\) quanh Ox bằng:",
+    "o": [
+      "\\(\\frac{9\\pi}{2}\\)",
+      "\\(9\\pi\\)",
+      "\\(3\\pi\\)",
+      "\\(\\frac{3\\pi}{2}\\)"
+    ],
+    "a": 0,
+    "e": "\\(V = \\pi \\int_0^3 x dx = \\pi [x^2/2]_0^3 = 9\\pi/2\\).",
+    "tag": "Thông hiểu"
+  },
+  {
+    "q": "Tính diện tích hình phẳng giới hạn bởi \\(y = e^x, y = 1\\) và \\(x = 2\\):",
+    "o": [
+      "\\(e^2 - 3\\)",
+      "\\(e^2 - 1\\)",
+      "\\(e^2\\)",
+      "\\(e^2 - 2\\)"
+    ],
+    "a": 0,
+    "e": "Giao điểm \\(e^x = 1 \\iff x = 0\\). \\(S = \\int_0^2 (e^x-1)dx = [e^x-x]_0^2 = (e^2-2) - (1-0) = e^2 - 3\\).",
+    "tag": "Thông hiểu"
+  },
+  {
+    "q": "Một cổng vòm parabol cao 4m và rộng 6m tại chân cổng. Diện tích cổng vòm bằng:",
+    "o": [
+      "16 m\\(^2\\)",
+      "24 m\\(^2\\)",
+      "12 m\\(^2\\)",
+      "18 m\\(^2\\)"
+    ],
+    "a": 0,
+    "e": "\\(S = \\frac{2}{3} b h = \\frac{2}{3} \\times 6 \\times 4 = 16\\text{ m}^2\\).",
+    "tag": "Vận dụng"
+  },
+  {
+    "q": "Một cái phễu có dạng khối tròn xoay khi quay \\(y = 2x\\) từ \\(x=0\\) đến \\(x=3\\text{ (cm)}\\) quanh Ox. Thể tích phễu là:",
+    "o": [
+      "\\(36\\pi\\text{ cm}^3\\)",
+      "\\(18\\pi\\text{ cm}^3\\)",
+      "\\(12\\pi\\text{ cm}^3\\)",
+      "\\(24\\pi\\text{ cm}^3\\)"
+    ],
+    "a": 0,
+    "e": "\\(V = \\pi \\int_0^3 4x^2 dx = 36\\pi\\text{ cm}^3\\).",
+    "tag": "Vận dụng"
+  },
+  {
+    "q": "Tìm \\(m > 0\\) để diện tích giới hạn bởi \\(y = x^2\\) và \\(y = m\\) bằng \\(\\frac{4}{3}\\):",
+    "o": [
+      "1",
+      "2",
+      "4",
+      "0.5"
+    ],
+    "a": 0,
+    "e": "\\(S = \\frac{4}{3} m\\sqrt{m} = 4/3 \\Rightarrow m\\sqrt{m} = 1 \\Rightarrow m = 1\\).",
+    "tag": "Vận dụng"
+  },
+  {
+    "q": "Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi \\(y = \\sqrt{4-x^2}\\) và trục \\(Ox\\) quanh Ox là:",
+    "o": [
+      "\\(\\frac{32\\pi}{3}\\)",
+      "\\(\\frac{16\\pi}{3}\\)",
+      "\\(16\\pi\\)",
+      "\\(8\\pi\\)"
+    ],
+    "a": 0,
+    "e": "Khối cầu bán kính \\(R = 2 \\Rightarrow V = \\frac{4}{3}\\pi (2^3) = \\frac{32\\pi}{3}\\).",
+    "tag": "Vận dụng"
+  }
+];
+const QUIZ_MC = [
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi \\(y = x^3\\), \\(Ox\\), \\(x=0, x=2\\) là:",
+    "o": [
+      "4",
+      "8",
+      "2",
+      "16"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi \\(y = \\cos x\\), \\(Ox\\), \\(x=0, x=\\pi/2\\) là:",
+    "o": [
+      "1",
+      "0",
+      "2",
+      "\\(\\pi\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Thể tích khối tròn xoay khi quay \\(y = x\\), \\(Ox\\), \\(x=0, x=3\\) quanh Ox là:",
+    "o": [
+      "\\(9\\pi\\)",
+      "\\(3\\pi\\)",
+      "\\(27\\pi\\)",
+      "\\(18\\pi\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Thể tích vật thể có diện tích thiết diện \\(S(x) = 2x\\) từ \\(x=0\\) đến \\(x=3\\) là:",
+    "o": [
+      "9",
+      "18",
+      "\\(9\\pi\\)",
+      "6"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Diện tích giới hạn bởi \\(y = 4 - x^2\\) và trục hoành \\(Ox\\) là:",
+    "o": [
+      "\\(\\frac{32}{3}\\)",
+      "\\(\\frac{16}{3}\\)",
+      "8",
+      "16"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Thể tích khối tròn xoay khi quay \\(y = e^x\\), \\(Ox\\), \\(x=0, x=1\\) quanh Ox là:",
+    "o": [
+      "\\(\\frac{\\pi(e^2-1)}{2}\\)",
+      "\\(\\pi(e^2-1)\\)",
+      "\\(e^2-1\\)",
+      "\\(\\frac{e^2-1}{2}\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Công thức tính diện tích hình phẳng giới hạn bởi 2 đồ thị \\(f(x), g(x)\\) từ \\(a\\) đến \\(b\\) là:",
+    "o": [
+      "\\(S = \\int_a^b |f(x) - g(x)|dx\\)",
+      "\\(S = \\int_a^b (f(x) - g(x))dx\\)",
+      "\\(S = \\pi \\int_a^b (f-g)^2 dx\\)",
+      "\\(S = |\\int_a^b (f-g)dx|\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Diện tích hình phẳng giới hạn bởi \\(y = x^2\\) và \\(y = 4\\) bằng:",
+    "o": [
+      "\\(\\frac{32}{3}\\)",
+      "\\(\\frac{16}{3}\\)",
+      "16",
+      "8"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Thể tích khối tròn xoay khi quay \\(y = \\sqrt{x}\\), \\(Ox\\), \\(x=0, x=1\\) quanh Ox là:",
+    "o": [
+      "\\(\\frac{\\pi}{2}\\)",
+      "\\(\\pi\\)",
+      "\\(2\\pi\\)",
+      "\\(\\frac{1}{2}\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Đơn vị đo của diện tích hình phẳng trong toán học là:",
+    "o": [
+      "Đơn vị diện tích (đvdt)",
+      "Đơn vị thể tích (đvtt)",
+      "Radian",
+      "Mét khối"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Công thức tính thể tích khối cầu bán kính R bằng tích phân cho kết quả:",
+    "o": [
+      "\\(V = \\frac{4}{3}\\pi R^3\\)",
+      "\\(V = 4\\pi R^2\\)",
+      "\\(V = \\pi R^3\\)",
+      "\\(V = 2\\pi R^3\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Diện tích giới hạn bởi \\(y = e^x\\), \\(Ox\\), \\(x=0, x=\\ln 3\\) bằng:",
+    "o": [
+      "2",
+      "3",
+      "\\(\\ln 3\\)",
+      "1"
+    ],
+    "a": 0
+  }
+];
+const QUIZ_TF = [
+  {
+    "prompt": "Cho hình phẳng \\((H)\\) giới hạn bởi đồ thị hàm số \\(y = x^2 - 2x\\) và trục hoành \\(Ox\\).",
+    "items": [
+      {
+        "text": "Đồ thị cắt trục hoành tại hai điểm \\(x = 0\\) và \\(x = 2\\).",
+        "ans": 1
+      },
+      {
+        "text": "Trên đoạn \\([0; 2]\\), hàm số nhận giá trị không dương (\\(y \\le 0\\)).",
+        "ans": 1
+      },
+      {
+        "text": "Diện tích của hình phẳng \\((H)\\) là \\(S = \\frac{4}{3}\\text{ (đvdt)}\\).",
+        "ans": 1
+      },
+      {
+        "text": "Thể tích khối tròn xoay khi quay \\((H)\\) quanh trục Ox là \\(V = \\frac{16\\pi}{15}\\text{ (đvtt)}\\).",
+        "ans": 1
+      }
+    ]
+  },
+  {
+    "prompt": "Xét tính đúng sai của các công thức ứng dụng hình học tích phân:",
+    "items": [
+      {
+        "text": "Diện tích hình phẳng giới hạn bởi \\(y = f(x)\\), trục \\(Ox\\), \\(x=a, x=b\\) luôn bằng \\(\\int_a^b f(x)dx\\).",
+        "ans": 0
+      },
+      {
+        "text": "Thể tích vật thể có diện tích thiết diện \\(S(x)\\) vuông góc với Ox là \\(V = \\int_a^b S(x)dx\\).",
+        "ans": 1
+      },
+      {
+        "text": "Thể tích khối tròn xoay quanh trục Ox luôn có thừa số \\(\\pi\\).",
+        "ans": 1
+      },
+      {
+        "text": "Diện tích giới hạn bởi hai đồ thị luôn không phụ thuộc vào thứ tự trừ \\(f(x) - g(x)\\) nhờ dấu giá trị tuyệt đối.",
+        "ans": 1
+      }
+    ]
+  },
+  {
+    "prompt": "Một bồn hoa có hình dạng giới hạn bởi parabol \\(y = 4 - x^2\\) và đường thẳng \\(y = 0\\) (đơn vị mét).",
+    "items": [
+      {
+        "text": "Chiều rộng của bồn hoa tại mặt đất là 4m.",
+        "ans": 1
+      },
+      {
+        "text": "Chiều cao lớn nhất của bồn hoa là 4m.",
+        "ans": 1
+      },
+      {
+        "text": "Diện tích bồn hoa là \\(S = \\frac{32}{3}\\text{ m}^2\\).",
+        "ans": 1
+      },
+      {
+        "text": "Nếu chi phí trồng hoa là 150.000 đ/m\\(^2\\) thì tổng chi phí là 1.600.000 đồng.",
+        "ans": 1
+      }
+    ]
+  },
+  {
+    "prompt": "Quay hình phẳng giới hạn bởi \\(y = \\sqrt{x}\\), \\(y = 0\\) và \\(x = 4\\) quanh trục hoành Ox tạo thành một khối tròn xoay.",
+    "items": [
+      {
+        "text": "Thiết diện của khối tròn xoay khi cắt bởi mặt phẳng vuông góc với Ox tại \\(x\\) là hình tròn bán kính \\(R = \\sqrt{x}\\).",
+        "ans": 1
+      },
+      {
+        "text": "Diện tích thiết diện tại hoành độ \\(x\\) là \\(S(x) = \\pi x\\).",
+        "ans": 1
+      },
+      {
+        "text": "Thể tích của khối tròn xoay là \\(V = 8\\pi\\text{ (đvtt)}\\).",
+        "ans": 1
+      },
+      {
+        "text": "Nếu quay hình phẳng quanh trục Oy thì thể tích thu được cũng bằng \\(8\\pi\\).",
+        "ans": 0
+      }
+    ]
+  }
+];
+const QUIZ_SA = [
+  {
+    "q": "Tính diện tích hình phẳng giới hạn bởi \\(y = 3x^2\\), trục hoành \\(Ox\\), \\(x=0\\) và \\(x=3\\).",
+    "ans": "27",
+    "accepted": [
+      "27",
+      "27.0"
+    ]
+  },
+  {
+    "q": "Tính thể tích khối tròn xoay khi quay \\(y = 2x\\), \\(Ox\\), \\(x=0, x=3\\) quanh Ox (nhập kết quả chia cho \\(\\pi\\)).",
+    "ans": "36",
+    "accepted": [
+      "36",
+      "36.0"
+    ]
+  },
+  {
+    "q": "Một cổng vòm parabol cao 3m, rộng 4m. Tính diện tích mặt phẳng cổng (làm tròn đến số nguyên).",
+    "ans": "8",
+    "accepted": [
+      "8",
+      "8.0"
+    ]
+  },
+  {
+    "q": "Tính diện tích hình phẳng giới hạn bởi \\(y = x^2 - 2x\\) và \\(y = 0\\) nhân với 3.",
+    "ans": "4",
+    "accepted": [
+      "4",
+      "4.0"
+    ]
+  },
+  {
+    "q": "Thể tích vật thể có diện tích thiết diện \\(S(x) = 3x^2\\) từ \\(x=0\\) đến \\(x=2\\) là bao nhiêu?",
+    "ans": "8",
+    "accepted": [
+      "8",
+      "8.0"
+    ]
+  },
+  {
+    "q": "Tính diện tích giới hạn bởi \\(y = e^x\\), \\(Ox\\), \\(x=0, x=1\\) cộng thêm 1 (nhập giá trị theo e).",
+    "ans": "e",
+    "accepted": [
+      "e",
+      "E"
+    ]
+  }
+];
+
+/* ==================== MATHJAX RENDER HELPER (MASTER TEMPLATE V4) ==================== */
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  } else if (window.MathJax && MathJax.typeset) {
+    try { MathJax.typeset(el ? [el] : undefined); } catch(e){}
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+/* ==================== NAVIGATION & INTERACTION ==================== */
+function goTab(id){
+  if(!id) return;
+  const cleanId = id.replace(/^tab-/, '');
+
+  // 1. Update Tabs navigation
+  document.querySelectorAll('.tabs button, #tabs button').forEach(b => {
+    const tabKey = (b.dataset.tab || '').replace(/^tab-/, '');
+    b.classList.toggle('active', tabKey === cleanId);
+  });
+
+  // 2. Update Sections
+  document.querySelectorAll('.section, .tab-content').forEach(s => {
+    const sId = (s.id || '').replace(/^tab-/, '');
+    const isTarget = (sId === cleanId);
+    s.style.display = isTarget ? 'block' : 'none';
+    s.classList.toggle('active', isTarget);
+    s.classList.toggle('hidden', !isTarget);
+  });
+
+  // 3. Update Sidebar TOC
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + cleanId) || document.getElementById('toc_tab-' + cleanId);
+  if(activeToc) activeToc.classList.add('active');
+
+  // 4. Callbacks
+  if(cleanId === 'learn'){
+    if(typeof updateLab === 'function') setTimeout(updateLab, 40);
+    if(typeof updateMathLab === 'function') setTimeout(updateMathLab, 40);
+  }
+  if(cleanId === 'summary'){
+    if(typeof renderSummary === 'function') renderSummary();
+    if(typeof updateSummary === 'function') updateSummary();
+  }
+
+  // 5. Responsive smooth scroll
+  if(window.innerWidth <= 1024){
+    const mainEl = document.querySelector('.sticky-hero-nav') || document.querySelector('.main') || document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    if(mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 6. Typeset MathJax
+  setTimeout(() => {
+    const targetSection = document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    typeset(targetSection);
+  }, 40);
+}
+
+// Global aliases for compatibility
+window.goTab = goTab;
+window.switchTab = goTab;
+
+// Global Delegated Radio/Checkbox state synchronizer
+document.addEventListener('change', function(e) {
+  if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox') && e.target.name) {
+    var groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(r) {
+      var opt = r.closest('.option, .tf-pill, .tf-choices label, .tf-row label, .opt-item');
+      if (opt) {
+        opt.classList.toggle('selected', r.checked);
+        if (r.value === '1') opt.classList.toggle('tf-true', r.checked);
+        if (r.value === '0') opt.classList.toggle('tf-false', r.checked);
+      }
+    });
+  }
+});
+
+function filterQuiz(part){
+  document.querySelectorAll('.quiz-subnav .btn-compact').forEach(b => {
+    b.classList.remove('active', 'primary');
+    b.classList.add('secondary');
+  });
+  const targetBtn = document.getElementById(part === 'all' ? 'btnQzAll' : (part === 'p1' ? 'btnQzP1' : (part === 'p2' ? 'btnQzP2' : 'btnQzP3')));
+  if(targetBtn){
+    targetBtn.classList.remove('secondary');
+    targetBtn.classList.add('primary', 'active');
+  }
+
+  const p1 = document.getElementById('quizP1Sec') || document.getElementById('quizPart1Wrap') || document.getElementById('quizPart1List') || document.getElementById('quizP1Box');
+  const p2 = document.getElementById('quizP2Sec') || document.getElementById('quizPart2Wrap') || document.getElementById('quizPart2List') || document.getElementById('quizP2Box');
+  const p3 = document.getElementById('quizP3Sec') || document.getElementById('quizPart3Wrap') || document.getElementById('quizPart3List') || document.getElementById('quizP3Box');
+  if(!p1 || !p2 || !p3) return;
+
+  const el1 = p1.closest('#quizP1Sec') || (p1.id === 'quizP1Sec' ? p1 : p1.closest('.card') || p1);
+  const el2 = p2.closest('#quizP2Sec') || (p2.id === 'quizP2Sec' ? p2 : p2.closest('.card') || p2);
+  const el3 = p3.closest('#quizP3Sec') || (p3.id === 'quizP3Sec' ? p3 : p3.closest('.card') || p3);
+
+  if(part === 'all'){
+    el1.style.display = 'block';
+    el2.style.display = 'block';
+    el3.style.display = 'block';
+  } else if(part === 'p1'){
+    el1.style.display = 'block';
+    el2.style.display = 'none';
+    el3.style.display = 'none';
+    el1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p2'){
+    el1.style.display = 'none';
+    el2.style.display = 'block';
+    el3.style.display = 'none';
+    el2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p3'){
+    el1.style.display = 'none';
+    el2.style.display = 'none';
+    el3.style.display = 'block';
+    el3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  typeset(document.getElementById('quiz') || document.getElementById('tab-quiz'));
+}
+
+
+
+function renderSidebar(){
+  const subBox = document.getElementById('tocSubUnits');
+  if(!subBox) return;
+  subBox.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+}
+
+/* ==================== PROFILE ==================== */
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || '{}'); } catch(e){ return {}; }
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p.name && document.getElementById('studentName')) studentName.value = p.name;
+  if(p.className && document.getElementById('studentClass')) studentClass.value = p.className;
+  if(p.school && document.getElementById('studentSchool')) studentSchool.value = p.school;
+}
+
+function saveProfile(){
+  const name = (studentName.value || '').trim();
+  const className = (studentClass.value || '').trim();
+  const school = (studentSchool.value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">⚠️ Vui lòng nhập đầy đủ Họ và tên học sinh!</div>';
+    return;
+  }
+  localStorage.setItem(STORAGE.profile, JSON.stringify({ name, className, school, savedAt: Date.now() }));
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chào mừng bạn <b>' + name + '</b>.</div>';
+  updateProgress();
+  setTimeout(() => goTab('warmup'), 700);
+}
+
+/* ==================== PROGRESS ==================== */
+function updateProgress(){
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 CÂU` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+/* ==================== WARMUP ==================== */
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => {
+    const opts = w.o || w.options || [];
+    return `<div class="card" style="margin:10px 0">
+      <b>Tình huống ${i+1}:</b> ${w.q || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => {
+          const isSel = saved[i] === oi;
+          return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+            <span class="letter">${String.fromCharCode(65+oi)}</span>
+            <span class="text">${opt}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+/* ==================== UNITS ==================== */
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    const title = u.title || `Đơn vị kiến thức ${idx+1}`;
+    const src = u.src || "Chuẩn GDPT 2018";
+    const core = u.core || "";
+    const formula = u.formula || "\\[\\text{Công thức cốt lõi}\\]";
+    const note = u.note || "Ghi nhớ phương pháp giải và các trường hợp đặc biệt.";
+    const exList = (u.ex || []).map(e => Array.isArray(e) ? e : [e.title || "Ví dụ", (e.content ? `<b>Đề bài:</b> ${e.content}<br>` : "") + `<b>Lời giải:</b> ${e.solution || e.sol || ""}`]);
+    const checkList = u.checks || [];
+
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${title}</b>
+          <small>${src} • ${exList.length} Ví dụ • ${checkList.length} Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <div>${core}</div>
+        <div class="formula">${formula}</div>
+        <div class="callout warn">${note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 CÁC VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${exList.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${checkList.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  const checkList = u.checks || [];
+  let correct = 0;
+  checkList.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span class="qa-pass">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span class="qa-fail">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: checkList.length || 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+/* ==================== PRACTICE ==================== */
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => {
+    const tag = p.tag || (i < 4 ? "Nhận biết" : (i < 8 ? "Thông hiểu" : "Vận dụng"));
+    const opts = p.o || [];
+    const ans = p.a;
+    const exp = p.e || "";
+    return `<div class="card" style="margin:10px 0" id="prCard${i}">
+      <b>Câu ${i+1} [${tag}]:</b> ${p.q || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === ans ? 'correct' : 'wrong') : ''}">
+          <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+      <div id="prFb${i}" style="margin-top:6px">
+        ${saved[i] ? `<div class="callout ${saved[i].sel === ans ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === ans ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+ans)})<br><small>${exp}</small></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  const ans = p.a;
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === ans };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => {
+    const opts = q.o || [];
+    return `<div class="card" style="margin:8px 0">
+      <b>Câu ${i+1}:</b> ${q.q || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option">
+          <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => {
+    const ctx = q.context || q.prompt || "";
+    const items = q.items || [];
+    return `<div class="card" style="margin:8px 0">
+      <p><b>Câu ${i+1}:</b> ${ctx}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+        ${items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+          <span style="font-size:14px">${it.text || it.t || ""}</span>
+          <div style="display:flex;gap:8px">
+            <label class="tf-pill tf-true ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> ✓ Đúng
+            </label>
+            <label class="tf-pill tf-false ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> ✗ Sai
+            </label>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q || q.prompt || ""}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án số..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const ans = q.a;
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === ans) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    const items = q.items || [];
+    items.forEach((it, ii) => {
+      const expected = (it.ans === true || it.ans === 1 || it.ans === "1" ? 1 : 0);
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === expected) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    const accepted = q.accepted || (Array.isArray(q.ans) ? q.ans : [String(q.ans)]);
+    if(accepted.some(acc => String(acc).trim().toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+/* ==================== SUMMARY ==================== */
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    school: p.school || 'THPT',
+    lesson: document.querySelector('.lesson-title-line') ? document.querySelector('.lesson-title-line').innerText : 'Toán E-Learning',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}. Hãy kiểm tra kết nối mạng.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU bài học này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại bài học thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+function autoFitGoals(){
+  const goalGrid = document.getElementById('goalGrid');
+  if(!goalGrid) return;
+  const cards = goalGrid.querySelectorAll('.goal-card');
+  const count = cards.length;
+  if(count === 0) return;
+  let maxLen = 0;
+  cards.forEach(c => {
+    const p = c.querySelector('.goal-text');
+    if(p && p.textContent.length > maxLen) maxLen = p.textContent.length;
+  });
+  let fontSize = '13px', lineHeight = '1.45', padding = '10px 12px';
+  if(count <= 4){
+    if(maxLen > 140){ fontSize = '12px'; lineHeight = '1.38'; padding = '8px 10px'; }
+    else if(maxLen > 90){ fontSize = '13px'; lineHeight = '1.45'; padding = '10px 12px'; }
+    else { fontSize = '14px'; lineHeight = '1.5'; padding = '12px 14px'; }
+  }
+  cards.forEach(c => {
+    c.style.padding = padding;
+    const p = c.querySelector('.goal-text');
+    if(p){ p.style.fontSize = fontSize; p.style.lineHeight = lineHeight; }
+  });
+}
+
+/* ==================== INIT ==================== */
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  autoFitGoals();
+  setTimeout(() => {
+    if (typeof updateLab === 'function') updateLab();
+    if (typeof initLab === 'function') initLab();
+    typeset();
+    autoFitGoals();
+  }, 120);
+});
+window.addEventListener('resize', autoFitGoals);
+
+/* ==================== MATH LAB CUSTOM JS ==================== */
+
+function updateLab(){
+  const k = +document.getElementById('slK').value;
+  let a = +document.getElementById('slA').value;
+  let b = +document.getElementById('slB').value;
+  if(a >= b) b = a + 0.5;
+
+  document.getElementById('valK').textContent = k.toFixed(1);
+  document.getElementById('valA').textContent = a.toFixed(1);
+  document.getElementById('valB').textContent = b.toFixed(1);
+
+  function f(x){ return -x * x + k; }
+
+  // Area S = int_a^b |f(x)| dx (approx via small trapezoids)
+  const steps = 200;
+  const dx = (b - a) / steps;
+  let area = 0;
+  let volumeOx = 0;
+  for(let i=0; i<steps; i++){
+    const xMid = a + (i + 0.5) * dx;
+    const y = f(xMid);
+    area += Math.abs(y) * dx;
+    volumeOx += Math.PI * y * y * dx;
+  }
+
+  const cv = document.getElementById('mathLabCanvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.fillStyle = "#040d16";
+  ctx.fillRect(0, 0, w, h);
+
+  const originX = w / 2;
+  const originY = h / 2 + 50;
+  const scaleX = 70, scaleY = 22;
+
+  // Grid
+  ctx.strokeStyle = "#16334a";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for(let x = 0; x < w; x += 35){ ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+  for(let y = 0; y < h; y += scaleY){ ctx.moveTo(0, y); ctx.lineTo(w, y); }
+  ctx.stroke();
+
+  // Axes
+  ctx.strokeStyle = "#41729b";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, originY); ctx.lineTo(w, originY);
+  ctx.moveTo(originX, 0); ctx.lineTo(originX, h);
+  ctx.stroke();
+
+  // Draw shaded area
+  ctx.fillStyle = "rgba(85, 230, 255, 0.35)";
+  ctx.beginPath();
+  ctx.moveTo(originX + a * scaleX, originY);
+  for(let px = originX + a * scaleX; px <= originX + b * scaleX; px += 2){
+    const xVal = (px - originX) / scaleX;
+    const yVal = f(xVal);
+    ctx.lineTo(px, originY - yVal * scaleY);
+  }
+  ctx.lineTo(originX + b * scaleX, originY);
+  ctx.closePath();
+  ctx.fill();
+
+  // Draw Parabol curve
+  ctx.strokeStyle = "#ffd45b";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  let first = true;
+  for(let px = 20; px < w - 20; px += 2){
+    const xVal = (px - originX) / scaleX;
+    const yVal = f(xVal);
+    const py = originY - yVal * scaleY;
+    if(first){ ctx.moveTo(px, py); first = false; } else { ctx.lineTo(px, py); }
+  }
+  ctx.stroke();
+
+  // Draw bounding lines a, b
+  ctx.strokeStyle = "#ff6b8b";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([4, 4]);
+  ctx.beginPath();
+  ctx.moveTo(originX + a * scaleX, 20); ctx.lineTo(originX + a * scaleX, originY + 20);
+  ctx.moveTo(originX + b * scaleX, 20); ctx.lineTo(originX + b * scaleX, originY + 20);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = "#ff6b8b";
+  ctx.font = "bold 12px Inter";
+  ctx.fillText(`x = a (${a.toFixed(1)})`, originX + a * scaleX - 25, originY + 32);
+  ctx.fillText(`x = b (${b.toFixed(1)})`, originX + b * scaleX - 25, originY + 32);
+
+  const statsEl = document.getElementById('labStats');
+  if(statsEl){
+    statsEl.innerHTML = `📐 <b>ỨNG DỤNG HÌNH HỌC:</b> Diện tích hình phẳng \\(S = \\int_{${a.toFixed(1)}}^{${b.toFixed(1)}} |-x^2 + ${k}|dx \\approx ${area.toFixed(3)}\\text{ (đvdt)}\\) • Thể tích tròn xoay \\(Ox\\): \\(V = \\pi \\int_{${a.toFixed(1)}}^{${b.toFixed(1)}} (-x^2 + ${k})^2 dx \\approx ${volumeOx.toFixed(3)}\\text{ (đvtt)}\\)`;
+    typeset(statsEl);
+  }
+}
+
+</script>
+</body>
+</html>

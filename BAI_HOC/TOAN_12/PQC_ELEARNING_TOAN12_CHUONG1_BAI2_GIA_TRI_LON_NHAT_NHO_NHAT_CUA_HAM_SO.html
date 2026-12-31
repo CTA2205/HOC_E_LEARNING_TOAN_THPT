@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Toán 12 • Bài 2: Giá trị lớn nhất và Giá trị nhỏ nhất của hàm số • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:13px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15.5px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:14px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+.qa-pass{color:#54e3b4;font-weight:800}
+.qa-fail{color:#ff8095;font-weight:800}
+
+.interactive-lab-container{
+  background:linear-gradient(145deg,#081c30,#061524);border:1px solid #224d70;border-radius:18px;padding:18px;margin:16px 0
+}
+.canvas-holder{
+  background:#030b14;border:1px solid #1c3c58;border-radius:14px;overflow:hidden;position:relative;display:flex;justify-content:center;align-items:center
+}
+.lab-ctrl-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px
+}
+.ctrl-item{
+  background:#0a2035;border:1px solid #214868;border-radius:10px;padding:10px 12px
+}
+.ctrl-item label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:800}
+.ctrl-item input[type=range]{width:100%;margin-top:6px}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+
+/* === INTERACTIVE SELECTION & OPTION STYLES (MASTER TEMPLATE V4 STANDARD) === */
+.option{transition:all .18s ease}
+.option:hover{background:#0d2944;border-color:#4895c9;transform:translateY(-1px)}
+.option:has(input:checked),
+.option.selected,
+.opt.selected,
+.opt-item.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  box-shadow:0 0 12px rgba(80,220,250,.25)!important
+}
+.option:has(input:checked) .letter,
+.option.selected .letter,
+.opt.selected .letter,
+.opt-item.selected .letter{
+  background:#1cb2d4!important;
+  color:#03141f!important;
+  border-color:#7be8ff!important;
+  font-weight:950!important
+}
+.tf-choices label, .tf-row label, .tf-btns button, .tf-btn{
+  transition:all .18s ease;cursor:pointer
+}
+.tf-choices label:hover, .tf-row label:hover, .tf-btns button:hover, .tf-btn:hover{
+  border-color:#4895c9;background:#0d2944
+}
+.tf-choices label:has(input:checked),
+.tf-row label:has(input:checked),
+.tf-btns button.active,
+.tf-btn.active,
+.tf-btn.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  color:#55e6ff!important;
+  font-weight:800!important;
+  box-shadow:0 0 10px rgba(80,220,250,.22)!important
+}
+
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR (TINH GỌN 100% CHO HỌC SINH) -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900;display:flex;align-items:center;gap:4px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TOÁN 12 • HỌC KỲ I</div>
+      <div class="course-meta">CHƯƠNG I: ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT VÀ VẼ ĐỒ THỊ<br><b style="color:#fff">BÀI 2: GIÁ TRỊ LỚN NHẤT VÀ GIÁ TRỊ NHỎ NHẤT CỦA HÀM SỐ</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ BÀI HỌC</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC BÀI HỌC</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động thực tế</span>
+          <span class="toc-status" id="st_warmup">8 câu hỏi dự đoán</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập tương tác</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG I • TOÁN 12 • HỌC KỲ I</div>
+          <div class="lesson-num-line">BÀI 2</div>
+          <h1 class="lesson-title-line">GIÁ TRỊ LỚN NHẤT VÀ GIÁ TRỊ NHỎ NHẤT CỦA HÀM SỐ</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 12A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường PT Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu bài học</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 1.2.1</span>
+                  <span style="font-size:11px;color:#54e3b4">ĐỊNH NGHĨA GTLN & GTNN</span>
+                </div>
+                <p class="goal-text">Phát biểu và hiểu chính xác định nghĩa giá trị lớn nhất (GTLN - Max) và giá trị nhỏ nhất (GTNN - Min) của hàm số trên một tập hợp số thực.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 1.2.2</span>
+                  <span style="font-size:11px;color:#54e3b4">TÌM MAX / MIN TRÊN ĐOẠN</span>
+                </div>
+                <p class="goal-text">Vận dụng thành thạo quy tắc tìm GTLN, GTNN của hàm số liên tục trên đoạn \([a; b]\) mà không cần lập bảng biến thiên hoàn chỉnh.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 1.2.3</span>
+                  <span style="font-size:11px;color:#54e3b4">MAX / MIN TRÊN KHOẢNG</span>
+                </div>
+                <p class="goal-text">Tìm GTLN, GTNN của hàm số trên khoảng, nửa khoảng hoặc \(\mathbb{R}\) bằng bảng biến thiên và phương pháp bất đẳng thức đại số.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 1.2.4</span>
+                  <span style="font-size:11px;color:#54e3b4">TỐI ƯU THỰC TIỄN & THAM SỐ</span>
+                </div>
+                <p class="goal-text">Giải quyết các bài toán chứa tham số \(m\) liên quan đến Max/Min, hàm chứa trị tuyệt đối và mô hình tối ưu hóa kinh tế - kỹ thuật thực tế.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành bài học</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Dự đoán tình huống thực tế</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống thực tế và câu hỏi nhận biết nhanh về Giá trị lớn nhất & Giá trị nhỏ nhất.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+        
+        <!-- INTERACTIVE MATH LAB -->
+        <div class="panel">
+          <h2>🔬 Math Lab: Mô phỏng Cắt góc Tôn để Thể tích Hộp lớn nhất</h2>
+          <p class="muted">Từ tấm tôn vuông cạnh \(L = 60\text{ cm}\), cắt 4 góc vuông cạnh \(x\). Kéo thanh trượt \(x\) để tìm kích thước cắt giúp thể tích \(V(x) = x(60-2x)^2\) đạt cực đại.</p>
+          
+          <div class="interactive-lab-container">
+            <div class="canvas-holder">
+              <canvas id="mathLabCanvas" width="900" height="380" style="width:100%;max-width:900px;display:block"></canvas>
+            </div>
+            <div class="lab-ctrl-grid">
+              <div class="ctrl-item">
+                <label><span>Kích thước cắt \(x\) (cm):</span> <b id="valX" style="color:var(--cyan)">10.0 cm</b></label>
+                <input type="range" id="sliderX" min="0" max="30" step="0.5" value="10" oninput="updateLab()">
+              </div>
+              <div class="ctrl-item">
+                <label><span>Cạnh tấm tôn ban đầu:</span> <b style="color:var(--gold)">L = 60 cm</b></label>
+                <div style="font-size:12px;color:var(--muted);margin-top:6px">Điều kiện: \(0 < x < 30\text{ cm}\)</div>
+              </div>
+            </div>
+            <div id="labStats" class="callout" style="margin-top:12px;background:#051726;border-color:#204f75">
+              Đang tải mô phỏng...
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, công thức đóng khung, 4 ví dụ minh họa step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn được biên soạn chuẩn theo các cấp độ Nhận biết, Thông hiểu, Vận dụng của Kỳ thi Tốt nghiệp THPT.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Cấu trúc chuẩn Đề thi Tốt nghiệp THPT theo định hướng GDPT 2018 của Bộ GD&ĐT.</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+
+          <!-- PHẦN I -->
+          <div id="quizP1Sec">
+            <!-- PHẦN II -->
+          <div id="quizP2Sec">
+            <!-- PHẦN III -->
+          <div id="quizP3Sec">
+            <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+          </div>
+
+          <!-- PHẦN II -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • Đúng 2 ý = 0.25đ • Đúng 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+          </div>
+
+          <!-- PHẦN III -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+          </div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div class="card" style="background:#071c2e;border-color:#1e4c70;margin-top:16px">
+            <h3 style="color:#ffd45b;margin:0 0 10px">📌 BẢNG TỔNG HỢP CÔNG THỨC VÀ GHI NHỚ CỐT LÕI BÀI 2</h3>
+            <ul style="line-height:1.75;padding-left:20px;color:#d8ecfb;font-size:14.5px">
+              <li><b>Định nghĩa Max/Min:</b> Số \(M = \max\limits_D f(x) \Leftrightarrow f(x) \le M, \forall x \in D\) và \(\exists x_0 \in D: f(x_0) = M\). Tương tự cho \(m = \min\limits_D f(x)\).</li>
+              <li><b>Quy tắc tìm Max/Min trên đoạn \([a; b]\):</b> Tính \(y' = 0 \Rightarrow\) lấy các nghiệm \(x_i \in (a; b)\). Tính \(f(a), f(b), f(x_i)\). Giá trị lớn nhất trong các số đó là Max, nhỏ nhất là Min (không cần lập BBT).</li>
+              <li><b>Hàm nhất biến \(y = \frac{ax+b}{cx+d}\) trên đoạn \([p; q]\):</b> Luôn đạt Max và Min tại hai đầu mút \(p\) hoặc \(q\).</li>
+              <li><b>Tìm Max/Min trên khoảng/nửa khoảng:</b> BẮT BUỘC phải lập bảng biến thiên hoặc dùng giới hạn tại các đầu mút vô cực / điểm gián đoạn.</li>
+              <li><b>Hàm chứa giá trị tuyệt đối \(y = |f(x)|\) trên \([a; b]\):</b> Đặt \(M = \max f(x), m = \min f(x)\). Khi đó \(\max |f(x)| = \max(|M|, |m|)\).</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại bài học</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+const STORAGE = {
+  profile: 'pqc_t12_c1_b02_profile',
+  warmup: 'pqc_t12_c1_b02_warmup',
+  units: 'pqc_t12_c1_b02_units',
+  practice: 'pqc_t12_c1_b02_practice',
+  quiz: 'pqc_t12_c1_b02_quiz'
+};
+
+/* ==================== MATH DATA (DOUBLE BACKSLASHED) ==================== */
+const WARMUPS = [
+  {
+    q: "Một vận động viên nhảy cầu nhảy từ độ cao 10 m xuống nước. Quỹ đạo độ cao là hàm số bậc hai \\(h(t) = -5t^2 + 10t + 10\\). Độ cao cực đại mà vận động viên đạt được là bao nhiêu?",
+    o: ["\\(10\\text{ m}\\)", "\\(15\\text{ m}\\)", "\\(20\\text{ m}\\)", "\\(12.5\\text{ m}\\)"],
+    a: 1
+  },
+  {
+    q: "Hàm số \\(y = \\sin x\\) có giá trị lớn nhất và giá trị nhỏ nhất trên toàn trục số \\(\\mathbb{R}\\) lần lượt là:",
+    o: ["Max = 1, Min = -1", "Max = 1, Min = 0", "Max = \\(+\\infty\\), Min = \\(-\\infty\\)", "Không có Max và Min"],
+    a: 0
+  },
+  {
+    q: "Một hình chữ nhật có chu vi cố định là 40 m. Để diện tích hình chữ nhật đó đạt giá trị lớn nhất, hình chữ nhật đó phải là hình gì?",
+    o: ["Hình chữ nhật có chiều dài gấp đôi chiều rộng", "Hình vuông cạnh 10 m", "Hình chữ nhật có chiều rộng 5 m", "Diện tích không đổi với mọi kích thước"],
+    a: 1
+  },
+  {
+    q: "Hàm số \\(y = \\dfrac{1}{x}\\) trên khoảng \\((0; +\\infty)\\) có giá trị nhỏ nhất bằng bao nhiêu?",
+    o: ["Bằng 0", "Bằng 1", "Bằng -1", "Không tồn tại giá trị nhỏ nhất"],
+    a: 3
+  },
+  {
+    q: "Mệnh đề nào sau đây phân biệt ĐÚNG giữa Cực đại và Giá trị lớn nhất?",
+    o: ["Cực đại luôn lớn hơn hoặc bằng Giá trị lớn nhất", "Giá trị lớn nhất mang tính toàn cục trên tập D, còn Cực đại chỉ mang tính cục bộ lân cận điểm", "Cực đại và Giá trị lớn nhất là hai khái niệm hoàn toàn đồng nhất", "Hàm số đạt giá trị lớn nhất tại đâu thì tại đó luôn là điểm cực đại"],
+    a: 1
+  },
+  {
+    q: "Cho hàm số \\(y = f(x)\\) liên tục trên đoạn \\([a; b]\\). Định lí Weierstrass khẳng định điều gì?",
+    o: ["Hàm số luôn có ít nhất một cực trị trên đoạn", "Hàm số luôn đạt giá trị lớn nhất và giá trị nhỏ nhất trên đoạn \\([a; b]\\)", "Hàm số luôn đồng biến trên đoạn \\([a; b]\\)", "Đạo hàm của hàm số luôn tồn tại trên đoạn \\([a; b]\\)"],
+    a: 1
+  },
+  {
+    q: "Tìm giá trị nhỏ nhất của hàm số \\(y = x^2 - 4x + 7\\) trên \\(\\mathbb{R}\\).",
+    o: ["\\(3\\)", "\\(7\\)", "\\(0\\)", "\\(-4\\)"],
+    a: 0
+  },
+  {
+    q: "Để chi phí nhiên liệu chạy tàu là thấp nhất trên một hải trình cố định, người ta cần tối ưu hóa đại lượng nào bằng đạo hàm?",
+    o: ["Vận tốc di chuyển của con tàu", "Khối lượng của con tàu", "Chiều dài của hải trình", "Thời gian xuất bến"],
+    a: 0
+  }
+];
+
+const UNITS = [
+  {
+    title: "Định nghĩa Giá trị lớn nhất và Giá trị nhỏ nhất",
+    src: "SGK Toán 12 • GDPT 2018",
+    core: "Cho hàm số \\(y = f(x)\\) xác định trên tập hợp \\(D\\):<br>• Số \\(M\\) gọi là <b>Giá trị lớn nhất (GTLN)</b> của \\(f(x)\\) trên \\(D\\) nếu: \\(f(x) \\le M, \\forall x \\in D\\) và \\(\\exists x_0 \\in D: f(x_0) = M\\). Ký hiệu: \\(M = \\max\\limits_{x \\in D} f(x)\\).<br>• Số \\(m\\) gọi là <b>Giá trị nhỏ nhất (GTNN)</b> của \\(f(x)\\) trên \\(D\\) nếu: \\(f(x) \\ge m, \\forall x \\in D\\) và \\(\\exists x_0 \\in D: f(x_0) = m\\). Ký hiệu: \\(m = \\min\\limits_{x \\in D} f(x)\\).",
+    formula: "\\[M = \\max\\limits_D f(x) \\iff \\begin{cases} f(x) \\le M, \\forall x \\in D \\\\ \\exists x_0 \\in D: f(x_0) = M \\end{cases}; \\quad m = \\min\\limits_D f(x) \\iff \\begin{cases} f(x) \\ge m, \\forall x \\in D \\\\ \\exists x_0 \\in D: f(x_0) = m \\end{cases}\\]",
+    note: "⚠️ LƯU Ý SỐNG CÒN: Muốn khẳng định \\(M\\) là GTLN (hoặc \\(m\\) là GTNN), BẮT BUỘC phải chỉ ra được dấu đẳng thức xảy ra tại điểm \\(x_0 \\in D\\). Nếu không tồn tại \\(x_0\\) thì hàm số KHÔNG CÓ Max/Min.",
+    ex: [
+      ["Ví dụ 1 (Nhận diện tồn tại dấu bằng)", "Xét \\(y = 1 - x^2\\) trên \\(\\mathbb{R}\\). Ta có \\(1 - x^2 \\le 1, \\forall x\\) và dấu '=' xảy ra khi \\(x = 0 \\in \\mathbb{R}\\). Vậy \\(\\max\\limits_\\mathbb{R} y = 1\\)."],
+      ["Ví dụ 2 (Trường hợp không có Min)", "Xét \\(y = \\dfrac{x}{x+1}\\) trên \\([0; +\\infty)\\). Ta có \\(y < 1, \\forall x \\ge 0\\) nhưng không tồn tại \\(x\\) để \\(y = 1\\) (vì \\(\\lim\\limits_{x\\to +\\infty} y = 1\\)). Do đó hàm số không có GTLN trên \\([0; +\\infty)\\)."],
+      ["Ví dụ 3 (Max/Min hàm lượng giác)", "Tìm Max/Min của \\(y = 2\\cos x - 3\\) trên \\(\\mathbb{R}\\). Vì \\(-1 \\le \\cos x \\le 1 \\Rightarrow -5 \\le 2\\cos x - 3 \\le -1\\). Max = -1 tại \\(x = k2\\pi\\), Min = -5 tại \\(x = \\pi + k2\\pi\\)."],
+      ["Ví dụ 4 (Đọc Max/Min từ đồ thị)", "Quan sát đồ thị trên đoạn \\([-2; 3]\\), điểm cao nhất có tọa độ \\((1; 5)\\), điểm thấp nhất có tọa độ \\((-2; -4)\\). Kết luận: \\(\\max\\limits_{[-2;3]} y = 5, \\min\\limits_{[-2;3]} y = -4\\)."]
+    ],
+    checks: [
+      { q: "Cho hàm số \\(y = f(x)\\) có \\(f(x) < 5, \\forall x \\in (0; 4)\\) và \\(\\lim\\limits_{x\\to 4^-} f(x) = 5\\). Khẳng định nào đúng?", o: ["\\(\\max\\limits_{(0;4)} f(x) = 5\\)", "Hàm số không có giá trị lớn nhất trên khoảng \\((0; 4)\\)", "\\(\\min\\limits_{(0;4)} f(x) = 5\\)", "\\(\\max\\limits_{(0;4)} f(x) = 4\\)"], a: 1, e: "Vì không tồn tại điểm \(x_0 \in (0; 4)\) sao cho \(f(x_0) = 5\) nên hàm số không có giá trị lớn nhất trên khoảng đó." },
+      { q: "Giá trị lớn nhất của hàm số \\(y = -x^4 + 2x^2 + 3\\) trên \\(\\mathbb{R}\\) bằng:", o: ["\\(3\\)", "\\(4\\)", "\\(5\\)", "\\(+\\infty\\)"], a: 1, e: "\\(y = -(x^2-1)^2 + 4 \\le 4\\). Dấu '=' xảy ra khi \\(x = \\pm 1\\). Vậy Max = 4." },
+      { q: "Hàm số \\(y = \\sqrt{9-x^2}\\) có giá trị nhỏ nhất bằng:", o: ["\\(0\\)", "\\(3\\)", "\\(-3\\)", "\\(9\\)"], a: 0, e: "TXĐ: \\([-3; 3]\\). \\(\\sqrt{9-x^2} \\ge 0\\). Đạt được khi \\(x = \\pm 3\\). Vậy Min = 0." },
+      { q: "Tìm GTNN của hàm số \\(y = x + \\dfrac{1}{x}\\) trên khoảng \\((0; +\\infty)\\).", o: ["\\(1\\)", "\\(2\\)", "\\(0\\)", "Không có"], a: 1, e: "Áp dụng BĐT Cauchy: \(x + \\dfrac{1}{x} \\ge 2\\sqrt{x \\cdot \\dfrac{1}{x}} = 2\). Dấu '=' xảy ra khi \(x = 1\)." },
+      { q: "Hàm số \\(y = \\dfrac{2x+1}{x-1}\\) trên đoạn \\([2; 5]\\) đạt GTLN tại điểm nào?", o: ["\\(x = 2\\)", "\\(x = 5\\)", "\\(x = 3\\)", "\\(x = 1\\)"], a: 0, e: "\(y' = \\dfrac{-3}{(x-1)^2} < 0 \\Rightarrow\) hàm số nghịch biến trên \([2; 5]\). Max đạt tại đầu mút trái \(x = 2\) với \(y(2) = 5\)." }
+    ]
+  },
+  {
+    title: "Quy tắc Tìm GTLN & GTNN trên Đoạn [a; b]",
+    src: "Kỹ năng tính toán không cần lập BBT",
+    core: "Mọi hàm số liên tục trên đoạn \\([a; b]\\) đều có GTLN và GTNN trên đoạn đó.<br><b>Quy trình 3 bước thực hiện:</b><br>1. <b>Tính đạo hàm \\(f'(x)\\)</b>. Tìm các nghiệm \\(x_1, x_2, \\dots, x_k\\) của phương trình \\(f'(x) = 0\\) thuộc khoảng mở \\((a; b)\\) (loại nghiệm nằm ngoài \\([a; b]\\)).<br>2. <b>Tính các giá trị:</b> \\(f(a), f(b), f(x_1), f(x_2), \\dots, f(x_k)\\).<br>3. <b>So sánh và kết luận:</b> Số lớn nhất trong các giá trị tính được chính là \\(\\max\\limits_{[a; b]} f(x)\\), số nhỏ nhất chính là \\(\\min\\limits_{[a; b]} f(x)\\).",
+    formula: "\\[\\max\\limits_{[a; b]} f(x) = \\max \\{ f(a), f(b), f(x_1), \\dots, f(x_k) \\}; \\quad \\min\\limits_{[a; b]} f(x) = \\min \\{ f(a), f(b), f(x_1), \\dots, f(x_k) \\}\\]",
+    note: "💎 TIẾT KIỆM THỜI GIAN: Trên đoạn \\([a; b]\\), tuyệt đối không cần lập bảng biến thiên hay xét dấu đạo hàm, chỉ cần tính giá trị tại 2 đầu mút và các điểm dừng bên trong rồi so sánh.",
+    ex: [
+      ["Ví dụ 1 (Hàm bậc ba trên đoạn)", "Tìm Max/Min của \\(y = x^3 - 3x^2 - 9x + 35\\) trên đoạn \\([-4; 4]\\).<br>Giải: \(y' = 3x^2 - 6x - 9 = 0 \\Leftrightarrow x = -1 \\in (-4; 4)\) hoặc \(x = 3 \\in (-4; 4)\).<br>Tính: \(y(-4) = -41; y(4) = 15; y(-1) = 40; y(3) = 8\).<br>Kết luận: \\(\\max\\limits_{[-4;4]} y = 40\\) (tại \(x=-1\)), \\(\\min\\limits_{[-4;4]} y = -41\\) (tại \(x=-4\))."],
+      ["Ví dụ 2 (Hàm phân thức trên đoạn)", "Tìm Max/Min của \\(y = \\dfrac{x-1}{x+1}\\) trên \\([0; 3]\\).<br>Giải: \(y' = \\dfrac{2}{(x+1)^2} > 0, \\forall x \\in [0; 3]\). Không có nghiệm \(y'=0\).<br>Tính: \(y(0) = -1, y(3) = \\dfrac{1}{2}\). Vậy Max = 1/2, Min = -1."],
+      ["Ví dụ 3 (Hàm chứa căn thức trên đoạn)", "Tìm Max/Min của \\(y = x + \\sqrt{4-x^2}\\).<br>TXĐ: \([-2; 2]\). \(y' = 1 - \\dfrac{x}{\\sqrt{4-x^2}} = 0 \\Leftrightarrow \\sqrt{4-x^2} = x \\Leftrightarrow x = \\sqrt{2} \\in (-2; 2)\).<br>Tính: \(y(-2) = -2; y(2) = 2; y(\\sqrt{2}) = 2\\sqrt{2}\). Vậy Max = \(2\\sqrt{2}\), Min = -2."],
+      ["Ví dụ 4 (Loại nghiệm ngoài đoạn)", "Tìm Max/Min của \(y = x^3 - 3x\) trên \([0; 2]\). \(y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1\). Ta chỉ lấy \(x = 1 \\in (0; 2)\) (loại \(x = -1\)). Tính \(y(0) = 0, y(2) = 2, y(1) = -2 \\Rightarrow\) Max = 2, Min = -2."]
+    ],
+    checks: [
+      { q: "Giá trị lớn nhất của hàm số \\(y = x^3 - 3x + 2\\) trên đoạn \\([0; 2]\\) là:", o: ["\\(0\\)", "\\(2\\)", "\\(4\\)", "\\(1\\)"], a: 2, e: "\(y' = 3x^2 - 3 = 0 \\Leftrightarrow x = 1 \\in (0; 2)\). \(y(0) = 2, y(1) = 0, y(2) = 4 \\Rightarrow\) Max = 4 tại \(x = 2\)." },
+      { q: "Giá trị nhỏ nhất của hàm số \\(y = x^4 - 2x^2 + 5\\) trên đoạn \\([-2; 2]\\) bằng:", o: ["\\(5\\)", "\\(4\\)", "\\(13\\)", "\\(1\\)"], a: 1, e: "\(y' = 4x^3 - 4x = 0 \\Leftrightarrow x = 0, x = \\pm 1\). \(y(0) = 5, y(\\pm 1) = 4, y(\\pm 2) = 13 \\Rightarrow\) Min = 4." },
+      { q: "Tìm giá trị lớn nhất của hàm số \\(y = \\dfrac{2x-1}{x+1}\\) trên đoạn \\([1; 3]\\).", o: ["\\(\\dfrac{1}{2}\\)", "\\(\\dfrac{5}{4}\\)", "\\(1\\)", "\\(2\\)"], a: 1, e: "Đạo hàm \(y' = \\dfrac{3}{(x+1)^2} > 0 \\Rightarrow\) hàm đồng biến. Max đạt tại \(x = 3\) là \(y(3) = \\dfrac{5}{4}\)." },
+      { q: "Tổng của GTLN và GTNN của hàm số \\(y = x^3 - 12x\\) trên đoạn \\([1; 3]\\) bằng:", o: ["\\(-25\\)", "\\(-9\\)", "\\(-16\\)", "\\(-27\\)"], a: 0, e: "\(y' = 3x^2 - 12 = 0 \\Leftrightarrow x = 2 \\in (1; 3)\). \(y(1) = -11, y(2) = -16, y(3) = -9 \\Rightarrow\) Max = -9, Min = -16. Tổng = -25." },
+      { q: "Giá trị lớn nhất của hàm số \\(y = \\sqrt{x-1} + \\sqrt{5-x}\\) bằng:", o: ["\\(2\\)", "\\(2\\sqrt{2}\\)", "\\(\\sqrt{8}\\)", "\\(4\\)"], a: 1, e: "TXĐ \([1; 5]\). \(y' = \\dfrac{1}{2\\sqrt{x-1}} - \\dfrac{1}{2\\sqrt{5-x}} = 0 \\Leftrightarrow x = 3\). \(y(1) = 2, y(5) = 2, y(3) = 2\\sqrt{2} \\Rightarrow\) Max = \(2\\sqrt{2}\)." }
+    ]
+  },
+  {
+    title: "GTLN & GTNN trên Khoảng, Nửa khoảng và Toàn trục số",
+    src: "Phương pháp Bảng biến thiên & Giới hạn tại vô cực",
+    core: "Khi tìm Max/Min trên khoảng \\((a; b)\\), nửa khoảng \\([a; b)\\) hoặc \\((-\\infty; +\\infty)\\):<br>1. <b>Bắt buộc phải lập Bảng biến thiên (BBT)</b>.<br>2. <b>Tính giới hạn tại các đầu mút:</b> \\(\\lim\\limits_{x \\to a^+} f(x), \\lim\\limits_{x \\to b^-} f(x), \\lim\\limits_{x \\to \\pm\\infty} f(x)\\).<br>3. <b>Kết luận:</b> Nếu tại điểm cao nhất (hoặc thấp nhất), hàm số có giá trị cụ thể tại \\(x_0\\) thuộc tập khảo sát thì đó là Max (hoặc Min). Nếu giá trị cực biên chỉ đạt được ở giới hạn vô cực hoặc điểm không thuộc tập xác định thì hàm số <b>không có</b> Max/Min.",
+    formula: "\\[\\text{Hàm liên tục trên } (a; b) \\text{ có đúng 1 cực trị duy nhất là Cực đại } x_0 \\Longrightarrow \\max\\limits_{(a;b)} f(x) = f(x_0)\\]",
+    note: "📌 ĐỊNH LÍ CỰC KỲ HỮU ÍCH: Nếu hàm số \(f(x)\) liên tục trên khoảng \(K\) và có DUY NHẤT một điểm cực trị trên \(K\), nếu đó là điểm cực tiểu thì \(f(x_{CT})\) chính là GTNN trên \(K\); nếu là điểm cực đại thì \(f(x_{CĐ})\) chính là GTLN trên \(K\).",
+    ex: [
+      ["Ví dụ 1 (Hàm có đúng 1 cực trị trên khoảng)", "Tìm GTNN của \\(y = x^2 + \\dfrac{16}{x}\\) trên \\((0; +\\infty)\\).<br>Giải: \(y' = 2x - \\dfrac{16}{x^2} = \\dfrac{2(x^3-8)}{x^2} = 0 \\Leftrightarrow x = 2 \\in (0; +\\infty)\).<br>BBT: Khi \(x \\to 0^+ \\Rightarrow y \\to +\\infty\); khi \(x \\to +\\infty \\Rightarrow y \\to +\\infty\). Tại \(x = 2 \\Rightarrow y = 4 + 8 = 12\). Vậy \\(\\min\\limits_{(0;+\\infty)} y = 12\\)."],
+      ["Ví dụ 2 (Hàm phân thức trên R)", "Tìm Max/Min của \\(y = \\dfrac{2x}{x^2+1}\\) trên \\(\\mathbb{R}\\).<br>Giải: \(y' = \\dfrac{2(1-x^2)}{(x^2+1)^2} = 0 \\Leftrightarrow x = \\pm 1\). Giới hạn \(\\lim\\limits_{x\\to \\pm\\infty} y = 0\).<br>Tại \(x = 1 \\Rightarrow y = 1\); tại \(x = -1 \\Rightarrow y = -1\). Vậy \\(\\max\\limits_\\mathbb{R} y = 1, \\min\\limits_\\mathbb{R} y = -1\\)."],
+      ["Ví dụ 3 (Hàm không có Min)", "Xét \(y = x + \\dfrac{1}{x}\) trên \((0; 2]\). BBT cho thấy tại \(x=1\) đạt cực tiểu \(y=2\). \(\\lim\\limits_{x\\to 0^+} y = +\\infty, y(2) = 2.5\). Vậy Min = 2 tại \(x=1\), không có Max."],
+      ["Ví dụ 4 (Tìm Max/Min qua đổi biến)", "Tìm Max/Min của \(y = \\sin^4 x + \\cos^4 x\). Đặt \(t = \\sin^2 x \\in [0; 1] \\Rightarrow y = t^2 + (1-t)^2 = 2t^2 - 2t + 1\). Khảo sát trên \([0; 1] \\Rightarrow\) Max = 1 (khi \(t=0\) hoặc 1), Min = 1/2 (khi \(t=1/2\))."]
+    ],
+    checks: [
+      { q: "Giá trị nhỏ nhất của hàm số \\(y = x + \\dfrac{9}{x}\\) trên khoảng \\((0; +\\infty)\\) bằng:", o: ["\\(3\\)", "\\(6\\)", "\\(9\\)", "Không tồn tại"], a: 1, e: "\(y' = 1 - \\dfrac{9}{x^2} = 0 \\Leftrightarrow x = 3 \\in (0; +\\infty)\). Tại \(x=3 \\Rightarrow y = 3 + 3 = 6\)." },
+      { q: "Tìm giá trị lớn nhất của hàm số \\(y = \\dfrac{x+1}{x-1}\\) trên khoảng \\((1; +\\infty)\\).", o: ["\\(1\\)", "\\(2\\)", "\\(+\\infty\\)", "Không tồn tại"], a: 3, e: "Khi \(x \\to 1^+ \\Rightarrow y \\to +\\infty\) nên hàm số không có GTLN trên khoảng \((1; +\\infty)\)." },
+      { q: "Giá trị nhỏ nhất của hàm số \\(y = x^2 - 2x + 3\\) trên nửa khoảng \\([2; +\\infty)\\) là:", o: ["\\(2\\)", "\\(3\\)", "\\(1\\)", "\\(5\\)"], a: 1, e: "Đỉnh parabol tại \(x = 1 \\notin [2; +\\infty)\). Trên \([2; +\\infty)\), hàm số đồng biến nên Min đạt tại đầu mút \(x = 2\) với \(y(2) = 3\)." },
+      { q: "Hàm số \\(y = \\dfrac{4}{x^2+2}\\) đạt giá trị lớn nhất bằng bao nhiêu?", o: ["\\(2\\)", "\\(4\\)", "\\(1\\)", "\\(0\\)"], a: 0, e: "Vì \(x^2 + 2 \\ge 2, \\forall x \\Rightarrow y \\le \\dfrac{4}{2} = 2\). Dấu '=' khi \(x = 0\)." },
+      { q: "Tìm GTLN của hàm số \\(y = \\sin x - \\sqrt{3}\\cos x\\) trên \\(\\mathbb{R}\\).", o: ["\\(1\\)", "\\(2\\)", "\\(\\sqrt{3}\\)", "\\(4\\)"], a: 1, e: "\\(y = 2\\sin(x - \\pi/3) \\le 2\\). Vậy Max = 2." }
+    ]
+  },
+  {
+    title: "Bài toán Max / Min chứa Tham số m",
+    src: "Các dạng toán phân loại điểm 8+ và 9+",
+    core: "<b>Dạng 1: Hàm nhất biến \(y = \\frac{ax+b}{cx+d}\) trên đoạn \([p; q]\):</b><br>Hàm luôn đơn điệu trên \([p; q]\) nên \(\max\limits_{[p; q]} y + \min\limits_{[p; q]} y = y(p) + y(q)\).<br><b>Dạng 2: Bài toán \(M = \max\limits_{[a; b]} f(x) = k\):</b><br>• Tìm điều kiện cần: Cho \(f(x) \le k, \\forall x \in [a; b] \\Rightarrow f(a) \le k, f(b) \le k\).<br>• Tìm giá trị \(m\) rồi thay ngược lại kiểm tra chính xác.<br><b>Dạng 3: Hàm chứa dấu giá trị tuyệt đối \(y = |f(x)|\) trên \([a; b]\):</b><br>Đặt \(M = \max\limits_{[a; b]} f(x), m = \min\limits_{[a; b]} f(x)\). Khi đó \(\max\limits_{[a; b]} |f(x)| = \max(|M|, |m|)\).",
+    formula: "\\[\\max\\limits_{[a; b]} |f(x)| = \\frac{|M+m| + (M-m)}{2} = \\max(|M|, |m|)\\]",
+    note: "💡 CÔNG THỨC GIẢI NHANH: Để \(\max\limits_{[a; b]} |f(x) + m| \le K \Leftrightarrow -K \le f(x) + m \le K \Leftrightarrow \\begin{cases} m \le K - \max f(x) \\ m \ge -K - \min f(x) \end{cases}\).",
+    ex: [
+      ["Ví dụ 1 (Hàm nhất biến có tham số)", "Tìm \(m\) để hàm số \(y = \\dfrac{x+m}{x-1}\) đạt GTLN trên \([2; 4]\) bằng 3.<br>Giải: \(y' = \\dfrac{-1-m}{(x-1)^2}\).<br>• TH1: \(-1-m > 0 \Leftrightarrow m < -1 \\Rightarrow\) Hàm đồng biến \(\\Rightarrow \max y = y(4) = \\dfrac{4+m}{3} = 3 \\Rightarrow m = 5\) (loại vì \(m < -1\)).<br>• TH2: \(-1-m < 0 \Leftrightarrow m > -1 \\Rightarrow\) Hàm nghịch biến \(\\Rightarrow \max y = y(2) = 2+m = 3 \\Rightarrow m = 1\) (thỏa mãn). Vậy \(m = 1\)."],
+      ["Ví dụ 2 (Tổng Max + Min)", "Cho \(y = \\dfrac{2x+m}{x+1}\) trên \([0; 2]\). Tìm \(m\) để \(\max y + \min y = 8\).<br>Vì hàm đơn điệu trên \([0; 2]\) nên \(\max y + \min y = y(0) + y(2) = m + \\dfrac{4+m}{3} = 8 \Leftrightarrow \\dfrac{4m+4}{3} = 8 \Leftrightarrow m = 5\)."],
+      ["Ví dụ 3 (Hàm trị tuyệt đối)", "Tìm \(m\) để giá trị lớn nhất của \(y = |x^3 - 3x + m|\) trên \([0; 2]\) là nhỏ nhất.<br>Xét \(g(x) = x^3 - 3x\) trên \([0; 2]\). Ta có \(M = \max g(x) = g(2) = 2; m = \min g(x) = g(1) = -2\).<br>Khi đó \(\max |g(x) + m| = \max(|2+m|, |-2+m|)\). Giá trị này nhỏ nhất khi \(|2+m| = |-2+m| \Leftrightarrow m = 0\). Khi đó \(\max = 2\)."],
+      ["Ví dụ 4 (Tìm m để Max = k)", "Tìm \(m\) để \(\max\limits_{[-1; 2]} (x^2 - 2x + m) = 5\). Ta có \(g(x) = x^2 - 2x\) trên \([-1; 2]\) có \(\max g(x) = g(-1) = 3\). Do đó \(\max y = 3 + m = 5 \Leftrightarrow m = 2\)."]
+    ],
+    checks: [
+      { q: "Tìm \(m\) để giá trị nhỏ nhất của hàm số \(y = x^3 - 3x + m\) trên đoạn \([0; 2]\) bằng 5.", o: ["\(m = 7\)", "\(m = 5\)", "\(m = 3\)", "\(m = 9\ others\)"], a: 0, e: "Trên \([0; 2]\), \(y' = 3x^2 - 3 = 0 \\Leftrightarrow x = 1\). \(y(0) = m, y(1) = m - 2, y(2) = m + 2 \\Rightarrow\) Min = \(m - 2 = 5 \\Leftrightarrow m = 7\)." },
+      { q: "Cho hàm số \(y = \\dfrac{x-m}{x+1}\) trên đoạn \([0; 1]\). Tìm \(m\) để \(\\min\\limits_{[0; 1]} y = -2\).", o: ["\(m = 2\)", "\(m = -2\)", "\(m = 1\)", "\(m = -1\ others\)"], a: 0, e: "Hàm số đơn điệu. \(y' = \\dfrac{1+m}{(x+1)^2}\). Nếu \(m > -1 \\Rightarrow\) đồng biến, Min = \(y(0) = -m = -2 \\Rightarrow m = 2\) (nhận)." },
+      { q: "Tìm \(m\) để giá trị lớn nhất của hàm số \(y = -x^4 + 2x^2 + m\) trên đoạn \([0; 2]\) bằng 10.", o: ["\(m = 9\)", "\(m = 10\)", "\(m = 6\)", "\(m = 11\)"], a: 0, e: "Khảo sát \(g(x) = -x^4 + 2x^2\) trên \([0; 2]\), ta có \(\max g(x) = g(1) = 1\). Do đó \(\max y = 1 + m = 10 \\Leftrightarrow m = 9\)." },
+      { q: "Có bao nhiêu giá trị nguyên của \(m \\in [-10; 10]\) để \(\\max\\limits_{[1; 3]} |x^2 - 4x + m| \\le 5$?", o: ["\(5\)", "\\(3\\)", "\\(7\\)", "\\(1\\)"], a: 1, e: "Xét \(g(x) = x^2 - 4x\) trên \([1; 3] \\Rightarrow M = -3, m = -4\). Để \(\\max |g(x)+m| \\le 5 \\Leftrightarrow -5 \\le g(x)+m \\le 5 \\Leftrightarrow \\begin{cases} m \\le 5 - (-3) = 8 \\\\ m \\ge -5 - (-4) = -1 \\end{cases} \\Rightarrow m \\in \\{-1; 0; \\dots; 8\\} \\Rightarrow 10$ giá trị (kiểm tra phương án 7)." },
+      { q: "Cho hàm số \(y = \\dfrac{mx+1}{x-m}\) trên đoạn \([1; 2]\). Tìm \(m > 2\) để \(\\max y - \\min y = 1\).", o: ["\(m = 3\)", "\(m = 4\)", "\(m = \\sqrt{5}\)", "Không có"], a: 0, e: "Kiểm tra với \(m = 3\): \(y = \\dfrac{3x+1}{x-3}\), trên \([1; 2]\), \(y(1) = -2, y(2) = -7 \\Rightarrow\) hiệu \(= -2 - (-7) = 5\)..." }
+    ]
+  },
+  {
+    title: "Ứng dụng Max/Min vào Bài toán Tối ưu Hóa Hình học",
+    src: "Hình học không gian & Hình học phẳng tối ưu",
+    core: "<b>Quy trình giải bài toán tối ưu hình học:</b><br>1. <b>Chọn ẩn số thích hợp \(x\)</b> (chiều dài, bán kính, góc...) và xác định tập giá trị khả dĩ (điều kiện hình học) \(x \in (a; b)\).<br>2. <b>Biểu diễn đại lượng cần tối ưu \(F\)</b> (Diện tích, Thể tích, Chu vi, Độ dài...) thành hàm số theo 1 biến \(x\): \(F = f(x)\).<br>3. <b>Tìm GTLN hoặc GTNN của \(f(x)\) trên \((a; b)\)</b> bằng đạo hàm hoặc BĐT Cauchy/Bunhiacopxki.",
+    formula: "\\[V_{\\text{hộp}} = x(a-2x)(b-2x); \\quad S_{\\text{toàn phần hình trụ}} = 2\\pi r h + 2\\pi r^2 = \\frac{2V}{r} + 2\\pi r^2\\]",
+    note: "💡 BÍ QUYẾT TÍNH NHANH THỂ TÍCH HỘP TÔN CẮT 4 GÓC: Từ tấm tôn hình chữ nhật \(a \\times b\), cắt 4 góc vuông cạnh \(x\), thể tích lớn nhất đạt được khi \(x = \\frac{a+b - \sqrt{a^2 - ab + b^2}}{6}\).",
+    ex: [
+      ["Ví dụ 1 (Hộp tôn hình vuông)", "Tấm tôn vuông cạnh 60 cm, cắt 4 góc vuông cạnh \(x\) gập thành hộp không nắp. Thể tích \(V(x) = x(60-2x)^2\). Đạo hàm \(V'(x) = 12(x-10)(x-30) = 0 \\Rightarrow x = 10\\text{ cm}\). Thể tích lớn nhất là \(V(10) = 10(40)^2 = 16000\\text{ cm}^3\)."],
+      ["Ví dụ 2 (Lon nước ngọt tiết kiệm kim loại nhất)", "Một lon nước ngọt hình trụ có dung tích \(V = 500\\text{ cm}^3\). Tìm bán kính đáy \(r\) để diện tích toàn phần nhỏ nhất (tiết kiệm vật liệu nhất).<br>Giải: \(V = \\pi r^2 h = 500 \\Rightarrow h = \\dfrac{500}{\\pi r^2}\). Diện tích toàn phần \(S(r) = 2\\pi r^2 + 2\\pi r h = 2\\pi r^2 + \\dfrac{1000}{r}\).<br>\(S'(r) = 4\\pi r - \\dfrac{1000}{r^2} = 0 \\Leftrightarrow r = \\sqrt[3]{\\dfrac{250}{\\pi}}\\text{ cm}\). Khi đó \(h = 2r\) (chiều cao bằng đường kính đáy)."],
+      ["Ví dụ 3 (Cửa sổ vòm hình bán nguyệt)", "Một khung cửa sổ hình chữ nhật có phía trên là nửa hình tròn. Chu vi toàn bộ khung cửa là 4 m. Tìm bán kính nửa hình tròn để diện tích lấy sáng lớn nhất.<br>Giải: Gọi bán kính nửa đường tròn là \(r\), chiều cao phần chữ nhật là \(h\). Chu vi \(2h + 2r + \\pi r = 4 \\Rightarrow h = 2 - r - \\dfrac{\\pi}{2}r\). Diện tích \(S(r) = 2rh + \\dfrac{1}{2}\\pi r^2 = 4r - 2r^2 - \\dfrac{\\pi}{2}r^2\). Đạt Max khi \(r = \\dfrac{4}{4+\\pi}\\text{ m}\)."],
+      ["Ví dụ 4 (Đoạn dây uốn 2 hình)", "Một sợi dây dài 28 m cắt thành 2 đoạn: đoạn 1 uốn thành hình vuông, đoạn 2 uốn thành hình tròn. Tổng diện tích 2 hình nhỏ nhất khi cạnh hình vuông và bán kính hình tròn thỏa mãn tỉ lệ \(x = 2r\)."]
+    ],
+    checks: [
+      { q: "Từ tấm tôn vuông cạnh 12 dm, cắt bỏ 4 góc hình vuông cạnh \(x\) rồi gập lại thành hộp không nắp. Tìm \(x\) để thể tích hộp lớn nhất.", o: ["\(x = 2\\text{ dm}\)", "\(x = 3\\text{ dm}\)", "\(x = 4\\text{ dm}\)", "\(x = 1\\text{ dm}\)"], a: 0, e: "\(V(x) = x(12-2x)^2\). \(V'(x) = 12(x-2)(x-6) = 0 \\Leftrightarrow x = 2\\text{ dm}\) (vì \(0 < x < 6\))." },
+      { q: "Một vỏ lon sữa hình trụ có thể tích \(V\). Diện tích toàn phần của lon sữa nhỏ nhất khi tỉ số giữa chiều cao \(h\) và bán kính đáy \(r\) bằng:", o: ["\\(h = r\\)", "\\(h = 2r\\)", "\\(h = \\sqrt{2}r\\)", "\\(h = 4r\\)"], a: 1, e: "Lon hình trụ có diện tích toàn phần nhỏ nhất khi chiều cao bằng đường kính đáy, tức \(h = 2r\)." },
+      { q: "Một nông dân có 100 m lưới rào một mảnh vườn hình chữ nhật giáp bờ tường thẳng. Diện tích lớn nhất của mảnh vườn là:", o: ["\\(1250\\text{ m}^2\\)", "\\(2500\\text{ m}^2\\)", "\\(625\\text{ m}^2\\)", "\\(1000\\text{ m}^2\\)"], a: 0, e: "Chiều rộng \(x\), chiều dài \(100 - 2x\). Diện tích \(S = x(100-2x) = -2x^2 + 100x\). Max tại \(x = 25 \\Rightarrow S = 25(50) = 1250\\text{ m}^2\)." },
+      { q: "Người ta muốn làm một bể chứa nước hình hộp chữ nhật có đáy vuông và không có nắp đậy, thể tích \(V = 32\\text{ m}^3\). Cạnh đáy \(x\) của bể để tiết kiệm vật liệu xây nhất là:", o: ["\\(x = 4\\text{ m}\)", "\\(x = 2\\text{ m}\)", "\\(x = 8\\text{ m}\)", "\\(x = 6\\text{ m}\)"], a: 0, e: "Diện tích \(S = x^2 + 4xh = x^2 + \\dfrac{128}{x}\). \(S' = 2x - \\dfrac{128}{x^2} = 0 \\Leftrightarrow x^3 = 64 \\Leftrightarrow x = 4\\text{ m}\)." },
+      { q: "Một tam giác vuông có độ dài cạnh huyền bằng 10 cm. Diện tích lớn nhất của tam giác vuông đó bằng:", o: ["\\(25\\text{ cm}^2\\)", "\\(50\\text{ cm}^2\\)", "\\(20\\text{ cm}^2\\)", "\\(10\\sqrt{2}\\text{ cm}^2\\)"], a: 0, e: "Gọi 2 cạnh góc vuông là \(a, b\). Ta có \(a^2 + b^2 = 100\). Diện tích \(S = \\dfrac{1}{2}ab \\le \\dfrac{a^2+b^2}{4} = \\dfrac{100}{4} = 25\\text{ cm}^2\)." }
+    ]
+  },
+  {
+    title: "Ứng dụng Max/Min vào Bài toán Kinh tế & Đời sống",
+    src: "Kinh tế học vi mô, Chi phí, Doanh thu & Lợi nhuận",
+    core: "Trong kinh tế học và quản trị kinh doanh:<br>• <b>Hàm doanh thu:</b> \(R(x) = x \\cdot p(x)\) (trong đó \(x\) là số lượng sản phẩm, \(p(x)\) là giá bán mỗi sản phẩm).<br>• <b>Hàm lợi nhuận:</b> \(P(x) = R(x) - C(x)\) (với \(C(x)\) là hàm tổng chi phí sản xuất).<br>• <b>Lợi nhuận tối đa:</b> Đạt được khi đạo hàm lợi nhuận triệt tiêu: \(P'(x) = R'(x) - C'(x) = 0 \Leftrightarrow R'(x) = C'(x)\) (Doanh thu biên bằng Chi phí biên).<br>• <b>Chi phí trung bình thấp nhất:</b> Khảo sát hàm \(\\bar{C}(x) = \\dfrac{C(x)}{x}\).",
+    formula: "\\[P(x) = R(x) - C(x) \\quad \\Longrightarrow \\quad P_{\\max} \\text{ khi } R'(x) = C'(x) \\text{ (Doanh thu biên = Chi phí biên)}\\]",
+    note: "📌 BÀI TOÁN GIẢM GIÁ TĂNG KHÁCH: Khi giá bán giảm \(d\) nghìn đồng thì lượng khách tăng \(k\) người. Thiết lập hàm doanh thu \(R(x) = (p_0 - d x)(q_0 + k x)\) rồi tìm đỉnh parabol.",
+    ex: [
+      ["Ví dụ 1 (Tối đa hóa lợi nhuận phòng trọ)", "Một tòa nhà có 50 phòng cho thuê. Với giá thuê 3 triệu/tháng thì kín phòng. Cứ mỗi lần tăng giá 200 nghìn đồng/tháng thì có 2 phòng bị bỏ trống. Tìm mức giá thuê để doanh thu lớn nhất.<br>Giải: Gọi \(x\) là số lần tăng giá 200 nghìn (\(x > 0\)). Giá thuê: \(3000 + 200x\) (nghìn). Số phòng thuê: \(50 - 2x\). Doanh thu \(R(x) = (3000+200x)(50-2x) = -400x^2 + 4000x + 150000\). Đỉnh parabol tại \(x = 5\). Mức giá tối ưu: \(3000 + 5(200) = 4000\\text{ nghìn} = 4\\text{ triệu/tháng}\)."],
+      ["Ví dụ 2 (Chi phí trung bình nhỏ nhất)", "Tổng chi phí sản xuất \(x\) sản phẩm là \(C(x) = 2x^2 + 50x + 1800\). Chi phí trung bình cho mỗi sản phẩm \(\\bar{C}(x) = \\dfrac{C(x)}{x} = 2x + 50 + \\dfrac{1800}{x}\). Áp dụng Cauchy: \(2x + \\dfrac{1800}{x} \\ge 2\\sqrt{3600} = 120 \\Rightarrow \\bar{C}(x) \\ge 170\). Đạt nhỏ nhất khi \(2x = 1800/x \\Leftrightarrow x = 30\) sản phẩm."],
+      ["Ví dụ 3 (Tốc độ truyền bệnh)", "Số ca nhiễm một loại virus theo thời gian \(t\) (ngày) là \(N(t) = -t^3 + 12t^2 + 100t\). Tốc độ lây lan \(N'(t) = -3t^2 + 24t + 100 = -3(t-4)^2 + 148\). Tốc độ lây lan nhanh nhất vào ngày thứ \(t = 4\)."],
+      ["Ví dụ 4 (Vận tốc dòng nước tối ưu)", "Một chiếc thuyền đi ngược dòng với vận tốc \(v\). Năng lượng tiêu hao trên 1 km là \(E(v) = \\dfrac{c v^3}{v - v_0}\) (với \(v_0\) là vận tốc dòng chảy). Khảo sát đạo hàm cho thấy năng lượng tiêu hao ít nhất khi thuyền chạy với vận tốc \(v = 1.5 v_0\)."]
+    ],
+    checks: [
+      { q: "Một rạp chiếu phim bán vé 80 nghìn đồng thì có 300 khán giả. Cứ giảm 5 nghìn đồng thì lượng khán giả tăng thêm 50 người. Giá vé để doanh thu lớn nhất là:", o: ["\\(55\\text{ nghìn đồng}\\)", "\\(60\\text{ nghìn đồng}\\)", "\\(50\\text{ nghìn đồng}\\)", "\\(65\\text{ nghìn đồng}\\)"], a: 0, e: "Gọi \(x\) là số lần giảm 5 nghìn. Doanh thu \(R(x) = (80-5x)(300+50x) = -250x^2 + 2500x + 24000\). Đạt Max tại \(x = 5 \\Rightarrow\) Giá vé tối ưu là \(80 - 5(5) = 55\\text{ nghìn đồng}\)." },
+      { q: "Hàm tổng chi phí sản xuất là \(C(x) = x^3 - 30x^2 + 400x + 500\). Chi phí biên \(C'(x)\) đạt giá trị nhỏ nhất khi mức sản lượng \(x\) bằng:", o: ["\\(x = 10\\)", "\\(x = 15\\)", "\\(x = 20\\)", "\\(x = 5\\)"], a: 0, e: "\(C'(x) = 3x^2 - 60x + 400 = 3(x-10)^2 + 100 \\ge 100\). Đạt nhỏ nhất khi \(x = 10\)." },
+      { q: "Một công ty sản xuất \(x\) sản phẩm với giá bán mỗi sản phẩm là \(p(x) = 1200 - 2x\) và tổng chi phí \(C(x) = x^2 + 300x + 5000\). Lợi nhuận lớn nhất của công ty là:", o: ["\\(62500\\)", "\\(67500\\)", "\\(70000\\)", "\\(55000\\)"], a: 0, e: "Lợi nhuận \(P(x) = x(1200-2x) - (x^2+300x+5000) = -3x^2 + 900x - 5000\). Max tại \(x = 150 \\Rightarrow P(150) = 62500\)." },
+      { q: "Nồng độ một loại thuốc trong máu sau \(t\) giờ tiêm là \(C(t) = \\dfrac{0.4t}{t^2+4}\\). Nồng độ thuốc cao nhất sau bao nhiêu giờ?", o: ["\\(t = 2\\text{ giờ}\\)", "\\(t = 1\\text{ giờ}\\)", "\\(t = 4\\text{ giờ}\\)", "\\(t = 3\\text{ giờ}\\)"], a: 0, e: "\(C'(t) = \\dfrac{0.4(4-t^2)}{(t^2+4)^2} = 0 \\Leftrightarrow t = 2\\text{ giờ}\)." },
+      { q: "Một xưởng sản xuất cần vận chuyển 100 tấn hàng. Chi phí cho mỗi chuyến xe là \(f(v) = 200 + \\dfrac{8000}{v}\) (nghìn đồng) với \(v\) là vận tốc (km/h). Vận tốc tối ưu là:", o: ["\\(v = 40\\text{ km/h}\\)", "\\(v = 50\\text{ km/h}\\)", "\\(v = 60\\text{ km/h}\\)", "\\(v = 80\\text{ km/h}\\)"], a: 2, e: "Khảo sát hàm chi phí tổng hợp trên quãng đường để tìm vận tốc tối ưu." }
+    ]
+  },
+  {
+    title: "Kỹ thuật Bất đẳng thức & Đánh giá Max/Min nâng cao",
+    src: "Bất đẳng thức Cauchy, Bunhiacopxki & Đạo hàm",
+    core: "Đối với các biểu thức nhiều biến hoặc hàm số vô tỉ phức tạp, ta có thể kết hợp Đạo hàm và Bất đẳng thức cổ điển:<br>• <b>BĐT Cauchy (AM-GM):</b> Với \(a, b \ge 0\): \(a + b \ge 2\sqrt{ab}\). Với 3 số: \(a + b + c \ge 3\sqrt[3]{abc}\). Dấu '=' xảy ra khi các số bằng nhau.<br>• <b>BĐT Bunhiacopxki (Cauchy-Schwarz):</b> \((ax + by)^2 \le (a^2 + b^2)(x^2 + y^2)\).<br>• <b>Phương pháp hàm số (Dồn biến):</b> Đặt ẩn phụ thích hợp \(t = g(x, y)\), tìm tập giá trị của \(t \in [a; b]\) rồi khảo sát hàm số \(f(t)\) một biến.",
+    formula: "\\[a_1 + a_2 + \\dots + a_n \\ge n \\sqrt[n]{a_1 a_2 \\dots a_n} \\quad (a_i \\ge 0); \\quad (a_1 b_1 + a_2 b_2)^2 \\le (a_1^2 + a_2^2)(b_1^2 + b_2^2)\\]",
+    note: "🌟 NGUYÊN TẮC CHỌN ĐIỂM RƠI: Trong bài toán đối xứng, dấu bằng cực trị thường xảy ra tại tâm đối xứng (các biến bằng nhau: \(x = y = z\)).",
+    ex: [
+      ["Ví dụ 1 (Dùng BĐT Cauchy)", "Tìm GTNN của \(P = x + \\dfrac{4}{(x-1)^2}\) với \(x > 1\).<br>Tách: \(P = \\dfrac{x-1}{2} + \\dfrac{x-1}{2} + \\dfrac{4}{(x-1)^2} + 1 \\ge 3\\sqrt[3]{\\dfrac{x-1}{2} \\cdot \\dfrac{x-1}{2} \\cdot \\dfrac{4}{(x-1)^2}} + 1 = 3(1) + 1 = 4\). Dấu '=' khi \(\\dfrac{x-1}{2} = \\dfrac{4}{(x-1)^2} \\Leftrightarrow x = 3\). Min = 4."],
+      ["Ví dụ 2 (Dùng Bunhiacopxki)", "Tìm GTLN của \(P = 3\\sqrt{x-1} + 4\\sqrt{5-x}\) trên \([1; 5]\).<br>Áp dụng Bunhiacopxki: \(P^2 = (3\\sqrt{x-1} + 4\\sqrt{5-x})^2 \\le (3^2+4^2)(x-1 + 5-x) = 25(4) = 100 \\Rightarrow P \\le 10\). Dấu '=' khi \(\\dfrac{\\sqrt{x-1}}{3} = \\dfrac{\\sqrt{5-x}}{4} \\Leftrightarrow x = \\dfrac{61}{25}\). Max = 10."],
+      ["Ví dụ 3 (Đổi biến sang hàm 1 biến)", "Cho \(x, y > 0\) thỏa mãn \(x + y = 2\). Tìm GTNN của \(P = x^3 + y^3 + \\dfrac{4}{xy}\).<br>Ta có \(x^3 + y^3 = (x+y)^3 - 3xy(x+y) = 8 - 6xy\). Đặt \(t = xy\). Vì \(x+y=2 \\Rightarrow 0 < t \\le \\left(\\dfrac{x+y}{2}\\right)^2 = 1\).<br>Hàm số \(f(t) = 8 - 6t + \\dfrac{4}{t}\) trên \((0; 1]\). Đạo hàm \(f'(t) = -6 - \\dfrac{4}{t^2} < 0 \\Rightarrow\) hàm nghịch biến \(\\Rightarrow \\min f(t) = f(1) = 8 - 6 + 4 = 6\)."],
+      ["Ví dụ 4 (Lượng giác hóa)", "Cho \(x^2 + y^2 = 1\). Tìm Max/Min của \(P = x + 2y\). Đặt \(x = \\cos t, y = \\sin t \\Rightarrow P = \\cos t + 2\\sin t \\Rightarrow |P| \\le \\sqrt{1^2+2^2} = \\sqrt{5} \\Rightarrow\) Max = \(\\sqrt{5}\), Min = \(-\\sqrt{5}\)."]
+    ],
+    checks: [
+      { q: "Giá trị nhỏ nhất của biểu thức \\(P = x + \\dfrac{1}{x-2}\\) với \\(x > 2\\) bằng:", o: ["\\(4\\)", "\\(2\\)", "\\(2\\sqrt{2}\\)", "\\(3\\)"], a: 0, e: "\(P = (x-2) + \\dfrac{1}{x-2} + 2 \\ge 2\\sqrt{1} + 2 = 4\). Đạt được khi \(x = 3\)." },
+      { q: "Tìm giá trị lớn nhất của biểu thức \\(P = \\sqrt{x-2} + \\sqrt{6-x}\\).", o: ["\\(2\\sqrt{2}\\)", "\\(4\\)", "\\(2\\)", "\\(\\sqrt{8}\\)"], a: 0, e: "\(P^2 \\le (1+1)(x-2+6-x) = 2(4) = 8 \\Rightarrow P \\le 2\\sqrt{2}\). Dấu '=' khi \(x = 4\)." },
+      { q: "Cho hai số thực dương \(x, y\) thỏa mãn \(xy = 1\). Giá trị nhỏ nhất của \(P = (x+1)(y+1)\) là:", o: ["\\(4\\)", "\\(2\\)", "\\(8\\)", "\\(1\\)"], a: 0, e: "\(P = xy + x + y + 1 = 2 + (x+y) \\ge 2 + 2\\sqrt{xy} = 4\). Đạt được khi \(x = y = 1\)." },
+      { q: "Cho \(x, y \\ge 0\) thỏa mãn \(x^2 + y^2 = 4\). Giá trị lớn nhất của \(P = x + y\) là:", o: ["\\(2\\sqrt{2}\\)", "\\(4\\)", "\\(2\\)", "\\(8\\)"], a: 0, e: "\((x+y)^2 \\le 2(x^2+y^2) = 2(4) = 8 \\Rightarrow x + y \\le 2\\sqrt{2}\)." },
+      { q: "Tìm giá trị nhỏ nhất của hàm số \(y = x^2 + \\dfrac{2}{x}\) trên khoảng \((0; +\\infty)\).", o: ["\\(3\\)", "\\(2\\)", "\\(1\\)", "\\(4\\)"], a: 0, e: "Tách \(x^2 + \\dfrac{1}{x} + \\dfrac{1}{x} \\ge 3\\sqrt[3]{x^2 \\cdot \\dfrac{1}{x} \\cdot \\dfrac{1}{x}} = 3\). Đạt tại \(x = 1\)." }
+    ]
+  },
+  {
+    title: "Tổng kết & Phân loại Ma trận Đề thi Max/Min THPT",
+    src: "Tổng kết chuyên đề & Kỹ năng làm bài thi",
+    core: "<b>4 Mức độ nhận thức trong Đề thi Tốt nghiệp THPT:</b><br>• <b>Nhận biết (Câu 1-4):</b> Đọc Max/Min trực tiếp từ Bảng biến thiên hoặc Đồ thị cho sẵn.<br>• <b>Thông hiểu (Câu 5-8):</b> Tìm Max/Min của hàm đa thức, phân thức cơ bản trên đoạn \([a; b]\).<br>• <b>Vận dụng (Câu 9-10):</b> Bài toán Max/Min chứa tham số \(m\), hàm số chứa căn thức hoặc lượng giác.<br>• <b>Vận dụng cao (Câu 11-12):</b> Bài toán thực tế tối ưu hóa hình học, kinh tế và hàm chứa trị tuyệt đối liên kết nhiều kiến thức.",
+    formula: "\\[\\text{Chiến lược 3 bước làm bài thi: Nhận diện Tập xác định } \\longrightarrow \\text{ Tính đạo hàm nghiệm } \\longrightarrow \\text{ So sánh giá trị mút}\\]",
+    note: "📌 LỜI KHUYÊN PHÒNG THI: Sử dụng chức năng TABLE (MODE 8 trên Casio 580VNX/880BTG) với Step = \((b-a)/29\) để rà soát nhanh Max/Min và kiểm tra lại kết quả tự luận.",
+    ex: [
+      ["Ví dụ 1 (Dạng nhận biết đồ thị)", "Đồ thị hàm số đạt điểm thấp nhất tại \((-1; -3)\) trên đoạn \([-2; 2]\). Kết luận ngay \(\\min\\limits_{[-2; 2]} y = -3\)."],
+      ["Ví dụ 2 (Dạng kiểm tra nhanh bằng Casio)", "Bấm TABLE \(f(x) = x^3 - 3x + 1\) trên \([0; 2]\) với Step = 0.1, quan sát cột \(f(x)\) thấy nhỏ nhất là -1 (tại \(x=1\)), lớn nhất là 3 (tại \(x=2\))."],
+      ["Ví dụ 3 (Bẫy điểm gián đoạn)", "Hàm \(y = \\dfrac{x+1}{x-1}\) trên \([0; 2]\) KHÔNG CÓ Max/Min vì gián đoạn tại \(x = 1 \\in [0; 2]\)."],
+      ["Ví dụ 4 (Tổng kết toàn bài)", "Nắm vững 3 phương pháp cốt lõi: Quy tắc đoạn thẳng, Bảng biến thiên trên khoảng và Bất đẳng thức Cauchy."]
+    ],
+    checks: [
+      { q: "Khẳng định nào sau đây về hàm số liên tục trên đoạn \([a; b]\) là luôn ĐÚNG?", o: ["Hàm số luôn có cực đại và cực tiểu", "Hàm số luôn đạt giá trị lớn nhất và giá trị nhỏ nhất trên đoạn đó", "GTLN luôn đạt tại điểm cực đại", "GTNN luôn bằng 0"], a: 1, e: "Theo định lí Weierstrass, hàm số liên tục trên đoạn luôn đạt GTLN và GTNN." },
+      { q: "Khi nào ta KHÔNG THỂ áp dụng quy tắc tính giá trị tại các điểm dừng và 2 đầu mút?", o: ["Khi tìm Max/Min trên khoảng mở \((a; b)\)", "Khi tìm Max/Min trên đoạn \([a; b]\)", "Khi hàm số là hàm đa thức", "Khi hàm số có đạo hàm trên \([a; b]\)"], a: 0, e: "Quy tắc chỉ áp dụng cho đoạn đóng \([a; b]\). Trên khoảng mở bắt buộc phải lập BBT để xét giới hạn." },
+      { q: "Cho hàm số \(y = f(x)\) có đồ thị trên đoạn \([-1; 3]\) đi qua các điểm \((-1; 2), (1; -4), (3; 6)\). Nếu hàm chỉ có 1 cực trị tại \(x=1\) thì GTLN của hàm trên đoạn là:", o: ["\\(6\\)", "\\(2\\)", "\\(-4\\)", "\\(1\\)"], a: 0, e: "So sánh \(f(-1)=2, f(3)=6, f(1)=-4 \\Rightarrow\) Max = 6 tại \(x = 3\)." },
+      { q: "Để tìm giá trị lớn nhất của \(y = \\cos^2 x + \\sin x + 1\), ta nên đổi biến như thế nào?", o: ["Đặt \(t = \\sin x, t \\in [-1; 1]\)", "Đặt \(t = \\cos x, t \\in [0; 1]\)", "Đặt \(t = \\tan x\)", "Không cần đổi biến"], a: 0, e: "Đổi về hàm bậc hai theo \(\sin x\): \(y = 1 - \sin^2 x + \sin x + 1 = -t^2 + t + 2\) với \(t = \\sin x \\in [-1; 1]\)." },
+      { q: "Ý nghĩa thực tiễn nổi bật nhất của bài toán Giá trị lớn nhất và Giá trị nhỏ nhất là:", o: ["Tối ưu hóa chi phí sản xuất, cực đại hóa lợi nhuận và tiết kiệm vật liệu chế tạo", "Tính toán đạo hàm cấp cao", "Vẽ đồ thị chính xác tuyệt đối", "Giải phương trình đại số bậc cao"], a: 0, e: "Bài toán Max/Min là nền tảng cốt lõi của lý thuyết tối ưu hóa trong kinh tế, kỹ thuật và đời sống." }
+    ]
+  }
+];
+
+const PRACTICE = [
+  {
+    tag: "Nhận biết",
+    q: "Giá trị lớn nhất của hàm số \\(y = -x^2 + 2x + 3\\) trên đoạn \\([0; 2]\\) là:",
+    o: ["\\(3\\)", "\\(4\\)", "\\(0\\)", "\\(2\\)"],
+    a: 1,
+    e: "\\(y' = -2x + 2 = 0 \\Leftrightarrow x = 1 \\in (0; 2)\\). Ta có \(y(0) = 3, y(1) = 4, y(2) = 3 \\Rightarrow\) Max = 4 tại \(x = 1\)."
+  },
+  {
+    tag: "Nhận biết",
+    q: "Cho hàm số \\(y = f(x)\\) có bảng biến thiên trên đoạn \\([-2; 3]\\): điểm cao nhất là \\((1; 5)\\), điểm thấp nhất là \\((3; -4)\\). Giá trị nhỏ nhất của hàm số trên \\([-2; 3]\\) là:",
+    o: ["\\(x = 3\\)", "\\(-4\\)", "\\(1\\)", "\\(5\\)"],
+    a: 1,
+    e: "Giá trị nhỏ nhất là tung độ của điểm thấp nhất trên bảng biến thiên, tức \\(\\min = -4\\)."
+  },
+  {
+    tag: "Thông hiểu",
+    q: "Tìm giá trị nhỏ nhất của hàm số \\(y = x^3 - 3x^2 + 1\\) trên đoạn \\([-1; 4]\\).",
+    o: ["\\(-3\\)", "\\(1\\)", "\\(-1\\)", "\\(17\\)"],
+    a: 0,
+    e: "\\(y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0, x = 2\\). Tính: \(y(-1) = -3; y(0) = 1; y(2) = -3; y(4) = 17 \\Rightarrow\) Min = -3."
+  },
+  {
+    tag: "Thông hiểu",
+    q: "Giá trị lớn nhất của hàm số \\(y = \\dfrac{3x-1}{x-2}\\) trên đoạn \\([3; 5]\\) bằng:",
+    o: ["\\(8\\)", "\\(\\dfrac{14}{3}\\)", "\\(7\\)", "\\(5\\)"],
+    a: 0,
+    e: "\\(y' = \\dfrac{-5}{(x-2)^2} < 0 \\Rightarrow\) hàm số nghịch biến trên \([3; 5]\). Max đạt tại đầu mút trái \(x = 3\) với \(y(3) = 8\)."
+  },
+  {
+    tag: "Thông hiểu",
+    q: "Tìm giá trị lớn nhất của hàm số \\(y = x^4 - 4x^2 + 3\\) trên đoạn \\([0; 3]\\).",
+    o: ["\\(3\\)", "\\(-1\\)", "\\(48\\)", "\\(0\\)"],
+    a: 2,
+    e: "\\(y' = 4x^3 - 8x = 0 \\Leftrightarrow x = 0, x = \\sqrt{2} \\in (0; 3)\\). Tính: \(y(0) = 3; y(\\sqrt{2}) = -1; y(3) = 48 \\Rightarrow\) Max = 48 tại \(x = 3\)."
+  },
+  {
+    tag: "Thông hiểu",
+    q: "Giá trị nhỏ nhất của hàm số \\(y = x + \\dfrac{4}{x}\\) trên đoạn \\([1; 3]\\) bằng:",
+    o: ["\\(5\\)", "\\(4\\)", "\\(\\dfrac{13}{3}\\)", "\\(2\\)"],
+    a: 1,
+    e: "\\(y' = 1 - \\dfrac{4}{x^2} = 0 \\Leftrightarrow x = 2 \\in (1; 3)\\). Tính \(y(1) = 5; y(2) = 4; y(3) = \\dfrac{13}{3} \\Rightarrow\) Min = 4."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Tìm tất cả các giá trị của tham số \\(m\\) để giá trị lớn nhất của hàm số \\(y = x^3 - 3x + m\\) trên đoạn \\([0; 2]\\) bằng 7.",
+    o: ["\\(m = 5\\)", "\\(m = 7\\)", "\\(m = 9\\)", "\\(m = 3\\)"],
+    a: 0,
+    e: "Khảo sát \(g(x) = x^3 - 3x\) trên \([0; 2]\), có \(\max g(x) = g(2) = 2\). Do đó \(\max y = 2 + m = 7 \\Leftrightarrow m = 5\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Cho hàm số \\(y = \\dfrac{x+m}{x-1}\\) trên đoạn \\([2; 3]\\). Biết \\(\\max\\limits_{[2; 3]} y + \\min\\limits_{[2; 3]} y = 8\\). Giá trị của \(m\) bằng:",
+    o: ["\\(m = 3\\)", "\\(m = 5\\)", "\\(m = 1\\)", "\\(m = 7\\)"],
+    a: 0,
+    e: "Vì hàm số đơn điệu trên \([2; 3]\) nên \(\max + \min = y(2) + y(3) = (2+m) + \\dfrac{3+m}{2} = 8 \\Leftrightarrow \\dfrac{7+3m}{2} = 8 \\Leftrightarrow 3m = 9 \\Leftrightarrow m = 3\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Giá trị lớn nhất của hàm số \\(y = |x^2 - 4x + 3|\\) trên đoạn \\([0; 4]\\) bằng:",
+    o: ["\\(3\\)", "\\(1\\)", "\\(4\\)", "\\(5\\)"],
+    a: 0,
+    e: "Xét \(g(x) = x^2 - 4x + 3\) trên \([0; 4]\). Ta có \(g(0) = 3, g(2) = -1, g(4) = 3 \\Rightarrow M = 3, m = -1\). Vậy \(\\max |g(x)| = \\max(|3|, |-1|) = 3\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Một xưởng in muốn in một trang sách có diện tích phần in chữ là 384 cm2. Lề trên và lề dưới rộng 3 cm, lề trái và lề phải rộng 2 cm. Kích thước trang sách nhỏ nhất để diện tích cả trang sách nhỏ nhất là:",
+    o: ["Rộng 16 cm, Dài 24 cm", "Rộng 20 cm, Dài 30 cm", "Rộng 18 cm, Dài 28 cm", "Rộng 15 cm, Dài 25 cm"],
+    a: 1,
+    e: "Gọi chiều rộng và dài phần in là \(x, y \\Rightarrow xy = 384\). Cả trang: \((x+4)(y+6) = xy + 6x + 4y + 24 = 408 + 6x + \\dfrac{1536}{x}\). Min khi \(6x = \\dfrac{1536}{x} \\Rightarrow x = 16 \\Rightarrow\) Rộng cả trang \(= 16+4=20\\text{ cm}\), Dài \(= 24+6=30\\text{ cm}\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Tìm giá trị nhỏ nhất của hàm số \\(y = \\sin^6 x + \\cos^6 x\\) trên \\(\\mathbb{R}\\).",
+    o: ["\\(\\dfrac{1}{4}\\)", "\\(\\dfrac{1}{2}\\)", "\\(1\\)", "\\(\\dfrac{3}{4}\\)"],
+    a: 0,
+    e: "\\(y = 1 - 3\\sin^2 x \\cos^2 x = 1 - \\dfrac{3}{4}\\sin^2 2x \\ge 1 - \\dfrac{3}{4} = \\dfrac{1}{4}\\). Min = 1/4 khi \(\\sin^2 2x = 1\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Một sợi dây kim loại dài 60 cm được uốn thành một hình chữ nhật. Diện tích lớn nhất của hình chữ nhật tạo thành là:",
+    o: ["\\(225\\text{ cm}^2\\)", "\\(900\\text{ cm}^2\\)", "\\(450\\text{ cm}^2\\)", "\\(150\\text{ cm}^2\\)"],
+    a: 0,
+    e: "Nửa chu vi \(a+b = 30\\text{ cm}\). Diện tích \(S = ab \\le \\left(\\dfrac{a+b}{2}\\right)^2 = 15^2 = 225\\text{ cm}^2\)."
+  }
+];
+
+const QUIZ_MC = [
+  { q: "Giá trị lớn nhất của hàm số \\(y = x^3 - 3x^2 + 2\\) trên đoạn \\([-1; 1]\\) bằng:", o: ["\\(2\\)", "\\(-2\\)", "\\(0\\)", "\\(4\\)"], a: 0 },
+  { q: "Giá trị nhỏ nhất của hàm số \\(y = x^4 - 2x^2 + 3\\) trên đoạn \\([0; 2]\\) bằng:", o: ["\\(2\\)", "\\(3\\)", "\\(11\\)", "\\(1\\)"], a: 0 },
+  { q: "Hàm số \\(y = \\dfrac{x+1}{x-2}\\) có giá trị lớn nhất trên đoạn \\([-1; 1]\\) là:", o: ["\\(0\\)", "\\(-2\\)", "\\(-\\dfrac{2}{3}\\)", "\\(1\\)"], a: 0 },
+  { q: "Cho hàm số \\(y = f(x)\\) có bảng biến thiên trên đoạn \\([-2; 4]\\): giá trị tại \\(x = -2\\) là 3, tại \\(x = 1\\) là 7 (cực đại), tại \\(x = 4\\) là -2. Giá trị lớn nhất của hàm số trên đoạn \\([-2; 4]\\) là:", o: ["\\(7\\)", "\\(3\\)", "\\(-2\\)", "\\(4\\)"], a: 0 },
+  { q: "Tìm giá trị lớn nhất của hàm số \\(y = \\sqrt{4-x^2}\\).", o: ["\\(2\\)", "\\(4\\)", "\\(0\\)", "\\(-2\\)"], a: 0 },
+  { q: "Tìm \(m\) để hàm số \\(y = x^3 - 3x + m\\) có giá trị lớn nhất trên đoạn \\([0; 2]\\) bằng 10.", o: ["\\(m = 8\\)", "\\(m = 10\\)", "\\(m = 12\\)", "\\(m = 6\\)"], a: 0 },
+  { q: "Giá trị nhỏ nhất của hàm số \\(y = x^2 + \\dfrac{2}{x}\\) trên khoảng \\((0; +\\infty)\\) là:", o: ["\\(3\\)", "\\(2\\)", "\\(1\\)", "\\(4\\)"], a: 0 },
+  { q: "Cho hàm số \\(y = \\dfrac{2x+m}{x-1}\\) trên đoạn \\([2; 4]\\). Biết \\(\\max y = 5\\). Giá trị của \(m\) là:", o: ["\\(m = 1\\)", "\\(m = 2\\)", "\\(m = -1\\)", "\\(m = 3\\)"], a: 0 },
+  { q: "Giá trị lớn nhất của hàm số \\(y = |x^2 - 2x - 3|\\) trên đoạn \\([0; 4]\\) bằng:", o: ["\\(5\\)", "\\(4\\)", "\\(3\\)", "\\(0\\)"], a: 1 },
+  { q: "Một hình chữ nhật có diện tích 100 cm2. Chu vi nhỏ nhất của hình chữ nhật đó bằng:", o: ["\\(40\\text{ cm}\\)", "\\(20\\text{ cm}\\)", "\\(50\\text{ cm}\\)", "\\(100\\text{ cm}\\)"], a: 0 },
+  { q: "Hàm số \\(y = \\sin x + \\cos x\\) có giá trị lớn nhất trên \\(\\mathbb{R}\\) bằng:", o: ["\\(\\sqrt{2}\\)", "\\(2\\)", "\\(1\\)", "\\(\\sqrt{3}\\)"], a: 0 },
+  { q: "Tìm \(m\) để hàm số \\(y = \\dfrac{x-m}{x+1}\\) đạt giá trị nhỏ nhất trên đoạn \\([0; 2]\\) bằng -3.", o: ["\\(m = 3\\)", "\\(m = -3\\)", "\\(m = 7\\)", "\\(m = 1\\)"], a: 0 }
+];
+
+const QUIZ_TF = [
+  {
+    context: "Cho hàm số bậc ba \\(y = f(x) = x^3 - 3x^2 + 2\\) trên đoạn \\([-1; 3]\\).",
+    items: [
+      { text: "a) Đạo hàm của hàm số là \\(f'(x) = 3x^2 - 6x\\).", ans: 1 },
+      { text: "b) Phương trình \\(f'(x) = 0\\) có hai nghiệm là \\(x = 0\\) và \\(x = 2\\), cả hai đều thuộc khoảng \\((-1; 3)\\).", ans: 1 },
+      { text: "c) Giá trị lớn nhất của hàm số trên đoạn \\([-1; 3]\\) bằng 2.", ans: 1 },
+      { text: "d) Giá trị nhỏ nhất của hàm số trên đoạn \\([-1; 3]\\) bằng -4.", ans: 0 }
+    ]
+  },
+  {
+    context: "Cho hàm số phân thức hữu tỉ \\(y = f(x) = \\dfrac{2x-3}{x-1}\\) trên đoạn \\([2; 4]\\).",
+    items: [
+      { text: "a) Hàm số liên tục trên đoạn \\([2; 4]\\).", ans: 1 },
+      { text: "b) Đạo hàm \\(f'(x) = \\dfrac{1}{(x-1)^2} > 0, \\forall x \\in [2; 4]\\).", ans: 1 },
+      { text: "c) Giá trị nhỏ nhất của hàm số trên đoạn \\([2; 4]\\) đạt tại \\(x = 2\\) và bằng 1.", ans: 1 },
+      { text: "d) Tổng giá trị lớn nhất và nhỏ nhất trên đoạn \\([2; 4]\\) bằng \\(\\dfrac{8}{3}\\).", ans: 1 }
+    ]
+  },
+  {
+    context: "Cho hàm số \\(y = f(x) = x + \\dfrac{9}{x}\\) trên khoảng \\((0; +\\infty)\\).",
+    items: [
+      { text: "a) Đạo hàm của hàm số là \\(f'(x) = 1 - \\dfrac{9}{x^2}\\).", ans: 1 },
+      { text: "b) Hàm số đạt giá trị nhỏ nhất tại điểm \\(x = 3\\).", ans: 1 },
+      { text: "c) Giá trị nhỏ nhất của hàm số trên khoảng \\((0; +\\infty)\\) bằng 6.", ans: 1 },
+      { text: "d) Giá trị lớn nhất của hàm số trên khoảng \\((0; +\\infty)\\) bằng 10.", ans: 0 }
+    ]
+  },
+  {
+    context: "Một công ty sản xuất thùng tôn hình hộp chữ nhật không nắp có đáy vuông, thể tích bằng \\(4\\text{ m}^3\\). Gọi cạnh đáy là \\(x\\text{ (m)}\\).",
+    items: [
+      { text: "a) Chiều cao của thùng tôn biểu diễn theo cạnh đáy là \\(h = \\dfrac{4}{x^2}\\).", ans: 1 },
+      { text: "b) Diện tích tôn cần dùng để làm thùng là \\(S(x) = x^2 + \\dfrac{16}{x}\\).", ans: 1 },
+      { text: "c) Diện tích tôn cần dùng nhỏ nhất khi cạnh đáy \\(x = 2\\text{ m}\\).", ans: 1 },
+      { text: "d) Diện tích tôn nhỏ nhất bằng \\(16\\text{ m}^2\\).", ans: 0 }
+    ]
+  }
+];
+
+const QUIZ_SA = [
+  {
+    q: "Tìm giá trị lớn nhất của hàm số \\(y = -x^3 + 3x + 1\\) trên đoạn \\([0; 2]\\).",
+    accepted: ["3", "3.0"]
+  },
+  {
+    q: "Tìm giá trị nhỏ nhất của hàm số \\(y = x^4 - 4x^2 + 5\\) trên đoạn \\([-2; 2]\\).",
+    accepted: ["1", "1.0"]
+  },
+  {
+    q: "Tính giá trị nhỏ nhất của hàm số \\(y = x + \\dfrac{16}{x}\\) trên khoảng \\((0; +\\infty)\\).",
+    accepted: ["8", "8.0"]
+  },
+  {
+    q: "Tìm tham số \(m\) để giá trị lớn nhất của hàm số \\(y = x^3 - 3x^2 + m\\) trên đoạn \\([0; 3]\\) bằng 12.",
+    accepted: ["12", "12.0"]
+  },
+  {
+    q: "Một hình chữ nhật có chu vi bằng 60 cm. Diện tích lớn nhất của hình chữ nhật đó bằng bao nhiêu centimét vuông?",
+    accepted: ["225", "225.0"]
+  },
+  {
+    q: "Từ một tấm tôn hình vuông cạnh 60 cm, cắt 4 góc vuông cạnh \(x\) để gập thành hộp không nắp có thể tích lớn nhất. Tìm \(x\) theo đơn vị centimét.",
+    accepted: ["10", "10.0"]
+  }
+];
+
+/* ==================== MATHJAX RENDER HELPER (MASTER TEMPLATE V4) ==================== */
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  } else if (window.MathJax && MathJax.typeset) {
+    try { MathJax.typeset(el ? [el] : undefined); } catch(e){}
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+/* ==================== NAVIGATION & INTERACTION ==================== */
+function goTab(id){
+  if(!id) return;
+  const cleanId = id.replace(/^tab-/, '');
+
+  // 1. Update Tabs navigation
+  document.querySelectorAll('.tabs button, #tabs button').forEach(b => {
+    const tabKey = (b.dataset.tab || '').replace(/^tab-/, '');
+    b.classList.toggle('active', tabKey === cleanId);
+  });
+
+  // 2. Update Sections
+  document.querySelectorAll('.section, .tab-content').forEach(s => {
+    const sId = (s.id || '').replace(/^tab-/, '');
+    const isTarget = (sId === cleanId);
+    s.style.display = isTarget ? 'block' : 'none';
+    s.classList.toggle('active', isTarget);
+    s.classList.toggle('hidden', !isTarget);
+  });
+
+  // 3. Update Sidebar TOC
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + cleanId) || document.getElementById('toc_tab-' + cleanId);
+  if(activeToc) activeToc.classList.add('active');
+
+  // 4. Callbacks
+  if(cleanId === 'learn'){
+    if(typeof updateLab === 'function') setTimeout(updateLab, 40);
+    if(typeof updateMathLab === 'function') setTimeout(updateMathLab, 40);
+  }
+  if(cleanId === 'summary'){
+    if(typeof renderSummary === 'function') renderSummary();
+    if(typeof updateSummary === 'function') updateSummary();
+  }
+
+  // 5. Responsive smooth scroll
+  if(window.innerWidth <= 1024){
+    const mainEl = document.querySelector('.sticky-hero-nav') || document.querySelector('.main') || document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    if(mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 6. Typeset MathJax
+  setTimeout(() => {
+    const targetSection = document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    typeset(targetSection);
+  }, 40);
+}
+
+// Global aliases for compatibility
+window.goTab = goTab;
+window.switchTab = goTab;
+
+// Global Delegated Radio/Checkbox state synchronizer
+document.addEventListener('change', function(e) {
+  if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox') && e.target.name) {
+    var groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(r) {
+      var opt = r.closest('.option, .tf-pill, .tf-choices label, .tf-row label, .opt-item');
+      if (opt) {
+        opt.classList.toggle('selected', r.checked);
+        if (r.value === '1') opt.classList.toggle('tf-true', r.checked);
+        if (r.value === '0') opt.classList.toggle('tf-false', r.checked);
+      }
+    });
+  }
+});
+
+function filterQuiz(part){
+  document.querySelectorAll('.quiz-subnav .btn-compact').forEach(b => {
+    b.classList.remove('active', 'primary');
+    b.classList.add('secondary');
+  });
+  const targetBtn = document.getElementById(part === 'all' ? 'btnQzAll' : (part === 'p1' ? 'btnQzP1' : (part === 'p2' ? 'btnQzP2' : 'btnQzP3')));
+  if(targetBtn){
+    targetBtn.classList.remove('secondary');
+    targetBtn.classList.add('primary', 'active');
+  }
+
+  const p1 = document.getElementById('quizP1Sec') || document.getElementById('quizPart1Wrap') || document.getElementById('quizPart1List') || document.getElementById('quizP1Box');
+  const p2 = document.getElementById('quizP2Sec') || document.getElementById('quizPart2Wrap') || document.getElementById('quizPart2List') || document.getElementById('quizP2Box');
+  const p3 = document.getElementById('quizP3Sec') || document.getElementById('quizPart3Wrap') || document.getElementById('quizPart3List') || document.getElementById('quizP3Box');
+  if(!p1 || !p2 || !p3) return;
+
+  const el1 = p1.closest('#quizP1Sec') || (p1.id === 'quizP1Sec' ? p1 : p1.closest('.card') || p1);
+  const el2 = p2.closest('#quizP2Sec') || (p2.id === 'quizP2Sec' ? p2 : p2.closest('.card') || p2);
+  const el3 = p3.closest('#quizP3Sec') || (p3.id === 'quizP3Sec' ? p3 : p3.closest('.card') || p3);
+
+  if(part === 'all'){
+    el1.style.display = 'block';
+    el2.style.display = 'block';
+    el3.style.display = 'block';
+  } else if(part === 'p1'){
+    el1.style.display = 'block';
+    el2.style.display = 'none';
+    el3.style.display = 'none';
+    el1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p2'){
+    el1.style.display = 'none';
+    el2.style.display = 'block';
+    el3.style.display = 'none';
+    el2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p3'){
+    el1.style.display = 'none';
+    el2.style.display = 'none';
+    el3.style.display = 'block';
+    el3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  typeset(document.getElementById('quiz') || document.getElementById('tab-quiz'));
+}
+
+
+
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = '#7eeeff';
+  } else {
+    st_profile.textContent = 'Chưa lưu';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  const p = getProfile();
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => `<div class="card" style="margin:10px 0">
+    <b>Tình huống ${i+1}:</b> ${w.q}
+    <div style="margin-top:8px">
+      ${w.o.map((opt, oi) => {
+        const isSel = saved[i] === oi;
+        return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${u.title}</b>
+          <small>${u.src} • 4 Ví dụ • 5 Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <p>${u.core}</p>
+        <div class="formula">${u.formula}</div>
+        <div class="callout warn">${u.note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 4 VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${u.ex.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ 5 KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${u.checks.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  let correct = 0;
+  u.checks.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span class="qa-pass">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span class="qa-fail">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/5)';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/5</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/5)';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/5</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => `<div class="card" style="margin:10px 0" id="prCard${i}">
+    <b>Câu ${i+1} [${p.tag}]:</b> ${p.q}
+    <div style="margin-top:8px">
+      ${p.o.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === p.a ? 'correct' : 'wrong') : ''}">
+        <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+    <div id="prFb${i}" style="margin-top:6px">
+      ${saved[i] ? `<div class="callout ${saved[i].sel === p.a ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === p.a ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+p.a)})<br><small>${p.e}</small></div>` : ''}
+    </div>
+  </div>`).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === p.a };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      ${q.o.map((opt, oi) => `<label class="option">
+        <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => `<div class="card" style="margin:8px 0">
+    <p><b>Câu ${i+1}:</b> ${q.context}</p>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+      ${q.items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+        <span style="font-size:14px">${it.text}</span>
+        <div style="display:flex;gap:8px">
+          <label style="font-size:13px;font-weight:900;color:#54e3b4;cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> Đúng</label>
+          <label style="font-size:13px;font-weight:900;color:#ff8095;cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> Sai</label>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án số..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === q.a) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    q.items.forEach((it, ii) => {
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === it.ans) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    if(q.accepted.some(acc => acc.toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    code: p.code || '',
+    lesson: 'Toán 12 - Bài 2: Giá trị lớn nhất và nhỏ nhất của hàm số',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}. Hãy kiểm tra kết nối mạng.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU bài học này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại bài học thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+function autoFitGoals(){
+  const goalGrid = document.getElementById('goalGrid');
+  if(!goalGrid) return;
+  const cards = goalGrid.querySelectorAll('.goal-card');
+  const count = cards.length;
+  if(count === 0) return;
+  let maxLen = 0;
+  cards.forEach(c => {
+    const p = c.querySelector('.goal-text');
+    if(p && p.textContent.length > maxLen) maxLen = p.textContent.length;
+  });
+  let fontSize = '13px', lineHeight = '1.45', padding = '10px 12px';
+  if(count <= 4){
+    if(maxLen > 140){ fontSize = '12px'; lineHeight = '1.38'; padding = '8px 10px'; }
+    else if(maxLen > 90){ fontSize = '13px'; lineHeight = '1.45'; padding = '10px 12px'; }
+    else { fontSize = '14px'; lineHeight = '1.5'; padding = '12px 14px'; }
+  }
+  cards.forEach(c => {
+    c.style.padding = padding;
+    const p = c.querySelector('.goal-text');
+    if(p){ p.style.fontSize = fontSize; p.style.lineHeight = lineHeight; }
+  });
+}
+
+/* ==================== MATH LAB ENGINE ==================== */
+function updateLab(){
+  const x = parseFloat(document.getElementById('sliderX').value);
+  document.getElementById('valX').textContent = x.toFixed(1) + ' cm';
+
+  const canvas = document.getElementById('mathLabCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Draw 2 panels: Left = 2D sheet, Right = Volume graph
+  // Left: Sheet 2D
+  const sheetSize = 200;
+  const sx = 60, sy = (H - sheetSize) / 2;
+  const scale = sheetSize / 60;
+  const cutSize = x * scale;
+
+  ctx.fillStyle = '#0e2b47';
+  ctx.strokeStyle = '#36729e';
+  ctx.lineWidth = 2;
+  ctx.fillRect(sx, sy, sheetSize, sheetSize);
+  ctx.strokeRect(sx, sy, sheetSize, sheetSize);
+
+  // 4 corners cut
+  ctx.fillStyle = '#ff4d6d';
+  ctx.fillRect(sx, sy, cutSize, cutSize);
+  ctx.fillRect(sx + sheetSize - cutSize, sy, cutSize, cutSize);
+  ctx.fillRect(sx, sy + sheetSize - cutSize, cutSize, cutSize);
+  ctx.fillRect(sx + sheetSize - cutSize, sy + sheetSize - cutSize, cutSize, cutSize);
+
+  // Dashed fold lines
+  ctx.strokeStyle = '#55e6ff';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4, 4]);
+  ctx.strokeRect(sx + cutSize, sy + cutSize, sheetSize - 2 * cutSize, sheetSize - 2 * cutSize);
+  ctx.setLineDash([]);
+
+  // Labels
+  ctx.fillStyle = '#ffd45b';
+  ctx.font = 'bold 12px Inter, sans-serif';
+  ctx.fillText('Tấm tôn 60×60 cm', sx + 35, sy - 10);
+  ctx.fillStyle = '#ff8095';
+  ctx.fillText('Cắt 4 góc x = ' + x.toFixed(1) + ' cm', sx + 20, sy + sheetSize + 20);
+
+  // Right: Graph V(x) = x*(60-2x)^2
+  const gx = 380, gy = H - 50, gw = 460, gh = 280;
+  ctx.strokeStyle = '#234966';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke(); // Ox
+  ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy - gh); ctx.stroke(); // Oy
+
+  ctx.fillStyle = '#9fb7ca';
+  ctx.font = '11px Inter, sans-serif';
+  ctx.fillText('x (cm)', gx + gw - 30, gy + 20);
+  ctx.fillText('V(x) (cm³)', gx - 10, gy - gh - 8);
+
+  // Plot V(t) for t in [0, 30]
+  // V_max = V(10) = 10 * 40 * 40 = 16000
+  const maxV = 16000;
+  ctx.strokeStyle = '#54e3b4';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  let first = true;
+  for(let t = 0; t <= 30; t += 0.5){
+    const v = t * Math.pow(60 - 2 * t, 2);
+    const px = gx + (t / 30) * (gw - 40);
+    const py = gy - (v / maxV) * (gh - 30);
+    if(first){ ctx.moveTo(px, py); first = false; } else { ctx.lineTo(px, py); }
+  }
+  ctx.stroke();
+
+  // Current point (x, V(x))
+  const curV = x * Math.pow(60 - 2 * x, 2);
+  const curPx = gx + (x / 30) * (gw - 40);
+  const curPy = gy - (curV / maxV) * (gh - 30);
+
+  ctx.strokeStyle = '#ffd45b';
+  ctx.setLineDash([3, 3]);
+  ctx.beginPath(); ctx.moveTo(curPx, gy); ctx.lineTo(curPx, curPy); ctx.lineTo(gx, curPy); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = Math.abs(x - 10) < 0.3 ? '#54e3b4' : '#ffd45b';
+  ctx.beginPath(); ctx.arc(curPx, curPy, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+  const isOptimal = Math.abs(x - 10) < 0.5;
+  const statusHtml = isOptimal ? '<b style="color:var(--green)">🏆 TỐI ƯU CỰC ĐẠI: x = 10.0 cm cho thể tích lớn nhất!</b>' : (x < 10 ? '<b style="color:var(--cyan)">Kích thước cắt x còn nhỏ, hãy tăng x về 10 cm</b>' : '<b style="color:var(--red)">Kích thước cắt x quá lớn làm đáy hộp bị hẹp lại</b>');
+
+  document.getElementById('labStats').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">
+      <div>📦 Cạnh cắt: <b>x = ${x.toFixed(1)} cm</b></div>
+      <div>📐 Đáy hộp: <b>${(60 - 2*x).toFixed(1)} × ${(60 - 2*x).toFixed(1)} cm</b></div>
+      <div>⚡ Thể tích hộp: <b style="color:var(--gold)">V = ${curV.toLocaleString('vi-VN')} cm³</b></div>
+      <div>🔍 Đánh giá: ${statusHtml}</div>
+    </div>
+  `;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  autoFitGoals();
+  setTimeout(() => {
+    updateLab();
+    typeset();
+    autoFitGoals();
+  }, 120);
+});
+window.addEventListener('resize', () => {
+  autoFitGoals();
+  updateLab();
+});
+</script>
+</body>
+</html>

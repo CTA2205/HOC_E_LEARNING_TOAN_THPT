@@ -1,0 +1,1787 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CHUYÊN ĐỀ 1: TÍNH ĐƠN ĐIỆU CỦA HÀM SỐ • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15.5px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,19px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:12.5px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:13.5px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.tf-grid{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;background:#07192a;border-radius:8px;margin:5px 0}
+.tf-btns{display:flex;gap:6px}
+.tf-btn{padding:5px 12px;border-radius:6px;border:1px solid #2d5573;background:#0d2943;color:#fff;font-weight:900;font-size:12px}
+.tf-btn.selected-t{background:#168058;border-color:#39df9f;color:#fff}
+.tf-btn.selected-f{background:#8a2034;border-color:#f85172;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+/* MATH LAB INTERACTIVE CANVAS */
+.math-lab-box{
+  background:#040d18;border:1px solid #1f4769;border-radius:16px;padding:16px;margin:14px 0
+}
+.lab-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.lab-select{background:#092138;color:#fff;border:1px solid #295579;padding:6px 12px;border-radius:8px}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR (TINH GỌN 100% CHO HỌC SINH) -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900;display:flex;align-items:center;gap:4px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TOÁN 12 • TỔNG ÔN TỐT NGHIỆP THPT</div>
+      <div class="course-meta">CHƯƠNG I: ỨNG DỤNG ĐẠO HÀM KHẢO SÁT HÀM SỐ<br><b style="color:#fff">CHUYÊN ĐỀ 1: TÍNH ĐƠN ĐIỆU CỦA HÀM SỐ</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ CHUYÊN ĐỀ</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC BÀI HỌC</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động thực tế</span>
+          <span class="toc-status" id="st_warmup">8 tình huống</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập vận dụng</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">TOÁN 12 • CHƯƠNG I: ỨNG DỤNG ĐẠO HÀM • TỔNG ÔN TN THPT 2026</div>
+          <div class="lesson-num-line">CHUYÊN ĐỀ 01</div>
+          <h1 class="lesson-title-line">TÍNH ĐƠN ĐIỆU CỦA HÀM SỐ (ĐỒNG BIẾN - NGHỊCH BIẾN)</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 12A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu chuyên đề</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 1</span></div>
+                <p class="goal-text">Hiểu và vận dụng thành thạo mối liên hệ giữa dấu của đạo hàm \(f'(x)\) với tính đồng biến, nghịch biến của hàm số.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 2</span></div>
+                <p class="goal-text">Đọc chính xác khoảng đơn điệu từ bảng biến thiên, đồ thị hàm số \(y=f(x)\) và đồ thị đạo hàm \(y=f'(x)\).</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 3</span></div>
+                <p class="goal-text">Thành thạo kỹ thuật tìm khoảng đơn điệu của hàm đa thức, hàm phân thức bậc nhất/bậc nhất và bậc hai/bậc nhất.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 4</span></div>
+                <p class="goal-text">Giải quyết các bài toán chứa tham số \(m\) để hàm số đơn điệu trên toàn tập xác định hoặc trên một khoảng cho trước.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành chuyên đề</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Nhận biết nhanh (8 Câu)</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống và nhận biết trực quan dưới đây để kích hoạt tư duy về chiều biến thiên của hàm số.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+        <!-- MATH LAB VISUALIZATION -->
+        <div class="panel math-lab-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+            <div>
+              <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:1px">INTERACTIVE MATH LAB</div>
+              <h2 style="margin:2px 0 0;font-size:18px;color:#fff">Phòng Thí Nghiệm Toán Học: Khảo Sát Tính Đơn Điệu & Tiếp Tuyến</h2>
+            </div>
+            <div class="lab-controls">
+              <label style="font-size:12px;color:var(--muted)">Chọn hàm số:</label>
+              <select id="labFuncSelect" class="lab-select" onchange="updateMathLab()">
+                <option value="cubic">Hàm bậc ba: y = x³ - 3x + 1</option>
+                <option value="frac1">Hàm phân thức: y = (2x - 1) / (x + 1)</option>
+                <option value="cubic2">Hàm bậc ba: y = -x³ + 3x²</option>
+                <option value="quadfrac">Hàm phân thức: y = (x² - x + 1) / (x - 1)</option>
+              </select>
+            </div>
+          </div>
+          <p class="muted" style="font-size:13px;margin:0 0 10px">Kéo thanh trượt \(x_0\) để di chuyển điểm trên đồ thị, quan sát hệ số góc tiếp tuyến \(k = f'(x_0)\) và trạng thái đồng biến (\(f'(x) > 0\), màu xanh) / nghịch biến (\(f'(x) < 0\), màu đỏ).</p>
+          
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+            <label style="font-size:13px;font-weight:850;color:var(--gold)">Vị trí \(x_0\): <span id="labXVal">0.5</span></label>
+            <input type="range" id="labSlider" min="-3" max="3" step="0.05" value="0.5" style="flex:1;min-width:200px" oninput="updateMathLab()">
+            <div id="labStatusBadge" style="padding:4px 12px;border-radius:8px;font-weight:900;font-size:12px;background:#0d362a;color:#4eedb8;border:1px solid #1fa379">f'(x₀) = -2.25 < 0 (Nghịch biến)</div>
+          </div>
+
+          <canvas id="labCanvas" width="900" height="320" style="width:100%;height:320px;background:#030b14;border:1px solid #1a3c5a;border-radius:12px"></canvas>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, 4 ví dụ step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để mở khóa hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn được phân bổ từ Nhận biết, Thông hiểu đến Vận dụng bám sát ma trận đề thi tốt nghiệp THPT 2026.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Chuẩn cấu trúc Đề thi Tốt nghiệp THPT mới của Bộ GD&ĐT (Phần I: 3.0đ • Phần II: 4.0đ • Phần III: 3.0đ).</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN -->
+          <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+
+          <!-- PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • 2 ý = 0.25đ • 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+
+          <!-- PHẦN III: TRẢ LỜI NGẮN -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <!-- BẢNG CÔNG THỨC VÀ GHI NHỚ -->
+          <div class="callout ok" style="margin:20px 0">
+            <h3 style="margin:0 0 6px;color:#54e3b4">📌 BẢNG CÔNG THỨC VÀNG CẦN NHỚ VỀ TÍNH ĐƠN ĐIỆU</h3>
+            <ul style="margin:0;padding-left:20px;line-height:1.7">
+              <li>Hàm số \(y=f(x)\) đồng biến trên \(K \Leftrightarrow f'(x) \ge 0, \forall x \in K\) và \(f'(x)=0\) tại hữu hạn điểm.</li>
+              <li>Hàm số \(y=f(x)\) nghịch biến trên \(K \Leftrightarrow f'(x) \le 0, \forall x \in K\) và \(f'(x)=0\) tại hữu hạn điểm.</li>
+              <li>Hàm phân thức \(y=\dfrac{ax+b}{cx+d}\): \(y'=\dfrac{ad-bc}{(cx+d)^2}\). Đồng biến \(\Leftrightarrow ad-bc > 0\); Nghịch biến \(\Leftrightarrow ad-bc < 0\) (Tuyệt đối không có dấu bằng).</li>
+              <li>Tam thức bậc hai \(g(x)=ax^2+bx+c \ge 0, \forall x \in \mathbb{R} \Leftrightarrow \begin{cases} a > 0 \\ \Delta \le 0 \end{cases}\).</li>
+              <li>Cô lập tham số: \(m \ge g(x), \forall x \in (a;b) \Leftrightarrow m \ge \max\limits_{[a;b]} g(x)\); \(m \le g(x), \forall x \in (a;b) \Leftrightarrow m \le \min\limits_{[a;b]} g(x)\).</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại chuyên đề</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== CONFIG & STORAGE ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+const STORAGE = {
+  profile: 'pqc_t12_cd1_profile',
+  warmup: 'pqc_t12_cd1_warmup',
+  units: 'pqc_t12_cd1_units',
+  practice: 'pqc_t12_cd1_practice',
+  quiz: 'pqc_t12_cd1_quiz'
+};
+
+/* ==================== DATA SOURCES ==================== */
+const WARMUPS = [
+  {
+    q: "Hàm số \\(y = f(x)\\) có đạo hàm \\(f'(x) > 0\\) với mọi \\(x \\in (1; 5)\\). Kết luận nào sau đây là đúng?",
+    o: [
+      "Hàm số đồng biến trên khoảng \\((1; 5)\\).",
+      "Hàm số nghịch biến trên khoảng \\((1; 5)\\).",
+      "Hàm số đạt cực đại tại \\(x = 3\\).",
+      "Hàm số không đổi trên khoảng \\((1; 5)\\)."
+    ],
+    a: 0,
+    exp: "Theo định lý về dấu của đạo hàm: Nếu \\(f'(x) > 0, \\forall x \\in K\\) thì hàm số đồng biến trên khoảng \\(K\\)."
+  },
+  {
+    q: "Đồ thị hàm số \\(y = f(x)\\) đi xuống từ trái sang phải trên khoảng \\((a; b)\\). Khi đó trên \\((a; b)\\), hàm số:",
+    o: [
+      "Nghịch biến.",
+      "Đồng biến.",
+      "Hằng số.",
+      "Vừa đồng biến vừa nghịch biến."
+    ],
+    a: 0,
+    exp: "Đồ thị đi xuống từ trái sang phải ứng với khi \\(x\\) tăng thì \\(y\\) giảm, tức là hàm số nghịch biến."
+  },
+  {
+    q: "Cho hàm số \\(y = x^3 - 3x\\). Đạo hàm \\(y' = 3x^2 - 3\\) nhận giá trị âm khi \\(x\\) thuộc khoảng nào?",
+    o: [
+      "\\((-1; 1)\\)",
+      "\\((-\\infty; -1)\\)",
+      "\\((1; +\\infty)\\)",
+      "\\((0; 2)\\)"
+    ],
+    a: 0,
+    exp: "\\(3x^2 - 3 < 0 \\Leftrightarrow x^2 < 1 \\Leftrightarrow -1 < x < 1\\). Do đó \\(y' < 0\\) trên khoảng \\((-1; 1)\\)."
+  },
+  {
+    q: "Cho hàm số \\(y = \\dfrac{2x - 1}{x + 1}\\). Tập xác định của hàm số là gì và đạo hàm \\(y'\\) mang dấu gì trên từng khoảng xác định?",
+    o: [
+      "\\(D = \\mathbb{R} \\setminus \\{-1\\}\\) và \\(y' = \\dfrac{3}{(x+1)^2} > 0\\).",
+      "\\(D = \\mathbb{R} \\setminus \\{1\\}\\) và \\(y' = \\dfrac{-1}{(x+1)^2} < 0\\).",
+      "\\(D = \\mathbb{R}\\) và \\(y' > 0\\).",
+      "\\(D = \\mathbb{R} \\setminus \\{-1\\}\\) và \\(y' = \\dfrac{1}{(x+1)^2} > 0\\)."
+    ],
+    a: 0,
+    exp: "Hàm số xác định khi \\(x \\ne -1\\). Ta có \\(y' = \\dfrac{2\\cdot 1 - (-1)\\cdot 1}{(x+1)^2} = \\dfrac{3}{(x+1)^2} > 0, \\forall x \\ne -1\\)."
+  },
+  {
+    q: "Nếu hàm số \\(y = f(x)\\) đồng biến trên khoảng \\((0; 3)\\) thì với hai số \\(x_1 = 1\\) và \\(x_2 = 2\\), so sánh nào sau đây đúng?",
+    o: [
+      "\\(f(1) < f(2)\\)",
+      "\\(f(1) > f(2)\\)",
+      "\\(f(1) = f(2)\\)",
+      "\\(f(1) + f(2) = 0\\)"
+    ],
+    a: 0,
+    exp: "Theo định nghĩa hàm số đồng biến: với \\(x_1 < x_2\\) thì \\(f(x_1) < f(x_2)\\). Vì \\(1 < 2\\) nên \\(f(1) < f(2)\\)."
+  },
+  {
+    q: "Cho bảng xét dấu \\(f'(x)\\): \\(f'(x) > 0\\) trên \\((-\\infty; 2)\\) và \\(f'(x) < 0\\) trên \\((2; +\\infty)\\). Hàm số nghịch biến trên khoảng nào?",
+    o: [
+      "\\((2; +\\infty)\\)",
+      "\\((-\\infty; 2)\\)",
+      "\\((-\\infty; +\\infty)\\)",
+      "\\((0; 2)\\)"
+    ],
+    a: 0,
+    exp: "Vì \\(f'(x) < 0\\) trên \\((2; +\\infty)\\) nên hàm số nghịch biến trên khoảng \\((2; +\\infty)\\)."
+  },
+  {
+    q: "Đạo hàm của hàm số \\(y = -x^4 + 2x^2\\) là \\(y' = -4x^3 + 4x = -4x(x^2 - 1)\\). Số nghiệm của phương trình \\(y' = 0\\) là:",
+    o: [
+      "3 nghiệm (\\(x = 0, x = 1, x = -1\\))",
+      "2 nghiệm",
+      "1 nghiệm",
+      "0 nghiệm"
+    ],
+    a: 0,
+    exp: "\\(y' = 0 \\Leftrightarrow -4x(x-1)(x+1) = 0 \\Leftrightarrow x \\in \\{-1; 0; 1\\}\\)."
+  },
+  {
+    q: "Khẳng định: \"Hàm số \\(y = \\dfrac{1}{x}\\) đồng biến trên \\((-\\infty; 0) \\cup (0; +\\infty)\\)\" là đúng hay sai?",
+    o: [
+      "Sai, vì \\(y' = -\\dfrac{1}{x^2} < 0\\) nên hàm số nghịch biến trên từng khoảng \\((-\\infty; 0)\\) và \\((0; +\\infty)\\).",
+      "Đúng, vì hàm số luôn tăng.",
+      "Sai, hàm số đồng biến trên \\(\\mathbb{R}\\).",
+      "Đúng, nhưng chỉ trên khoảng \\((0; +\\infty)\\)."
+    ],
+    a: 0,
+    exp: "Ta có \\(y' = -\\dfrac{1}{x^2} < 0, \\forall x \\ne 0\\) nên hàm số nghịch biến trên từng khoảng xác định. Không dùng ký hiệu hợp \\(\\cup\\) khi kết luận đơn điệu."
+  }
+];
+
+const UNITS = [
+  {
+    title: "Unit 1: Định nghĩa & Định lý cơ bản về Tính Đơn Điệu",
+    desc: "Mối quan hệ giữa dấu đạo hàm f'(x) và tính đồng biến, nghịch biến; định lý mở rộng.",
+    formula: "\\[ f'(x) \\ge 0, \\forall x \\in K \\text{ (và } f'(x)=0 \\text{ tại hữu hạn điểm)} \\Rightarrow f(x) \\text{ đồng biến trên } K. \\]\n\\[ f'(x) \\le 0, \\forall x \\in K \\text{ (và } f'(x)=0 \\text{ tại hữu hạn điểm)} \\Rightarrow f(x) \\text{ nghịch biến trên } K. \\]",
+    examples: [
+      {
+        q: "Ví dụ 1.1: Xét tính đơn điệu của hàm số \\(y = x^3 - 3x^2 + 2\\).",
+        sol: "Tập xác định: \\(D = \\mathbb{R}\\). Đạo hàm: \\(y' = 3x^2 - 6x = 3x(x - 2)\\). Cho \\(y' = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = 2\\). Bảng xét dấu \\(y'\\): dương trên \\((-\\infty; 0)\\) và \\((2; +\\infty)\\); âm trên \\((0; 2)\\). Vậy hàm số đồng biến trên các khoảng \\((-\\infty; 0)\\) và \\((2; +\\infty)\\); nghịch biến trên khoảng \\((0; 2)\\)."
+      },
+      {
+        q: "Ví dụ 1.2: Chứng minh hàm số \\(y = 2x + \\sin x\\) luôn đồng biến trên \\(\\mathbb{R}\\).",
+        sol: "Tập xác định: \\(D = \\mathbb{R}\\). Đạo hàm: \\(y' = 2 + \\cos x\\). Vì \\(-1 \\le \\cos x \\le 1\\) nên \\(y' = 2 + \\cos x \\ge 1 > 0, \\forall x \\in \\mathbb{R}\\). Do đó hàm số luôn đồng biến trên \\(\\mathbb{R}\\)."
+      },
+      {
+        q: "Ví dụ 1.3: Cho hàm số có \\(f'(x) = x^2(x - 1)^3(x + 2)\\). Tìm các khoảng đồng biến của hàm số.",
+        sol: "Nghiệm \\(x = 0\\) là nghiệm bội 2 (bội chẵn, không đổi dấu qua \\(x=0\\)). Nghiệm \\(x = 1\\) (bội 3, lẻ) và \\(x = -2\\) (bội 1, lẻ) làm đổi dấu. Xét dấu: \\(f'(x) > 0\\) khi \\(x \\in (-\\infty; -2) \\cup (1; +\\infty)\\). Vậy hàm số đồng biến trên \\((-\\infty; -2)\\) và \\((1; +\\infty)\\)."
+      },
+      {
+        q: "Ví dụ 1.4: Tìm khoảng nghịch biến của hàm số \\(y = \\sqrt{4 - x^2}\\).",
+        sol: "TXĐ: \\([-2; 2]\\). Đạo hàm: \\(y' = \\dfrac{-x}{\\sqrt{4-x^2}}\\) với \\(x \\in (-2; 2)\\). \\(y' < 0 \\Leftrightarrow -x < 0 \\Leftrightarrow x > 0\\). Kết hợp TXĐ suy ra hàm số nghịch biến trên khoảng \\((0; 2)\\)."
+      }
+    ],
+    qc: [
+      { q: "Hàm số \\(y = -x^3 + 3x\\) đồng biến trên khoảng nào?", o: ["\\((-1; 1)\\)", "\\((-\\infty; -1)\\)", "\\((1; +\\infty)\\)", "\\((0; 2)\\)"], a: 0, exp: "\\(y' = -3x^2 + 3 = -3(x^2 - 1) > 0 \\Leftrightarrow x^2 < 1 \\Leftrightarrow -1 < x < 1\\)." },
+      { q: "Hàm số nào sau đây đồng biến trên toàn trục số \\(\\mathbb{R}\\)?", o: ["\\(y = x^3 + 2x - 1\\)", "\\(y = x^4 + x^2\\)", "\\(y = \\dfrac{x-1}{x+2}\\)", "\\(y = -x^3 + 1\\)"], a: 0, exp: "\\(y' = 3x^2 + 2 > 0, \\forall x \\in \\mathbb{R}\\)." },
+      { q: "Cho \\(f'(x) = (x - 2)^2(x + 1)\\). Khẳng định nào sau đây đúng?", o: ["Hàm số đồng biến trên khoảng \\((-1; +\\infty)\\)", "Hàm số nghịch biến trên \\((-1; 2)\\)", "Hàm số đồng biến trên \\((-\\infty; -1)\\)", "Hàm số nghịch biến trên \\(\\mathbb{R}\\)"], a: 0, exp: "\\((x-2)^2 \\ge 0\\) nên dấu \\(f'(x)\\) phụ thuộc vào \\(x+1\\). \\(f'(x) > 0 \\Leftrightarrow x > -1\\)." },
+      { q: "Khoảng nghịch biến của hàm số \\(y = x^4 - 2x^2 + 3\\) là:", o: ["\\((-\\infty; -1)\\) và \\((0; 1)\\)", "\\((-1; 0)\\) và \\((1; +\\infty)\\)", "\\((0; +\\infty)\\)", "\\((-\\infty; 0)\\)"], a: 0, exp: "\\(y' = 4x^3 - 4x = 4x(x^2 - 1) < 0 \\Leftrightarrow x \\in (-\\infty; -1) \\cup (0; 1)\\)." },
+      { q: "Hàm số \\(y = \\sqrt{2x - x^2}\\) đồng biến trên khoảng nào?", o: ["\\((0; 1)\\)", "\\((1; 2)\\)", "\\((0; 2)\\)", "\\((-\\infty; 1)\\)"], a: 0, exp: "TXĐ: \\([0; 2]\\). \\(y' = \\dfrac{1-x}{\\sqrt{2x-x^2}} > 0 \\Leftrightarrow 1-x > 0 \\Leftrightarrow x < 1\\). Kết hợp TXĐ được \\((0; 1)\\)." }
+    ]
+  },
+  {
+    title: "Unit 2: Đơn điệu của Hàm Đa Thức Bậc Ba",
+    desc: "Quy tắc xét dấu đạo hàm bậc hai, áp dụng biệt thức Delta và hệ số a.",
+    formula: "\\[ y = ax^3 + bx^2 + cx + d \\quad (a \\ne 0) \\implies y' = 3ax^2 + 2bx + c. \\]\n\\[ \\text{Nếu } \\Delta' = b^2 - 3ac \\le 0 \\implies y' \\text{ cùng dấu với } a, \\forall x \\in \\mathbb{R}. \\]",
+    examples: [
+      {
+        q: "Ví dụ 2.1: Xét tính đơn điệu của hàm số \\(y = \\dfrac{1}{3}x^3 - 2x^2 + 3x - 5\\).",
+        sol: "\\(y' = x^2 - 4x + 3 = (x-1)(x-3)\\). \\(y' = 0 \\Leftrightarrow x=1, x=3\\). Vì \\(a = 1 > 0\\), trong trái ngoài cùng: \\(y' > 0\\) trên \\((-\\infty; 1)\\) và \\((3; +\\infty)\\); \\(y' < 0\\) trên \\((1; 3)\\)."
+      },
+      {
+        q: "Ví dụ 2.2: Cho hàm số \\(y = -x^3 + 3x^2 - 3x + 1\\). Chứng minh hàm số luôn nghịch biến trên \\(\\mathbb{R}\\).",
+        sol: "\\(y' = -3x^2 + 6x - 3 = -3(x-1)^2 \\le 0, \\forall x \\in \\mathbb{R}\\). Đạo hàm bằng 0 chỉ tại duy nhất điểm \\(x = 1\\). Do đó hàm số luôn nghịch biến trên \\(\\mathbb{R}\\)."
+      },
+      {
+        q: "Ví dụ 2.3: Tìm các khoảng đơn điệu của hàm số \\(y = 2x^3 - 9x^2 + 12x - 4\\).",
+        sol: "\\(y' = 6x^2 - 18x + 12 = 6(x^2 - 3x + 2) = 6(x-1)(x-2)\\). Hàm số đồng biến trên \\((-\\infty; 1)\\) và \\((2; +\\infty)\\); nghịch biến trên \\((1; 2)\\)."
+      },
+      {
+        q: "Ví dụ 2.4: Cho hàm số \\(y = x^3 - 6x^2 + 12x - 8\\). Nhận xét về tính biến thiên.",
+        sol: "Ta có \\(y = (x-2)^3 \\implies y' = 3(x-2)^2 \\ge 0, \\forall x \\in \\mathbb{R}\\). Hàm số luôn đồng biến trên \\(\\mathbb{R}\\)."
+      }
+    ],
+    qc: [
+      { q: "Hàm số \\(y = x^3 - 3x^2\\) nghịch biến trên khoảng nào?", o: ["\\((0; 2)\\)", "\\((-\\infty; 0)\\)", "\\((2; +\\infty)\\)", "\\((-2; 0)\\)"], a: 0, exp: "\\(y' = 3x^2 - 6x = 3x(x-2) < 0 \\Leftrightarrow 0 < x < 2\\)." },
+      { q: "Hàm số \\(y = -\\dfrac{1}{3}x^3 + x^2 - x + 2\\) có tính chất nào?", o: ["Nghịch biến trên \\(\\mathbb{R}\\)", "Đồng biến trên \\(\\mathbb{R}\\)", "Đồng biến trên \\((0; 2)\\)", "Nghịch biến trên \\((0; 1)\\) duy nhất"], a: 0, exp: "\\(y' = -x^2 + 2x - 1 = -(x-1)^2 \\le 0, \\forall x\\)." },
+      { q: "Tìm khoảng đồng biến của \\(y = -x^3 + 3x^2 + 9x - 1\\).", o: ["\\((-1; 3)\\)", "\\((-\\infty; -1)\\)", "\\((3; +\\infty)\\)", "\\((-3; 1)\\)"], a: 0, exp: "\\(y' = -3x^2 + 6x + 9 = -3(x^2 - 2x - 3) = -3(x+1)(x-3) > 0 \\Leftrightarrow -1 < x < 3\\)." },
+      { q: "Hàm số \\(y = x^3 + 3x^2 + 3x + 5\\) đồng biến trên khoảng nào?", o: ["\\((-\\infty; +\\infty)\\)", "\\((-1; +\\infty)\\)", "\\((-\\infty; -1)\\)", "\\((0; +\\infty)\\)"], a: 0, exp: "\\(y' = 3(x+1)^2 \\ge 0, \\forall x \\in \\mathbb{R}\\)." },
+      { q: "Cho hàm số \\(y = \\dfrac{2}{3}x^3 - x^2 - 4x + 1\\). Khẳng định đúng là:", o: ["Hàm số đồng biến trên \\((2; +\\infty)\\)", "Hàm số nghịch biến trên \\((2; +\\infty)\\)", "Hàm số đồng biến trên \\((-1; 2)\\)", "Hàm số nghịch biến trên \\((-\\infty; -1)\\)"], a: 0, exp: "\\(y' = 2x^2 - 2x - 4 = 2(x+1)(x-2) > 0 \\Leftrightarrow x < -1\\) hoặc \\(x > 2\\)." }
+    ]
+  },
+  {
+    title: "Unit 3: Đơn điệu của Hàm Phân Thức Bậc Nhất / Bậc Nhất",
+    desc: "Quy tắc tính đạo hàm định thức ad - bc và tính chất đơn điệu trên từng khoảng xác định.",
+    formula: "\\[ y = \\dfrac{ax + b}{cx + d} \\quad (ad - bc \\ne 0, c \\ne 0) \\implies y' = \\dfrac{ad - bc}{(cx + d)^2}. \\]\n\\[ ad - bc > 0 \\implies \\text{Đồng biến trên từng khoảng; } ad - bc < 0 \\implies \\text{Nghịch biến trên từng khoảng.} \\]",
+    examples: [
+      {
+        q: "Ví dụ 3.1: Xét tính đơn điệu của hàm số \\(y = \\dfrac{2x + 1}{x - 1}\\).",
+        sol: "TXĐ: \\(D = \\mathbb{R} \\setminus \\{1\\}\\). Ta có \\(ad - bc = 2(-1) - 1(1) = -3 < 0\\). Suy ra \\(y' = \\dfrac{-3}{(x-1)^2} < 0, \\forall x \\ne 1\\). Vậy hàm số nghịch biến trên từng khoảng \\((-\\infty; 1)\\) và \\((1; +\\infty)\\)."
+      },
+      {
+        q: "Ví dụ 3.2: Tìm các khoảng đồng biến của hàm số \\(y = \\dfrac{x - 3}{x + 2}\\).",
+        sol: "TXĐ: \\(D = \\mathbb{R} \\setminus \\{-2\\}\\). \\(ad - bc = 1(2) - (-3)(1) = 5 > 0\\). Suy ra \\(y' = \\dfrac{5}{(x+2)^2} > 0, \\forall x \\ne -2\\). Hàm số đồng biến trên các khoảng \\((-\\infty; -2)\\) và \\((-2; +\\infty)\\)."
+      },
+      {
+        q: "Ví dụ 3.3: Cho hàm số \\(y = \\dfrac{-x + 2}{2x + 3}\\). Kết luận về chiều biến thiên.",
+        sol: "TXĐ: \\(D = \\mathbb{R} \\setminus \\{-\\frac{3}{2}\\}\\). \\(ad - bc = (-1)(3) - (2)(2) = -7 < 0\\). Hàm số nghịch biến trên từng khoảng \\((-\\infty; -\\frac{3}{2})\\) và \\((-\\frac{3}{2}; +\\infty)\\)."
+      },
+      {
+        q: "Ví dụ 3.4: Khẳng định sau đúng hay sai: \"Hàm số \\(y = \\dfrac{x+1}{x-1}\\) nghịch biến trên \\(\\mathbb{R} \\setminus \\{1\\}\\\".",
+        sol: "Sai về mặt diễn đạt thuật ngữ. Cần kết luận: \"Hàm số nghịch biến trên từng khoảng \\((-\\infty; 1)\\) và \\((1; +\\infty)\\)\" chứ không dùng ký hiệu trừ tập hợp hay hợp."
+      }
+    ],
+    qc: [
+      { q: "Hàm số \\(y = \\dfrac{3x - 1}{x + 2}\\) có đạo hàm là:", o: ["\\(y' = \\dfrac{7}{(x+2)^2}\\)", "\\(y' = \\dfrac{5}{(x+2)^2}\\)", "\\(y' = \\dfrac{-7}{(x+2)^2}\\)", "\\(y' = \\dfrac{1}{(x+2)^2}\\)"], a: 0, exp: "\\(ad - bc = 3(2) - (-1)(1) = 7\\)." },
+      { q: "Hàm số \\(y = \\dfrac{x + 4}{x - 2}\\) nghịch biến trên khoảng nào?", o: ["\\((2; +\\infty)\\)", "\\((-\\infty; 2] \\)", "\\(\\mathbb{R} \\setminus \\{2\\}\\)", "\\((-\\infty; +\\infty)\\)"], a: 0, exp: "\\(ad - bc = 1(-2) - 4(1) = -6 < 0\\). Nghịch biến trên từng khoảng \\((-\\infty; 2)\\) và \\((2; +\\infty)\\)." },
+      { q: "Hàm số nào sau đây đồng biến trên từng khoảng xác định của nó?", o: ["\\(y = \\dfrac{2x + 1}{x - 1}\\)", "\\(y = \\dfrac{-x + 1}{x + 2}\\)", "\\(y = \\dfrac{x - 2}{x + 1}\\)", "\\(y = \\dfrac{x + 3}{x + 1}\\)"], a: 2, exp: "Với \\(y = \\dfrac{x-2}{x+1}\\), ta có \\(ad - bc = 1(1) - (-2)(1) = 3 > 0\\)." },
+      { q: "Cho hàm số \\(y = \\dfrac{2x - 3}{1 - x}\\). Mệnh đề nào sau đây đúng?", o: ["Hàm số nghịch biến trên các khoảng \\((-\\infty; 1)\\) và \\((1; +\\infty)\\)", "Hàm số đồng biến trên các khoảng \\((-\\infty; 1)\\) và \\((1; +\\infty)\\)", "Hàm số đồng biến trên \\(\\mathbb{R}\\)", "Hàm số nghịch biến trên \\(\\mathbb{R} \\setminus \\{1\\}\\)"], a: 0, exp: "Viết lại \\(y = \\dfrac{2x - 3}{-x + 1}\\). \\(ad - bc = 2(1) - (-3)(-1) = 2 - 3 = -1 < 0\\)." },
+      { q: "Khẳng định nào sau đây là SAI?", o: ["Hàm phân thức bậc nhất/bậc nhất có thể có cực trị.", "Đạo hàm của hàm bậc nhất/bậc nhất luôn mang dấu không đổi trên từng khoảng xác định.", "Hàm bậc nhất/bậc nhất luôn đơn điệu trên từng khoảng xác định.", "Đồ thị hàm số nhận đường \\(x = -d/c\\) làm tiệm cận đứng."], a: 0, exp: "Vì \\(y' = \\dfrac{ad-bc}{(cx+d)^2} \\ne 0, \\forall x \\ne -d/c\\) nên hàm số không bao giờ có cực trị." }
+    ]
+  },
+  {
+    title: "Unit 4: Đơn điệu của Hàm Phân Thức Bậc Hai / Bậc Nhất",
+    desc: "Khảo sát hàm số dạng y = (ax² + bx + c) / (dx + e), tính đạo hàm nhanh.",
+    formula: "\\[ y = \\dfrac{ax^2 + bx + c}{dx + e} \\implies y' = \\dfrac{ad\\cdot x^2 + 2ae\\cdot x + (be - cd)}{(dx + e)^2}. \\]",
+    examples: [
+      {
+        q: "Ví dụ 4.1: Tìm khoảng đơn điệu của hàm số \\(y = \\dfrac{x^2 - x + 1}{x - 1}\\).",
+        sol: "TXĐ: \\(D = \\mathbb{R} \\setminus \\{1\\}\\). Ta có \\(y = x + \\dfrac{1}{x-1} \\implies y' = 1 - \\dfrac{1}{(x-1)^2} = \\dfrac{(x-1)^2 - 1}{(x-1)^2} = \\dfrac{x(x-2)}{(x-1)^2}\\). \\(y' = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = 2\\). Hàm số đồng biến trên \\((-\\infty; 0)\\) và \\((2; +\\infty)\\); nghịch biến trên \\((0; 1)\\) và \\((1; 2)\\)."
+      },
+      {
+        q: "Ví dụ 4.2: Xét tính đơn điệu của hàm số \\(y = \\dfrac{x^2 + 2x + 2}{x + 1}\\).",
+        sol: "TXĐ: \\(D = \\mathbb{R} \\setminus \\{-1\\}\\). Biến đổi \\(y = x + 1 + \\dfrac{1}{x+1} \\implies y' = 1 - \\dfrac{1}{(x+1)^2} = \\dfrac{x(x+2)}{(x+1)^2}\\). Cho \\(y' = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = -2\\). Hàm số đồng biến trên \\((-\\infty; -2)\\) và \\((0; +\\infty)\\); nghịch biến trên \\((-2; -1)\\) và \\((-1; 0)\\)."
+      },
+      {
+        q: "Ví dụ 4.3: Cho hàm số \\(y = \\dfrac{-x^2 + 3x - 1}{x - 2}\\). Tìm khoảng nghịch biến.",
+        sol: "\\(y' = \\dfrac{(-2x+3)(x-2) - (-x^2+3x-1)(1)}{(x-2)^2} = \\dfrac{-x^2 + 4x - 5}{(x-2)^2} = \\dfrac{-(x-2)^2 - 1}{(x-2)^2} < 0, \\forall x \\ne 2\\). Vậy hàm số luôn nghịch biến trên từng khoảng \\((-\\infty; 2)\\) và \\((2; +\\infty)\\)."
+      },
+      {
+        q: "Ví dụ 4.4: Tìm các khoảng đồng biến của hàm số \\(y = \\dfrac{2x^2 - 3x}{x - 1}\\).",
+        sol: "\\(y' = \\dfrac{(4x-3)(x-1) - (2x^2-3x)(1)}{(x-1)^2} = \\dfrac{2x^2 - 4x + 3}{(x-1)^2}\\). Tam thức tử có \\(\\Delta' = 4 - 6 = -2 < 0, a=2 > 0 \\implies 2x^2 - 4x + 3 > 0, \\forall x\\). Suy ra \\(y' > 0, \\forall x \\ne 1\\). Hàm số đồng biến trên \\((-\\infty; 1)\\) và \\((1; +\\infty)\\)."
+      }
+    ],
+    qc: [
+      { q: "Hàm số \\(y = \\dfrac{x^2 + 3x + 3}{x + 2}\\) đồng biến trên khoảng nào?", o: ["\\((-\\infty; -3)\\) và \\((-1; +\\infty)\\)", "\\((-3; -1)\\)", "\\((-3; -2)\\) và \\((-2; -1)\\)", "\\((-\\infty; -2)\\)"], a: 0, exp: "\\(y = x+1 + \\dfrac{1}{x+2} \\implies y' = \\dfrac{x^2+4x+3}{(x+2)^2} = \\dfrac{(x+1)(x+3)}{(x+2)^2} > 0 \\Leftrightarrow x < -3\\) hoặc \\(x > -1\\)." },
+      { q: "Đạo hàm của hàm số \\(y = \\dfrac{x^2 - 2x}{x + 1}\\) là:", o: ["\\(y' = \\dfrac{x^2 + 2x - 2}{(x+1)^2}\\)", "\\(y' = \\dfrac{x^2 - 2x + 2}{(x+1)^2}\\)", "\\(y' = \\dfrac{x^2 + 2x + 2}{(x+1)^2}\\)", "\\(y' = \\dfrac{3x^2 - 2}{(x+1)^2}\\)"], a: 0, exp: "\\(y' = \\dfrac{(2x-2)(x+1)-(x^2-2x)}{(x+1)^2} = \\dfrac{x^2+2x-2}{(x+1)^2}\\)." },
+      { q: "Hàm số \\(y = \\dfrac{-x^2 + x + 1}{x - 1}\\) nghịch biến trên khoảng nào?", o: ["\\((-\\infty; 0)\\) và \\((2; +\\infty)\\)", "\\((0; 2)\\)", "\\((0; 1)\\) và \\((1; 2)\\)", "\\(\\mathbb{R}\\)"], a: 0, exp: "\\(y = -x + \\dfrac{1}{x-1} \\implies y' = -1 - \\dfrac{1}{(x-1)^2} < 0, \\forall x \\ne 1\\). Luôn nghịch biến trên từng khoảng." },
+      { q: "Hàm số \\(y = \\dfrac{x^2 - 4x + 5}{x - 2}\\) có bao nhiêu khoảng nghịch biến?", o: ["2 khoảng (trên \\((1; 2)\\) và \\((2; 3)\\))", "1 khoảng", "0 khoảng", "3 khoảng"], a: 0, exp: "\\(y = x-2 + \\dfrac{1}{x-2} \\implies y' = \\dfrac{(x-2)^2-1}{(x-2)^2} = \\dfrac{(x-1)(x-3)}{(x-2)^2} < 0 \\Leftrightarrow x \\in (1; 2) \\cup (2; 3)\\)." },
+      { q: "Tập hợp các điểm làm cho đạo hàm của \\(y = \\dfrac{x^2 + 1}{x}\\) bằng 0 là:", o: ["\\(\\{-1; 1\\}\\)", "\\(\\{0\\}\\)", "\\(\\{-2; 2\\}\\)", "\\(\\emptyset\\)"], a: 0, exp: "\\(y' = 1 - \\dfrac{1}{x^2} = 0 \\Leftrightarrow x^2 = 1 \\Leftrightarrow x = \\pm 1\\)." }
+    ]
+  },
+  {
+    title: "Unit 5: Đọc Khoảng Đơn Điệu từ Đồ Thị & Bảng Biến Thiên của y = f(x)",
+    desc: "Kỹ năng nhận diện khoảng đi lên / đi xuống trên đồ thị hàm số gốc y = f(x).",
+    formula: "\\[ \\text{Nhánh đồ thị } y=f(x) \\text{ dốc lên từ trái sang phải } \\implies f(x) \\text{ đồng biến.} \\]\n\\[ \\text{Nhánh đồ thị } y=f(x) \\text{ dốc xuống từ trái sang phải } \\implies f(x) \\text{ nghịch biến.} \\]",
+    examples: [
+      {
+        q: "Ví dụ 5.1: Cho bảng biến thiên có các khoảng: \\((-\\infty; -2)\\) đi lên, \\((-2; 1)\\) đi xuống, \\((1; +\\infty)\\) đi lên. Tìm khoảng nghịch biến.",
+        sol: "Khoảng mà mũi tên đi xuống là \\((-2; 1)\\), do đó hàm số nghịch biến trên khoảng \\((-2; 1)\\)."
+      },
+      {
+        q: "Ví dụ 5.2: Đồ thị hàm số \\(y=f(x)\\) có điểm cực đại tại \\(x = -1\\) và cực tiểu tại \\(x = 3\\). Giả sử hàm đa thức bậc 3 có hệ số \\(a > 0\\). Tìm khoảng đồng biến.",
+        sol: "Vì \\(a > 0\\), hàm số đồng biến trên các khoảng từ \\(-\\infty\\) đến điểm cực đại và từ điểm cực tiểu đến \\(+\\infty\\), tức là \\((-\\infty; -1)\\) và \\((3; +\\infty)\\)."
+      },
+      {
+        q: "Ví dụ 5.3: Phân biệt việc đọc giá trị \\(x\\) (trục hoành) và giá trị \\(y\\) (trục tung) khi kết luận đơn điệu.",
+        sol: "Khoảng đồng biến/nghịch biến LUÔN LUÔN là khoảng của biến số \\(x\\) (nằm trên trục hoành \\(Ox\\)), tuyệt đối không lấy khoảng giá trị của \\(y\\)."
+      },
+      {
+        q: "Ví dụ 5.4: Cho đồ thị hàm phân thức có tiệm cận đứng \\(x = 2\\), cả 2 nhánh đều dốc xuống. Kết luận tính đơn điệu.",
+        sol: "Hàm số nghịch biến trên từng khoảng \\((-\\infty; 2)\\) và \\((2; +\\infty)\\)."
+      }
+    ],
+    qc: [
+      { q: "Cho hàm số \\(y=f(x)\\) có bảng biến thiên với mũi tên đi lên trên \\((-\\infty; 1)\\) và \\((3; +\\infty)\\), đi xuống trên \\((1; 3)\\). Hàm số đồng biến trên khoảng nào?", o: ["\\((3; +\\infty)\\)", "\\((1; 3)\\)", "\\((1; +\\infty)\\)", "\\((-\\infty; 3)\\)"], a: 0, exp: "Hàm số đồng biến trên \\((-\\infty; 1)\\) và \\((3; +\\infty)\\)." },
+      { q: "Đồ thị hàm số \\(y=f(x)\\) có điểm cực tiểu tại \\(x=0\\) và điểm cực đại tại \\(x=2\\). Khoảng nghịch biến của hàm số có thể là:", o: ["\\((2; +\\infty)\\)", "\\((0; 2)\\)", "\\((-\\infty; 2)\\)", "\\((0; +\\infty)\\)"], a: 0, exp: "Nếu đạt cực đại tại 2 thì sau điểm 2 đồ thị sẽ đi xuống, tức nghịch biến trên \\((2; +\\infty)\\)." },
+      { q: "Khi nhìn vào bảng biến thiên, hàng nào cho biết trực tiếp dấu để suy ra tính đơn điệu?", o: ["Hàng của \\(f'(x)\\)", "Hàng của \\(x\\)", "Hàng của \\(f(x)\\)", "Cả hàng \\(x\\) và \\(f(x)\\)"], a: 0, exp: "Dấu '+' ở hàng \\(f'(x)\\) chỉ sự đồng biến, dấu '-' chỉ sự nghịch biến." },
+      { q: "Cho hàm số \\(y=f(x)\\) xác định trên \\(\\mathbb{R} \\setminus \\{0\\}\\) có bảng biến thiên: \\(f'(x) > 0\\) với mọi \\(x \\ne 0\\). Khẳng định nào đúng?", o: ["Hàm số đồng biến trên từng khoảng \\((-\\infty; 0)\\) và \\((0; +\\infty)\\)", "Hàm số đồng biến trên \\(\\mathbb{R}\\)", "Hàm số đồng biến trên \\(\\mathbb{R} \\setminus \\{0\\}\\)", "Hàm số nghịch biến trên \\((-\\infty; 0)\\)"], a: 0, exp: "Cần nêu rõ từng khoảng xác định rời nhau." },
+      { q: "Một hàm số đồng biến trên \\((a; b)\\) thì giá trị cực đại có thể xuất hiện trong khoảng đó không?", o: ["Không thể có cực trị trong khoảng đơn điệu ngặt", "Có thể có 1 cực đại", "Có thể có 1 cực tiểu", "Luôn có ít nhất 1 cực trị"], a: 0, exp: "Hàm số đơn điệu ngặt thì luôn tăng (hoặc luôn giảm) nên không thể đổi chiều để tạo cực trị." }
+    ]
+  },
+  {
+    title: "Unit 6: Đọc Khoảng Đơn Điệu từ Đồ Thị Đạo Hàm y = f'(x)",
+    desc: "Phương pháp đọc dấu f'(x) dựa vào vị trí phía trên/phía dưới trục hoành Ox.",
+    formula: "\\[ \\text{Phần đồ thị } y=f'(x) \\text{ nằm PHÍA TRÊN trục hoành } (f'(x) > 0) \\implies f(x) \\text{ đồng biến.} \\]\n\\[ \\text{Phần đồ thị } y=f'(x) \\text{ nằm PHÍA DƯỚI trục hoành } (f'(x) < 0) \\implies f(x) \\text{ nghịch biến.} \\]",
+    examples: [
+      {
+        q: "Ví dụ 6.1: Cho đồ thị hàm số đạo hàm \\(y = f'(x)\\) cắt trục hoành tại \\(x = -1, x = 1, x = 4\\). Phần đồ thị nằm phía trên \\(Ox\\) trên khoảng \\((-1; 1)\\) và \\((4; +\\infty)\\). Tìm khoảng đồng biến của \\(f(x)\\).",
+        sol: "Vì \\(f'(x) > 0\\) trên \\((-1; 1)\\) và \\((4; +\\infty)\\) nên hàm số \\(y=f(x)\\) đồng biến trên các khoảng \\((-1; 1)\\) và \\((4; +\\infty)\\)."
+      },
+      {
+        q: "Ví dụ 6.2: Đồ thị \\(y = f'(x)\\) tiếp xúc với trục hoành tại \\(x = 2\\) và luôn nằm phía trên trục hoành. Hàm số \\(f(x)\\) có tính chất gì?",
+        sol: "Vì \\(f'(x) \\ge 0, \\forall x\\) và \\(f'(x) = 0\\) chỉ tại duy nhất điểm \\(x = 2\\) nên hàm số \\(y = f(x)\\) đồng biến trên toàn trục số \\(\\mathbb{R}\\)."
+      },
+      {
+        q: "Ví dụ 6.3: Cho đồ thị đạo hàm \\(y = f'(x)\\) là một parabol có đỉnh \\(I(1; -4)\\), cắt trục hoành tại \\(x = -1\\) và \\(x = 3\\), bề lõm hướng lên. Tìm khoảng nghịch biến của \\(f(x)\\).",
+        sol: "Phần parabol nằm phía dưới trục hoành \\(Ox\\) là khoảng giữa 2 nghiệm: \\((-1; 3)\\). Tại đây \\(f'(x) < 0\\), do đó \\(f(x)\\) nghịch biến trên khoảng \\((-1; 3)\\)."
+      },
+      {
+        q: "Ví dụ 6.4: Sai lầm kinh điển cần tránh khi nhìn đồ thị \\(y = f'(x)\\).",
+        sol: "Học sinh hay nhầm lẫn nhìn chiều đi lên/đi xuống của nhánh \\(f'(x)\\) thay vì nhìn vị trí nằm TRÊN hay DƯỚI trục hoành. Nhớ rằng: Đồng biến \\(\\Leftrightarrow\\) nằm TRÊN trục hoành; Nghịch biến \\(\\Leftrightarrow\\) nằm DƯỚI trục hoành."
+      }
+    ],
+    qc: [
+      { q: "Cho đồ thị hàm số \\(y=f'(x)\\) như hình vẽ cắt trục hoành tại các điểm \\(-2, 0, 2\\). Biết \\(f'(x) > 0\\) trên \\((-2; 0)\\) và \\((2; +\\infty)\\). Hàm số \\(y=f(x)\\) nghịch biến trên khoảng nào?", o: ["\\((0; 2)\\)", "\\((-2; 0)\\)", "\\((2; +\\infty)\\)", "\\((-\\infty; -2)\\) và \\((0; 2)\\)"], a: 3, exp: "\\(f'(x) < 0\\) khi \\(x \\in (-\\infty; -2) \\cup (0; 2)\\)." },
+      { q: "Đồ thị đạo hàm \\(y=f'(x)\\) cắt \\(Ox\\) tại \\(x=1\\) và tiếp xúc \\(Ox\\) tại \\(x=3\\). Số điểm cực trị của hàm số \\(y=f(x)\\) là:", o: ["1 điểm (chỉ tại \\(x=1\\))", "2 điểm", "3 điểm", "0 điểm"], a: 0, exp: "Tại điểm tiếp xúc \\(x=3\\), đạo hàm không đổi dấu nên không sinh ra cực trị." },
+      { q: "Cho hàm số \\(y=f(x)\\) có đạo hàm \\(f'(x) = x(x-1)^2(x+2)\\). Hàm số đồng biến trên khoảng nào?", o: ["\\((0; +\\infty)\\)", "\\((-2; 0)\\)", "\\((-\\infty; -2)\\)", "\\((-\\infty; 0)\\)"], a: 0, exp: "\\((x-1)^2 \\ge 0\\). Dấu của \\(f'(x)\\) là dấu của \\(x(x+2)\\). Dương khi \\(x < -2\\) hoặc \\(x > 0\\)." },
+      { q: "Nếu đồ thị \\(y=f'(x)\\) nằm hoàn toàn phía dưới trục hoành thì hàm số \\(y=f(x)\\):", o: ["Luôn nghịch biến trên \\(\\mathbb{R}\\)", "Luôn đồng biến trên \\(\\mathbb{R}\\)", "Có 1 cực đại", "Có 1 cực tiểu"], a: 0, exp: "\\(f'(x) < 0, \\forall x \\implies f(x)\\) luôn nghịch biến." },
+      { q: "Để tìm khoảng đồng biến của hàm hợp \\(g(x) = f(2-x)\\), ta giải bất phương trình nào?", o: ["\\(g'(x) = -f'(2-x) > 0 \\Leftrightarrow f'(2-x) < 0\\)", "\\(f'(2-x) > 0\\)", "\\(2-x > 0\\)", "\\(f'(x) > 0\\)"], a: 0, exp: "Đạo hàm của hàm hợp: \\([f(u)]' = u' \\cdot f'(u)\\). Ở đây \\(u = 2-x \\implies u' = -1\\)." }
+    ]
+  },
+  {
+    title: "Unit 7: Bài Toán Tham Số m Để Hàm Số Đơn Điệu Trên Toàn Miền Xác Định",
+    desc: "Phương pháp tam thức bậc hai không đổi dấu, ứng dụng định lý dấu tam thức bậc hai.",
+    formula: "\\[ f'(x) = ax^2 + bx + c \\ge 0, \\forall x \\in \\mathbb{R} \\iff \\begin{cases} a > 0 \\\\ \\Delta \\le 0 \\end{cases} \\]\n\\[ f'(x) = ax^2 + bx + c \\le 0, \\forall x \\in \\mathbb{R} \\iff \\begin{cases} a < 0 \\\\ \\Delta \\le 0 \\end{cases} \\]",
+    examples: [
+      {
+        q: "Ví dụ 7.1: Tìm tất cả các giá trị thực của tham số \\(m\\) để hàm số \\(y = \\dfrac{x^3}{3} - mx^2 + (m+2)x - 1\\) đồng biến trên \\(\\mathbb{R}\\).",
+        sol: "Ta có \\(y' = x^2 - 2mx + (m+2)\\). Hàm số đồng biến trên \\(\\mathbb{R} \\Leftrightarrow y' \\ge 0, \\forall x \\in \\mathbb{R}\\). Điều kiện: \\(\\begin{cases} a = 1 > 0 \\text{ (luôn đúng)} \\\\ \\Delta' = m^2 - (m+2) \\le 0 \\end{cases} \\Leftrightarrow m^2 - m - 2 \\le 0 \\Leftrightarrow -1 \\le m \\le 2\\)."
+      },
+      {
+        q: "Ví dụ 7.2: Tìm \\(m\\) để hàm số \\(y = -\\dfrac{1}{3}x^3 + mx^2 - 4x + 3\\) nghịch biến trên \\(\\mathbb{R}\\).",
+        sol: "\\(y' = -x^2 + 2mx - 4\\). Yêu cầu bài toán \\(\\Leftrightarrow y' \\le 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\Delta' = m^2 - 4 \\le 0 \\Leftrightarrow -2 \\le m \\le 2\\)."
+      },
+      {
+        q: "Ví dụ 7.3: Tìm \\(m\\) để hàm phân thức \\(y = \\dfrac{mx - 4}{x - m}\\) đồng biến trên từng khoảng xác định.",
+        sol: "TXĐ: \\(D = \\mathbb{R} \\setminus \\{m\\}\\). Đạo hàm: \\(y' = \\dfrac{-m^2 + 4}{(x-m)^2}\\). Hàm số đồng biến trên từng khoảng xác định \\(\\Leftrightarrow -m^2 + 4 > 0 \\Leftrightarrow m^2 < 4 \\Leftrightarrow -2 < m < 2\\) (chú ý: dấu \">\", KHÔNG có dấu \"=\")."
+      },
+      {
+        q: "Ví dụ 7.4: Tìm \\(m\\) để hàm số \\(y = \\dfrac{m}{3}x^3 + 2x^2 + mx + 1\\) đồng biến trên \\(\\mathbb{R}\\).",
+        sol: "Trường hợp 1: \\(m = 0 \\implies y = 2x^2 + 1 \\implies y' = 4x\\) đổi dấu qua 0 (loại). Trường hợp 2: \\(m \\ne 0\\), yêu cầu \\(\\Leftrightarrow \\begin{cases} m > 0 \\\\ \\Delta' = 4 - m^2 \\le 0 \\end{cases} \\Leftrightarrow \\begin{cases} m > 0 \\\\ m \\ge 2 \\text{ hoặc } m \\le -2 \\end{cases} \\Leftrightarrow m \\ge 2\\)."
+      }
+    ],
+    qc: [
+      { q: "Tìm \\(m\\) để hàm số \\(y = \\dfrac{1}{3}x^3 - mx^2 + 4x + 1\\) đồng biến trên \\(\\mathbb{R}\\).", o: ["\\(-2 \\le m \\le 2\\)", "\\(m \\le -2\\) hoặc \\(m \\ge 2\\)", "\\(-2 < m < 2\\)", "\\(m \\ge 2\\)"], a: 0, exp: "\\(y' = x^2 - 2mx + 4 \\ge 0 \\Leftrightarrow \\Delta' = m^2 - 4 \\le 0 \\Leftrightarrow -2 \\le m \\le 2\\)." },
+      { q: "Tìm tất cả giá trị thực của \\(m\\) để hàm số \\(y = \\dfrac{x + m}{x + 1}\\) nghịch biến trên từng khoảng xác định.", o: ["\\(m > 1\\)", "\\(m < 1\\)", "\\(m \\ge 1\\)", "\\(m \\le 1\\)"], a: 0, exp: "\\(y' = \\dfrac{1-m}{(x+1)^2} < 0 \\Leftrightarrow 1-m < 0 \\Leftrightarrow m > 1\\)." },
+      { q: "Có bao nhiêu giá trị nguyên của \\(m \\in [-5; 5]\\) để hàm số \\(y = -x^3 + 3x^2 + 3mx - 1\\) nghịch biến trên \\(\\mathbb{R}\\)?", o: ["5 giá trị (\\(m \\in \\{-5;-4;-3;-2;-1\\}\\))", "6 giá trị", "4 giá trị", "11 giá trị"], a: 0, exp: "\\(y' = -3x^2 + 6x + 3m \\le 0 \\Leftrightarrow \\Delta' = 9 - (-3)(3m) = 9 + 9m \\le 0 \\Leftrightarrow m \\le -1\\). Các số nguyên trong \\([-5; 5]\\) là \\(-5, -4, -3, -2, -1\\)." },
+      { q: "Để hàm số \\(y = \\dfrac{2x + 1}{x + m}\\) đồng biến trên từng khoảng xác định thì điều kiện của \\(m\\) là:", o: ["\\(m > \\dfrac{1}{2}\\)", "\\(m < \\dfrac{1}{2}\\)", "\\(m \\ge \\dfrac{1}{2}\\)", "\\(m \\ne -1\\)"], a: 0, exp: "\\(ad - bc = 2m - 1 > 0 \\Leftrightarrow m > \\dfrac{1}{2}\\)." },
+      { q: "Hàm số \\(y = x^3 + 3x^2 + mx + m\\) đồng biến trên \\(\\mathbb{R}\\) khi và chỉ khi:", o: ["\\(m \\ge 3\\)", "\\(m \\le 3\\)", "\\(m > 3\\)", "\\(m < 0\\)"], a: 0, exp: "\\(y' = 3x^2 + 6x + m \\ge 0 \\Leftrightarrow \\Delta' = 9 - 3m \\le 0 \\Leftrightarrow 3m \\ge 9 \\Leftrightarrow m \\ge 3\\)." }
+    ]
+  },
+  {
+    title: "Unit 8: Bài Toán Tham Số m Để Hàm Số Đơn Điệu Trên Khoảng (a; b)",
+    desc: "Phương pháp cô lập tham số m, khảo sát hàm số phụ min/max và điều kiện nghiệm mẫu.",
+    formula: "\\[ m \\ge g(x), \\forall x \\in (a; b) \\iff m \\ge \\max\\limits_{[a; b]} g(x) \\]\n\\[ m \\le g(x), \\forall x \\in (a; b) \\iff m \\le \\min\\limits_{[a; b]} g(x) \\]",
+    examples: [
+      {
+        q: "Ví dụ 8.1: Tìm \\(m\\) để hàm số \\(y = -x^3 + 3x^2 + (m-1)x + 2\\) nghịch biến trên khoảng \\((1; +\\infty)\\).",
+        sol: "Ta có \\(y' = -3x^2 + 6x + m - 1\\). Yêu cầu: \\(y' \\le 0, \\forall x > 1 \\Leftrightarrow m \\le 3x^2 - 6x + 1 = g(x), \\forall x \\in (1; +\\infty)\\). Khảo sát \\(g(x) = 3x^2 - 6x + 1\\) trên \\([1; +\\infty)\\): \\(g'(x) = 6x - 6 \\ge 0, \\forall x \\ge 1\\). Do đó \\(g(x)\\) đồng biến, đạt \\(\\min\\limits_{x \\ge 1} g(x) = g(1) = 3 - 6 + 1 = -2\\). Vậy điều kiện là \\(m \\le -2\\)."
+      },
+      {
+        q: "Ví dụ 8.2: Tìm tất cả giá trị thực của \\(m\\) để hàm số \\(y = \\dfrac{x - 2}{x - m}\\) đồng biến trên khoảng \\((0; +\\infty)\\).",
+        sol: "Điều kiện 1: \\(ad - bc = -m - (-2) = 2 - m > 0 \\Leftrightarrow m < 2\\). Điều kiện 2: Mẫu số khác 0 trên \\((0; +\\infty)\\), tức nghiệm mẫu \\(x = m \\notin (0; +\\infty) \\Leftrightarrow m \\le 0\\). Kết hợp cả 2 điều kiện ta được \\(m \\le 0\\)."
+      },
+      {
+        q: "Ví dụ 8.3: Tìm \\(m\\) để hàm số \\(y = x^3 - 3mx^2 + 3(2m-1)x + 1\\) đồng biến trên khoảng \\((1; 3)\\).",
+        sol: "\\(y' = 3(x^2 - 2mx + 2m - 1) = 3(x-1)(x - (2m-1))\\). Ta có 1 nghiệm là \\(x = 1\\). Để \\(y' \\ge 0, \\forall x \\in (1; 3)\\) thì nghiệm còn lại \\(x_2 = 2m - 1 \\le 1 \\Leftrightarrow 2m \\le 2 \\Leftrightarrow m \\le 1\\)."
+      },
+      {
+        q: "Ví dụ 8.4: Tìm các giá trị của \\(m\\) để hàm số \\(y = \\dfrac{mx - 2}{2x - m}\\) đồng biến trên khoảng \\((1; +\\infty)\\).",
+        sol: "Đạo hàm: \\(y' = \\dfrac{-m^2 + 4}{(2x-m)^2}\\). ĐK1: \\(-m^2 + 4 > 0 \\Leftrightarrow -2 < m < 2\\). ĐK2: Nghiệm mẫu \\(x = \\dfrac{m}{2} \\notin (1; +\\infty) \\Leftrightarrow \\dfrac{m}{2} \\le 1 \\Leftrightarrow m \\le 2\\). Giao lại được \\(-2 < m < 2\\)."
+      }
+    ],
+    qc: [
+      { q: "Tìm \\(m\\) để hàm số \\(y = \\dfrac{x + 2}{x + m}\\) đồng biến trên khoảng \\((1; +\\infty)\\).", o: ["\\(m \\ge -1\\) và \\(m < 2\\) (tức \\(-1 \\le m < 2\\))", "\\(m < 2\\)", "\\(m \\le -1\\)", "\\(m > 2\\)"], a: 0, exp: "ĐK1: \\(ad - bc = m - 2 < 0 \\Leftrightarrow m < 2\\). ĐK2: \\(x = -m \\le 1 \\Leftrightarrow m \\ge -1\\). Vậy \\(-1 \\le m < 2\\)." },
+      { q: "Tìm \\(m\\) để hàm số \\(y = x^3 - 3x^2 + mx - 1\\) đồng biến trên \\((0; +\\infty)\\).", o: ["\\(m \\ge 3\\)", "\\(m \\le 3\\)", "\\(m \\ge 0\\)", "\\(m \\le 0\\)"], a: 0, exp: "\\(y' = 3x^2 - 6x + m \\ge 0 \\Leftrightarrow m \\ge -3x^2 + 6x = g(x)\\). Đỉnh parabol tại \\(x=1\\) có \\(g(1) = 3\\). Vậy \\(m \\ge \\max g(x) = 3\\)." },
+      { q: "Có bao nhiêu giá trị nguyên dương của \\(m\\) để hàm số \\(y = \\dfrac{x - 6}{x - m}\\) đồng biến trên khoảng \\((0; 4)\\)?", o: ["2 giá trị (\\(m \\in \\{4; 5\\}\\))", "3 giá trị", "1 giá trị", "Vô số"], a: 0, exp: "ĐK1: \\(ad - bc = -m + 6 > 0 \\Leftrightarrow m < 6\\). ĐK2: \\(m \\notin (0; 4) \\Leftrightarrow m \\le 0\\) hoặc \\(m \\ge 4\\). Nguyên dương: \\(m \\in \\{4; 5\\}\\)." },
+      { q: "Hàm số \\(y = -x^3 - mx + 1\\) nghịch biến trên \\(\\mathbb{R}\\) khi:", o: ["\\(m \\ge 0\\)", "\\(m \\le 0\\)", "\\(m > 0\\)", "\\(m < 0\\)"], a: 0, exp: "\\(y' = -3x^2 - m \\le 0 \\Leftrightarrow m \\ge -3x^2, \\forall x \\Leftrightarrow m \\ge 0\\)." },
+      { q: "Tìm \\(m\\) để hàm số \\(y = \\dfrac{\\tan x - 2}{\\tan x - m}\\) đồng biến trên khoảng \\((0; \\pi/4)\\).", o: ["\\(m \\le 0\\) hoặc \\(1 \\le m < 2\\)", "\\(m < 2\\)", "\\(m \\ge 1\\)", "\\(0 < m < 2\\)"], a: 0, exp: "Đặt \\(t = \\tan x\\), với \\(x \\in (0; \\pi/4) \\implies t \\in (0; 1)\\) và \\(t'(x) = 1+\\tan^2 x > 0\\). Bài toán quy về \\(y = \\dfrac{t-2}{t-m}\\) đồng biến trên \\((0; 1) \\Leftrightarrow -m+2 > 0 \\Leftrightarrow m < 2\\) và \\(m \\notin (0; 1) \\Leftrightarrow m \\le 0\\) hoặc \\(m \\ge 1\\)." }
+    ]
+  }
+];
+
+const PRACTICE = [
+  {
+    q: "Câu 1: Hàm số \\(y = x^3 - 3x^2 + 2\\) nghịch biến trên khoảng nào sau đây?",
+    o: ["\\((0; 2)\\)", "\\((-\\infty; 0)\\)", "\\((2; +\\infty)\\)", "\\((-2; 0)\\)"],
+    a: 0,
+    exp: "\\(y' = 3x^2 - 6x = 3x(x - 2) < 0 \\Leftrightarrow 0 < x < 2\\)."
+  },
+  {
+    q: "Câu 2: Cho hàm số \\(y = f(x)\\) có bảng xét dấu đạo hàm như sau: \\(f'(x)\\) mang dấu '+' trên \\((-\\infty; -1)\\) và \\((2; +\\infty)\\), mang dấu '-' trên \\((-1; 2)\\). Khẳng định nào sau đây là đúng?",
+    o: [
+      "Hàm số nghịch biến trên khoảng \\((-1; 2)\\).",
+      "Hàm số đồng biến trên khoảng \\((-1; 2)\\).",
+      "Hàm số nghịch biến trên khoảng \\((-\\infty; -1)\\).",
+      "Hàm số đồng biến trên khoảng \\((-\\infty; 2)\\)."
+    ],
+    a: 0,
+    exp: "Đạo hàm mang dấu '-' trên \\((-1; 2)\\) nên hàm số nghịch biến trên khoảng \\((-1; 2)\\)."
+  },
+  {
+    q: "Câu 3: Hàm số \\(y = \\dfrac{2x + 5}{x + 1}\\) đồng biến hay nghịch biến như thế nào?",
+    o: [
+      "Nghịch biến trên từng khoảng \\((-\\infty; -1)\\) và \\((-1; +\\infty)\\).",
+      "Đồng biến trên từng khoảng \\((-\\infty; -1)\\) và \\((-1; +\\infty)\\).",
+      "Nghịch biến trên \\(\\mathbb{R} \\setminus \\{-1\\}\\).",
+      "Đồng biến trên \\(\\mathbb{R}\\)."
+    ],
+    a: 0,
+    exp: "\\(y' = \\dfrac{2(1) - 5(1)}{(x+1)^2} = \\dfrac{-3}{(x+1)^2} < 0, \\forall x \\ne -1\\)."
+  },
+  {
+    q: "Câu 4: Cho hàm số \\(y = -x^4 + 4x^2 - 3\\). Mệnh đề nào sau đây đúng?",
+    o: [
+      "Hàm số đồng biến trên khoảng \\((-\\infty; -\\sqrt{2})\\) và \\((0; \\sqrt{2})\\).",
+      "Hàm số đồng biến trên khoảng \\((-\\sqrt{2}; 0)\\) và \\((\\sqrt{2}; +\\infty)\\).",
+      "Hàm số nghịch biến trên khoảng \\((0; \\sqrt{2})\\).",
+      "Hàm số đồng biến trên \\(\\mathbb{R}\\)."
+    ],
+    a: 0,
+    exp: "\\(y' = -4x^3 + 8x = -4x(x^2 - 2) > 0 \\Leftrightarrow x \\in (-\\infty; -\\sqrt{2}) \\cup (0; \\sqrt{2})\\)."
+  },
+  {
+    q: "Câu 5: Tìm tất cả các khoảng đồng biến của hàm số \\(y = \\sqrt{x^2 - 4x + 3}\\).",
+    o: [
+      "\\((3; +\\infty)\\)",
+      "\\((-\\infty; 1)\\)",
+      "\\((1; 3)\\)",
+      "\\((-\\infty; 1)\\) và \\((3; +\\infty)\\)"
+    ],
+    a: 0,
+    exp: "TXĐ: \\((-\\infty; 1] \\cup [3; +\\infty)\\). \\(y' = \\dfrac{2x-4}{2\\sqrt{x^2-4x+3}} = \\dfrac{x-2}{\\sqrt{x^2-4x+3}} > 0 \\Leftrightarrow x > 2\\). Kết hợp TXĐ suy ra khoảng đồng biến là \\((3; +\\infty)\\)."
+  },
+  {
+    q: "Câu 6: Hàm số \\(y = \\dfrac{x^2 - 3x + 6}{x - 1}\\) nghịch biến trên khoảng nào?",
+    o: [
+      "\\((-1; 1)\\) và \\((1; 3)\\)",
+      "\\((-\\infty; -1)\\) và \\((3; +\\infty)\\)",
+      "\\((1; 3)\\)",
+      "\\((-\\infty; 1)\\)"
+    ],
+    a: 0,
+    exp: "\\(y = x - 2 + \\dfrac{4}{x-1} \\implies y' = 1 - \\dfrac{4}{(x-1)^2} = \\dfrac{(x-1)^2 - 4}{(x-1)^2} = \\dfrac{(x+1)(x-3)}{(x-1)^2} < 0 \\Leftrightarrow x \\in (-1; 1) \\cup (1; 3)\\)."
+  },
+  {
+    q: "Câu 7: Đồ thị hàm số đạo hàm \\(y = f'(x)\\) cắt trục hoành tại \\(x = 1\\) và \\(x = 4\\), phần parabol \\(f'(x)\\) nằm phía trên trục hoành với \\(x < 1\\) hoặc \\(x > 4\\). Hàm số \\(y = f(x)\\) đồng biến trên khoảng nào?",
+    o: [
+      "\\((4; +\\infty)\\)",
+      "\\((1; 4)\\)",
+      "\\((0; 3)\\)",
+      "\\((-\\infty; 4)\\)"
+    ],
+    a: 0,
+    exp: "\\(f'(x) > 0\\) khi \\(x \\in (-\\infty; 1) \\cup (4; +\\infty)\\), do đó hàm số đồng biến trên \\((4; +\\infty)\\)."
+  },
+  {
+    q: "Câu 8: Cho hàm số \\(y = f(x)\\) có đạo hàm \\(f'(x) = x^2(x - 2)(x + 3)^3\\). Số khoảng nghịch biến của hàm số là:",
+    o: [
+      "1 khoảng (khoảng \\((-3; 2)\\))",
+      "2 khoảng",
+      "3 khoảng",
+      "0 khoảng"
+    ],
+    a: 0,
+    exp: "Nghiệm \\(x=0\\) là bội chẵn (không đổi dấu). Xét dấu \\((x-2)(x+3) < 0 \\Leftrightarrow -3 < x < 2\\). Vậy hàm số nghịch biến trên khoảng \\((-3; 2)\\)."
+  },
+  {
+    q: "Câu 9: Tìm tất cả các giá trị thực của tham số \\(m\\) để hàm số \\(y = x^3 - 3mx^2 + 3(m^2 - 1)x + 1\\) đồng biến trên \\(\\mathbb{R}\\).",
+    o: [
+      "Không tồn tại \\(m\\)",
+      "\\(m \\in \\mathbb{R}\\)",
+      "\\(m \\ge 1\\)",
+      "\\(-1 \\le m \\le 1\\)"
+    ],
+    a: 0,
+    exp: "\\(y' = 3x^2 - 6mx + 3(m^2 - 1) = 3[x^2 - 2mx + (m^2 - 1)]\\). Ta có \\(\\Delta' = m^2 - (m^2 - 1) = 1 > 0, \\forall m\\). Do đó \\(y' = 0\\) luôn có 2 nghiệm phân biệt, không thể luôn không âm trên \\(\\mathbb{R}\\)."
+  },
+  {
+    q: "Câu 10: Tìm \\(m\\) để hàm số \\(y = \\dfrac{mx + 1}{x + m}\\) đồng biến trên từng khoảng xác định.",
+    o: [
+      "\\(m < -1\\) hoặc \\(m > 1\\)",
+      "\\(-1 < m < 1\\)",
+      "\\(m > 1\\)",
+      "\\(m \\ge 1\\)"
+    ],
+    a: 0,
+    exp: "\\(ad - bc = m^2 - 1 > 0 \\Leftrightarrow m < -1\\) hoặc \\(m > 1\\)."
+  },
+  {
+    q: "Câu 11: Có bao nhiêu giá trị nguyên của \\(m \\in [-10; 10]\\) để hàm số \\(y = \\dfrac{x^3}{3} - 2x^2 + mx - 5\\) đồng biến trên khoảng \\((0; +\\infty)\\)?",
+    o: [
+      "7 giá trị (\\(m \\in \\{4, 5, 6, 7, 8, 9, 10\\}\\))",
+      "6 giá trị",
+      "11 giá trị",
+      "5 giá trị"
+    ],
+    a: 0,
+    exp: "\\(y' = x^2 - 4x + m \\ge 0 \\Leftrightarrow m \\ge -x^2 + 4x = g(x)\\). Giá trị lớn nhất của \\(g(x)\\) tại đỉnh \\(x = 2\\) là \\(g(2) = 4\\). Suy ra \\(m \\ge 4\\). Các giá trị nguyên từ 4 đến 10 có 7 giá trị."
+  },
+  {
+    q: "Câu 12: Một công ty sản xuất sản phẩm với hàm tổng chi phí \\(C(x) = x^3 - 6x^2 + 15x + 50\\) (triệu đồng), trong đó \\(x\\) (trăm sản phẩm) là sản lượng. Khẳng định nào sau đây đúng về chi phí biên \\(C'(x)\\)?",
+    o: [
+      "Hàm chi phí biên \\(C'(x) = 3x^2 - 12x + 15 > 0, \\forall x\\), tức chi phí luôn tăng khi sản lượng tăng.",
+      "Chi phí giảm khi sản lượng trong khoảng \\((0; 2)\\).",
+      "Chi phí đạt giá trị nhỏ nhất tại \\(x = 2\\).",
+      "Chi phí không phụ thuộc vào sản lượng."
+    ],
+    a: 0,
+    exp: "\\(C'(x) = 3x^2 - 12x + 15 = 3(x-2)^2 + 3 \\ge 3 > 0, \\forall x\\), chứng tỏ hàm chi phí luôn luôn tăng nghiêm ngặt."
+  }
+];
+
+const QUIZ_P1 = [
+  { q: "Câu 1: Cho hàm số \\(y = f(x)\\) có đạo hàm \\(f'(x) = 2x - 4\\). Khoảng đồng biến của hàm số là:", o: ["\\((2; +\\infty)\\)", "\\((-\\infty; 2)\\)", "\\((0; 4)\\)", "\\((-\\infty; 0)\\)"], a: 0, exp: "\\(f'(x) > 0 \\Leftrightarrow 2x - 4 > 0 \\Leftrightarrow x > 2\\)." },
+  { q: "Câu 2: Hàm số \\(y = -x^3 + 3x - 2\\) đồng biến trên khoảng nào dưới đây?", o: ["\\((-1; 1)\\)", "\\((-\\infty; -1)\\)", "\\((1; +\\infty)\\)", "\\((0; 2)\\)"], a: 0, exp: "\\(y' = -3x^2 + 3 > 0 \\Leftrightarrow x^2 < 1 \\Leftrightarrow -1 < x < 1\\)." },
+  { q: "Câu 3: Cho hàm số \\(y = \\dfrac{x - 1}{x + 2}\\). Mệnh đề nào sau đây đúng?", o: ["Hàm số đồng biến trên các khoảng \\((-\\infty; -2)\\) và \\((-2; +\\infty)\\)", "Hàm số nghịch biến trên \\(\\mathbb{R} \\setminus \\{-2\\}\\)", "Hàm số đồng biến trên \\(\\mathbb{R}\\)", "Hàm số nghịch biến trên khoảng \\((-\\infty; -2)\\)"], a: 0, exp: "\\(y' = \\dfrac{1(2) - (-1)(1)}{(x+2)^2} = \\dfrac{3}{(x+2)^2} > 0, \\forall x \\ne -2\\)." },
+  { q: "Câu 4: Hàm số \\(y = x^4 - 4x^2 + 1\\) nghịch biến trên khoảng nào?", o: ["\\((-\\infty; -\\sqrt{2})\\) và \\((0; \\sqrt{2})\\)", "\\((-\\sqrt{2}; 0)\\)", "\\((\\sqrt{2}; +\\infty)\\)", "\\((0; +\\infty)\\)"], a: 0, exp: "\\(y' = 4x^3 - 8x = 4x(x^2 - 2) < 0 \\Leftrightarrow x \\in (-\\infty; -\\sqrt{2}) \\cup (0; \\sqrt{2})\\)." },
+  { q: "Câu 5: Cho hàm số \\(y = f(x)\\) có bảng biến thiên: \\(f'(x) > 0\\) trên \\((-\\infty; 0)\\) và \\((2; +\\infty)\\); \\(f'(x) < 0\\) trên \\((0; 2)\\). Hàm số đạt cực đại tại:", o: ["\\(x = 0\\)", "\\(x = 2\\)", "\\(x = -2\\)", "\\(x = 1\\)"], a: 0, exp: "Đạo hàm đổi dấu từ dương sang âm qua \\(x = 0\\) nên \\(x = 0\\) là điểm cực đại." },
+  { q: "Câu 6: Hàm số nào dưới đây đồng biến trên khoảng \\((-\\infty; +\\infty)\\)?", o: ["\\(y = x^3 + 3x + 1\\)", "\\(y = x^3 - 3x\\)", "\\(y = \\dfrac{x+1}{x-1}\\)", "\\(y = -x^3 + x\\)"], a: 0, exp: "\\(y' = 3x^2 + 3 > 0, \\forall x \\in \\mathbb{R}\\)." },
+  { q: "Câu 7: Cho hàm số \\(y = \\dfrac{x^2 - 2x + 2}{x - 1}\\). Tìm các khoảng nghịch biến của hàm số.", o: ["\\((0; 1)\\) và \\((1; 2)\\)", "\\((-\\infty; 0)\\) và \\((2; +\\infty)\\)", "\\((0; 2)\\)", "\\((1; +\\infty)\\)"], a: 0, exp: "\\(y = x - 1 + \\dfrac{1}{x-1} \\implies y' = \\dfrac{x(x-2)}{(x-1)^2} < 0 \\Leftrightarrow x \\in (0; 1) \\cup (1; 2)\\)." },
+  { q: "Câu 8: Cho đồ thị hàm số đạo hàm \\(y = f'(x)\\) cắt trục \\(Ox\\) tại \\(x = -2, x = 1, x = 3\\). Biết \\(f'(x) < 0\\) trên khoảng \\((-2; 1)\\). Khi đó \\(f(x)\\) nghịch biến trên khoảng nào?", o: ["\\((-2; 1)\\)", "\\((1; 3)\\)", "\\((-\\infty; -2)\\)", "\\((3; +\\infty)\\)"], a: 0, exp: "Vì \\(f'(x) < 0\\) trên \\((-2; 1)\\) nên hàm số nghịch biến trên khoảng \\((-2; 1)\\)." },
+  { q: "Câu 9: Tìm tất cả giá trị thực của tham số \\(m\\) để hàm số \\(y = \\dfrac{1}{3}x^3 - mx^2 + (m^2 - 4)x + 3\\) đồng biến trên \\(\\mathbb{R}\\).", o: ["Không tồn tại \\(m\\)", "\\(m \\ge 2\\)", "\\(-2 \\le m \\le 2\\)", "\\(m \\le -2\\)"], a: 0, exp: "\\(y' = x^2 - 2mx + m^2 - 4\\). \\(\\Delta' = m^2 - (m^2 - 4) = 4 > 0, \\forall m\\). Do đó phương trình \\(y'=0\\) luôn có 2 nghiệm phân biệt, không thể đồng biến trên \\(\\mathbb{R}\\)." },
+  { q: "Câu 10: Tìm \\(m\\) để hàm số \\(y = \\dfrac{2x - m}{x + 1}\\) đồng biến trên từng khoảng xác định.", o: ["\\(m > -2\\)", "\\(m < -2\\)", "\\(m \\ge -2\\)", "\\(m \\le -2\\)"], a: 0, exp: "\\(ad - bc = 2(1) - (-m)(1) = 2 + m > 0 \\Leftrightarrow m > -2\\)." },
+  { q: "Câu 11: Cho hàm số \\(y = f(x)\\) có đạo hàm \\(f'(x) = (x - 1)^2(x + 2)(x - 3)\\). Hàm số đồng biến trên khoảng nào?", o: ["\\((3; +\\infty)\\)", "\\((1; 3)\\)", "\\((-2; 1)\\)", "\\((-2; 3)\\)"], a: 0, exp: "Nghiệm \\(x=1\\) là bội chẵn. Dấu \\(f'(x)\\) phụ thuộc vào \\((x+2)(x-3) > 0 \\Leftrightarrow x < -2\\) hoặc \\(x > 3\\)." },
+  { q: "Câu 12: Hàm số \\(y = \\sqrt{6x - x^2}\\) nghịch biến trên khoảng nào?", o: ["\\((3; 6)\\)", "\\((0; 3)\\)", "\\((0; 6)\\)", "\\((3; +\\infty)\\)"], a: 0, exp: "TXĐ: \\([0; 6]\\). \\(y' = \\dfrac{3-x}{\\sqrt{6x-x^2}} < 0 \\Leftrightarrow 3 - x < 0 \\Leftrightarrow x > 3\\). Kết hợp TXĐ được \\((3; 6)\\)." }
+];
+
+const QUIZ_P2 = [
+  {
+    intro: "Câu 1: Cho hàm số \\(y = f(x) = x^3 - 3x^2 - 9x + 5\\). Xét tính đúng sai của các mệnh đề sau:",
+    sub: [
+      { q: "a) Đạo hàm của hàm số là \\(f'(x) = 3x^2 - 6x - 9\\).", a: true, exp: "\\(f'(x) = 3x^2 - 6x - 9\\)." },
+      { q: "b) Phương trình \\(f'(x) = 0\\) có hai nghiệm phân biệt là \\(x = -1\\) và \\(x = 3\\).", a: true, exp: "\\(3(x^2 - 2x - 3) = 0 \\Leftrightarrow x = -1\\) hoặc \\(x = 3\\)." },
+      { q: "c) Hàm số đồng biến trên khoảng \\((-1; 3)\\).", a: false, exp: "Trong khoảng \\((-1; 3)\\), \\(f'(x) < 0\\) nên hàm số nghịch biến." },
+      { q: "d) Với mọi \\(x_1, x_2 \\in (3; +\\infty)\\) thỏa mãn \\(x_1 < x_2\\) thì \\(f(x_1) < f(x_2)\\).", a: true, exp: "Vì hàm số đồng biến trên \\((3; +\\infty)\\) nên \\(x_1 < x_2 \\implies f(x_1) < f(x_2)\\)." }
+    ]
+  },
+  {
+    intro: "Câu 2: Cho hàm phân thức \\(y = f(x) = \\dfrac{2x - 1}{x + 1}\\). Xét tính đúng sai của các khẳng định sau:",
+    sub: [
+      { q: "a) Tập xác định của hàm số là \\(D = \\mathbb{R} \\setminus \\{-1\\}\\).", a: true, exp: "Mẫu số khác 0 khi \\(x \\ne -1\\)." },
+      { q: "b) Đạo hàm của hàm số là \\(f'(x) = \\dfrac{3}{(x+1)^2}\\).", a: true, exp: "\\(ad - bc = 2(1) - (-1)(1) = 3\\)." },
+      { q: "c) Hàm số đồng biến trên tập hợp \\(\\mathbb{R} \\setminus \\{-1\\}\\).", a: false, exp: "Sai về mặt diễn đạt ký hiệu tập hợp. Phải kết luận: đồng biến trên từng khoảng \\((-\\infty; -1)\\) và \\((-1; +\\infty)\\)." },
+      { q: "d) Hàm số không có điểm cực trị.", a: true, exp: "Vì \\(f'(x) > 0, \\forall x \\ne -1\\) nên đạo hàm không đổi dấu, không có cực trị." }
+    ]
+  },
+  {
+    intro: "Câu 3: Cho hàm số \\(y = f(x)\\) có đạo hàm \\(f'(x) = (x - 2)^2(x + 1)(x - 4)\\). Các khẳng định sau:",
+    sub: [
+      { q: "a) Điểm \\(x = 2\\) là nghiệm bội chẵn của phương trình \\(f'(x) = 0\\).", a: true, exp: "Lũy thừa bậc 2 là bội chẵn." },
+      { q: "b) Hàm số \\(y = f(x)\\) có 3 điểm cực trị.", a: false, exp: "Chỉ có 2 nghiệm bội lẻ là \\(x = -1\\) và \\(x = 4\\) làm đổi dấu nên chỉ có 2 cực trị." },
+      { q: "c) Hàm số nghịch biến trên khoảng \\((-1; 4)\\).", a: true, exp: "Trên \\((-1; 4) \\setminus \\{2\\}\\), \\((x+1) > 0\\), \\((x-4) < 0\\), \\((x-2)^2 > 0 \\implies f'(x) < 0\\)." },
+      { q: "d) Hàm số đồng biến trên khoảng \\((4; +\\infty)\\).", a: true, exp: "Khi \\(x > 4\\), tất cả các nhân tử đều dương nên \\(f'(x) > 0\\)." }
+    ]
+  },
+  {
+    intro: "Câu 4: Cho hàm số \\(y = \\dfrac{x^3}{3} - mx^2 + (m+2)x - 1\\) với \\(m\\) là tham số thực.",
+    sub: [
+      { q: "a) Đạo hàm của hàm số là \\(y' = x^2 - 2mx + m + 2\\).", a: true, exp: "\\(y' = x^2 - 2mx + m + 2\\)." },
+      { q: "b) Khi \\(m = 1\\), hàm số đồng biến trên toàn trục số \\(\\mathbb{R}\\).", a: true, exp: "Khi \\(m = 1\\), \\(y' = x^2 - 2x + 3 = (x-1)^2 + 2 > 0, \\forall x\\)." },
+      { q: "c) Biệt thức thu gọn của tam thức \\(y'\\) là \\(\\Delta' = m^2 - m - 2\\).", a: true, exp: "\\(\\Delta' = (-m)^2 - 1(m+2) = m^2 - m - 2\\)." },
+      { q: "d) Hàm số đồng biến trên \\(\\mathbb{R}\\) khi và chỉ khi \\(m \\in (-1; 2)\\).", a: false, exp: "Đúng phải là \\(-1 \\le m \\le 2\\) (có dấu bằng tại 2 đầu mút)." }
+    ]
+  }
+];
+
+const QUIZ_P3 = [
+  {
+    q: "Câu 1: Cho hàm số \\(y = -x^3 + 3x^2 + 9x - 2\\). Độ dài khoảng đồng biến \\((a; b)\\) của hàm số là bao nhiêu?",
+    a: "4",
+    exp: "\\(y' = -3x^2 + 6x + 9 = -3(x^2 - 2x - 3) = -3(x+1)(x-3) > 0 \\Leftrightarrow -1 < x < 3\\). Độ dài khoảng: \\(3 - (-1) = 4\\)."
+  },
+  {
+    q: "Câu 2: Cho hàm số \\(y = \\dfrac{ax + b}{cx + d}\\) có đồ thị đi qua điểm \\(A(0; -1)\\) và có \\(y' = \\dfrac{3}{(x-1)^2}\\). Biết \\(c = 1, d = -1\\), tìm giá trị của hệ số \\(a\\).",
+    a: "-4",
+    exp: "\\(y = \\dfrac{ax+b}{x-1}\\). Đi qua \\((0; -1) \\implies \\dfrac{b}{-1} = -1 \\implies b = 1\\). \\(y' = \\dfrac{-a - 1}{(x-1)^2} = \\dfrac{3}{(x-1)^2} \\implies -a - 1 = 3 \\implies a = -4\\)."
+  },
+  {
+    q: "Câu 3: Có bao nhiêu giá trị nguyên của tham số \\(m \\in [-5; 5]\\) để hàm số \\(y = \\dfrac{x - 2}{x - m}\\) đồng biến trên khoảng \\((3; +\\infty)\\)?",
+    a: "7",
+    exp: "ĐK1: \\(ad - bc = -m + 2 > 0 \\Leftrightarrow m < 2\\). ĐK2: \\(m \\notin (3; +\\infty) \\Leftrightarrow m \\le 3\\). Giao lại được \\(m < 2\\). Các giá trị nguyên thuộc \\([-5; 5]\\) là \\(\\{-5, -4, -3, -2, -1, 0, 1\\}\\) (7 giá trị)."
+  },
+  {
+    q: "Câu 4: Cho hàm số \\(y = x^3 - 3x^2 - mx + 2\\). Biết rằng hàm số đồng biến trên khoảng \\((2; +\\infty)\\) khi và chỉ khi \\(m \\le m_0\\). Tìm giá trị \\(m_0\\).",
+    a: "0",
+    exp: "\\(y' = 3x^2 - 6x - m \\ge 0 \\Leftrightarrow m \\le 3x^2 - 6x = g(x), \\forall x \\ge 2\\). Khảo sát \\(g(x)\\) trên \\([2; +\\infty)\\): \\(g'(x) = 6x - 6 > 0, \\forall x \\ge 2\\). Do đó \\(\\min\\limits_{[2; +\\infty)} g(x) = g(2) = 3(4) - 12 = 0\\). Suy ra \\(m \\le 0\\). Vậy \\(m_0 = 0\\)."
+  },
+  {
+    q: "Câu 5: Số điểm cực trị của hàm số có đạo hàm \\(f'(x) = x^3(x - 1)^4(x + 2)^5(x^2 - 4)\\) là bao nhiêu?",
+    a: "2",
+    exp: "\\(f'(x) = x^3(x-1)^4(x+2)^5(x-2)(x+2) = x^3(x-1)^4(x+2)^6(x-2)\\). Nghiệm bội lẻ làm đổi dấu là \\(x = 0\\) (bội 3) và \\(x = 2\\) (bội 1). Điểm \\(x = -2\\) trở thành bội 6 (chẵn), \\(x = 1\\) bội 4 (chẵn). Vậy có 2 điểm cực trị."
+  },
+  {
+    q: "Câu 6: Cho hàm số \\(y = f(x)\\) có đạo hàm \\(f'(x) = x^2 - 4x + 3\\). Hàm hợp \\(g(x) = f(1 - 2x)\\) đồng biến trên khoảng \\((a; b)\\). Tìm giá trị của tổng \\(a + b\\) biết \\(a < b\\) là hai đầu mút của khoảng đó.",
+    a: "-1",
+    exp: "\\(g'(x) = -2 f'(1 - 2x) > 0 \\Leftrightarrow f'(1 - 2x) < 0\\). Mà \\(f'(u) < 0 \\Leftrightarrow 1 < u < 3\\). Do đó \\(1 < 1 - 2x < 3 \\Leftrightarrow 0 < -2x < 2 \\Leftrightarrow -1 < x < 0\\). Vậy \\(a = -1, b = 0 \\implies a + b = -1\\)."
+  }
+];
+
+/* ==================== MATH LAB ENGINE ==================== */
+function updateMathLab(){
+  const canvas = document.getElementById('labCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const type = document.getElementById('labFuncSelect').value;
+  const x0 = parseFloat(document.getElementById('labSlider').value);
+  document.getElementById('labXVal').textContent = x0.toFixed(2);
+
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  // Math coordinate mapping
+  const xMin = -4, xMax = 4, yMin = -4, yMax = 4;
+  const toPx = (x) => ((x - xMin) / (xMax - xMin)) * w;
+  const toPy = (y) => h - ((y - yMin) / (yMax - yMin)) * h;
+
+  // Grid
+  ctx.strokeStyle = '#0e2942';
+  ctx.lineWidth = 1;
+  for(let x = -4; x <= 4; x++){
+    ctx.beginPath(); ctx.moveTo(toPx(x), 0); ctx.lineTo(toPx(x), h); ctx.stroke();
+  }
+  for(let y = -4; y <= 4; y++){
+    ctx.beginPath(); ctx.moveTo(0, toPy(y)); ctx.lineTo(w, toPy(y)); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = '#2d6288';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, toPy(0)); ctx.lineTo(w, toPy(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(toPx(0), 0); ctx.lineTo(toPx(0), h); ctx.stroke();
+
+  // Function definition
+  let f, df;
+  if(type === 'cubic'){
+    f = (x) => x*x*x - 3*x + 1;
+    df = (x) => 3*x*x - 3;
+  } else if(type === 'frac1'){
+    f = (x) => (Math.abs(x + 1) < 0.05) ? null : (2*x - 1) / (x + 1);
+    df = (x) => 3 / ((x + 1) * (x + 1));
+  } else if(type === 'cubic2'){
+    f = (x) => -x*x*x + 3*x*x;
+    df = (x) => -3*x*x + 6*x;
+  } else {
+    f = (x) => (Math.abs(x - 1) < 0.05) ? null : (x*x - x + 1) / (x - 1);
+    df = (x) => (x*x - 2*x) / ((x - 1) * (x - 1));
+  }
+
+  // Plot function curve with color according to f'(x)
+  ctx.lineWidth = 3;
+  let prevX = xMin, prevY = f(prevX);
+  const step = 0.04;
+  for(let x = xMin + step; x <= xMax; x += step){
+    const y = f(x);
+    if(y !== null && prevY !== null && Math.abs(y - prevY) < 4){
+      const deriv = df(x);
+      ctx.strokeStyle = deriv >= 0 ? '#4eedb8' : '#ff7a91';
+      ctx.beginPath();
+      ctx.moveTo(toPx(prevX), toPy(prevY));
+      ctx.lineTo(toPx(x), toPy(y));
+      ctx.stroke();
+    }
+    prevX = x; prevY = y;
+  }
+
+  // Tangent at x0
+  const y0 = f(x0);
+  const k = df(x0);
+  if(y0 !== null && isFinite(y0) && isFinite(k)){
+    // Draw tangent line
+    ctx.strokeStyle = '#ffd45b';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 4]);
+    const xL = x0 - 2, yL = y0 + k * (xL - x0);
+    const xR = x0 + 2, yR = y0 + k * (xR - x0);
+    ctx.beginPath();
+    ctx.moveTo(toPx(xL), toPy(yL));
+    ctx.lineTo(toPx(xR), toPy(yR));
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Point M(x0, y0)
+    ctx.fillStyle = '#55e6ff';
+    ctx.beginPath();
+    ctx.arc(toPx(x0), toPy(y0), 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Update Status Badge
+    const badge = document.getElementById('labStatusBadge');
+    if(k > 0.001){
+      badge.style.background = '#0d362a';
+      badge.style.borderColor = '#1fa379';
+      badge.style.color = '#4eedb8';
+      badge.innerHTML = `f'(${x0.toFixed(2)}) = +${k.toFixed(2)} > 0 ➔ <b>ĐỒNG BIẾN (TĂNG)</b>`;
+    } else if(k < -0.001){
+      badge.style.background = '#38121d';
+      badge.style.borderColor = '#7f243b';
+      badge.style.color = '#ff8095';
+      badge.innerHTML = `f'(${x0.toFixed(2)}) = ${k.toFixed(2)} < 0 ➔ <b>NGHỊCH BIẾN (GIẢM)</b>`;
+    } else {
+      badge.style.background = '#28200b';
+      badge.style.borderColor = '#7a621c';
+      badge.style.color = '#ffd45b';
+      badge.innerHTML = `f'(${x0.toFixed(2)}) = 0.00 ➔ <b>ĐIỂM DỪNG / TIẾP TUYẾN NGANG</b>`;
+    }
+  }
+}
+
+/* ==================== GLOBAL CONTROLLERS ==================== */
+function typeset(target){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise(target ? [target] : undefined).then(() => setTimeout(fitMath, 20)).catch(err => console.warn(err));
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+function goTab(id){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.section').forEach(s => {
+    s.style.display = (s.id === id) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + id);
+  if(activeToc) activeToc.classList.add('active');
+
+  if(id === 'learn') setTimeout(updateMathLab, 50);
+  if(id === 'summary') renderSummary();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  setTimeout(() => typeset(document.getElementById(id)), 40);
+}
+
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt chuyên đề 1.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = '#7eeeff';
+  } else {
+    st_profile.textContent = 'Chưa lưu';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+/* ==================== SECTION 1: WARMUP ==================== */
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => `<div class="card" style="margin:10px 0">
+    <b>Tình huống ${i+1}:</b> ${w.q}
+    <div style="margin-top:8px">
+      ${w.o.map((opt, oi) => {
+        const isSel = saved[i] === oi;
+        return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành ${done}/8 câu. Hãy trả lời hết 8 câu để khóa kết quả nhé!</div>`;
+    return;
+  }
+  let correct = 0;
+  WARMUPS.forEach((w, i) => { if(saved[i] === w.a) correct++; });
+  warmupMsg.innerHTML = `<div class="callout ok">✓ Đã khóa kết quả Khởi động: Đúng <b>${correct}/8</b> câu! Bạn đã sẵn sàng học bài mới.</div>`;
+}
+
+/* ==================== SECTION 2: UNITS ==================== */
+function renderUnits(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = uSaved[idx] && uSaved[idx].score >= 4;
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>${u.title}</b>
+          <small>${u.desc}</small>
+        </div>
+        <div class="unit-state" id="unitState${idx}">${passed ? '🟢 ĐÃ HOÀN THÀNH' : '⚪ ĐANG HỌC'}</div>
+      </div>
+      <div class="unit-body">
+        <div class="formula">${u.formula}</div>
+        <h4 style="color:var(--gold);margin:14px 0 6px">4 VÍ DỤ MINH HỌA STEP-BY-STEP:</h4>
+        <div class="examples">
+          ${u.examples.map(ex => `<div class="example">
+            <b>${ex.q}</b>
+            <p><b>Lời giải chi tiết:</b> ${ex.sol}</p>
+          </div>`).join('')}
+        </div>
+        <h4 style="color:var(--cyan);margin:16px 0 6px">5 CÂU KIỂM TRA NHANH (QUICK CHECK):</h4>
+        <div id="unitQcBox${idx}">
+          ${u.qc.map((q, qi) => {
+            const userAns = uSaved[idx] ? uSaved[idx].answers?.[qi] : undefined;
+            return `<div class="card" style="background:#071626;margin:8px 0;padding:12px">
+              <b>Câu ${qi+1}:</b> ${q.q}
+              <div style="margin-top:6px">
+                ${q.o.map((opt, oi) => {
+                  const isSel = userAns === oi;
+                  return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectUnitQc(${idx}, ${qi}, ${oi})">
+                    <span class="letter">${String.fromCharCode(65+oi)}</span>
+                    <span class="text">${opt}</span>
+                  </label>`;
+                }).join('')}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn primary" onclick="checkUnit(${idx})">Chấm điểm Đơn vị ${idx+1}</button>
+          <div id="unitMsg${idx}"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  const card = document.getElementById('unitCard' + idx);
+  if(card) card.classList.toggle('open');
+  typeset(card);
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => c.classList.toggle('open', i === idx));
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior: 'smooth', block: 'start'});
+    typeset(el);
+  }
+}
+
+function selectUnitQc(uIdx, qIdx, optIdx){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  if(!uSaved[uIdx]) uSaved[uIdx] = { answers: {}, score: 0 };
+  uSaved[uIdx].answers[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.units, JSON.stringify(uSaved));
+  renderUnits();
+  openUnit(uIdx);
+  updateProgress();
+}
+
+function checkUnit(uIdx){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const cur = uSaved[uIdx] || { answers: {} };
+  let correct = 0;
+  UNITS[uIdx].qc.forEach((q, qi) => {
+    if(cur.answers && cur.answers[qi] === q.a) correct++;
+  });
+  cur.score = correct;
+  uSaved[uIdx] = cur;
+  localStorage.setItem(STORAGE.units, JSON.stringify(uSaved));
+  updateProgress();
+
+  const msg = document.getElementById('unitMsg' + uIdx);
+  if(correct >= 4){
+    msg.innerHTML = `<span class="qa-pass">🎉 Xuất sắc! Bạn đạt ${correct}/5 câu (Đã hoàn thành Đơn vị ${uIdx+1}).</span>`;
+  } else {
+    msg.innerHTML = `<span class="qa-fail">Bạn đạt ${correct}/5 câu. Cần đạt ≥ 4/5 câu để mở khóa hoàn thành. Hãy xem lại lý thuyết và thử lại nhé!</span>`;
+  }
+  renderUnits();
+  openUnit(uIdx);
+}
+
+/* ==================== SECTION 3: PRACTICE ==================== */
+function renderPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  practiceBox.innerHTML = PRACTICE.map((p, i) => `<div class="card" style="margin:12px 0">
+    <b>${p.q}</b>
+    <div style="margin-top:8px">
+      ${p.o.map((opt, oi) => {
+        const isSel = saved[i] === oi;
+        return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectPractice(${i}, ${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice();
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let correct = 0;
+  PRACTICE.forEach((p, i) => { if(saved[i] === p.a) correct++; });
+  const pct = Math.round((correct / 12) * 10);
+  practiceMsg.innerHTML = `<div class="callout ok">✓ Kết quả Luyện tập: <b>${correct}/12 câu đúng</b> (Điểm quy đổi: <b>${(correct/12*10).toFixed(1)}/10.0</b>).</div>`;
+  updateProgress();
+}
+
+/* ==================== SECTION 4: QUIZ ==================== */
+function renderQuiz(){
+  let qSaved = {}; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}'); } catch {}
+  
+  // Phần I
+  quizP1Box.innerHTML = QUIZ_P1.map((q, i) => `<div class="card" style="margin:10px 0">
+    <b>${q.q}</b>
+    <div style="margin-top:6px">
+      ${q.o.map((opt, oi) => {
+        const isSel = qSaved.p1 && qSaved.p1[i] === oi;
+        return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectQuizP1(${i}, ${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+
+  // Phần II
+  quizP2Box.innerHTML = QUIZ_P2.map((q, qi) => `<div class="card" style="margin:12px 0">
+    <b style="color:var(--gold)">${q.intro}</b>
+    <div style="margin-top:8px">
+      ${q.sub.map((s, si) => {
+        const curAns = qSaved.p2 && qSaved.p2[qi] ? qSaved.p2[qi][si] : undefined;
+        return `<div class="tf-grid">
+          <div>${s.q}</div>
+          <div class="tf-btns">
+            <button class="tf-btn ${curAns === true ? 'selected-t' : ''}" onclick="selectQuizP2(${qi}, ${si}, true)">Đúng</button>
+            <button class="tf-btn ${curAns === false ? 'selected-f' : ''}" onclick="selectQuizP2(${qi}, ${si}, false)">Sai</button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+
+  // Phần III
+  quizP3Box.innerHTML = QUIZ_P3.map((q, i) => {
+    const curVal = qSaved.p3 ? (qSaved.p3[i] || '') : '';
+    return `<div class="card" style="margin:10px 0">
+      <b>${q.q}</b>
+      <div style="margin-top:8px;display:flex;align-items:center;gap:10px">
+        <label style="font-size:13px;color:var(--muted)">Đáp án điền số:</label>
+        <input type="text" style="width:180px;background:#051322;border:1px solid #285478;color:#fff;padding:6px 12px;border-radius:8px" value="${curVal}" oninput="inputQuizP3(${i}, this.value)" placeholder="Nhập số...">
+      </div>
+    </div>`;
+  }).join('');
+
+  typeset(quizP1Box);
+  typeset(quizP2Box);
+  typeset(quizP3Box);
+}
+
+function selectQuizP1(qIdx, optIdx){
+  let qSaved = {}; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}'); } catch {}
+  if(!qSaved.p1) qSaved.p1 = {};
+  qSaved.p1[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(qSaved));
+  renderQuiz();
+}
+
+function selectQuizP2(qIdx, sIdx, val){
+  let qSaved = {}; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}'); } catch {}
+  if(!qSaved.p2) qSaved.p2 = {};
+  if(!qSaved.p2[qIdx]) qSaved.p2[qIdx] = {};
+  qSaved.p2[qIdx][sIdx] = val;
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(qSaved));
+  renderQuiz();
+}
+
+function inputQuizP3(qIdx, val){
+  let qSaved = {}; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}'); } catch {}
+  if(!qSaved.p3) qSaved.p3 = {};
+  qSaved.p3[qIdx] = val.trim();
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(qSaved));
+}
+
+function submitQuiz(){
+  let qSaved = {}; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}'); } catch {}
+  
+  // Chấm Phần I (12 câu x 0.25 = 3.0đ)
+  let p1Score = 0;
+  QUIZ_P1.forEach((q, i) => {
+    if(qSaved.p1 && qSaved.p1[i] === q.a) p1Score += 0.25;
+  });
+
+  // Chấm Phần II (4 câu x 1.0 = 4.0đ, theo thang 0.1, 0.25, 0.5, 1.0)
+  let p2Score = 0;
+  const tfPoints = [0, 0.1, 0.25, 0.5, 1.0];
+  QUIZ_P2.forEach((q, qi) => {
+    let rightCount = 0;
+    q.sub.forEach((s, si) => {
+      if(qSaved.p2 && qSaved.p2[qi] && qSaved.p2[qi][si] === s.a) rightCount++;
+    });
+    p2Score += tfPoints[rightCount];
+  });
+
+  // Chấm Phần III (6 câu x 0.5 = 3.0đ)
+  let p3Score = 0;
+  QUIZ_P3.forEach((q, i) => {
+    const userVal = (qSaved.p3 ? qSaved.p3[i] || '' : '').replace(/\s+/g, '').toLowerCase();
+    const correctVal = q.a.replace(/\s+/g, '').toLowerCase();
+    if(userVal === correctVal) p3Score += 0.5;
+  });
+
+  const totalScore = parseFloat((p1Score + p2Score + p3Score).toFixed(2));
+  qSaved.score = totalScore;
+  qSaved.details = { p1: p1Score, p2: p2Score, p3: p3Score };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(qSaved));
+  updateProgress();
+
+  quizMsg.innerHTML = `<div class="callout ok">
+    <h3 style="margin:0 0 6px;color:#54e3b4">🎉 KẾT QUẢ ĐỀ KIỂM TRA ĐÁNH GIÁ NĂNG LỰC: ${totalScore}/10.0 ĐIỂM</h3>
+    <p style="margin:0">Phần I: <b>${p1Score.toFixed(2)}/3.0đ</b> • Phần II: <b>${p2Score.toFixed(2)}/4.0đ</b> • Phần III: <b>${p3Score.toFixed(2)}/3.0đ</b>.</p>
+  </div>`;
+  goTab('summary');
+}
+
+/* ==================== SECTION 5: SUMMARY & GOOGLE SHEETS ==================== */
+function renderSummary(){
+  updateProgress();
+}
+
+function sendToGoogleSheets(note = ''){
+  const p = getProfile();
+  if(!p || !p.name){
+    summarySyncMsg.innerHTML = '<div class="callout danger">Vui lòng nhập họ tên ở mục Bắt đầu trước khi nộp bài!</div>';
+    return;
+  }
+  let qSaved = {}; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || '{}'); } catch {}
+  const payload = {
+    timestamp: new Date().toLocaleString('vi-VN'),
+    name: p.name,
+    className: p.className || '',
+    school: p.school || '',
+    lesson: 'Chuyên đề 1: Tính đơn điệu của hàm số',
+    quizScore: qSaved.score !== undefined ? qSaved.score : 'Chưa làm',
+    note: note
+  };
+
+  summarySyncMsg.innerHTML = '<div class="callout warn">⏳ Đang gửi dữ liệu lên Google Sheets...</div>';
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    summarySyncMsg.innerHTML = '<div class="callout ok">✓ Đã đồng bộ kết quả thành công vào Sổ điểm của Thầy!</div>';
+  }).catch(err => {
+    summarySyncMsg.innerHTML = '<div class="callout danger">Không thể kết nối internet. Vui lòng kiểm tra lại mạng!</div>';
+  });
+}
+
+function resetAllData(){
+  if(confirm('Bạn có chắc chắn muốn xóa toàn bộ dữ liệu tiến trình học tập của chuyên đề này không?')){
+    Object.values(STORAGE).forEach(k => localStorage.removeItem(k));
+    location.reload();
+  }
+}
+
+/* ==================== INIT ==================== */
+window.addEventListener('DOMContentLoaded', () => {
+  applyProfile();
+  renderSidebar();
+  renderWarmup();
+  renderUnits();
+  renderPractice();
+  renderQuiz();
+  updateProgress();
+  setTimeout(() => typeset(), 100);
+});
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

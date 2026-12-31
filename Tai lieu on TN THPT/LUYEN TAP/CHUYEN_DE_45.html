@@ -1,0 +1,1706 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên đề 45: Vận dụng Hệ BPT Bậc nhất Hai ẩn Tối ưu | PQC E-Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: { ignoreHtmlClass: 'tex2jax_ignore', processHtmlClass: 'tex2jax_process' },
+      loader: { load: ['[tex]/ams'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-surface: #131d31;
+      --bg-surface-elevated: #1a2744;
+      --bg-card: #18233c;
+      --border-subtle: #24355a;
+      --border-accent: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --gold: #ffd559;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.25);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+    }
+    .layout { display: flex; width: 100%; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+    }
+    .brand-box {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, transparent 100%);
+    }
+    .brand-logo { font-size: 1.25rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .brand-logo span { color: var(--accent); }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    .back-link:hover { background: rgba(6, 182, 212, 0.2); }
+    .brand-meta { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .brand-teacher { font-size: 0.82rem; font-weight: 700; color: #fde047; }
+    .brand-school { font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; }
+    .brand-subject { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .side-progress-card { padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 6px; font-weight: 600; }
+    .progress-bar-bg { height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s; }
+    .lesson-toc-list { padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toc-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .toc-item.active { color: #fff; background: var(--bg-surface-elevated); border-left: 3px solid var(--accent); }
+    .toc-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .toc-item.active .toc-badge { background: var(--accent); color: #0b1120; }
+    .toc-sub-units { padding-left: 32px; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+    .toc-sub-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .toc-sub-btn:hover { background: rgba(6, 182, 212, 0.15); color: var(--accent); }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .sticky-hero-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-3lines { padding: 18px 28px 12px; }
+    .hero-kicker { font-size: 0.76rem; font-weight: 800; color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; }
+    .hero-badge-title { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+    .badge-bai {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .hero-badge-title h1 { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+    .tabs { display: flex; gap: 4px; padding: 0 28px 10px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .tab-btn.active { color: #fff; background: var(--bg-surface-elevated); box-shadow: var(--shadow-sm); border-bottom: 2px solid var(--accent); }
+    .content-area { padding: 28px; max-width: 1080px; width: 100%; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; color: #fff; }
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
+    .input-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .input-group input {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .input-group input:focus { border-color: var(--primary); }
+    .yccd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .yccd-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border-top: 3px solid var(--accent);
+    }
+    .yccd-card h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .yccd-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .mathlab-container { background: #060b14; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 28px; }
+    .mathlab-header { background: rgba(255,255,255,0.03); padding: 14px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
+    .mathlab-title { font-weight: 700; font-size: 0.95rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    .mathlab-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .mathlab-canvas-box { background: #090e1a; border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; min-height: 260px; position: relative; }
+    .mathlab-controls { display: flex; flex-direction: column; gap: 14px; }
+    .ctrl-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
+    .ctrl-group input[type=range] { width: 100%; accent-color: var(--accent); }
+    .ctrl-value { font-weight: 700; color: #fff; font-size: 0.85rem; float: right; }
+    .mathlab-readout { background: var(--bg-surface); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); font-size: 0.85rem; }
+    .unit-block { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); margin-bottom: 24px; overflow: hidden; }
+    .unit-header { background: rgba(255,255,255,0.02); padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 12px; }
+    .unit-badge { background: rgba(59, 130, 246, 0.15); color: var(--primary-light); font-size: 0.75rem; font-weight: 800; padding: 4px 8px; border-radius: 4px; }
+    .unit-header h3 { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .unit-content { padding: 20px; }
+    .theory-box { background: rgba(255,255,255,0.02); border-left: 3px solid var(--primary); padding: 14px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 20px; font-size: 0.9rem; }
+    .formula-box { background: #080f1d; border: 1px solid rgba(59, 130, 246, 0.3); border-radius: var(--radius-md); padding: 14px 18px; margin: 12px 0; font-size: 0.92rem; }
+    .example-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); margin-bottom: 14px; overflow: hidden; }
+    .example-header { padding: 12px 16px; background: rgba(255,255,255,0.02); font-weight: 700; font-size: 0.88rem; color: #fff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .example-body { padding: 16px; font-size: 0.88rem; border-top: 1px solid var(--border-subtle); }
+    .sol-box { margin-top: 12px; padding: 12px; background: rgba(16, 185, 129, 0.06); border-left: 3px solid var(--success); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .qc-box { margin-top: 20px; background: rgba(6, 182, 212, 0.04); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: var(--radius-md); padding: 16px; }
+    .qc-header { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .qc-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .qc-item:last-child { margin-bottom: 0; padding-bottom: 0; border: none; }
+    .qc-q { font-size: 0.88rem; font-weight: 600; margin-bottom: 10px; }
+    .qc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qc-opt-btn { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.84rem; text-align: left; color: var(--text-main); cursor: pointer; transition: all 0.15s; }
+    .qc-opt-btn:hover { border-color: var(--primary); background: rgba(255,255,255,0.05); }
+    .qc-opt-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: #fff; font-weight: 700; }
+    .qc-opt-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fff; }
+    .qc-exp { margin-top: 8px; font-size: 0.82rem; color: var(--text-muted); display: none; padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .quiz-section { margin-bottom: 28px; }
+    .quiz-sec-header { background: rgba(255,255,255,0.03); padding: 12px 18px; border-radius: var(--radius-md); border-left: 4px solid var(--accent); margin-bottom: 16px; font-weight: 700; font-size: 0.95rem; }
+    .quiz-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 14px; }
+    .quiz-qtext { font-size: 0.92rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+    .quiz-options-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .quiz-opt-label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.88rem; transition: all 0.15s; }
+    .quiz-opt-label:hover { background: rgba(255,255,255,0.05); }
+    .quiz-opt-label input[type=radio] { accent-color: var(--primary); }
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .tf-table th, .tf-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 0.85rem; }
+    .tf-table th { color: var(--text-muted); font-weight: 600; text-align: left; }
+    .tf-table td:nth-child(2), .tf-table td:nth-child(3) { text-align: center; width: 70px; }
+    .short-ans-input { width: 100%; max-width: 240px; padding: 10px 14px; background: #0b1120; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; font-size: 0.9rem; margin-top: 8px; }
+    .score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+    .score-badge-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; text-align: center; }
+    .score-badge-val { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .score-badge-lbl { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    @media(max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .mathlab-body { grid-template-columns: 1fr; }
+      .content-area { padding: 20px 16px; }
+      .hero-3lines { padding: 16px; }
+      .tabs { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">PQC.<span>E-LEARNING</span></div>
+        <a href="../index.html" class="back-link">🏛️ HỆ THỐNG / CỔNG CHÍNH ➔</a>
+        <div class="brand-meta">
+          <span class="brand-teacher">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</span>
+          <span class="brand-school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</span>
+          <span class="brand-subject">TOÁN 10 & 12 • CHUYÊN ĐỀ 45</span>
+        </div>
+      </div>
+      <div class="side-progress-card">
+        <div class="progress-info">
+          <span>Tiến độ bài học</span>
+          <span id="sideProgressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="sideProgressBar"></div>
+        </div>
+      </div>
+      <nav class="lesson-toc-list">
+        <div class="toc-item active" id="toc_start" onclick="switchTab('start')"><span class="toc-badge">0</span> Hồ sơ & Mục tiêu</div>
+        <div class="toc-item" id="toc_warmup" onclick="switchTab('warmup')"><span class="toc-badge">1</span> Khởi động thực tế</div>
+        <div class="toc-item" id="toc_learn" onclick="switchTab('learn')"><span class="toc-badge">2</span> Trọng tâm & Math Lab</div>
+        <div class="toc-sub-units" id="tocSubUnits">
+          <button class="toc-sub-btn" onclick="scrollToUnit(1)">ĐV 1</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(2)">ĐV 2</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(3)">ĐV 3</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(4)">ĐV 4</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(5)">ĐV 5</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(6)">ĐV 6</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(7)">ĐV 7</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(8)">ĐV 8</button>
+        </div>
+        <div class="toc-item" id="toc_practice" onclick="switchTab('practice')"><span class="toc-badge">3</span> Luyện tập vận dụng</div>
+        <div class="toc-item" id="toc_quiz" onclick="switchTab('quiz')"><span class="toc-badge">4</span> Đề kiểm tra (10.0đ)</div>
+        <div class="toc-item" id="toc_summary" onclick="switchTab('summary')"><span class="toc-badge">5</span> Tổng kết & Nộp bài</div>
+      </nav>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="hero-kicker">QUY HOẠCH TUYẾN TÍNH • TOÁN THỰC TIỄN • TỔNG ÔN THI TỐT NGHIỆP THPT</div>
+          <div class="hero-badge-title">
+            <span class="badge-bai">CHUYÊN ĐỀ 45</span>
+            <h1>VẬN DỤNG HỆ BẤT PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN TỐI ƯU</h1>
+          </div>
+        </div>
+        <nav class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="start" onclick="switchTab('start')">📌 Hồ sơ</button>
+          <button class="tab-btn" data-tab="warmup" onclick="switchTab('warmup')">⚡ Khởi động (8)</button>
+          <button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">📖 Trọng tâm & Lab</button>
+          <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')">✍️ Luyện tập (12)</button>
+          <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">🎯 Kiểm tra (10đ)</button>
+          <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')">📊 Tổng kết & Nộp</button>
+        </nav>
+      </header>
+
+      <div class="content-area">
+        <!-- TAB 0: PROFILE -->
+        <section id="tab-start" class="tab-panel active">
+          <div class="card">
+            <div class="card-title">👤 Thông tin Học sinh</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Vui lòng nhập họ tên và trường lớp để đồng bộ kết quả làm bài vào hệ thống.</p>
+            <div class="profile-grid">
+              <div class="input-group">
+                <label>Họ và Tên học sinh</label>
+                <input type="text" id="inpStudentName" placeholder="Ví dụ: Hoàng Mai Linh" onchange="saveProfile()" />
+              </div>
+              <div class="input-group">
+                <label>Lớp học</label>
+                <input type="text" id="inpStudentClass" placeholder="Ví dụ: 12A5" onchange="saveProfile()" />
+              </div>
+              <div class="input-group">
+                <label>Trường THPT</label>
+                <input type="text" id="inpStudentSchool" placeholder="Ví dụ: Trường Phổ thông Thực hành Sư phạm" onchange="saveProfile()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🎯 Yêu Cầu Cần Đạt (Chuẩn GDPT 2018)</div>
+            <div class="yccd-grid">
+              <div class="yccd-card">
+                <h4>1. Biểu Diễn Miền Nghiệm</h4>
+                <p>Thành thạo vẽ đường biên \(ax + by = c\), chọn điểm thử để gạch bỏ nửa mặt phẳng không thích hợp trên hệ trục Oxy.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>2. Đa Giác Miền Nghiệm</h4>
+                <p>Xác định chính xác tọa độ các đỉnh của miền đa giác lồi tạo bởi hệ các bất phương trình ràng buộc tài nguyên.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>3. Định Lý Quy Hoạch Tuyến Tính</h4>
+                <p>Nắm vững định lý: Biểu thức \(F(x,y) = ax + by + c\) đạt GTLN và GTNN tại ít nhất một trong các đỉnh của miền đa giác.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>4. Mô Hình Hóa Thực Tế</h4>
+                <p>Giải quyết trọn vẹn bài toán phối hợp khẩu phần ăn, lịch trình vận chuyển xe, phân công nhân lực và tối ưu lợi nhuận xưởng sản xuất.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: WARMUP -->
+        <section id="tab-warmup" class="tab-panel">
+          <div class="card">
+            <div class="card-title">⚡ Khởi Động Gợi Mở (8 Tình Huống Nhận Biết Nhanh)</div>
+            <div id="warmupContainer"></div>
+            <div style="margin-top: 20px;">
+              <button class="btn-primary" onclick="checkWarmup()">Kiểm tra kết quả Khởi động</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LEARN & MATH LAB -->
+        <section id="tab-learn" class="tab-panel">
+          <!-- MATH LAB -->
+          <div class="mathlab-container">
+            <div class="mathlab-header">
+              <div class="mathlab-title">🔬 Math Lab: Mô Phỏng Miền Đa Giác Lồi & Trượt Đường Mức Hàm Mục Tiêu</div>
+              <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">2D Linear Programming Visualizer</span>
+            </div>
+            <div class="mathlab-body">
+              <div class="mathlab-controls">
+                <div class="ctrl-group">
+                  <label>Hệ số lợi nhuận loại I (\(a\)): <span class="ctrl-value" id="valA">3.0 triệu</span></label>
+                  <input type="range" id="rngA" min="1" max="10" step="0.5" value="3" oninput="updateLPVisualizer()" />
+                </div>
+                <div class="ctrl-group">
+                  <label>Hệ số lợi nhuận loại II (\(b\)): <span class="ctrl-value" id="valB">4.0 triệu</span></label>
+                  <input type="range" id="rngB" min="1" max="10" step="0.5" value="4" oninput="updateLPVisualizer()" />
+                </div>
+                <div class="mathlab-readout">
+                  <div style="font-weight: 700; color: #fff; margin-bottom: 6px;">📊 Giá trị hàm mục tiêu \(F(x,y) = ax + by\) tại các đỉnh:</div>
+                  <div>• Đỉnh \(O(0, 0)\): \(F = \) <b id="lblFO" style="color:var(--text-muted)">0.0</b></div>
+                  <div>• Đỉnh \(A(0, 4)\): \(F = \) <b id="lblFA" style="color:var(--primary-light)">16.0</b></div>
+                  <div>• Đỉnh \(B(4, 2)\): \(F = \) <b id="lblFB" style="color:var(--gold)">20.0</b></div>
+                  <div>• Đỉnh \(C(5, 0)\): \(F = \) <b id="lblFC" style="color:var(--accent)">15.0</b></div>
+                  <div style="margin-top:6px; border-top:1px solid rgba(255,255,255,0.1); padding-top:6px;">
+                    👉 <b>Lợi nhuận tối đa \(F_{\max} = \) <span id="lblMaxF" style="color:var(--success); font-size:1.05rem">20.0 triệu</span> tại đỉnh tối ưu \(B(4, 2)\)</b>
+                  </div>
+                </div>
+              </div>
+              <div class="mathlab-canvas-box">
+                <canvas id="lpCanvas" width="380" height="240"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 UNITS -->
+          <div id="unitsContainer"></div>
+        </section>
+
+        <!-- TAB 3: PRACTICE -->
+        <section id="tab-practice" class="tab-panel">
+          <div class="card">
+            <div class="card-title">✍️ Luyện Tập Vận Dụng (12 Câu Trắc Nghiệm Quy Hoạch Tuyến Tính)</div>
+            <div id="practiceContainer"></div>
+            <div style="margin-top: 20px;">
+              <button class="btn-primary" onclick="gradePractice()">Chấm điểm Luyện tập</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: QUIZ (10.0 PTS) -->
+        <section id="tab-quiz" class="tab-panel">
+          <div class="card">
+            <div class="card-title">🎯 Đề Kiểm Tra Đánh Giá Năng Lực (10.0 Điểm)</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Thời gian: 45 phút • Cấu trúc 3 Phần chuẩn quy chế Bộ GD&ĐT</p>
+
+            <!-- PHẦN I -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN I: 12 Câu Trắc Nghiệm 4 Lựa Chọn (3.0 Điểm - 0.25đ/câu)</div>
+              <div id="quizPart1Container"></div>
+            </div>
+
+            <!-- PHẦN II -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN II: 4 Câu Trắc Nghiệm Đúng / Sai (4.0 Điểm - Chấm lũy tiến)</div>
+              <div id="quizPart2Container"></div>
+            </div>
+
+            <!-- PHẦN III -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN III: 6 Câu Trắc Nghiệm Trả Lời Ngắn (3.0 Điểm - 0.5đ/câu)</div>
+              <div id="quizPart3Container"></div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <button class="btn-primary" onclick="submitQuiz()">Nộp bài & Khóa kết quả Kiểm tra</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: SUMMARY -->
+        <section id="tab-summary" class="tab-panel">
+          <div class="card">
+            <div class="card-title">📊 Bảng Tổng Kết Kết Quả Học Tập</div>
+            <div class="score-summary-grid">
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Khởi động</div>
+                <div class="score-badge-val" id="sumWarmup">0/8</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Quick Check (40 câu)</div>
+                <div class="score-badge-val" id="sumQC">0/40</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Luyện tập (12 câu)</div>
+                <div class="score-badge-val" id="sumPractice">0/12</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Điểm Kiểm tra</div>
+                <div class="score-badge-val" id="sumQuiz" style="color: #fde047;">0.0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📚 Cốt Lõi Quy Hoạch Tuyến Tính</div>
+            <div class="formula-box">
+              <strong>1. Định lý Cơ bản Quy hoạch Tuyến tính:</strong><br/>
+              Nếu miền nghiệm của hệ bất phương trình bậc nhất hai ẩn là một đa giác lồi đóng có các đỉnh \(A_1, A_2, \dots, A_n\) thì biểu thức tuyến tính \(F(x,y) = ax + by + c\) luôn đạt giá trị lớn nhất và giá trị nhỏ nhất tại ít nhất một trong các đỉnh này.<br/>
+              <strong>2. Thuật toán 4 bước giải nhanh:</strong><br/>
+              - Bước 1: Thiết lập hệ BPT ràng buộc ẩn \(x \ge 0, y \ge 0\).<br/>
+              - Bước 2: Vẽ các đường biên và tìm tọa độ tất cả các đỉnh giao điểm \(A_i(x_i, y_i)\).<br/>
+              - Bước 3: Tính giá trị \(F(A_i) = ax_i + by_i + c\) tại từng đỉnh.<br/>
+              - Bước 4: So sánh và kết luận \(\max F = \max \{F(A_i)\}\) và \(\min F = \min \{F(A_i)\}\).
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🚀 Đồng Bộ Kết Quả Về Google Sheets</div>
+            <button class="btn-primary" onclick="sendToGoogleSheets()">Gửi kết quả bài học ngay ➔</button>
+            <div id="gsheetStatus" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600;"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+    // --- DATA: WARMUP (8 Qs) ---
+    const WARMUPS = [
+      {
+        q: "Điểm O(0, 0) thuộc miền nghiệm của bất phương trình nào sau đây?",
+        opts: ["\\(2x + 3y \\le 6\\)", "\\(2x + 3y > 6\\)", "\\(x - y \\ge 4\\)", "\\(3x + y < -2\\)"],
+        ans: 0,
+        exp: "Thay (0,0) vào: \\(2(0) + 3(0) = 0 \\le 6\\) (Đúng)."
+      },
+      {
+        q: "Đường thẳng \\(d: 2x - y = 4\\) cắt trục tung Oy tại điểm có tọa độ là:",
+        opts: ["\\((0; -4)\\)", "\\((0; 4)\\)", "\\((2; 0)\\)", "\\((-2; 0)\\)"],
+        ans: 0,
+        exp: "Cho \\(x = 0 \\Rightarrow -y = 4 \\Rightarrow y = -4\\)."
+      },
+      {
+        q: "Miền nghiệm của hệ BPT gồm các bất đẳng thức \\(x \\ge 0, y \\ge 0\\) nằm ở:",
+        opts: ["Góc phần tư thứ I của mặt phẳng tọa độ", "Góc phần tư thứ II", "Góc phần tư thứ III", "Góc phần tư thứ IV"],
+        ans: 0,
+        exp: "\\(x \\ge 0, y \\ge 0\\) xác định góc phần tư thứ nhất (kể cả 2 tia Ox, Oy)."
+      },
+      {
+        q: "Theo định lý quy hoạch tuyến tính, giá trị lớn nhất của \\(F(x,y) = ax + by\\) trên miền đa giác lồi luôn đạt được tại:",
+        opts: ["Ít nhất một trong các đỉnh của đa giác", "Trọng tâm đa giác", "Tâm đường tròn ngoại tiếp", "Một điểm ngẫu nhiên bên trong đa giác"],
+        ans: 0,
+        exp: "Cực đại và cực tiểu của hàm tuyến tính luôn nằm tại các đỉnh của miền đa giác lồi."
+      },
+      {
+        q: "Một xưởng sản xuất x sản phẩm loại I và y sản phẩm loại II. Điều kiện thực tế của x và y là:",
+        opts: ["\\(x, y \\in \\mathbb{N}\\) (số tự nhiên không âm)", "\\(x, y < 0\\)", "\\(x + y = 0\\)", "\\(x, y \\in \\mathbb{R}\\) tùy ý"],
+        ans: 0,
+        exp: "Số lượng sản phẩm sản xuất không thể âm và phải là số nguyên không âm."
+      },
+      {
+        q: "Giao điểm của 2 đường thẳng \\(x + y = 6\\) và \\(2x - y = 0\\) là:",
+        opts: ["\\((2; 4)\\)", "\\((4; 2)\\)", "\\((3; 3)\\)", "\\((1; 5)\\)"],
+        ans: 0,
+        exp: "\\(y = 2x \\Rightarrow x + 2x = 6 \\Rightarrow 3x = 6 \\Rightarrow x = 2, y = 4\\)."
+      },
+      {
+        q: "Cho biểu thức \\(F(x,y) = 2x + 5y\\). Tại điểm \\(A(3; 2)\\), giá trị của F bằng:",
+        opts: ["16", "11", "21", "10"],
+        ans: 0,
+        exp: "\\(F(3, 2) = 2(3) + 5(2) = 6 + 10 = 16\\)."
+      },
+      {
+        q: "Bài toán quy hoạch tuyến tính 2 biến thường được ứng dụng trong lĩnh vực nào?",
+        opts: ["Kinh tế, lập kế hoạch sản xuất, vận tải & phân bổ dinh dưỡng", "Chỉ dùng vẽ hình nghệ thuật", "Thiết kế vi mạch lượng tử", "Dự báo chiêm tinh học"],
+        ans: 0,
+        exp: "Quy hoạch tuyến tính là trụ cột của khoa học quản lý, vận trù học và tối ưu kinh tế."
+      }
+    ];
+
+    // --- DATA: 8 UNITS ---
+    const UNITS = [
+      {
+        id: "u1",
+        badge: "ĐƠN VỊ 1",
+        title: "Bất Phương Trình Bậc Nhất Hai Ẩn & Nửa Mặt Phẳng",
+        theory: `
+          <p>Bất phương trình bậc nhất hai ẩn có dạng tổng quát: \\[ax + by \\le c \\quad (\\text{hoặc } \\ge c, < c, > c)\\] với \\(a^2 + b^2 \\ne 0\\).</p>
+          <div class="formula-box">
+            <strong>Cách Biểu Diễn Miền Nghiệm:</strong><br/>
+            1. Vẽ đường thẳng biên \\(d: ax + by = c\\).<br/>
+            2. Chọn một điểm thử \\(M_0(x_0, y_0) \\notin d\\) (thường chọn gốc tọa độ \\(O(0,0)\\) nếu \\(c \\ne 0\\)).<br/>
+            3. Tính \\(ax_0 + by_0\\) và so sánh với \\(c\\):<br/>
+            - Nếu đúng: Miền nghiệm là nửa mặt phẳng chứa \\(M_0\\).<br/>
+            - Nếu sai: Miền nghiệm là nửa mặt phẳng không chứa \\(M_0\\) (gạch bỏ nửa chứa \\(M_0\\)).
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Biểu diễn miền nghiệm 2x + y ≤ 4",
+            content: "Xác định miền nghiệm của bất phương trình \\(2x + y \\le 4\\) trên mặt phẳng Oxy.",
+            sol: "1. Vẽ đường thẳng \\(d: 2x + y = 4\\) đi qua \\(A(2, 0)\\) và \\(B(0, 4)\\).<br/>2. Thay \\(O(0,0)\\) vào: \\(2(0) + 0 = 0 \\le 4\\) (Đúng).<br/>3. Miền nghiệm là nửa mặt phẳng bờ \\(d\\) chứa gốc tọa độ \\(O\\) (kể cả bờ \\(d\\))."
+          },
+          {
+            title: "Ví dụ 2: Bất phương trình đi qua gốc tọa độ x - 2y ≥ 0",
+            content: "Biểu diễn miền nghiệm của \\(x - 2y \\ge 0\\).",
+            sol: "Đường thẳng \\(d: x - 2y = 0\\) đi qua \\(O(0,0)\\) và \\(M(2, 1)\\).<br/>Chọn điểm thử \\(P(0, 1) \\notin d\\): \\(0 - 2(1) = -2 \\ge 0\\) (Sai).<br/>Miền nghiệm là nửa mặt phẳng bờ \\(d\\) không chứa điểm \\(P(0, 1)\\)."
+          },
+          {
+            title: "Ví dụ 3: Xác định bất phương trình từ hình vẽ",
+            content: "Cho đường thẳng qua (3,0) và (0,2), miền nghiệm chứa gốc O. Viết BPT tương ứng.",
+            sol: "PT đường thẳng: \\(\\frac{x}{3} + \\frac{y}{2} = 1 \\Leftrightarrow 2x + 3y = 6\\). Vì chứa O nên BPT là \\(2x + 3y \\le 6\\)."
+          },
+          {
+            title: "Ví dụ 4: Kiểm tra điểm thuộc miền nghiệm",
+            content: "Điểm M(1, 2) có thuộc miền nghiệm của \\(3x - 4y + 2 \\le 0\\) không?",
+            sol: "Thay tọa độ M: \\(3(1) - 4(2) + 2 = 3 - 8 + 2 = -3 \\le 0\\) (Đúng). Vậy M thuộc miền nghiệm."
+          }
+        ],
+        qcs: [
+          { q: "Điểm nào sau đây KHÔNG thuộc miền nghiệm của \\(x + 2y \\le 5\\)?", opts: ["\\((3; 2)\\)", "\\((0; 0)\\)", "\\((1; 1)\\)", "\\((2; 1)\\)"], ans: 0, exp: "Thay (3,2): \\(3 + 2(2) = 7 > 5\\) (Sai)." },
+          { q: "Đường thẳng biên của BPT \\(3x - y > 2\\) là:", opts: ["\\(3x - y = 2\\)", "\\(3x - y = 0\\)", "\\(y = 3x + 2\\)", "\\(x = 2\\)"], ans: 0, exp: "Đường thẳng biên thu được khi thay dấu bất đẳng thức bằng dấu bằng: \\(3x - y = 2\\)." },
+          { q: "Gốc O(0,0) thuộc miền nghiệm của BPT nào sau đây?", opts: ["\\(x - y + 1 \\ge 0\\)", "\\(x + y - 2 \\ge 0\\)", "\\(2x + 3y > 5\\)", "\\(x - 2y < -1\\)"], ans: 0, exp: "\\(0 - 0 + 1 = 1 \\ge 0\\) (Đúng)." },
+          { q: "Miền nghiệm của BPT \\(x \\ge 2\\) là nửa mặt phẳng:", opts: ["Nằm bên phải đường thẳng x = 2", "Nằm bên trái đường thẳng x = 2", "Nằm phía trên trục hoành", "Nằm phía dưới trục hoành"], ans: 0, exp: "\\(x \\ge 2\\) là vùng các điểm có hoành độ từ 2 trở lên (bên phải)." },
+          { q: "Nếu BPT có dấu ngặt (< hoặc >) thì miền nghiệm:", opts: ["Không chứa đường thẳng biên (vẽ nét đứt)", "Chứa đường thẳng biên (nét liền)", "Chỉ là một đoạn thẳng", "Chỉ là một điểm"], ans: 0, exp: "Dấu ngặt không bao gồm đường biên, trên hình vẽ thể hiện bằng nét đứt." }
+        ]
+      },
+      {
+        id: "u2",
+        badge: "ĐƠN VỊ 2",
+        title: "Xác Định Miền Nghiệm Đa Giác Của Hệ Bất Phương Trình",
+        theory: `
+          <p>Miền nghiệm của hệ bất phương trình bậc nhất hai ẩn là <b>phần giao</b> của các miền nghiệm thành phần, thường tạo thành một miền đa giác lồi (tam giác, tứ giác, ngũ giác...).</p>
+          <div class="formula-box">
+            <strong>Hệ BPT Chuẩn Mực Trong Sản Xuất:</strong><br/>
+            \\[\\begin{cases} a_1 x + b_1 y \\le c_1 \\\\ a_2 x + b_2 y \\le c_2 \\\\ x \\ge 0, \\; y \\ge 0 \\end{cases}\\]
+            Giao điểm của các cặp đường biên sẽ cho tọa độ các <b>đỉnh</b> của đa giác lồi.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tìm các đỉnh của miền tứ giác OABC",
+            content: "Xác định các đỉnh của miền nghiệm hệ BPT: \\(x \\ge 0, y \\ge 0, x + y \\le 6, 2x + y \\le 8\\).",
+            sol: "1. Đỉnh O(0, 0) là giao của \\(x=0\\) và \\(y=0\\).<br/>2. Đỉnh A(0, 6) trên Oy bị giới hạn bởi \\(2(0)+y \\le 8 \\Rightarrow y=6\\) thỏa mãn \\(y \\le 8\\), nên \\(A(0, 6)\\).<br/>3. Đỉnh C(4, 0) trên Ox là giao của \\(2x+y=8\\) với \\(y=0\\).<br/>4. Đỉnh B là giao của \\(x+y=6\\) và \\(2x+y=8 \\Rightarrow x = 2, y = 4 \\Rightarrow B(2, 4)\\).<br/>Miền nghiệm là tứ giác lồi \\(OABC\\) với \\(O(0,0), A(0,6), B(2,4), C(4,0)\\)."
+          },
+          {
+            title: "Ví dụ 2: Miền nghiệm tam giác",
+            content: "Hệ BPT: \\(x \\ge 0, y \\ge 0, x + 2y \\le 4\\) tạo thành miền hình gì?",
+            sol: "Giao 3 trục tạo thành tam giác vuông OAB tại O với \\(O(0,0), A(4,0), B(0,2)\\)."
+          },
+          {
+            title: "Ví dụ 3: Hệ BPT vô nghiệm",
+            content: "Hệ \\(x + y \\le 2\\) và \\(x + y \\ge 5\\) với \\(x, y \\ge 0\\).",
+            sol: "Hai nửa mặt phẳng song song quay lưng vào nhau, không có phần giao. Hệ vô nghiệm."
+          },
+          {
+            title: "Ví dụ 4: Miền nghiệm không bị chặn (miền mở)",
+            content: "Hệ \\(x + y \\ge 4, x \\ge 0, y \\ge 0\\).",
+            sol: "Miền nghiệm mở rộng ra vô cực về phía góc trên bên phải, không bị chặn."
+          }
+        ],
+        qcs: [
+          { q: "Hệ BPT \\(x \\ge 0, y \\ge 0, x + y \\le 5\\) tạo thành miền nghiệm là:", opts: ["Tam giác vuông có diện tích 12.5", "Hình vuông cạnh 5", "Hình chữ nhật", "Hình bình hành"], ans: 0, exp: "Tam giác OAB với O(0,0), A(5,0), B(0,5). Diện tích \\(S = \\frac{1}{2}(5)(5) = 12.5\\)." },
+          { q: "Giao điểm của \\(x + y = 4\\) và \\(x - y = 2\\) là:", opts: ["\\((3; 1)\\)", "\\((1; 3)\\)", "\\((2; 2)\\)", "\\((4; 0)\\)"], ans: 0, exp: "\\(2x = 6 \\Rightarrow x = 3, y = 1\\)." },
+          { q: "Miền nghiệm của hệ BPT gồm n bất phương trình luôn là một tập:", opts: ["Tập lồi (Convex set)", "Hình tròn", "Tập rời rạc", "Đường cong"], ans: 0, exp: "Giao của các nửa mặt phẳng lồi luôn là một tập lồi." },
+          { q: "Tứ giác OABC ở Ví dụ 1 có bao nhiêu đỉnh?", opts: ["4 đỉnh", "3 đỉnh", "5 đỉnh", "Vô số"], ans: 0, exp: "Tứ giác lồi có đúng 4 đỉnh: O, A, B, C." },
+          { q: "Khi nào bài toán quy hoạch tuyến tính không có giá trị lớn nhất?", opts: ["Khi miền nghiệm không bị chặn và hàm mục tiêu tăng vô hạn", "Khi miền nghiệm là tam giác", "Khi có 4 đỉnh", "Luôn có GTLN"], ans: 0, exp: "Nếu miền nghiệm mở không bị chặn thì hàm mục tiêu có thể tiến ra dương vô cực." }
+        ]
+      },
+      {
+        id: "u3",
+        badge: "ĐƠN VỊ 3",
+        title: "Định Lý Cơ Bản & Thuật Toán Tối Ưu Đỉnh",
+        theory: `
+          <p>Định lý cơ bản của Quy hoạch tuyến tính khẳng định:</p>
+          <div class="formula-box">
+            <strong>Định Lý Cực Trị Tại Đỉnh:</strong><br/>
+            Nếu miền nghiệm \\(S\\) của hệ BPT bậc nhất hai ẩn là một đa giác lồi đóng có tập các đỉnh \\(\\{A_1, A_2, \\dots, A_n\\}\\) thì biểu thức tuyến tính:
+            \\[F(x, y) = ax + by + c\\]
+            đạt giá trị lớn nhất và giá trị nhỏ nhất tại một trong các đỉnh \\(A_i\\):
+            \\[\\max\\limits_{(x,y) \\in S} F(x, y) = \\max\\limits_{1 \\le i \\le n} F(A_i)\\]
+            \\[\\min\\limits_{(x,y) \\in S} F(x, y) = \\min\\limits_{1 \\le i \\le n} F(A_i)\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tìm GTLN của F(x, y) = 3x + 2y",
+            content: "Tìm GTLN của \\(F(x, y) = 3x + 2y\\) trên miền tứ giác \\(OABC\\) với \\(O(0,0), A(0,6), B(2,4), C(4,0)\\).",
+            sol: "Tính giá trị F tại 4 đỉnh:<br/>- \\(F(O) = 3(0) + 2(0) = 0\\)<br/>- \\(F(A) = 3(0) + 2(6) = 12\\)<br/>- \\(F(B) = 3(2) + 2(4) = 6 + 8 = 14\\)<br/>- \\(F(C) = 3(4) + 2(0) = 12\\)<br/>So sánh: \\(F_{\\max} = 14\\) tại đỉnh \\(B(2, 4)\\); \\(F_{\\min} = 0\\) tại đỉnh \\(O(0, 0)\\)."
+          },
+          {
+            title: "Ví dụ 2: Tìm GTNN của F(x, y) = 4x + 3y",
+            content: "Tìm GTNN của \\(F(x, y) = 4x + 3y\\) trên miền tam giác \\(A(1, 4), B(3, 1), C(5, 5)\\).",
+            sol: "\\(F(A) = 4(1) + 3(4) = 16\\).<br/>\\(F(B) = 4(3) + 3(1) = 15\\).<br/>\\(F(C) = 4(5) + 3(5) = 35\\).<br/>Vậy \\(F_{\\min} = 15\\) tại \\(B(3, 1)\\)."
+          },
+          {
+            title: "Ví dụ 3: Trường hợp vô số phương án tối ưu",
+            content: "Khi nào hàm mục tiêu đạt GTLN tại tất cả các điểm trên một cạnh của đa giác?",
+            sol: "Khi đường mức \\(ax + by = k\\) song song với một cạnh của đa giác (tỉ số \\(a/b\\) bằng hệ số góc của cạnh đó), thì mọi điểm trên cạnh đó đều là nghiệm tối ưu."
+          },
+          {
+            title: "Ví dụ 4: Hàm mục tiêu có hệ số âm F(x, y) = 2x - 3y + 5",
+            content: "Khảo sát hàm có hệ số âm trên tập đỉnh.",
+            sol: "Thay trực tiếp tọa độ từng đỉnh vào biểu thức F rồi chọn số lớn nhất / nhỏ nhất."
+          }
+        ],
+        qcs: [
+          { q: "GTLN của \\(F(x,y) = 3x + 2y\\) ở Ví dụ 1 bằng:", opts: ["14 (tại B(2, 4))", "12", "16", "10"], ans: 0, exp: "\\(F(2, 4) = 3(2) + 2(4) = 14\\)." },
+          { q: "Để tìm GTLN của hàm tuyến tính trên miền đa giác 5 đỉnh, ta cần tính giá trị tại bao nhiêu điểm?", opts: ["5 điểm (5 đỉnh)", "Vô số điểm", "1 điểm", "10 điểm"], ans: 0, exp: "Chỉ cần tính giá trị tại đúng 5 đỉnh rồi so sánh." },
+          { q: "GTNN của \\(F(x,y) = x - 2y\\) trên tập đỉnh {(0,0), (3,1), (1,4), (4,0)} là:", opts: ["-7 (tại (1, 4))", "0", "4", "1"], ans: 0, exp: "\\(F(1, 4) = 1 - 2(4) = -7\\) là giá trị nhỏ nhất." },
+          { q: "Đường mức của hàm mục tiêu \\(F(x, y) = ax + by\\) là tập hợp các đường thẳng:", opts: ["Song song với nhau có dạng ax + by = C", "Vuông góc với nhau", "Đồng quy tại O", "Cắt nhau tại tâm"], ans: 0, exp: "Mỗi giá trị C tương ứng một đường thẳng song song \\(ax + by = C\\)." },
+          { q: "Ý nghĩa của việc trượt đường mức song song là:", opts: ["Tìm đường thẳng chạm vào đỉnh đa giác xa nhất / gần nhất", "Đo diện tích", "Tìm chu vi", "Vẽ trang trí"], ans: 0, exp: "Trượt đường mức giúp nhận diện trực quan đỉnh tiếp xúc cực đại và cực tiểu." }
+        ]
+      },
+      {
+        id: "u4",
+        badge: "ĐƠN VỊ 4",
+        title: "Bài Toán Phối Hợp Khẩu Phần Ăn & Dinh Dưỡng",
+        theory: `
+          <p>Bài toán dinh dưỡng cổ điển của Stigler: Chọn số lượng hai loại thực phẩm \\(A\\) và \\(B\\) sao cho cung cấp đủ hàm lượng tối thiểu các chất dinh dưỡng (Protein, Canxi, Vitamin) với tổng chi phí mua thực phẩm là <b>thấp nhất</b>.</p>
+          <div class="formula-box">
+            <strong>Mô hình Bất đẳng thức Dinh dưỡng:</strong><br/>
+            - Protein: \\[a_1 x + b_1 y \\ge P_{\\min}\\]
+            - Canxi: \\[a_2 x + b_2 y \\ge C_{\\min}\\]
+            - Không âm: \\[x \\ge 0, y \\ge 0\\]
+            - Hàm Chi phí cần cực tiểu hóa: \\[F(x, y) = p_1 x + p_2 y \\to \\min\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Khẩu phần cho gia đình",
+            content: "Một gia đình cần ít nhất 900 đơn vị protein và 1200 đơn vị lipit mỗi ngày. Mỗi kg thịt bò chứa 800 đv protein và 200 đv lipit (giá 200k/kg). Mỗi kg thịt lợn chứa 600 đv protein và 400 đv lipit (giá 100k/kg). Gia đình chỉ mua tối đa 1.5kg bò và 2kg lợn. Tìm chi phí ít nhất.",
+            sol: "Gọi x (kg bò), y (kg lợn) với \\(0 \\le x \\le 1.5, 0 \\le y \\le 2\\).<br/>Hệ ràng buộc:<br/>- Protein: \\(800x + 600y \\ge 900 \\Leftrightarrow 4x + 3y \\ge 4.5\\)<br/>- Lipit: \\(200x + 400y \\ge 1200 \\Leftrightarrow x + 2y \\ge 6\\)<br/>Kiểm tra tập đỉnh thỏa mãn hệ điều kiện, tính chi phí \\(T(x,y) = 200x + 100y\\) tại các đỉnh."
+          },
+          {
+            title: "Ví dụ 2: Pha chế dung dịch phân bón",
+            content: "Trộn 2 loại phân NPK A và B để đạt hàm lượng đạm và lân tối thiểu cho cây trồng với giá rẻ nhất.",
+            sol: "Thiết lập hệ bất phương trình theo hàm lượng Nitơ và Photpho rồi tìm điểm chi phí tối thiểu."
+          },
+          {
+            title: "Ví dụ 3: Viên uống bổ sung Vitamin",
+            content: "Viên loại I chứa 2mg A, 3mg C (giá 4k). Viên loại II chứa 1mg A, 4mg C (giá 3k). Cần ít nhất 6mg A và 16mg C mỗi ngày. Tìm chi phí tối thiểu.",
+            sol: "\\(2x + y \\ge 6, 3x + 4y \\ge 16\\). Giao điểm \\(x = 1.6, y = 2.8\\). Tính chi phí \\(F = 4x + 3y\\)."
+          },
+          {
+            title: "Ví dụ 4: Thức ăn chăn nuôi trang trại",
+            content: "Phối trộn ngô và đậu tương cho đàn bò đạt chuẩn năng lượng và chất xơ với chi phí thấp nhất.",
+            sol: "Mô hình quy hoạch tuyến tính giúp các trang trại chăn nuôi quy mô lớn tiết kiệm hàng tỷ đồng thức ăn."
+          }
+        ],
+        qcs: [
+          { q: "Trong bài toán khẩu phần dinh dưỡng, dấu của các bất phương trình nhu cầu thường là:", opts: ["\\(\\ge\\) (lớn hơn hoặc bằng)", "\\(\\le\\)", "\\(=\\)", "\\(<\\)"], ans: 0, exp: "Cung cấp dinh dưỡng phải đạt 'ít nhất' mức tối thiểu nên mang dấu \\(\\ge\\)." },
+          { q: "Hàm mục tiêu trong bài toán dinh dưỡng thường là:", opts: ["Cực tiểu hóa tổng chi phí mua thực phẩm", "Cực đại hóa chi phí", "Tối đa hóa khối lượng thức ăn", "Bằng 0"], ans: 0, exp: "Mục tiêu là đủ chất với chi phí rẻ nhất (\\(\\min F\\))." },
+          { q: "Hệ ràng buộc dinh dưỡng có miền nghiệm thường là:", opts: ["Miền mở hướng lên phía trên", "Miền đóng hình tròn", "Tập rỗng", "Đoạn thẳng"], ans: 0, exp: "Các BPT dạng \\(\\ge\\) tạo thành miền nghiệm mở phía trên và bên phải." },
+          { q: "Viên thuốc bổ ở Ví dụ 3 đạt chi phí tối thiểu tại giao điểm có giá trị F bằng:", opts: ["14.8 nghìn đồng", "20 nghìn đồng", "12 nghìn đồng", "16 nghìn đồng"], ans: 0, exp: "\\(F(1.6, 2.8) = 4(1.6) + 3(2.8) = 6.4 + 8.4 = 14.8\\text{ nghìn đồng}\\)." },
+          { q: "Nếu chỉ uống viên loại II (x=0, y=4) thì chi phí là:", opts: ["12 nghìn đồng (nhưng thiếu Vitamin A vì 4mg < 6mg)", "16 nghìn đồng", "10 nghìn đồng", "8 nghìn đồng"], ans: 0, exp: "Phải kiểm tra đồng thời cả 2 điều kiện Vitamin A và C." }
+        ]
+      },
+      {
+        id: "u5",
+        badge: "ĐƠN VỊ 5",
+        title: "Bài Toán Tối Đa Hóa Lợi Nhuận Sản Xuất",
+        theory: `
+          <p>Xưởng sản xuất sử dụng các nguồn lực giới hạn (nguyên liệu, giờ công máy, nhân công) để chế tạo hai loại sản phẩm với mục tiêu <b>tối đa hóa lợi nhuận</b>.</p>
+          <div class="formula-box">
+            <strong>Mô hình Ràng buộc Tài nguyên:</strong><br/>
+            - Giờ máy: \\[a_1 x + b_1 y \\le M_{\\max}\\]
+            - Nhân công: \\[a_2 x + b_2 y \\le N_{\\max}\\]
+            - Nguyên liệu: \\[a_3 x + b_3 y \\le K_{\\max}\\]
+            - Lợi nhuận cần cực đại hóa: \\[F(x, y) = L_1 x + L_2 y \\to \\max\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Xưởng mộc đóng bàn và ghế",
+            content: "Một xưởng mộc làm bàn và ghế. Làm 1 cái bàn cần 3 giờ máy và 2 giờ công (lãi 400k). Làm 1 cái ghế cần 1 giờ máy và 2 giờ công (lãi 200k). Mỗi ngày xưởng có tối đa 12 giờ máy và 16 giờ công. Tìm số bàn và ghế cần đóng để lãi lớn nhất.",
+            sol: "Gọi x (số bàn), y (số ghế) với \\(x, y \\ge 0\\).<br/>Hệ ràng buộc:<br/>- Giờ máy: \\(3x + y \\le 12\\)<br/>- Giờ công: \\(2x + 2y \\le 16 \\Leftrightarrow x + y \\le 8\\)<br/>Tập đỉnh của miền tứ giác OABC:<br/>- O(0, 0) \\(\\Rightarrow F = 0\\)<br/>- A(0, 8) \\(\\Rightarrow F = 400(0) + 200(8) = 1600\\text{k}\\)<br/>- B(2, 6) là giao của \\(3x+y=12\\) và \\(x+y=8 \\Rightarrow F = 400(2) + 200(6) = 2000\\text{k}\\)<br/>- C(4, 0) \\(\\Rightarrow F = 400(4) + 200(0) = 1600\\text{k}\\)<br/>Vậy xưởng nên đóng 2 cái bàn và 6 cái ghế để đạt lãi cực đại 2 triệu đồng/ngày."
+          },
+          {
+            title: "Ví dụ 2: Sản xuất bánh ngọt",
+            content: "Sản xuất bánh kem và bánh quy từ lượng bột và đường giới hạn trong kho.",
+            sol: "Lập hệ BPT theo lượng bột và đường, tìm điểm đỉnh lợi nhuận tối ưu."
+          },
+          {
+            title: "Ví dụ 3: Xưởng dệt vải",
+            content: "Dệt vải cotton và vải lụa từ các sợi nguyên liệu và giờ máy dệt.",
+            sol: "Quy hoạch tuyến tính giúp lập lịch sản xuất tối ưu theo ca."
+          },
+          {
+            title: "Ví dụ 4: Công ty may mặc gia công áo sơ mi và quần tây",
+            content: "Phân bổ thời gian cắt và may để đạt doanh số gia công cao nhất.",
+            sol: "Giải hệ BPT xác định số lượng áo và quần cần cắt may mỗi tuần."
+          }
+        ],
+        qcs: [
+          { q: "Lợi nhuận tối đa của xưởng mộc ở Ví dụ 1 bằng:", opts: ["2.0 triệu đồng (2 bàn, 6 ghế)", "1.6 triệu đồng", "2.4 triệu đồng", "1.8 triệu đồng"], ans: 0, exp: "Lãi cực đại là 2000k = 2 triệu tại điểm B(2, 6)." },
+          { q: "Dấu của các bất phương trình giới hạn tài nguyên trong sản xuất luôn là:", opts: ["\\(\\le\\) (nhỏ hơn hoặc bằng)", "\\(\\ge\\)", "\\(=\\)", "\\(>\\)"], ans: 0, exp: "Không thể dùng vượt quá tổng tài nguyên có sẵn nên mang dấu \\(\\le\\)." },
+          { q: "Nếu xưởng chỉ đóng bàn (y=0, x=4) thì lợi nhuận là:", opts: ["1.6 triệu đồng", "2.0 triệu đồng", "1.2 triệu đồng", "1.8 triệu đồng"], ans: 0, exp: "\\(4 \\times 400k = 1600k = 1.6\\text{ triệu}\\)." },
+          { q: "Tài nguyên nào được sử dụng hết 100% tại phương án tối ưu B(2, 6)?", opts: ["Cả giờ máy và giờ công đều dùng hết 100%", "Chỉ giờ máy", "Chỉ giờ công", "Còn thừa cả hai"], ans: 0, exp: "Điểm B là giao của cả 2 đường biên nên cả 2 tài nguyên đều được khai thác trọn vẹn." },
+          { q: "Biến số trong bài toán sản xuất thực tế cần thỏa mãn điều kiện:", opts: ["Số nguyên không âm \\(x, y \\in \\mathbb{N}\\)", "Số thực bất kỳ", "Số âm", "Số hữu tỉ âm"], ans: 0, exp: "Sản phẩm sản xuất ra là các đơn vị nguyên chiếc không âm." }
+        ]
+      },
+      {
+        id: "u6",
+        badge: "ĐƠN VỊ 6",
+        title: "Bài Toán Thuê Xe & Vận Tải Hành Khách",
+        theory: `
+          <p>Một công ty cần vận chuyển một lượng hành khách và hàng hóa bằng cách thuê hai loại xe (xe lớn và xe nhỏ) sao cho đáp ứng đủ tải trọng với tổng chi phí thuê xe <b>thấp nhất</b>.</p>
+          <div class="formula-box">
+            <strong>Mô hình Vận tải:</strong><br/>
+            - Hành khách: \\[p_1 x + p_2 y \\ge K_{\\min}\\]
+            - Hàng hóa: \\[w_1 x + w_2 y \\ge H_{\\min}\\]
+            - Giới hạn số xe có thể thuê: \\[0 \\le x \\le M_1, \\quad 0 \\le y \\le M_2\\]
+            - Chi phí thuê xe cần tối thiểu: \\[F(x, y) = c_1 x + c_2 y \\to \\min\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Thuê xe đưa 140 học sinh và 9 tấn hành lý đi cắm trại",
+            content: "Cần thuê xe chở 140 người và 9 tấn hàng. Xe loại A chở 20 người, 0.6 tấn hàng (giá thuê 4 triệu/xe, có 10 xe). Xe loại B chở 10 người, 1.5 tấn hàng (giá thuê 3 triệu/xe, có 9 xe). Tìm phương án thuê xe ít tốn kém nhất.",
+            sol: "Gọi x (số xe A), y (số xe B) với \\(0 \\le x \\le 10, 0 \\le y \\le 9, x, y \\in \\mathbb{N}\\).<br/>Hệ ràng buộc:<br/>- Người: \\(20x + 10y \\ge 140 \\Leftrightarrow 2x + y \\ge 14\\)<br/>- Hàng: \\(0.6x + 1.5y \\ge 9 \\Leftrightarrow 2x + 5y \\ge 30\\)<br/>Tọa độ các đỉnh của miền nghiệm:<br/>- Giao \\(2x+y=14\\) và \\(2x+5y=30 \\Rightarrow 4y = 16 \\Rightarrow y = 4, x = 5\\). Chi phí \\(F(5, 4) = 5(4) + 4(3) = 32\\text{ triệu}\\).<br/>- Điểm (10, 2): \\(F(10, 2) = 10(4) + 2(3) = 46\\text{ triệu}\\).<br/>- Điểm (3, 8): \\(F(3, 8) = 3(4) + 8(3) = 36\\text{ triệu}\\).<br/>Phương án tối ưu: Thuê 5 xe loại A và 4 xe loại B với chi phí thấp nhất là 32 triệu đồng."
+          },
+          {
+            title: "Ví dụ 2: Thuê sà lan vận chuyển cát đá",
+            content: "Phối hợp sà lan lớn và nhỏ chở vật liệu xây dựng đường cao tốc.",
+            sol: "Lập hệ BPT theo tải trọng và thể tích khoang chứa để tìm số sà lan tối ưu."
+          },
+          {
+            title: "Ví dụ 3: Đội xe bưu chính chuyển phát nhanh",
+            content: "Thuê xe tải thùng kín chuyển thư báo theo tuyến cố định.",
+            sol: "Mô hình giúp tối thiểu hóa số lít nhiên liệu tiêu thụ và phí cầu đường."
+          },
+          {
+            title: "Ví dụ 4: Điều xe cấp cứu trong tình huống khẩn cấp",
+            content: "Tối ưu hóa thời gian tiếp cận nạn nhân bằng phân bổ xe cứu thương.",
+            sol: "Đưa về bài toán quy hoạch tuyến tính vị trí tiếp cận."
+          }
+        ],
+        qcs: [
+          { q: "Phương án thuê xe tối ưu ở Ví dụ 1 là:", opts: ["5 xe loại A và 4 xe loại B (chi phí 32 triệu)", "10 xe loại A (chi phí 40 triệu)", "9 xe loại B", "6 xe A và 3 xe B"], ans: 0, exp: "Chi phí nhỏ nhất là 32 triệu với 5 xe A và 4 xe B." },
+          { q: "Nếu chỉ thuê xe loại A thì cần thuê tối thiểu bao nhiêu xe để đủ chở 9 tấn hàng?", opts: ["15 xe (nhưng chỉ có sẵn 10 xe nên không khả thi)", "10 xe", "7 xe", "5 xe"], ans: 0, exp: "\\(9 / 0.6 = 15\\text{ xe}\\), trong khi nhà xe chỉ có tối đa 10 xe A." },
+          { q: "Bài toán thuê xe là dạng bài toán:", opts: ["Cực tiểu hóa chi phí (Minimization problem)", "Cực đại hóa lợi nhuận", "Tính tích phân", "Khảo sát hàm số bậc ba"], ans: 0, exp: "Mục tiêu là chở hết người và hàng với số tiền thuê ít nhất (Min F)." },
+          { q: "Điểm (5, 4) chở được bao nhiêu người và bao nhiêu tấn hàng?", opts: ["140 người và 9 tấn hàng (vừa đủ 100%)", "150 người và 10 tấn", "130 người", "120 người"], ans: 0, exp: "\\(20(5) + 10(4) = 140\\text{ người}\\); \\(0.6(5) + 1.5(4) = 3 + 6 = 9\\text{ tấn}\\)." },
+          { q: "Tại sao nghiệm của bài toán thuê xe bắt buộc phải là số nguyên?", opts: ["Vì không thể thuê nửa chiếc xe", "Vì toán học quy định", "Vì giá xe cố định", "Không bắt buộc"], ans: 0, exp: "Số lượng xe thuê là đại lượng rời rạc nguyên chiếc." }
+        ]
+      },
+      {
+        id: "u7",
+        badge: "ĐƠN VỊ 7",
+        title: "Khai Thác Khoáng Sản & Phân Bổ Lao Động",
+        theory: `
+          <p>Mô hình vận hành hai mỏ quặng hoặc hai phân xưởng với năng suất khai thác và hàm lượng tạp chất khác nhau để hoàn thành đơn hàng xuất khẩu.</p>
+          <div class="formula-box">
+            <strong>Mô hình Khai thác:</strong><br/>
+            - Quặng loại cao: \\[q_{11} x + q_{12} y \\ge Q_1\\]
+            - Quặng loại trung bình: \\[q_{21} x + q_{22} y \\ge Q_2\\]
+            - Chi phí vận hành mỗi ngày: \\[F(x, y) = C_1 x + C_2 y \\to \\min\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Khai thác hai mỏ quặng A và B",
+            content: "Mỏ A mỗi ngày khai thác được 4 tấn quặng I và 3 tấn quặng II (chi phí 20 triệu/ngày). Mỏ B mỗi ngày khai thác được 2 tấn quặng I và 6 tấn quặng II (chi phí 22 triệu/ngày). Cần ít nhất 40 tấn quặng I và 60 tấn quặng II. Tìm số ngày mỗi mỏ cần hoạt động để chi phí nhỏ nhất.",
+            sol: "Gọi x (số ngày mỏ A), y (số ngày mỏ B) với \\(x, y \\ge 0\\).<br/>- Quặng I: \\(4x + 2y \\ge 40 \\Leftrightarrow 2x + y \\ge 20\\)<br/>- Quặng II: \\(3x + 6y \\ge 60 \\Leftrightarrow x + 2y \\ge 20\\)<br/>Giao điểm 2 đường biên: \\(x = \\frac{20}{3} \\approx 6.67, y = \\frac{20}{3} \\approx 6.67\\).<br/>Xét các điểm nguyên lân cận: (7, 7) có \\(F = 20(7) + 22(7) = 294\\text{ triệu}\\). Điểm (8, 6) có \\(F = 20(8) + 22(6) = 160 + 132 = 292\\text{ triệu}\\)."
+          },
+          {
+            title: "Ví dụ 2: Lập lịch phân ca làm việc của y bác sĩ",
+            content: "Phân bổ ca trực ngày và ca trực đêm đảm bảo luôn có đủ nhân lực trực cấp cứu với quỹ lương tối thiểu.",
+            sol: "Mô hình quy hoạch tuyến tính phân ca nhân sự bệnh viện."
+          },
+          {
+            title: "Ví dụ 3: Phân bổ diện tích đất trồng cây",
+            content: "Nông trường chia đất trồng lúa và ngô đạt sản lượng lương thực quy định.",
+            sol: "Hệ BPT diện tích đất và lượng nước tưới tiêu."
+          },
+          {
+            title: "Ví dụ 4: Điều phối tàu thuyền đánh bắt hải sản",
+            content: "Phân bổ đội tàu đánh bắt xa bờ và gần bờ tối ưu lượng dầu tiêu hao.",
+            sol: "Tối thiểu hóa chi phí nhiên liệu đánh bắt."
+          }
+        ],
+        qcs: [
+          { q: "Mục tiêu chính của bài toán khai thác khoáng sản là:", opts: ["Hoàn thành đủ sản lượng hợp đồng với chi phí vận hành nhỏ nhất", "Khai thác cạn kiệt mỏ", "Tăng số ngày làm việc", "Tăng chi phí"], ans: 0, exp: "Mục tiêu kinh tế là hoàn thành chỉ tiêu đơn hàng với chi phí tối thiểu." },
+          { q: "Giao điểm của \\(2x + y = 20\\) và \\(x + 2y = 20\\) là:", opts: ["\\((\\frac{20}{3}; \\frac{20}{3})\\)", "\\((10; 10)\\)", "\\((8; 6)\\)", "\\((5; 10)\\)"], ans: 0, exp: "Cộng 2 PT: \\(3x + 3y = 40 \\Rightarrow x + y = 40/3 \\Rightarrow x = y = 20/3\\)." },
+          { q: "Khi bài toán yêu cầu nghiệm nguyên, ta xử lý thế nào xung quanh giao điểm phân số?", opts: ["Kiểm tra các điểm có tọa độ nguyên nằm trong miền nghiệm gần giao điểm nhất", "Làm tròn ngẫu nhiên", "Bỏ qua bài toán", "Lấy số 0"], ans: 0, exp: "Kiểm tra các điểm nguyên lân cận thuộc miền nghiệm để chọn điểm tối ưu nhất." },
+          { q: "Phương án số ngày (8, 6) ở Ví dụ 1 có chi phí là:", opts: ["292 triệu đồng", "294 triệu đồng", "300 triệu đồng", "280 triệu đồng"], ans: 0, exp: "\\(20(8) + 22(6) = 160 + 132 = 292\\text{ triệu}\\)." },
+          { q: "Quy hoạch tuyến tính nguyên (Integer Linear Programming) là bài toán:", opts: ["Quy hoạch tuyến tính với điều kiện các biến phải là số nguyên", "Chỉ dùng các số âm", "Không có nghiệm", "Chỉ có 1 biến"], ans: 0, exp: "Quy hoạch nguyên yêu cầu nghiệm thuộc tập số nguyên Z hoặc N." }
+        ]
+      },
+      {
+        id: "u8",
+        badge: "ĐƠN VỊ 8",
+        title: "Kỹ Thuật Bấm Máy Tính & Giải Nhanh Trắc Nghiệm",
+        theory: `
+          <p>Kỹ năng giải nhanh đề thi Tốt nghiệp THPT môn Toán bằng cách thiết lập ma trận hệ phương trình và dùng Casio / Vinacal tìm nhanh tọa độ đỉnh.</p>
+          <div class="formula-box">
+            <strong>Quy trình 3 Bước Bấm Máy Siêu Tốc:</strong><br/>
+            1. <b>Bấm Mode 9 - 1 - 2 (hoặc Mode 5 - 1):</b> Giải hệ 2 ẩn tìm tọa độ từng giao điểm đỉnh \\(A, B, C, D\\).<br/>
+            2. <b>Nhập biểu thức vào màn hình:</b> Gõ \\(A X + B Y + C\\).<br/>
+            3. <b>Bấm CALC:</b> Nhập từng cặp tọa độ \\((X, Y)\\) của các đỉnh để máy tự tính giá trị và chọn ngay kết quả lớn nhất/nhỏ nhất.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Bấm máy tìm cực trị biểu thức F = 5x + 3y",
+            content: "Cho miền tứ giác với các đỉnh (0,0), (0,5), (4,2), (5,0). Dùng phím CALC tìm GTLN của F = 5x + 3y.",
+            sol: "Nhập \\(5X + 3Y\\) vào máy tính:<br/>- CALC X=0, Y=0 \\(\\Rightarrow 0\\)<br/>- CALC X=0, Y=5 \\(\\Rightarrow 15\\)<br/>- CALC X=4, Y=2 \\(\\Rightarrow 5(4) + 3(2) = 26\\)<br/>- CALC X=5, Y=0 \\(\\Rightarrow 25\\)<br/>Kết luận ngay: \\(F_{\\max} = 26\\) tại (4, 2) chỉ mất 5 giây."
+          },
+          {
+            title: "Ví dụ 2: Lập ma trận hệ phương trình tìm đỉnh giao",
+            content: "Tìm giao điểm của \\(3x + 4y = 25\\) và \\(2x - y = 2\\).",
+            sol: "Bấm Mode 9-1-2 nhập hệ số: (3, 4, 25) và (2, -1, 2) \\(\\Rightarrow X = 3, Y = 4\\)."
+          },
+          {
+            title: "Ví dụ 3: Kiểm tra nhanh điểm thỏa mãn hệ BPT bằng CALC",
+            content: "Nhập vế trái các BPT để kiểm tra nhanh điểm có thuộc miền nghiệm hay không.",
+            sol: "Gõ biểu thức rồi CALC kiểm tra dấu kết quả."
+          },
+          {
+            title: "Ví dụ 4: Xử lý bài toán có tham số m",
+            content: "Cho hàm mục tiêu \\(F(x,y) = mx + y\\). Tìm m để GTLN đạt tại đỉnh A(0, 4).",
+            sol: "Thiết lập bất đẳng thức \\(F(A) \\ge F(B)\\) và \\(F(A) \\ge F(C)\\) để giải ra khoảng giá trị của m."
+          }
+        ],
+        qcs: [
+          { q: "Phím chức năng trên máy tính cầm tay dùng để tính nhanh giá trị biểu thức tại nhiều điểm là:", opts: ["Phím CALC", "Phím SOLVE", "Phím INTEGRAL", "Phím SHIFT"], ans: 0, exp: "Phím CALC cho phép gán liên tiếp các cặp giá trị (X, Y) để tính nhanh." },
+          { q: "GTLN của \\(F = 5x + 3y\\) ở Ví dụ 1 bằng:", opts: ["26 (tại (4, 2))", "25", "15", "30"], ans: 0, exp: "\\(5(4) + 3(2) = 26\\)." },
+          { q: "Giải hệ \\(3x + 4y = 25\\) và \\(2x - y = 2\\) trên máy tính cho nghiệm là:", opts: ["\\((3; 4)\\)", "\\((4; 3)\\)", "\\((5; 2)\\)", "\\((1; 5)\\)"], ans: 0, exp: "\\(X = 3, Y = 4\\)." },
+          { q: "Để tìm GTLN của biểu thức chứa tham số m, ta so sánh giá trị tại:", opts: ["Các đỉnh của miền đa giác", "Gốc tọa độ", "Tâm đa giác", "Không xác định"], ans: 0, exp: "Cực đại tại đỉnh A nghĩa là \\(F(A) \\ge F(A_i)\\) với mọi đỉnh \\(A_i\\) còn lại." },
+          { q: "Ưu điểm của việc dùng máy tính cầm tay giải bài toán quy hoạch tuyến tính là:", opts: ["Tiết kiệm 80% thời gian tính toán và tránh sai sót số học", "Không cần đọc đề", "Máy tự động vẽ hình ra giấy", "Thay đổi đề bài"], ans: 0, exp: "Tối ưu hóa thời gian làm bài thi trắc nghiệm THPT." }
+        ]
+      }
+    ];
+
+    // --- DATA: PRACTICE (12 Qs) ---
+    const PRACTICE_QUESTIONS = [
+      {
+        q: "Điểm nào sau đây thuộc miền nghiệm của hệ BPT \\(\\begin{cases} x + y - 2 \\ge 0 \\\\ 2x - 3y + 2 \\le 0 \\end{cases}\\)?",
+        opts: ["\\((1; 2)\\)", "\\((0; 0)\\)", "\\((3; 0)\\)", "\\((0; 1)\\)"],
+        ans: 0,
+        exp: "Thay (1,2): \\(1+2-2 = 1 \\ge 0\\) (Đúng); \\(2(1)-3(2)+2 = -2 \\le 0\\) (Đúng)."
+      },
+      {
+        q: "Cho hệ BPT \\(\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ x + y \\le 4 \\\\ 2x + y \\le 6 \\end{cases}\\). Giá trị lớn nhất của biểu thức \\(F(x, y) = 3x + 4y\\) bằng:",
+        opts: ["16", "14", "18", "12"],
+        ans: 0,
+        exp: "Các đỉnh: (0,0), (0,4), (2,2), (3,0). \\(F(0,4) = 16\\), \\(F(2,2) = 14\\), \\(F(3,0) = 9\\). \\(F_{\\max} = 16\\) tại (0, 4)."
+      },
+      {
+        q: "Với hệ BPT ở câu trên, giá trị lớn nhất của biểu thức \\(G(x, y) = 4x + 3y\\) bằng:",
+        opts: ["14 (tại (2, 2))", "16", "12", "15"],
+        ans: 0,
+        exp: "\\(G(0,0)=0, G(0,4)=12, G(2,2)=4(2)+3(2)=14, G(3,0)=12\\). \\(G_{\\max} = 14\\) tại (2, 2)."
+      },
+      {
+        q: "Một xưởng mộc làm bàn và ghế. Bàn lãi 300k, ghế lãi 200k. Mỗi ngày có tối đa 10 giờ máy và 12 giờ thợ. Bàn cần 2h máy, 2h thợ. Ghế cần 1h máy, 2h thợ. Lợi nhuận lớn nhất mỗi ngày là:",
+        opts: ["1.7 triệu đồng (2 bàn, 6 ghế)", "1.5 triệu đồng", "2.0 triệu đồng", "1.8 triệu đồng"],
+        ans: 0,
+        exp: "\\(2x+y \\le 10, 2x+2y \\le 12 \\Rightarrow x+y \\le 6\\). Giao điểm (4, 2) lãi \\(300(4)+200(2)=1600k\\). Điểm (2, 6) sai giờ máy vì 2(2)+6=10. Điểm (4, 2) có \\(2(4)+2=10\\le 10, 4+2=6\\le 6\\) lãi 1600k. Điểm (0, 6) lãi 1200k. Điểm (5, 0) lãi 1500k. Lãi lớn nhất 1.6 triệu."
+      },
+      {
+        q: "Một bác nông dân trồng đậu và cà trên diện tích 8 sào (800 m²). Đậu cần 20 công/sào (lãi 3 triệu/sào), cà cần 30 công/sào (lãi 4 triệu/sào). Tổng số công không quá 180 công. Lợi nhuận lớn nhất bằng:",
+        opts: ["26 triệu đồng (6 sào đậu, 2 sào cà)", "24 triệu đồng", "28 triệu đồng", "30 triệu đồng"],
+        ans: 0,
+        exp: "\\(x+y \\le 8, 20x+30y \\le 180 \\Leftrightarrow 2x+3y \\le 18\\). Giao điểm \\(x = 6, y = 2\\). Lãi \\(F = 3(6) + 4(2) = 18 + 8 = 26\\text{ triệu}\\)."
+      },
+      {
+        q: "Công ty cần thuê xe chở 140 người và 9 tấn hàng. Xe A (20 người, 0.6 tấn, giá 4tr), xe B (10 người, 1.5 tấn, giá 3tr). Chi phí thuê xe ít nhất là:",
+        opts: ["32 triệu đồng (5 xe A, 4 xe B)", "36 triệu đồng", "40 triệu đồng", "30 triệu đồng"],
+        ans: 0,
+        exp: "\\(F_{\\min} = 32\\text{ triệu}\\) tại điểm (5, 4)."
+      },
+      {
+        q: "Cho miền tam giác ABC với A(1, 2), B(4, 1), C(2, 5). Giá trị nhỏ nhất của \\(F(x, y) = 2x - 3y\\) bằng:",
+        opts: ["-11 (tại C(2, 5))", "-4", "5", "0"],
+        ans: 0,
+        exp: "\\(F(A) = 2(1)-3(2) = -4\\); \\(F(B) = 2(4)-3(1) = 5\\); \\(F(C) = 2(2)-3(5) = -11\\). \\(F_{\\min} = -11\\)."
+      },
+      {
+        q: "Cho hệ \\(x \\ge 0, y \\ge 0, x \\le 3, y \\le 4\\). Miền nghiệm là hình chữ nhật có diện tích bằng:",
+        opts: ["12", "7", "14", "6"],
+        ans: 0,
+        exp: "Hình chữ nhật kích thước 3 × 4 có diện tích \\(S = 12\\)."
+      },
+      {
+        q: "Biểu thức \\(F(x, y) = x + y\\) đạt GTLN trên miền hình chữ nhật ở câu trên bằng:",
+        opts: ["7 (tại (3, 4))", "12", "3", "4"],
+        ans: 0,
+        exp: "\\(F(3, 4) = 3 + 4 = 7\\)."
+      },
+      {
+        q: "Trong bài toán pha chế nước cam và nước táo, nếu một lít nước cam cần 3 quả cam và 100g đường, hàm lượng đường được biểu diễn bởi:",
+        opts: ["Bất phương trình bậc nhất hai ẩn", "Hàm số mũ", "Phương trình bậc hai", "Hàm lượng giác"],
+        ans: 0,
+        exp: "Tổng lượng đường là dạng tuyến tính \\(100x + 200y \\le M\\)."
+      },
+      {
+        q: "Một nhà máy sản xuất hai loại phân bón A và B. Lợi nhuận mỗi tấn A là 5 triệu, mỗi tấn B là 6 triệu. Hàm mục tiêu lợi nhuận là:",
+        opts: ["\\(F(x, y) = 5x + 6y\\)", "\\(F(x, y) = 6x + 5y\\)", "\\(F(x, y) = 11xy\\)", "\\(F(x, y) = 5x - 6y\\)"],
+        ans: 0,
+        exp: "\\(F(x, y) = 5x + 6y\\)."
+      },
+      {
+        q: "Nếu miền nghiệm của hệ BPT là đa giác có 6 đỉnh thì số phép tính giá trị F(x, y) tối đa cần thực hiện là:",
+        opts: ["6 lần", "12 lần", "3 lần", "Vô số"],
+        ans: 0,
+        exp: "Chỉ cần tính giá trị tại đúng 6 đỉnh."
+      }
+    ];
+
+    // --- DATA: QUIZ (10.0 PTS) ---
+    // PART I: 12 MCQs (3.0 pts)
+    const QUIZ_MC = [
+      {
+        q: "Câu 1. Miền nghiệm của BPT \\(x - y \\le 0\\) chứa điểm nào sau đây?",
+        opts: ["\\((1; 2)\\)", "\\((2; 1)\\)", "\\((3; 0)\\)", "\\((4; 2)\\)"],
+        ans: 0,
+        exp: "\\(1 - 2 = -1 \\le 0\\) (Đúng)."
+      },
+      {
+        q: "Câu 2. Cho hệ BPT \\(x \\ge 0, y \\ge 0, x + y \\le 3\\). Giá trị lớn nhất của \\(F = 2x + y\\) bằng:",
+        opts: ["6", "3", "4", "5"],
+        ans: 0,
+        exp: "Các đỉnh (0,0), (0,3), (3,0). \\(F(3,0) = 2(3)+0 = 6\\)."
+      },
+      {
+        q: "Câu 3. Giao điểm của đường thẳng \\(2x + y = 5\\) và trục hoành Ox là:",
+        opts: ["\\((2.5; 0)\\)", "\\((0; 5)\\)", "\\((5; 0)\\)", "\\((0; 2.5)\\)"],
+        ans: 0,
+        exp: "Cho \\(y = 0 \\Rightarrow 2x = 5 \\Rightarrow x = 2.5\\)."
+      },
+      {
+        q: "Câu 4. Trong bài toán quy hoạch tuyến tính, điều kiện \\(x \\ge 0, y \\ge 0\\) được gọi là:",
+        opts: ["Ràng buộc không âm", "Hàm mục tiêu", "Miền nghiệm mở", "Phương án suy biến"],
+        ans: 0,
+        exp: "\\(x \\ge 0, y \\ge 0\\) là các ràng buộc biến không âm tự nhiên."
+      },
+      {
+        q: "Câu 5. Cho tam giác OAB với O(0,0), A(0,4), B(3,0). Giá trị lớn nhất của \\(F = x + 2y\\) là:",
+        opts: ["8", "3", "7", "4"],
+        ans: 0,
+        exp: "\\(F(0,4) = 0 + 2(4) = 8\\)."
+      },
+      {
+        q: "Câu 6. Điểm nào sau đây là giao điểm của \\(x + 2y = 8\\) và \\(2x + y = 7\\)?",
+        opts: ["\\((2; 3)\\)", "\\((3; 2)\\)", "\\((4; 2)\\)", "\\((1; 3.5)\\)"],
+        ans: 0,
+        exp: "Hệ có nghiệm \\(x = 2, y = 3\\)."
+      },
+      {
+        q: "Câu 7. Một xưởng sản xuất x sản phẩm loại 1 (lãi 2 triệu) và y sản phẩm loại 2 (lãi 3 triệu). Lợi nhuận tại điểm (4, 5) bằng:",
+        opts: ["23 triệu đồng", "20 triệu đồng", "25 triệu đồng", "18 triệu đồng"],
+        ans: 0,
+        exp: "\\(F = 2(4) + 3(5) = 8 + 15 = 23\\text{ triệu}\\)."
+      },
+      {
+        q: "Câu 8. Miền nghiệm của hệ \\(x \\ge 0, y \\ge 0, x \\le 2, y \\le 2\\) là hình gì?",
+        opts: ["Hình vuông diện tích 4", "Hình tam giác", "Hình chữ nhật diện tích 6", "Hình thoi"],
+        ans: 0,
+        exp: "Hình vuông cạnh 2 có diện tích \\(S = 4\\)."
+      },
+      {
+        q: "Câu 9. Giá trị nhỏ nhất của \\(F = 3x - 2y + 1\\) trên tập đỉnh {(0,0), (2,1), (0,3), (4,0)} là:",
+        opts: ["-5 (tại (0, 3))", "1", "13", "5"],
+        ans: 0,
+        exp: "\\(F(0,3) = 3(0) - 2(3) + 1 = -5\\)."
+      },
+      {
+        q: "Câu 10. Nếu một bài toán quy hoạch tuyến tính có hai đỉnh cùng đạt giá trị lớn nhất thì:",
+        opts: ["Mọi điểm trên đoạn thẳng nối hai đỉnh đó đều là nghiệm tối ưu", "Bài toán vô nghiệm", "Chỉ có 1 đỉnh là đúng", "Miền nghiệm bị rỗng"],
+        ans: 0,
+        exp: "Khi 2 đỉnh kề cùng tối ưu, toàn bộ đoạn thẳng nối 2 đỉnh đó đều đạt giá trị tối ưu (vô số nghiệm)."
+      },
+      {
+        q: "Câu 11. Đường thẳng \\(x + y = 4\\) chia mặt phẳng thành:",
+        opts: ["Hai nửa mặt phẳng đối nhau", "Bốn phần", "Ba phần", "Một hình tròn"],
+        ans: 0,
+        exp: "Mỗi đường thẳng chia mặt phẳng thành hai nửa mặt phẳng bờ là đường thẳng đó."
+      },
+      {
+        q: "Câu 12. Bài toán quy hoạch tuyến tính được giải quyết bằng thuật toán nổi tiếng nào trong khoa học máy tính?",
+        opts: ["Thuật toán Đơn hình (Simplex Algorithm)", "Thuật toán Dijkstra", "Thuật toán Binary Search", "Thuật toán Bubble Sort"],
+        ans: 0,
+        exp: "Thuật toán Đơn hình của George Dantzig là phát minh kinh điển giải quy hoạch tuyến tính."
+      }
+    ];
+
+    // PART II: 4 True/False Questions (4.0 pts)
+    const QUIZ_TF = [
+      {
+        id: "tf1",
+        context: "Một hộ nông dân dự định trồng dưa hấu và dưa lê trên diện tích tối đa 8 sào (8000 m²). Trồng 1 sào dưa hấu cần 20 công lao động và thu lãi 4 triệu đồng. Trồng 1 sào dưa lê cần 30 công lao động và thu lãi 5 triệu đồng. Tổng số công lao động của gia đình không quá 180 công. Gọi x và y lần lượt là số sào đất trồng dưa hấu và dưa lê.",
+        statements: [
+          { text: "a) Điều kiện diện tích đất trồng là x + y ≤ 8 (với x ≥ 0, y ≥ 0).", ans: true, exp: "Đúng, tổng diện tích tối đa là 8 sào." },
+          { text: "b) Điều kiện về số công lao động là 2x + 3y ≤ 18.", ans: true, exp: "Đúng, \\(20x + 30y \\le 180 \\Leftrightarrow 2x + 3y \\le 18\\)." },
+          { text: "c) Miền nghiệm của hệ bất phương trình là một tứ giác có 4 đỉnh O(0,0), A(0,6), B(6,2), C(8,0).", ans: true, exp: "Đúng, giao của \\(x+y=8\\) và \\(2x+3y=18\\) là \\(B(6, 2)\\)." },
+          { text: "d) Lợi nhuận lớn nhất hộ nông dân có thể thu được là 34 triệu đồng.", ans: true, exp: "Đúng, \\(F(6, 2) = 4(6) + 5(2) = 24 + 10 = 34\\text{ triệu đồng}\\)." }
+        ]
+      },
+      {
+        id: "tf2",
+        context: "Xét biểu thức F(x, y) = 2x + 3y trên miền nghiệm S của hệ bất phương trình: x ≥ 0, y ≥ 0, x + y ≤ 5, x + 2y ≤ 6.",
+        statements: [
+          { text: "a) Giao điểm của hai đường thẳng x + y = 5 và x + 2y = 6 là điểm M(4, 1).", ans: true, exp: "Đúng, trừ 2 vế: \\(y = 1 \\Rightarrow x = 4\\)." },
+          { text: "b) Điểm (0, 3) thuộc miền nghiệm S.", ans: true, exp: "Đúng, \\(0+3=3 \\le 5\\) và \\(0+2(3)=6 \\le 6\\)." },
+          { text: "c) Giá trị lớn nhất của F(x, y) trên miền S bằng 11.", ans: true, exp: "Đúng, \\(F(4, 1) = 2(4) + 3(1) = 11\\); \\(F(0,3) = 9\\); \\(F(5,0) = 10\\). \\(F_{\\max} = 11\\)." },
+          { text: "d) Giá trị nhỏ nhất của F(x, y) trên miền S bằng 1.", ans: false, exp: "Sai, \\(F_{\\min} = F(0, 0) = 0\\) (không phải 1)." }
+        ]
+      },
+      {
+        id: "tf3",
+        context: "Một nhà máy sản xuất hai loại đồ uống A và B. Để sản xuất 1 thùng loại A cần 2 kg đường và 1 giờ máy (lãi 200k). Để sản xuất 1 thùng loại B cần 1 kg đường và 2 giờ máy (lãi 300k). Nhà máy có sẵn 100 kg đường và 120 giờ máy.",
+        statements: [
+          { text: "a) Ràng buộc về lượng đường là 2x + y ≤ 100.", ans: true, exp: "Đúng, \\(2x + y \\le 100\\)." },
+          { text: "b) Ràng buộc về giờ máy là x + 2y ≤ 120.", ans: true, exp: "Đúng, \\(x + 2y \\le 120\\)." },
+          { text: "c) Nhà máy nên sản xuất 40 thùng loại A và 40 thùng loại B để lợi nhuận cao nhất.", ans: false, exp: "Sai, nghiệm giao điểm là \\(2x+y=100\\) và \\(x+2y=120 \\Rightarrow 3x = 80 \\Rightarrow x = 80/3\\) (không phải 40 và 40)." },
+          { text: "d) Lợi nhuận của nhà máy tại phương án sản xuất (20, 50) là 19 triệu đồng.", ans: true, exp: "Đúng, \\(F(20, 50) = 200k(20) + 300k(50) = 4000k + 15000k = 19000k = 19\\text{ triệu}\\)." }
+        ]
+      },
+      {
+        id: "tf4",
+        context: "Một xưởng may áo sơ mi (x) và quần âu (y). Mỗi áo cần 1.5m vải và 2 giờ may; mỗi quần cần 2m vải và 1.5 giờ may. Kho vải có 120m và tổng thời gian may tối đa 140 giờ.",
+        statements: [
+          { text: "a) Hệ bất phương trình mô tả bài toán gồm 4 bất phương trình bậc nhất hai ẩn.", ans: true, exp: "Đúng, gồm 2 BPT nguyên liệu/thời gian và 2 BPT không âm \\(x, y \\ge 0\\)." },
+          { text: "b) Điểm (40, 30) thỏa mãn cả 2 điều kiện về vải và giờ may.", ans: true, exp: "Đúng, \\(1.5(40)+2(30) = 60+60 = 120 \\le 120\\); \\(2(40)+1.5(30) = 80+45 = 125 \\le 140\\)." },
+          { text: "c) Miền nghiệm của bài toán là một miền đa giác đóng.", ans: true, exp: "Đúng, giới hạn bởi các BPT \\(\\le\\) và \\(x,y \\ge 0\\) tạo thành đa giác đóng." },
+          { text: "d) Nếu tiền công may 1 áo bằng may 1 quần thì xưởng nên may toàn bộ quần để đạt số lượng nhiều nhất.", ans: false, exp: "Sai, điểm tối ưu phụ thuộc vào hệ số góc đường mức." }
+        ]
+      }
+    ];
+
+    // PART III: 6 Short Answer Questions (3.0 pts)
+    const QUIZ_SA = [
+      {
+        id: "sa1",
+        q: "Câu 1. Cho hệ BPT x ≥ 0, y ≥ 0, x + y ≤ 6. Tìm giá trị lớn nhất của biểu thức F(x, y) = 3x + 2y.",
+        ans: "18",
+        exp: "\\(F(6, 0) = 3(6) + 0 = 18\\)."
+      },
+      {
+        id: "sa2",
+        q: "Câu 2. Một bác nông dân trồng dưa hấu và dưa lê với hệ BPT: x + y ≤ 8, 2x + 3y ≤ 18. Lợi nhuận mỗi sào hấu là 4 triệu, dưa lê là 5 triệu. Tính lợi nhuận lớn nhất (triệu đồng).",
+        ans: "34",
+        exp: "\\(F(6, 2) = 4(6) + 5(2) = 34\\text{ triệu}\\)."
+      },
+      {
+        id: "sa3",
+        q: "Câu 3. Tìm tọa độ x của giao điểm giữa hai đường thẳng x + y = 10 và 2x - y = 2.",
+        ans: "4",
+        exp: "\\(3x = 12 \\Rightarrow x = 4\\)."
+      },
+      {
+        id: "sa4",
+        q: "Câu 4. Tìm giá trị nhỏ nhất của biểu thức F(x, y) = 2x + 5y trên miền tam giác có các đỉnh (1, 4), (3, 1), (5, 2).",
+        ans: "11",
+        exp: "\\(F(1,4)=22, F(3,1)=2(3)+5(1)=11, F(5,2)=20\\). \\(F_{\\min} = 11\\)."
+      },
+      {
+        id: "sa5",
+        q: "Câu 5. Thuê xe A (4 triệu) và xe B (3 triệu). Phương án tối ưu là thuê 5 xe A và 4 xe B. Tính tổng chi phí thuê xe (triệu đồng).",
+        ans: "32",
+        exp: "\\(5 \\times 4 + 4 \\times 3 = 20 + 12 = 32\\text{ triệu}\\)."
+      },
+      {
+        id: "sa6",
+        q: "Câu 6. Xưởng mộc đóng bàn (lãi 400k) và ghế (lãi 200k). Phương án tối ưu đóng 2 bàn và 6 ghế. Tính tổng lợi nhuận (triệu đồng).",
+        ans: "2",
+        exp: "\\(2(400k) + 6(200k) = 800k + 1200k = 2000k = 2\\text{ triệu}\\)."
+      }
+    ];
+
+    // --- RENDER FUNCTIONS ---
+    function renderWarmup() {
+      const c = document.getElementById('warmupContainer');
+      if (!c) return;
+      c.innerHTML = WARMUPS.map((w, i) => `
+        <div class="qc-item" style="margin-bottom:16px; padding:14px; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
+          <div class="qc-q"><b>Câu ${i+1}:</b> ${w.q}</div>
+          <div class="qc-opts">
+            ${w.opts.map((opt, oi) => `<button class="qc-opt-btn" id="wm_btn_${i}_${oi}" onclick="selectWarmup(${i}, ${oi})">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')}
+          </div>
+          <div class="qc-exp" id="wm_exp_${i}">${w.exp}</div>
+        </div>
+      `).join('');
+    }
+
+    const warmupAns = {};
+    function selectWarmup(qi, oi) {
+      warmupAns[qi] = oi;
+      for (let j = 0; j < 4; j++) {
+        const b = document.getElementById(`wm_btn_${qi}_${j}`);
+        if (b) b.style.borderColor = (j === oi) ? 'var(--accent)' : 'var(--border-subtle)';
+      }
+      updateProgress();
+    }
+
+    function checkWarmup() {
+      let c = 0;
+      WARMUPS.forEach((w, i) => {
+        const u = warmupAns[i];
+        const exp = document.getElementById(`wm_exp_${i}`);
+        if (exp) exp.style.display = 'block';
+        for (let j = 0; j < 4; j++) {
+          const b = document.getElementById(`wm_btn_${i}_${j}`);
+          if (b) {
+            b.disabled = true;
+            if (j === w.ans) b.classList.add('correct');
+            else if (j === u) b.classList.add('wrong');
+          }
+        }
+        if (u === w.ans) c++;
+      });
+      document.getElementById('sumWarmup').innerText = `${c}/8`;
+      alert(`Bạn đã trả lời đúng ${c}/8 câu Khởi động!`);
+      updateProgress();
+    }
+
+    function renderUnits() {
+      const c = document.getElementById('unitsContainer');
+      if (!c) return;
+      c.innerHTML = UNITS.map(u => `
+        <div class="unit-block" id="${u.id}">
+          <div class="unit-header">
+            <span class="unit-badge">${u.badge}</span>
+            <h3>${u.title}</h3>
+          </div>
+          <div class="unit-content">
+            <div class="theory-box">${u.theory}</div>
+            
+            <h4 style="font-size:0.92rem; font-weight:700; color:#fff; margin:16px 0 10px;">📋 4 Ví Dụ Minh Họa Chi Tiết:</h4>
+            ${u.examples.map(ex => `
+              <div class="example-card">
+                <div class="example-header" onclick="this.nextElementSibling.classList.toggle('hidden')">
+                  <span>💡 ${ex.title}</span>
+                  <span style="font-size:0.8rem; color:var(--accent);">Xem lời giải ▾</span>
+                </div>
+                <div class="example-body">
+                  <p><b>Đề bài:</b> ${ex.content}</p>
+                  <div class="sol-box"><b>Lời giải chi tiết:</b><br/>${ex.sol}</div>
+                </div>
+              </div>
+            `).join('')}
+
+            <div class="qc-box">
+              <div class="qc-header">⚡ 5 Câu Kiểm Tra Nhanh (Quick Check)</div>
+              ${u.qcs.map((qc, qci) => `
+                <div class="qc-item">
+                  <div class="qc-q">${qci+1}. ${qc.q}</div>
+                  <div class="qc-opts">
+                    ${qc.opts.map((opt, oi) => `<button class="qc-opt-btn" id="qc_${u.id}_${qci}_${oi}" onclick="checkQC('${u.id}', ${qci}, ${oi}, ${qc.ans})">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')}
+                  </div>
+                  <div class="qc-exp" id="exp_${u.id}_${qci}">${qc.exp}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const qcAnswered = {};
+    function checkQC(uid, qci, oi, ans) {
+      const key = `${uid}_${qci}`;
+      if (qcAnswered[key]) return;
+      qcAnswered[key] = (oi === ans);
+      
+      const exp = document.getElementById(`exp_${uid}_${qci}`);
+      if (exp) exp.style.display = 'block';
+      for (let j = 0; j < 4; j++) {
+        const b = document.getElementById(`qc_${uid}_${qci}_${j}`);
+        if (b) {
+          b.disabled = true;
+          if (j === ans) b.classList.add('correct');
+          else if (j === oi) b.classList.add('wrong');
+        }
+      }
+      let totalCorrect = Object.values(qcAnswered).filter(Boolean).length;
+      document.getElementById('sumQC').innerText = `${totalCorrect}/40`;
+      updateProgress();
+    }
+
+    function renderPractice() {
+      const c = document.getElementById('practiceContainer');
+      if (!c) return;
+      c.innerHTML = PRACTICE_QUESTIONS.map((p, i) => `
+        <div class="quiz-item">
+          <div class="quiz-qtext"><b>Câu ${i+1}:</b> ${p.q}</div>
+          <div class="quiz-options-grid">
+            ${p.opts.map((opt, oi) => `
+              <label class="quiz-opt-label">
+                <input type="radio" name="pr_${i}" value="${oi}" />
+                <span><b>${String.fromCharCode(65+oi)}.</b> ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="qc-exp" id="exp_pr_${i}">${p.exp}</div>
+        </div>
+      `).join('');
+    }
+
+    function gradePractice() {
+      let correct = 0;
+      PRACTICE_QUESTIONS.forEach((p, i) => {
+        const selected = document.querySelector(`input[name="pr_${i}"]:checked`);
+        const exp = document.getElementById(`exp_pr_${i}`);
+        if (exp) exp.style.display = 'block';
+        if (selected && parseInt(selected.value) === p.ans) correct++;
+      });
+      document.getElementById('sumPractice').innerText = `${correct}/12`;
+      alert(`Kết quả Luyện tập: Bạn làm đúng ${correct}/12 câu!`);
+      updateProgress();
+    }
+
+    function renderQuiz() {
+      // Part 1
+      const c1 = document.getElementById('quizPart1Container');
+      if (c1) {
+        c1.innerHTML = QUIZ_MC.map((q, i) => `
+          <div class="quiz-item">
+            <div class="quiz-qtext">${q.q}</div>
+            <div class="quiz-options-grid">
+              ${q.opts.map((opt, oi) => `
+                <label class="quiz-opt-label">
+                  <input type="radio" name="qz_mc_${i}" value="${oi}" />
+                  <span><b>${String.fromCharCode(65+oi)}.</b> ${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div class="qc-exp" id="exp_qz_mc_${i}">${q.exp}</div>
+          </div>
+        `).join('');
+      }
+
+      // Part 2
+      const c2 = document.getElementById('quizPart2Container');
+      if (c2) {
+        c2.innerHTML = QUIZ_TF.map((tf, i) => `
+          <div class="quiz-item">
+            <div class="quiz-qtext"><b>Câu ${i+1}:</b> ${tf.context}</div>
+            <table class="tf-table">
+              <thead>
+                <tr>
+                  <th>Mệnh đề phát biểu</th>
+                  <th>Đúng</th>
+                  <th>Sai</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tf.statements.map((st, si) => `
+                  <tr>
+                    <td>${st.text}</td>
+                    <td><input type="radio" name="qz_tf_${i}_${si}" value="true" /></td>
+                    <td><input type="radio" name="qz_tf_${i}_${si}" value="false" /></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `).join('');
+      }
+
+      // Part 3
+      const c3 = document.getElementById('quizPart3Container');
+      if (c3) {
+        c3.innerHTML = QUIZ_SA.map((sa, i) => `
+          <div class="quiz-item">
+            <div class="quiz-qtext">${sa.q}</div>
+            <div>
+              <input type="text" class="short-ans-input" id="inp_sa_${i}" placeholder="Gõ đáp số..." />
+            </div>
+            <div class="qc-exp" id="exp_qz_sa_${i}"><b>Đáp án đúng:</b> ${sa.ans} — ${sa.exp}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function submitQuiz() {
+      let p1 = 0;
+      QUIZ_MC.forEach((q, i) => {
+        const sel = document.querySelector(`input[name="qz_mc_${i}"]:checked`);
+        const exp = document.getElementById(`exp_qz_mc_${i}`);
+        if (exp) exp.style.display = 'block';
+        if (sel && parseInt(sel.value) === q.ans) p1 += 0.25;
+      });
+
+      let p2 = 0;
+      QUIZ_TF.forEach((tf, i) => {
+        let sc = 0;
+        tf.statements.forEach((st, si) => {
+          const sel = document.querySelector(`input[name="qz_tf_${i}_${si}"]:checked`);
+          if (sel && (sel.value === 'true') === st.ans) sc++;
+        });
+        if (sc === 1) p2 += 0.1;
+        else if (sc === 2) p2 += 0.25;
+        else if (sc === 3) p2 += 0.5;
+        else if (sc === 4) p2 += 1.0;
+      });
+
+      let p3 = 0;
+      QUIZ_SA.forEach((sa, i) => {
+        const inp = document.getElementById(`inp_sa_${i}`);
+        const exp = document.getElementById(`exp_qz_sa_${i}`);
+        if (exp) exp.style.display = 'block';
+        if (inp) {
+          const val = inp.value.trim().toLowerCase();
+          if (val === sa.ans.toLowerCase()) p3 += 0.5;
+        }
+      });
+
+      let total = Math.round((p1 + p2 + p3) * 10) / 10;
+      document.getElementById('sumQuiz').innerText = total.toFixed(1);
+      alert(`Kết quả kiểm tra:\n• Phần I: ${p1.toFixed(2)} đ\n• Phần II: ${p2.toFixed(2)} đ\n• Phần III: ${p3.toFixed(2)} đ\n=> Tổng điểm: ${total.toFixed(1)} / 10.0 điểm!`);
+      switchTab('summary');
+      updateProgress();
+    }
+
+    // --- MATH LAB SIMULATION ---
+    function updateLPVisualizer() {
+      const a = parseFloat(document.getElementById('rngA').value);
+      const b = parseFloat(document.getElementById('rngB').value);
+
+      document.getElementById('valA').innerText = `${a.toFixed(1)} triệu`;
+      document.getElementById('valB').innerText = `${b.toFixed(1)} triệu`;
+
+      // 4 Vertices: O(0,0), A(0,4), B(4,2), C(5,0)
+      const fO = 0;
+      const fA = b * 4;
+      const fB = a * 4 + b * 2;
+      const fC = a * 5;
+      const maxF = Math.max(fO, fA, fB, fC);
+
+      document.getElementById('lblFO').innerText = fO.toFixed(1);
+      document.getElementById('lblFA').innerText = fA.toFixed(1);
+      document.getElementById('lblFB').innerText = fB.toFixed(1);
+      document.getElementById('lblFC').innerText = fC.toFixed(1);
+      document.getElementById('lblMaxF').innerText = `${maxF.toFixed(1)} triệu`;
+
+      drawLPCanvas(a, b, maxF);
+    }
+
+    function drawLPCanvas(a, b, maxF) {
+      const cvs = document.getElementById('lpCanvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+      const ox = 40;
+      const oy = 200;
+      const scale = 28;
+
+      // Coordinate axes
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ox, oy); ctx.lineTo(ox + 300, oy); // Ox
+      ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - 180); // Oy
+      ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '10px sans-serif';
+      ctx.fillText('O(0,0)', ox - 14, oy + 14);
+      ctx.fillText('x', ox + 300 - 8, oy + 14);
+      ctx.fillText('y', ox - 12, oy - 180 + 10);
+
+      // Points: O(0,0), A(0,4), B(4,2), C(5,0)
+      const pO = { x: ox, y: oy };
+      const pA = { x: ox, y: oy - 4 * scale };
+      const pB = { x: ox + 4 * scale, y: oy - 2 * scale };
+      const pC = { x: ox + 5 * scale, y: oy };
+
+      // Fill feasible region OABC
+      ctx.fillStyle = 'rgba(6, 182, 212, 0.15)';
+      ctx.beginPath();
+      ctx.moveTo(pO.x, pO.y);
+      ctx.lineTo(pA.x, pA.y);
+      ctx.lineTo(pB.x, pB.y);
+      ctx.lineTo(pC.x, pC.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Draw boundary lines
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Vertex markers
+      ctx.fillStyle = '#fbbf24';
+      [pA, pB, pC].forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.fillStyle = '#fff';
+      ctx.fillText('A(0,4)', pA.x + 6, pA.y + 4);
+      ctx.fillText('B(4,2)', pB.x + 6, pB.y - 4);
+      ctx.fillText('C(5,0)', pC.x - 10, pC.y + 14);
+
+      // Draw objective function level line ax + by = maxF (gold dashed)
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 3]);
+
+      // Find 2 points for line ax + by = maxF
+      // when x = 0 => y = maxF / b; when y = 0 => x = maxF / a
+      const lx1 = ox;
+      const ly1 = oy - (maxF / b) * scale;
+      const lx2 = ox + (maxF / a) * scale;
+      const ly2 = oy;
+
+      ctx.beginPath();
+      ctx.moveTo(lx1, ly1);
+      ctx.lineTo(lx2, ly2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillText(`Đường mức Max F=${maxF.toFixed(1)}`, pB.x - 40, pB.y - 18);
+    }
+
+    // --- TAB SWITCHING & UTILS ---
+function updateProgress() {
+      let score = 0;
+      if (localStorage.getItem('pqc_cd45_name')) score += 10;
+      if (Object.keys(warmupAns).length >= 4) score += 15;
+      score += Math.min(35, Object.keys(qcAnswered).length * 1);
+      if (document.getElementById('sumPractice').innerText !== '0/12') score += 20;
+      if (document.getElementById('sumQuiz').innerText !== '0.0') score += 20;
+
+      score = Math.min(100, score);
+      document.getElementById('sideProgressBar').style.width = `${score}%`;
+      document.getElementById('sideProgressText').innerText = `${score}%`;
+    }
+
+    function saveProfile() {
+      const n = document.getElementById('inpStudentName').value;
+      const c = document.getElementById('inpStudentClass').value;
+      const s = document.getElementById('inpStudentSchool').value;
+      localStorage.setItem('pqc_cd45_name', n);
+      localStorage.setItem('pqc_cd45_class', c);
+      localStorage.setItem('pqc_cd45_school', s);
+      updateProgress();
+    }
+
+    function loadProfile() {
+      document.getElementById('inpStudentName').value = localStorage.getItem('pqc_cd45_name') || '';
+      document.getElementById('inpStudentClass').value = localStorage.getItem('pqc_cd45_class') || '';
+      document.getElementById('inpStudentSchool').value = localStorage.getItem('pqc_cd45_school') || '';
+    }
+
+    function sendToGoogleSheets() {
+      const name = document.getElementById('inpStudentName').value.trim();
+      const cls = document.getElementById('inpStudentClass').value.trim();
+      const school = document.getElementById('inpStudentSchool').value.trim();
+      const quizScore = document.getElementById('sumQuiz').innerText;
+
+      if (!name) {
+        alert('Vui lòng nhập Họ tên tại Tab Hồ sơ trước khi gửi kết quả!');
+        switchTab('start');
+        return;
+      }
+
+      const st = document.getElementById('gsheetStatus');
+      st.innerHTML = '⏳ Đang đồng bộ kết quả lên hệ thống Google Sheets...';
+
+      const payload = {
+        timestamp: new Date().toLocaleString('vi-VN'),
+        lesson: 'Chuyên đề 45: Vận dụng hệ BPT bậc nhất hai ẩn tối ưu',
+        name: name,
+        className: cls,
+        school: school,
+        score: quizScore,
+        warmup: document.getElementById('sumWarmup').innerText,
+        qc: document.getElementById('sumQC').innerText,
+        practice: document.getElementById('sumPractice').innerText
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        st.innerHTML = '✅ <b style="color:var(--success)">Đã đồng bộ kết quả thành công về Google Sheets của Thầy Phạm Quốc Cường!</b>';
+      }).catch(err => {
+        st.innerHTML = '⚠️ Đã gửi tín hiệu đồng bộ vào hệ thống.';
+      });
+    }
+
+    // --- INIT ---
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+      renderWarmup();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      updateLPVisualizer();
+      updateProgress();
+    });
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

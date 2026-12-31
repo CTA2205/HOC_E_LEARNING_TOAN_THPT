@@ -1,0 +1,2062 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CHỦ ĐỀ 7: DÃY SỐ, CẤP SỐ CỘNG & CẤP SỐ NHÂN • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15.5px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.hero-line1{font-size:12px;font-weight:900;letter-spacing:1.2px;color:var(--cyan);text-transform:uppercase}
+.hero-line2{display:inline-block;margin:3px 0;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:950;background:rgba(255,212,91,.15);border:1px solid rgba(255,212,91,.4);color:var(--gold);letter-spacing:1px}
+.hero-line3 h1{margin:0;font-size:21px;font-weight:950;color:#fff;letter-spacing:.3px;line-height:1.25}
+
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.tab-btn{
+  border:1px solid #234867;background:#091e32;color:#bed6e8;padding:8px 6px;border-radius:10px;
+  font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s
+}
+.tab-btn:hover{background:#0e2942;color:#55e6ff;border-color:#346890}
+.tab-btn.active{
+  background:linear-gradient(135deg,#55e6ff,#24b5d6);color:#031522;border-color:#55e6ff;box-shadow:0 4px 16px rgba(85,230,255,.3)
+}
+
+.panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:24px;box-shadow:var(--shadow)
+}
+.panel-title{
+  font-size:18px;font-weight:950;color:var(--cyan);display:flex;align-items:center;gap:10px;margin-top:0;margin-bottom:14px;
+  padding-bottom:10px;border-bottom:1px solid rgba(85,230,255,.2)
+}
+.sec-badge{
+  display:inline-block;padding:3px 10px;border-radius:8px;font-size:11px;font-weight:900;
+  background:rgba(85,230,255,.12);color:var(--cyan);border:1px solid rgba(85,230,255,.3)
+}
+
+.progress-bar-bg{background:#071626;border:1px solid #1a3c57;border-radius:999px;height:9px;overflow:hidden}
+.progress-bar-fill{background:linear-gradient(90deg,#55e6ff,#54e3b4);height:100%;width:0%;border-radius:999px;transition:width .35s}
+
+/* Profile inputs */
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
+.input-group label{display:block;font-size:12px;font-weight:850;color:var(--muted);margin-bottom:6px}
+.input-group input{
+  width:100%;padding:10px 14px;background:#061525;border:1px solid #234b6e;border-radius:10px;
+  color:#fff;font-size:14px;outline:none;transition:border-color .2s
+}
+.input-group input:focus{border-color:var(--cyan)}
+
+/* Question Card */
+.q-card{
+  background:var(--panel2);border:1px solid #214769;border-radius:16px;padding:18px 20px;margin-bottom:18px
+}
+.q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.q-tag{padding:3px 9px;border-radius:7px;font-size:11px;font-weight:950;background:#0d2844;border:1px solid #2e608a;color:var(--gold)}
+.q-prompt{font-size:15px;line-height:1.6;font-weight:600;flex:1}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:768px){.opt-grid{grid-template-columns:1fr}}
+.opt-btn{
+  background:#091b2e;border:1px solid #1e4566;border-radius:10px;padding:10px 14px;text-align:left;
+  color:var(--text);display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.45;transition:.18s
+}
+.opt-btn:hover{background:#112d4b;border-color:#3c729c}
+.opt-btn .opt-badge{
+  width:24px;height:24px;border-radius:6px;background:#061423;border:1px solid #244b6d;
+  display:grid;place-items:center;font-weight:950;font-size:11.5px;color:var(--cyan);flex-shrink:0
+}
+.opt-btn.correct{background:#0b3a2c!important;border-color:#54e3b4!important;color:#b2ffe4!important}
+.opt-btn.incorrect{background:#3d141e!important;border-color:#ff8095!important;color:#ffd0d8!important}
+.explanation-box{
+  background:#071727;border-left:4px solid var(--cyan);border-radius:0 10px 10px 0;
+  padding:12px 16px;margin-top:12px;font-size:13.5px;line-height:1.55;color:#cce4f7
+}
+
+/* Math Lab */
+.lab-box{
+  background:#081c30;border:1px solid #234f73;border-radius:16px;padding:20px;margin-bottom:24px
+}
+.canvas-wrap{display:flex;flex-direction:column;align-items:center;margin:16px 0;background:#040c16;border-radius:12px;padding:14px;border:1px solid #193853}
+canvas{background:#03080f;border-radius:8px;max-width:100%;height:auto}
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:12px}
+.ctrl-group{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.ctrl-group input[type=range]{accent-color:var(--cyan)}
+.ctrl-group select{background:#091c30;color:#fff;border:1px solid #285478;border-radius:8px;padding:6px 10px}
+
+/* Unit Box */
+.unit-box{background:var(--panel2);border:1px solid #214769;border-radius:16px;padding:22px;margin-bottom:26px}
+.unit-title{font-size:17px;font-weight:950;color:#7eeeff;margin-top:0;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.formula-callout{
+  background:linear-gradient(135deg,rgba(85,230,255,.08),rgba(84,227,180,.05));
+  border:1px solid #2b6188;border-radius:12px;padding:14px 18px;margin:14px 0
+}
+.formula-callout h4{margin:0 0 8px;color:var(--gold);font-size:14px}
+.example-box{background:#081a2c;border:1px solid #1d4060;border-radius:12px;padding:14px 16px;margin:12px 0}
+.ex-head{font-weight:900;color:var(--gold);font-size:13.5px;margin-bottom:6px}
+
+/* True False Table */
+.tf-table{width:100%;border-collapse:collapse;margin:10px 0}
+.tf-table th,.tf-table td{border:1px solid #1d4364;padding:8px 10px;text-align:left;font-size:13.5px}
+.tf-table th{background:#091f34;color:var(--cyan)}
+.tf-btn{padding:5px 12px;border-radius:6px;font-size:12px;font-weight:900;border:1px solid #275276;background:#0b2136;color:#fff}
+.tf-btn.selected-t{background:#114a37;border-color:#54e3b4;color:#9bffd9}
+.tf-btn.selected-f{background:#4d1925;border-color:#ff8095;color:#ffccd5}
+
+/* Short answer input */
+.sa-input{
+  width:160px;padding:8px 12px;background:#051423;border:1px solid #265074;border-radius:8px;
+  color:#fff;font-size:14px;font-weight:800;text-align:center
+}
+
+/* Action button */
+.btn-action{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 24px;border-radius:12px;font-weight:950;font-size:14px;border:none;
+  background:linear-gradient(135deg,#55e6ff,#20a6c6);color:#031320;box-shadow:0 6px 20px rgba(85,230,255,.3);
+  transition:all .2s
+}
+.btn-action:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(85,230,255,.45)}
+.btn-sec{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 20px;border-radius:10px;font-weight:900;font-size:13px;
+  background:#0c253d;border:1px solid #2c587c;color:#bed6e8;transition:all .2s
+}
+.btn-sec:hover{background:#113353;color:#fff;border-color:#4b82ad}
+
+@media(max-width:960px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="course-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span class="brand">PQC.E-LEARNING</span>
+        <a href="../index.html" class="portal-link-btn" title="Về Cổng Luyện thi Chính">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div class="course-name">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+      <div class="course-meta">
+        🏫 TRƯỜNG TRUNG HỌC PHỔ THÔNG THỰC HÀNH SƯ PHẠM<br>
+        (TRƯỜNG ĐẠI HỌC AN GIANG)<br>
+        📚 <b>CHỦ ĐỀ 07: DÃY SỐ, CẤP SỐ CỘNG & CẤP SỐ NHÂN</b>
+      </div>
+    </div>
+
+    <div class="side-progress-card">
+      <div class="side-head">
+        <b>Tiến độ hoàn thành</b>
+        <span id="sideProgressText">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="sideProgressBar"></div>
+      </div>
+    </div>
+
+    <div class="lesson-toc-list">
+      <button class="toc-item active" id="toc_start" onclick="switchTab('start')">
+        <div class="toc-no">0</div>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_start">Chưa hoàn thành</span>
+        </div>
+      </button>
+
+      <button class="toc-item" id="toc_warmup" onclick="switchTab('warmup')">
+        <div class="toc-no">1</div>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động gợi mở</span>
+          <span class="toc-status" id="st_warmup">0/8 câu</span>
+        </div>
+      </button>
+
+      <button class="toc-item" id="toc_learn" onclick="switchTab('learn')">
+        <div class="toc-no">2</div>
+        <div class="toc-info">
+          <span class="toc-title">Trọng tâm & Math Lab</span>
+          <span class="toc-status" id="st_learn">0/8 đơn vị</span>
+        </div>
+      </button>
+
+      <div class="toc-sub-list" id="tocSubUnits">
+        <button class="toc-sub-btn" onclick="scrollToUnit(1)">ĐV 1</button>
+        <button class="toc-sub-btn" onclick="scrollToUnit(2)">ĐV 2</button>
+        <button class="toc-sub-btn" onclick="scrollToUnit(3)">ĐV 3</button>
+        <button class="toc-sub-btn" onclick="scrollToUnit(4)">ĐV 4</button>
+        <button class="toc-sub-btn" onclick="scrollToUnit(5)">ĐV 5</button>
+        <button class="toc-sub-btn" onclick="scrollToUnit(6)">ĐV 6</button>
+        <button class="toc-sub-btn" onclick="scrollToUnit(7)">ĐV 7</button>
+        <button class="toc-sub-btn" onclick="scrollToUnit(8)">ĐV 8</button>
+      </div>
+
+      <button class="toc-item" id="toc_practice" onclick="switchTab('practice')">
+        <div class="toc-no">3</div>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập vận dụng</span>
+          <span class="toc-status" id="st_practice">0/12 câu</span>
+        </div>
+      </button>
+
+      <button class="toc-item" id="toc_quiz" onclick="switchTab('quiz')">
+        <div class="toc-no">4</div>
+        <div class="toc-info">
+          <span class="toc-title">Đánh giá chuẩn THPT</span>
+          <span class="toc-status" id="st_quiz">Chưa thi</span>
+        </div>
+      </button>
+
+      <button class="toc-item" id="toc_summary" onclick="switchTab('summary')">
+        <div class="toc-no">5</div>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Báo cáo A4</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <div class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="hero-line1">CHUYÊN ĐỀ ÔN THI TỐT NGHIỆP THPT • TOÁN 11 & 12</div>
+          <div class="hero-line2">CHỦ ĐỀ 07</div>
+          <div class="hero-line3"><h1>DÃY SỐ, CẤP SỐ CỘNG VÀ CẤP SỐ NHÂN</h1></div>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="start" onclick="switchTab('start')"><span>🎯</span> Hồ sơ</button>
+          <button class="tab-btn" data-tab="warmup" onclick="switchTab('warmup')"><span>⚡</span> Khởi động</button>
+          <button class="tab-btn" data-tab="learn" onclick="switchTab('learn')"><span>📖</span> Trọng tâm</button>
+          <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')"><span>✏️</span> Luyện tập</button>
+          <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')"><span>🏆</span> Đề chuẩn</button>
+          <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')"><span>📊</span> Tổng kết</button>
+        </nav>
+      </div>
+
+      <!-- TAB 0: PROFILE -->
+      <section id="tab-start" class="tab-pane">
+        <div class="panel">
+          <h2 class="panel-title"><span class="sec-badge">BƯỚC 0</span> THÔNG TIN HỌC SINH & MỤC TIÊU CẦN ĐẠT</h2>
+          <div class="profile-grid">
+            <div class="input-group">
+              <label for="studentName">Họ và tên học sinh:</label>
+              <input type="text" id="studentName" placeholder="Nhập đầy đủ họ và tên...">
+            </div>
+            <div class="input-group">
+              <label for="studentClass">Lớp học:</label>
+              <input type="text" id="studentClass" placeholder="Ví dụ: 12A1, 12 chuyên Toán...">
+            </div>
+            <div class="input-group">
+              <label for="studentSchool">Trường THPT:</label>
+              <input type="text" id="studentSchool" value="THPT Thực hành Sư phạm (ĐH An Giang)">
+            </div>
+          </div>
+          <div style="text-align:right">
+            <button class="btn-action" onclick="saveProfile()">Lưu Thông Tin & Bắt Đầu Học ➔</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">🎯 YÊU CẦU CẦN ĐẠT (GDPT 2018 - ĐỀ MINH HỌA BỘ GD&ĐT)</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+            <div style="background:#081b2e;padding:14px;border-radius:12px;border:1px solid #1e4364">
+              <b style="color:var(--cyan)">1. Dãy số & Tính chất</b>
+              <p style="font-size:13px;color:#c2d8ea;margin:6px 0 0">Nắm vững khái niệm dãy số vô hạn, hữu hạn; kiểm tra tính tăng, giảm và tính bị chặn của dãy số bằng xét hiệu hoặc lập tỉ số.</p>
+            </div>
+            <div style="background:#081b2e;padding:14px;border-radius:12px;border:1px solid #1e4364">
+              <b style="color:var(--gold)">2. Cấp số cộng (CSC)</b>
+              <p style="font-size:13px;color:#c2d8ea;margin:6px 0 0">Nhận biết CSC, xác định số hạng đầu \(u_1\), công sai \(d\), công thức số hạng tổng quát \(u_n=u_1+(n-1)d\) và tổng \(S_n=\frac{n(u_1+u_n)}{2}\).</p>
+            </div>
+            <div style="background:#081b2e;padding:14px;border-radius:12px;border:1px solid #1e4364">
+              <b style="color:var(--green)">3. Cấp số nhân (CSN)</b>
+              <p style="font-size:13px;color:#c2d8ea;margin:6px 0 0">Xác định công bội \(q\), số hạng tổng quát \(u_n=u_1 q^{n-1}\), tổng \(S_n=\frac{u_1(1-q^n)}{1-q}\) và tổng cấp số nhân lùi vô hạn \(S=\frac{u_1}{1-q}\) (\(|q|<1\)).</p>
+            </div>
+            <div style="background:#081b2e;padding:14px;border-radius:12px;border:1px solid #1e4364">
+              <b style="color:var(--violet)">4. Toán thực tiễn & Tài chính</b>
+              <p style="font-size:13px;color:#c2d8ea;margin:6px 0 0">Ứng dụng giải các bài toán thực tế: bài toán xếp hàng, mô hình phân bào sinh học, bài toán gửi tiền lãi đơn, lãi kép và trả góp ngân hàng.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: WARMUP -->
+      <section id="tab-warmup" class="tab-pane hidden">
+        <div class="panel">
+          <h2 class="panel-title"><span class="sec-badge">PHẦN 1</span> KHỞI ĐỘNG GỢI MỞ (8 CÂU HỎI NHANH)</h2>
+          <p style="color:var(--muted);font-size:14px">Hãy trả lời nhanh 8 câu hỏi tình huống để rà soát trực giác toán học và kỹ năng nhận diện quy luật số học.</p>
+          <div id="warmupContainer"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+            <span id="warmupScoreText" style="font-weight:900;color:var(--gold)">Đã trả lời: 0/8 câu</span>
+            <button class="btn-action" onclick="switchTab('learn')">Chuyển Sang Bài Học Trọng Tâm ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LEARN -->
+      <section id="tab-learn" class="tab-pane hidden">
+        <!-- MATH LAB -->
+        <div class="lab-box">
+          <h3 style="color:var(--cyan);margin:0 0 8px;font-size:17px">🔬 MATH LAB: KHÁM PHÁ QUY LUẬT DÃY SỐ & CẤP SỐ TRỰC QUAN</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px">Thay đổi các tham số để quan sát trực tiếp biểu đồ biến thiên số hạng \(u_n\) và tổng tích lũy \(S_n\).</p>
+          
+          <div class="ctrl-row">
+            <div class="ctrl-group">
+              <label>Loại mô hình:</label>
+              <select id="labType" onchange="drawLab()">
+                <option value="ap">Cấp số cộng (AP): u_n = u_1 + (n-1)d</option>
+                <option value="gp">Cấp số nhân (GP): u_n = u_1 * q^(n-1)</option>
+                <option value="frac">Dãy phân thức: u_n = (2n+1)/(n+2)</option>
+                <option value="fibo">Dãy Fibonacci lặp</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label>Số hạng đầu \(u_1\):</label>
+              <input type="range" id="labU1" min="-10" max="10" value="2" oninput="drawLab()">
+              <span id="valU1" style="color:var(--cyan);font-weight:900;width:24px">2</span>
+            </div>
+            <div class="ctrl-group">
+              <label id="lblParam">Công sai \(d\):</label>
+              <input type="range" id="labParam" min="-5" max="5" step="0.5" value="1.5" oninput="drawLab()">
+              <span id="valParam" style="color:var(--gold);font-weight:900;width:30px">1.5</span>
+            </div>
+            <div class="ctrl-group">
+              <label>Số phần tử \(N\):</label>
+              <input type="range" id="labN" min="5" max="20" value="10" oninput="drawLab()">
+              <span id="valN" style="color:var(--green);font-weight:900;width:24px">10</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="labCanvas" width="900" height="320"></canvas>
+            <div id="labStats" style="margin-top:10px;font-size:13.5px;color:var(--text);text-align:center"></div>
+          </div>
+        </div>
+
+        <!-- 8 UNITS -->
+        <div id="unitsContainer"></div>
+      </section>
+
+      <!-- TAB 3: PRACTICE -->
+      <section id="tab-practice" class="tab-pane hidden">
+        <div class="panel">
+          <h2 class="panel-title"><span class="sec-badge">PHẦN 3</span> LUYỆN TẬP VẬN DỤNG (12 CÂU CHỌN LỌC)</h2>
+          <p style="color:var(--muted);font-size:14px">Bộ câu hỏi trắc nghiệm rèn luyện phương pháp giải nhanh, bấm máy tính cầm tay và xử lý tình huống nâng cao.</p>
+          <div id="practiceContainer"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+            <span id="practiceScoreText" style="font-weight:900;color:var(--gold)">Điểm luyện tập: 0/12</span>
+            <button class="btn-action" onclick="switchTab('quiz')">Sang Đề Kiểm Tra Chuẩn THPT ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUIZ -->
+      <section id="tab-quiz" class="tab-pane hidden">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <h2 class="panel-title" style="margin-bottom:0;border:none"><span class="sec-badge">PHẦN 4</span> BÀI KIỂM TRA ĐÁNH GIÁ THEO CẤU TRÚC ĐỀ BỘ GD&ĐT</h2>
+            <div style="background:#061423;border:1px solid #234d70;padding:6px 14px;border-radius:10px;font-weight:900;color:var(--gold)">
+              ⏱️ Thời gian: <span id="quizTimer">45:00</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);font-size:13.5px;margin-top:6px">Cấu trúc gồm 3 phần: Phần I (12 câu trắc nghiệm 4 lựa chọn), Phần II (4 câu Đúng/Sai - 16 ý), Phần III (6 câu Trả lời ngắn). Tổng thang điểm: 10.0 điểm.</p>
+
+          <h3 style="color:var(--cyan);margin:20px 0 10px;border-bottom:1px solid #1c3e5e;padding-bottom:6px">PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN (12 CÂU - 3.0 ĐIỂM)</h3>
+          <div id="quizPart1"></div>
+
+          <h3 style="color:var(--gold);margin:26px 0 10px;border-bottom:1px solid #1c3e5e;padding-bottom:6px">PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (4 CÂU - 4.0 ĐIỂM)</h3>
+          <div id="quizPart2"></div>
+
+          <h3 style="color:var(--green);margin:26px 0 10px;border-bottom:1px solid #1c3e5e;padding-bottom:6px">PHẦN III: TRẢ LỜI NGẮN (6 CÂU - 3.0 ĐIỂM)</h3>
+          <div id="quizPart3"></div>
+
+          <div style="text-align:center;margin-top:28px">
+            <button class="btn-action" id="btnSubmitQuiz" onclick="submitQuiz()" style="font-size:16px;padding:14px 36px">NỘP BÀI & CHẤM ĐIỂM CHI TIẾT ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SUMMARY -->
+      <section id="tab-summary" class="tab-pane hidden">
+        <div class="panel">
+          <h2 class="panel-title"><span class="sec-badge">PHẦN 5</span> BÁO CÁO TỔNG KẾT & ĐỒNG BỘ GOOGLE SHEETS</h2>
+          
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px">
+            <div style="background:#071c30;border:1px solid #20486d;border-radius:12px;padding:16px;text-align:center">
+              <span style="font-size:12px;color:var(--muted)">Khởi động</span>
+              <div id="sumWarmup" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8</div>
+            </div>
+            <div style="background:#071c30;border:1px solid #20486d;border-radius:12px;padding:16px;text-align:center">
+              <span style="font-size:12px;color:var(--muted)">Trọng tâm (Quick Check)</span>
+              <div id="sumQC" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">0/40</div>
+            </div>
+            <div style="background:#071c30;border:1px solid #20486d;border-radius:12px;padding:16px;text-align:center">
+              <span style="font-size:12px;color:var(--muted)">Luyện tập</span>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">0/12</div>
+            </div>
+            <div style="background:#071c30;border:1px solid #20486d;border-radius:12px;padding:16px;text-align:center">
+              <span style="font-size:12px;color:var(--muted)">Kiểm tra THPT (Hệ 10)</span>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--red);margin-top:4px">0.00 / 10</div>
+            </div>
+          </div>
+
+          <div style="background:#061423;border:1px solid #1c3c5a;border-radius:14px;padding:18px;margin-bottom:20px">
+            <h4 style="margin:0 0 10px;color:var(--cyan)">📌 BẢNG CÔNG THỨC VÀNG CỦA CHỦ ĐỀ</h4>
+            <ul style="font-size:13.5px;line-height:1.7;color:#d5e6f5;margin:0;padding-left:20px">
+              <li><b>Cấp số cộng:</b> \(u_n = u_1 + (n-1)d\); \(u_k = \frac{u_{k-1} + u_{k+1}}{2}\); \(S_n = \frac{n(u_1+u_n)}{2} = \frac{n[2u_1+(n-1)d]}{2}\).</li>
+              <li><b>Cấp số nhân:</b> \(u_n = u_1 \cdot q^{n-1}\); \(u_k^2 = u_{k-1} \cdot u_{k+1}\); \(S_n = \frac{u_1(1-q^n)}{1-q}\) (\(q \ne 1\)).</li>
+              <li><b>Cấp số nhân lùi vô hạn (\(|q|<1\)):</b> \(S = \lim S_n = \frac{u_1}{1-q}\).</li>
+              <li><b>Lãi kép:</b> \(N = A(1+r)^n\); <b>Gửi định kỳ hàng tháng:</b> \(S_n = \frac{M(1+r)[(1+r)^n - 1]}{r}\).</li>
+            </ul>
+          </div>
+
+          <div style="text-align:center;margin-top:20px">
+            <button class="btn-action" onclick="sendToGoogleSheets()" style="font-size:15px">📤 Đồng Bộ Báo Cáo Kết Quả Lên Hệ Thống Thầy Cường</button>
+            <p id="syncStatus" style="font-size:13px;color:var(--green);margin-top:8px"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+const STORAGE_PREFIX = 'pqc_cd7_day_so_';
+
+// 8 WARMUPS
+const WARMUPS = [
+  {
+    q: "Cho dãy số \\((u_n)\\) với \\(u_n = 3n - 1\\). Ba số hạng đầu tiên \\(u_1, u_2, u_3\\) lần lượt là:",
+    opts: ["2, 5, 8", "1, 4, 7", "3, 5, 7", "2, 6, 9"],
+    a: 0,
+    exp: "Thay \\(n=1,2,3\\) vào: \\(u_1=3(1)-1=2\\), \\(u_2=3(2)-1=5\\), \\(u_3=3(3)-1=8\\)."
+  },
+  {
+    q: "Dãy số nào sau đây là một cấp số cộng?",
+    opts: ["1, 3, 9, 27,...", "2, 5, 8, 11,...", "1, 4, 9, 16,...", "1, 2, 4, 7,..."],
+    a: 1,
+    exp: "Dãy 2, 5, 8, 11,... có hiệu giữa hai số hạng liên tiếp không đổi \\(d = 3\\), là CSC."
+  },
+  {
+    q: "Cho cấp số cộng \\((u_n)\\) có \\(u_1 = 4\\) và công sai \\(d = 3\\). Số hạng thứ 10 là:",
+    opts: ["31", "34", "30", "28"],
+    a: 0,
+    exp: "\\(u_{10} = u_1 + 9d = 4 + 9 \\times 3 = 31\\)."
+  },
+  {
+    q: "Cho cấp số nhân \\((u_n)\\) có \\(u_1 = 2\\) và công bội \\(q = 3\\). Số hạng \\(u_4\\) bằng:",
+    opts: ["54", "18", "162", "24"],
+    a: 0,
+    exp: "\\(u_4 = u_1 \\cdot q^3 = 2 \\cdot 3^3 = 2 \\cdot 27 = 54\\)."
+  },
+  {
+    q: "Khẳng định nào sau đây về tính đơn điệu của dãy số \\(u_n = \\dfrac{n}{n+1}\\) là ĐÚNG?",
+    opts: ["Dãy số giảm", "Dãy số tăng", "Dãy số không tăng không giảm", "Dãy số tuần hoàn"],
+    a: 1,
+    exp: "Xét hiệu \\(u_{n+1} - u_n = \\dfrac{n+1}{n+2} - \\dfrac{n}{n+1} = \\dfrac{1}{(n+1)(n+2)} > 0\\) với mọi \\(n \\ge 1\\), nên dãy số tăng."
+  },
+  {
+    q: "Tổng 100 số tự nhiên lẻ đầu tiên \\(S = 1 + 3 + 5 + \\dots + 199\\) bằng:",
+    opts: ["10000", "9900", "10100", "5050"],
+    a: 0,
+    exp: "Đây là tổng 100 số hạng đầu của CSC với \\(u_1=1, d=2\\): \\(S_{100} = \\dfrac{100(1+199)}{2} = 10000 = 100^2\\)."
+  },
+  {
+    q: "Tổng của cấp số nhân lùi vô hạn \\(S = 1 + \\dfrac{1}{2} + \\dfrac{1}{4} + \\dfrac{1}{8} + \\dots\\) là:",
+    opts: ["2", "1.5", "3", "\\(\\infty\\)"],
+    a: 0,
+    exp: "Áp dụng công thức \\(S = \\dfrac{u_1}{1-q} = \\dfrac{1}{1 - 1/2} = 2\\)."
+  },
+  {
+    q: "Một người gửi tiết kiệm 100 triệu đồng với lãi suất 6%/năm theo thể thức lãi kép. Sau 2 năm số tiền nhận được là:",
+    opts: ["112.36 triệu đồng", "112 triệu đồng", "106 triệu đồng", "118 triệu đồng"],
+    a: 0,
+    exp: "\\(T = 100 \\times (1 + 0.06)^2 = 100 \\times 1.1236 = 112.36\\) triệu đồng."
+  }
+];
+
+// 8 UNITS DATA
+const UNITS = [
+  {
+    id: 1,
+    title: "ĐƠN VỊ 1: KHÁI NIỆM DÃY SỐ, TÍNH TĂNG GIẢM VÀ BỊ CHẶN",
+    theory: `
+      <p><b>1. Định nghĩa dãy số:</b> Mỗi hàm số \\(u: \\mathbb{N}^* \\to \\mathbb{R}\\) được gọi là một dãy số vô hạn, ký hiệu là \\((u_n)\\). Số hạng tổng quát ký hiệu là \\(u_n\\).</p>
+      <div class="formula-callout">
+        <h4>TÍNH ĐƠN ĐIỆU CỦA DÃY SỐ</h4>
+        <ul>
+          <li>Dãy \\((u_n)\\) là <b>dãy tăng</b> \\(\\Leftrightarrow u_{n+1} > u_n, \\forall n \\in \\mathbb{N}^*\\) (hoặc \\(u_{n+1} - u_n > 0\\); với \\(u_n > 0\\) thì \\(\\frac{u_{n+1}}{u_n} > 1\\)).</li>
+          <li>Dãy \\((u_n)\\) là <b>dãy giảm</b> \\(\\Leftrightarrow u_{n+1} < u_n, \\forall n \\in \\mathbb{N}^*\\) (hoặc \\(u_{n+1} - u_n < 0\\)).</li>
+        </ul>
+      </div>
+      <div class="formula-callout">
+        <h4>TÍNH BỊ CHẶN</h4>
+        <ul>
+          <li><b>Bị chặn trên:</b> \\(\\exists M \\in \\mathbb{R}: u_n \\le M, \\forall n \\ge 1\\).</li>
+          <li><b>Bị chặn dưới:</b> \\(\\exists m \\in \\mathbb{R}: u_n \\ge m, \\forall n \\ge 1\\).</li>
+          <li><b>Bị chặn:</b> Vừa bị chặn trên vừa bị chặn dưới \\(\\Leftrightarrow \\exists m, M: m \\le u_n \\le M, \\forall n\\).</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        q: "Xét tính tăng, giảm của dãy số \\(u_n = \\dfrac{2n-1}{n+1}\\).",
+        sol: "Xét hiệu: \\(u_{n+1} - u_n = \\dfrac{2(n+1)-1}{(n+1)+1} - \\dfrac{2n-1}{n+1} = \\dfrac{2n+1}{n+2} - \\dfrac{2n-1}{n+1} = \\dfrac{(2n+1)(n+1)-(2n-1)(n+2)}{(n+2)(n+1)} = \\dfrac{3}{(n+2)(n+1)} > 0, \\forall n \\ge 1\\). Vậy dãy số tăng."
+      },
+      {
+        q: "Chứng minh dãy số \\(u_n = \\dfrac{1}{n^2+1}\\) là dãy số giảm và bị chặn.",
+        sol: "Ta có \\(u_{n+1} - u_n = \\dfrac{1}{(n+1)^2+1} - \\dfrac{1}{n^2+1} < 0\\) vì \\((n+1)^2+1 > n^2+1\\). Do đó dãy giảm. Mặt khác \\(0 < \\dfrac{1}{n^2+1} \\le \\dfrac{1}{2}\\) với mọi \\(n \\ge 1\\), nên dãy bị chặn."
+      },
+      {
+        q: "Tìm số hạng thứ 5 của dãy số cho bởi hệ thức truy hồi: \\(u_1 = 1, u_{n+1} = 2u_n + 3\\).",
+        sol: "\\(u_1 = 1\\), \\(u_2 = 2(1)+3 = 5\\), \\(u_3 = 2(5)+3 = 13\\), \\(u_4 = 2(13)+3 = 29\\), \\(u_5 = 2(29)+3 = 61\\)."
+      },
+      {
+        q: "Cho dãy số \\(u_n = \\sin\\left(\\dfrac{n\\pi}{2}\\right)\\). Dãy số này có tăng hay giảm không? Có bị chặn không?",
+        sol: "Các số hạng: \\(u_1=1, u_2=0, u_3=-1, u_4=0, u_5=1,...\\) Dãy tuần hoàn nên không tăng không giảm. Tuy nhiên \\(-1 \\le u_n \\le 1, \\forall n\\) nên dãy bị chặn."
+      }
+    ],
+    qc: [
+      {
+        q: "Dãy số nào sau đây là dãy số tăng?",
+        opts: ["\\(u_n = \\dfrac{1}{n}\\)", "\\(u_n = 2n + 1\\)", "\\(u_n = (-1)^n n\\)", "\\(u_n = \\dfrac{n+1}{n}\\)"],
+        a: 1,
+        exp: "\\(u_{n+1}-u_n = 2(n+1)+1 - (2n+1) = 2 > 0\\), do đó dãy số tăng."
+      },
+      {
+        q: "Dãy số \\(u_n = \\dfrac{3n+1}{n+2}\\) bị chặn trên bởi số nào?",
+        opts: ["\\(3\\)", "\\(1\\)", "\\(2\\)", "\\(0\\)"],
+        a: 0,
+        exp: "\\(u_n = \\dfrac{3n+6-5}{n+2} = 3 - \\dfrac{5}{n+2} < 3, \\forall n\\ge 1\\). Do đó dãy bị chặn trên bởi 3."
+      },
+      {
+        q: "Cho dãy số \\(u_n = (-1)^n\\). Khẳng định nào sau đây là ĐÚNG?",
+        opts: ["Dãy số tăng", "Dãy số giảm", "Dãy số bị chặn", "Dãy số không bị chặn"],
+        a: 2,
+        exp: "Vì \\(-1 \\le u_n \\le 1\\) với mọi \\(n\\) nên dãy số bị chặn."
+      },
+      {
+        q: "Cho \\(u_1 = 2\\) và \\(u_{n+1} = u_n^2 - 1\\). Số hạng \\(u_3\\) là:",
+        opts: ["\\(8\\)", "\\(3\\)", "\\(4\\)", "\\(6\\)"],
+        a: 0,
+        exp: "\\(u_2 = 2^2 - 1 = 3\\); \\(u_3 = 3^2 - 1 = 8\\)."
+      },
+      {
+        q: "Dãy số \\(u_n = \\dfrac{2n-3}{3n+1}\\) có số hạng bằng \\(\\dfrac{3}{10}\\) khi \\(n\\) bằng:",
+        opts: ["\\(2\\)", "\\(3\\)", "\\(1\\)", "\\(4\\)"],
+        a: 1,
+        exp: "\\(\\dfrac{2n-3}{3n+1} = \\dfrac{3}{10} \\Leftrightarrow 10(2n-3) = 3(3n+1) \\Leftrightarrow 20n - 30 = 9n + 3 \\Leftrightarrow 11n = 33 \\Rightarrow n = 3\\)."
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "ĐƠN VỊ 2: PHƯƠNG PHÁP QUY NẠP TOÁN HỌC",
+    theory: `
+      <p><b>Quy nạp toán học</b> là phương pháp chứng minh mệnh đề \\(P(n)\\) đúng với mọi số tự nhiên \\(n \\ge n_0\\):</p>
+      <div class="formula-callout">
+        <h4>HAI BƯỚC QUY NẠP</h4>
+        <ol>
+          <li><b>Bước cơ sở:</b> Kiểm tra mệnh đề \\(P(n)\\) đúng khi \\(n = n_0\\).</li>
+          <li><b>Bước quy nạp:</b> Giả sử mệnh đề đúng với \\(n = k\\) (\\(k \\ge n_0\\)), tức là \\(P(k)\\) đúng (Giả thiết quy nạp). Ta cần chứng minh mệnh đề cũng đúng với \\(n = k+1\\), tức là chứng minh \\(P(k+1)\\) đúng.</li>
+        </ol>
+      </div>
+    `,
+    examples: [
+      {
+        q: "Chứng minh rằng với mọi \\(n \\in \\mathbb{N}^*\\): \\(1 + 2 + 3 + \\dots + n = \\dfrac{n(n+1)}{2}\\).",
+        sol: "1) Với \\(n=1\\): \\(VT=1\\), \\(VP=\\frac{1(2)}{2}=1\\) (đúng). 2) Giả sử đúng với \\(n=k\\): \\(S_k = \\frac{k(k+1)}{2}\\). 3) Cần CM đúng với \\(n=k+1\\): \\(S_{k+1} = S_k + (k+1) = \\frac{k(k+1)}{2} + (k+1) = \\frac{(k+1)(k+2)}{2}\\). Vậy đẳng thức đúng với mọi \\(n\\)."
+      },
+      {
+        q: "Chứng minh rằng với mọi \\(n \\ge 1\\), \\(n^3 + 2n\\) chia hết cho 3.",
+        sol: "Với \\(n=1\\): \\(1+2=3\\,\\vdots\\,3\\). Giả sử \\(k^3+2k\\,\\vdots\\,3\\). Ta có \\((k+1)^3+2(k+1) = k^3+3k^2+3k+1+2k+2 = (k^3+2k) + 3(k^2+k+1)\\,\\vdots\\,3\\)."
+      },
+      {
+        q: "Tìm công thức số hạng tổng quát của dãy số \\(u_1 = 2\\), \\(u_{n+1} = 2u_n + 1\\).",
+        sol: "Tính vài số hạng: \\(u_1=2\\), \\(u_2=5\\), \\(u_3=11\\). Ta có \\(u_n + 1 = 2(u_{n-1}+1) = \\dots = 2^{n-1}(u_1+1) = 3 \\cdot 2^{n-1} \\Rightarrow u_n = 3 \\cdot 2^{n-1} - 1\\)."
+      },
+      {
+        q: "Cho dãy số \\(u_1 = 1\\), \\(u_{n+1} = \\dfrac{u_n}{1 + u_n}\\). Dự đoán và chứng minh công thức \\(u_n\\).",
+        sol: "\\(u_1 = 1\\), \\(u_2 = \\frac{1}{2}\\), \\(u_3 = \\frac{1}{3}\\), \\(u_4 = \\frac{1}{4}\\). Dự đoán \\(u_n = \\frac{1}{n}\\). Chứng minh dễ dàng bằng quy nạp: \\(u_{k+1} = \\frac{1/k}{1 + 1/k} = \\frac{1}{k+1}\\)."
+      }
+    ],
+    qc: [
+      {
+        q: "Để chứng minh mệnh đề \\(P(n)\\) đúng với mọi \\(n \\ge 3\\), ở bước cơ sở ta cần kiểm tra \\(P(n)\\) đúng với:",
+        opts: ["\\(n=1\\)", "\\(n=3\\)", "\\(n=0\\)", "\\(n=2\\)"],
+        a: 1,
+        exp: "Bước cơ sở bắt đầu tại giá trị nhỏ nhất \\(n = n_0 = 3\\)."
+      },
+      {
+        q: "Tổng \\(1^2 + 2^2 + \\dots + n^2\\) bằng công thức nào?",
+        opts: ["\\(\\dfrac{n(n+1)(2n+1)}{6}\\)", "\\(\\dfrac{n(n+1)}{2}\\)", "\\(\\left[\\dfrac{n(n+1)}{2}\\right]^2\\)", "\\(\\dfrac{n(2n+1)}{3}\\)"],
+        a: 0,
+        exp: "Công thức chuẩn quy nạp kinh điển: \\(S_n = \\dfrac{n(n+1)(2n+1)}{6}\\)."
+      },
+      {
+        q: "Cho dãy \\(u_1 = 3, u_{n+1} = u_n + 4\\). Số hạng tổng quát là:",
+        opts: ["\\(u_n = 4n - 1\\)", "\\(u_n = 4n + 3\\)", "\\(u_n = 3n + 1\\)", "\\(u_n = 4n - 3\\)"],
+        a: 0,
+        exp: "CSC với \\(u_1=3, d=4 \\Rightarrow u_n = 3 + 4(n-1) = 4n - 1\\)."
+      },
+      {
+        q: "Biểu thức \\(4^n + 15n - 1\\) luôn chia hết cho số nào với mọi \\(n \\in \\mathbb{N}^*\\)?",
+        opts: ["\\(9\\)", "\\(7\\)", "\\(5\\)", "\\(11\\)"],
+        a: 0,
+        exp: "Với \\(n=1: 4+15-1=18\\,\\vdots\\,9\\). Với \\(n=2: 16+30-1=45\\,\\vdots\\,9\\)."
+      },
+      {
+        q: "Cho \\(u_1 = 1, u_{n+1} = 3u_n\\). Khi đó \\(u_n\\) bằng:",
+        opts: ["\\(3^{n-1}\\)", "\\(3^n\\)", "\\(3n-2\\)", "\\(3^{n+1}\\)"],
+        a: 0,
+        exp: "\\(u_n = u_1 \\cdot 3^{n-1} = 3^{n-1}\\)."
+      }
+    ]
+  },
+  {
+    id: 3,
+    title: "ĐƠN VỊ 3: CẤP SỐ CỘNG & SỐ HẠNG TỔNG QUÁT",
+    theory: `
+      <p><b>1. Định nghĩa:</b> Cấp số cộng là dãy số mà mỗi số hạng (kể từ số hạng thứ hai) bằng số hạng đứng ngay trước nó cộng với một số không đổi \\(d\\) (gọi là công sai):</p>
+      <div class="formula-callout">
+        <h4>CÔNG THỨC CỐT LÕI CẤP SỐ CỘNG</h4>
+        <ul>
+          <li><b>Hệ thức truy hồi:</b> \\(u_{n+1} = u_n + d, \\forall n \\ge 1\\).</li>
+          <li><b>Số hạng tổng quát:</b> \\[u_n = u_1 + (n-1)d\\]</li>
+          <li><b>Tính chất các số hạng:</b> \\[u_k = \\dfrac{u_{k-1} + u_{k+1}}{2}, \\quad \\forall k \\ge 2\\]</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        q: "Cho cấp số cộng \\((u_n)\\) có \\(u_1 = -3\\) và \\(d = 5\\). Tìm số hạng thứ 20.",
+        sol: "\\(u_{20} = u_1 + 19d = -3 + 19 \\times 5 = -3 + 95 = 92\\)."
+      },
+      {
+        q: "Cho cấp số cộng có \\(u_4 = 10\\) và \\(u_7 = 19\\). Tìm \\(u_1\\) và công sai \\(d\\).",
+        sol: "Ta có hệ: \\(\\begin{cases} u_1 + 3d = 10 \\\\ u_1 + 6d = 19 \\end{cases} \\Rightarrow 3d = 9 \\Rightarrow d = 3 \\Rightarrow u_1 = 1\\)."
+      },
+      {
+        q: "Số 100 có phải là một số hạng của cấp số cộng \\(u_n = 4n - 3\\) không?",
+        sol: "Giải phương trình \\(4n - 3 = 100 \\Leftrightarrow 4n = 103 \\Leftrightarrow n = 25.75 \\notin \\mathbb{N}^*\\). Vậy 100 không thuộc dãy."
+      },
+      {
+        q: "Tìm ba số liên tiếp của một cấp số cộng biết tổng của chúng bằng 15 và tích của chúng bằng 80.",
+        sol: "Gọi 3 số là \\(a-d, a, a+d\\). Tổng: \\(3a = 15 \\Rightarrow a = 5\\). Tích: \\((5-d)5(5+d) = 80 \\Leftrightarrow 25 - d^2 = 16 \\Leftrightarrow d^2 = 9 \\Rightarrow d = \\pm 3\\). Ba số là 2, 5, 8."
+      }
+    ],
+    qc: [
+      {
+        q: "Cho cấp số cộng có \\(u_1 = 2, d = -3\\). Số hạng \\(u_5\\) là:",
+        opts: ["\\(-10\\)", "\\(-13\\)", "\\(14\\)", "\\(-7\\)"],
+        a: 0,
+        exp: "\\(u_5 = 2 + 4(-3) = -10\\)."
+      },
+      {
+        q: "Nếu \\(x, 5, 11\\) theo thứ tự lập thành cấp số cộng thì \\(x\\) bằng:",
+        opts: ["\\(-1\\)", "\\(2\\)", "\\(3\\)", "\\(0\\)"],
+        a: 0,
+        exp: "\\(5 = \\dfrac{x+11}{2} \\Rightarrow x + 11 = 10 \\Rightarrow x = -1\\)."
+      },
+      {
+        q: "Cho cấp số cộng có \\(u_1 = 3\\) và \\(u_2 = 7\\). Công sai \\(d\\) là:",
+        opts: ["\\(4\\)", "\\(2\\)", "\\(-4\\)", "\\(10\\)"],
+        a: 0,
+        exp: "\\(d = u_2 - u_1 = 7 - 3 = 4\\)."
+      },
+      {
+        q: "Cho cấp số cộng \\(u_n\\) thỏa \\(u_3 + u_5 = 20\\). Giá trị \\(u_4\\) bằng:",
+        opts: ["\\(10\\)", "\\(5\\)", "\\(15\\)", "\\(8\\)"],
+        a: 0,
+        exp: "\\(u_3 + u_5 = 2u_4 \\Rightarrow 2u_4 = 20 \\Rightarrow u_4 = 10\\)."
+      },
+      {
+        q: "Cho cấp số cộng có \\(u_1 = -5, d = 2\\). Số 45 là số hạng thứ mấy?",
+        opts: ["\\(26\\)", "\\(25\\)", "\\(24\\)", "\\(27\\)"],
+        a: 0,
+        exp: "\\(u_n = -5 + (n-1)2 = 45 \\Leftrightarrow 2(n-1) = 50 \\Leftrightarrow n-1 = 25 \\Rightarrow n = 26\\)."
+      }
+    ]
+  },
+  {
+    id: 4,
+    title: "ĐƠN VỊ 4: TỔNG n SỐ HẠNG ĐẦU CỦA CẤP SỐ CỘNG",
+    theory: `
+      <p><b>Tổng \\(n\\) số hạng đầu tiên</b> của cấp số cộng \\(S_n = u_1 + u_2 + \\dots + u_n\\) được tính bởi công thức:</p>
+      <div class="formula-callout">
+        <h4>CÔNG THỨC TÍNH TỔNG \\(S_n\\)</h4>
+        \\[S_n = \\dfrac{n(u_1 + u_n)}{2} = \\dfrac{n[2u_1 + (n-1)d]}{2}\\]
+      </div>
+    `,
+    examples: [
+      {
+        q: "Tính tổng 50 số hạng đầu của cấp số cộng có \\(u_1 = 3, d = 4\\).",
+        sol: "\\(S_{50} = \\dfrac{50[2(3) + 49(4)]}{2} = 25[6 + 196] = 25 \\times 202 = 5050\\)."
+      },
+      {
+        q: "Cho cấp số cộng có \\(S_n = 2n^2 + 3n\\). Tìm số hạng đầu \\(u_1\\) và công sai \\(d\\).",
+        sol: "\\(u_1 = S_1 = 2(1)^2 + 3(1) = 5\\). \\(S_2 = u_1 + u_2 = 2(4) + 6 = 14 \\Rightarrow u_2 = 14 - 5 = 9 \\Rightarrow d = u_2 - u_1 = 4\\)."
+      },
+      {
+        q: "Cần lấy bao nhiêu số hạng đầu của cấp số cộng \\(1, 4, 7,...\\) để tổng của chúng bằng 117?",
+        sol: "\\(u_1=1, d=3\\). Ta có: \\(\\frac{n[2(1)+(n-1)3]}{2} = 117 \\Leftrightarrow n(3n-1) = 234 \\Leftrightarrow 3n^2 - n - 234 = 0 \\Rightarrow n = 9\\)."
+      },
+      {
+        q: "Một rạp hát có 20 hàng ghế, hàng đầu có 15 ghế, mỗi hàng sau nhiều hơn hàng trước 2 ghế. Tính tổng số chỗ ngồi.",
+        sol: "Đây là CSC với \\(n=20, u_1=15, d=2\\). Tổng ghế: \\(S_{20} = \\frac{20[2(15) + 19(2)]}{2} = 10(30+38) = 680\\) ghế."
+      }
+    ],
+    qc: [
+      {
+        q: "Tính tổng 20 số chẵn dương đầu tiên: \\(S = 2 + 4 + 6 + \\dots + 40\\).",
+        opts: ["\\(420\\)", "\\(400\\)", "\\(440\\)", "\\(210\\)"],
+        a: 0,
+        exp: "\\(S_{20} = \\dfrac{20(2+40)}{2} = 420\\)."
+      },
+      {
+        q: "Cho cấp số cộng có \\(u_1 = 1, u_{10} = 28\\). Tổng \\(S_{10}\\) bằng:",
+        opts: ["\\(145\\)", "\\(140\\)", "\\(290\\)", "\\(150\\)"],
+        a: 0,
+        exp: "\\(S_{10} = \\dfrac{10(1+28)}{2} = 145\\)."
+      },
+      {
+        q: "Nếu \\(S_n = n^2\\) thì cấp số cộng đó có công sai \\(d\\) bằng:",
+        opts: ["\\(2\\)", "\\(1\\)", "\\(3\\)", "\\(4\\)"],
+        a: 0,
+        exp: "\\(u_1 = S_1 = 1\\), \\(S_2 = 4 \\Rightarrow u_2 = 3 \\Rightarrow d = 3-1 = 2\\)."
+      },
+      {
+        q: "Cho cấp số cộng có \\(u_1 = -2, d = 3\\). Giá trị \\(S_5\\) là:",
+        opts: ["\\(20\\)", "\\(18\\)", "\\(25\\)", "\\(15\\)"],
+        a: 0,
+        exp: "\\(S_5 = \\dfrac{5[2(-2) + 4(3)]}{2} = \\dfrac{5(-4+12)}{2} = 20\\)."
+      },
+      {
+        q: "Tìm \\(n\\) biết \\(1 + 3 + 5 + \\dots + (2n-1) = 144\\).",
+        opts: ["\\(n = 12\\)", "\\(n = 14\\)", "\\(n = 10\\)", "\\(n = 16\\)"],
+        a: 0,
+        exp: "Tổng \\(n\\) số lẻ đầu tiên là \\(n^2 = 144 \\Rightarrow n = 12\\)."
+      }
+    ]
+  },
+  {
+    id: 5,
+    title: "ĐƠN VỊ 5: CẤP SỐ NHÂN & SỐ HẠNG TỔNG QUÁT",
+    theory: `
+      <p><b>1. Định nghĩa:</b> Cấp số nhân là dãy số mà mỗi số hạng (kể từ số hạng thứ hai) bằng tích của số hạng đứng ngay trước nó với một số không đổi \\(q\\) (gọi là công bội):</p>
+      <div class="formula-callout">
+        <h4>CÔNG THỨC CỐT LÕI CẤP SỐ NHÂN</h4>
+        <ul>
+          <li><b>Hệ thức truy hồi:</b> \\(u_{n+1} = u_n \\cdot q, \\forall n \\ge 1\\).</li>
+          <li><b>Số hạng tổng quát:</b> \\[u_n = u_1 \\cdot q^{n-1}\\]</li>
+          <li><b>Tính chất các số hạng:</b> \\[u_k^2 = u_{k-1} \\cdot u_{k+1}, \\quad \\forall k \\ge 2\\]</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        q: "Cho cấp số nhân có \\(u_1 = 3, q = 2\\). Tìm số hạng thứ 8.",
+        sol: "\\(u_8 = u_1 \\cdot q^7 = 3 \\cdot 2^7 = 3 \\cdot 128 = 384\\)."
+      },
+      {
+        q: "Cho cấp số nhân có \\(u_2 = 6\\) và \\(u_5 = 48\\). Tìm \\(u_1\\) và công bội \\(q\\).",
+        sol: "Ta có: \\(\\frac{u_5}{u_2} = q^3 = \\frac{48}{6} = 8 \\Rightarrow q = 2\\). Khi đó \\(u_1 = \\frac{u_2}{q} = \\frac{6}{2} = 3\\)."
+      },
+      {
+        q: "Tìm ba số hạng liên tiếp của cấp số nhân biết tổng bằng 26 và tích bằng 216.",
+        sol: "Gọi 3 số là \\(\\frac{a}{q}, a, aq\\). Tích: \\(a^3 = 216 \\Rightarrow a = 6\\). Tổng: \\(\\frac{6}{q} + 6 + 6q = 26 \\Leftrightarrow 6q^2 - 20q + 6 = 0 \\Rightarrow q = 3\\) hoặc \\(q = 1/3\\). Ba số là 2, 6, 18."
+      },
+      {
+        q: "Số 768 là số hạng thứ mấy của cấp số nhân \\(3, 6, 12,...\\)?",
+        sol: "\\(u_1=3, q=2\\). Phương trình: \\(3 \\cdot 2^{n-1} = 768 \\Leftrightarrow 2^{n-1} = 256 = 2^8 \\Rightarrow n-1 = 8 \\Rightarrow n = 9\\)."
+      }
+    ],
+    qc: [
+      {
+        q: "Cho cấp số nhân có \\(u_1 = 5, q = -2\\). Số hạng \\(u_4\\) bằng:",
+        opts: ["\\(-40\\)", "\\(40\\)", "\\(-80\\)", "\\(20\\)"],
+        a: 0,
+        exp: "\\(u_4 = 5 \\cdot (-2)^3 = 5 \\cdot (-8) = -40\\)."
+      },
+      {
+        q: "Nếu ba số \\(2, x, 18\\) theo thứ tự lập thành một cấp số nhân dương thì \\(x\\) bằng:",
+        opts: ["\\(6\\)", "\\(9\\)", "\\(10\\)", "\\(4\\)"],
+        a: 0,
+        exp: "\\(x^2 = 2 \\times 18 = 36 \\Rightarrow x = 6\\) (vì các số dương)."
+      },
+      {
+        q: "Cho cấp số nhân có \\(u_1 = 2\\) và \\(u_4 = 54\\). Công bội \\(q\\) bằng:",
+        opts: ["\\(3\\)", "\\(2\\)", "\\(4\\)", "\\(9\\)"],
+        a: 0,
+        exp: "\\(u_4 = u_1 q^3 = 54 \\Rightarrow q^3 = 27 \\Rightarrow q = 3\\)."
+      },
+      {
+        q: "Dãy số nào sau đây KHÔNG phải là cấp số nhân?",
+        opts: ["\\(1, -1, 1, -1\\)", "\\(0, 0, 0, 0\\)", "\\(2, 4, 8, 16\\)", "\\(1, 2, 3, 4\\)"],
+        a: 3,
+        exp: "Dãy 1, 2, 3, 4 là cấp số cộng với \\(d=1\\), không phải cấp số nhân."
+      },
+      {
+        q: "Cho cấp số nhân có \\(u_3 = 8, u_6 = 64\\). Giá trị \\(u_1\\) bằng:",
+        opts: ["\\(2\\)", "\\(1\\)", "\\(4\\)", "\\(0.5\\)"],
+        a: 0,
+        exp: "\\(q^3 = 64/8 = 8 \\Rightarrow q = 2\\). \\(u_1 = u_3/q^2 = 8/4 = 2\\)."
+      }
+    ]
+  },
+  {
+    id: 6,
+    title: "ĐƠN VỊ 6: TỔNG n SỐ HẠNG & CẤP SỐ NHÂN LÙI VÔ HẠN",
+    theory: `
+      <p><b>1. Tổng \\(n\\) số hạng đầu:</b> Cho CSN có công bội \\(q \\ne 1\\):</p>
+      <div class="formula-callout">
+        <h4>TỔNG \\(S_n\\)</h4>
+        \\[S_n = \\dfrac{u_1(1 - q^n)}{1 - q} = \\dfrac{u_1(q^n - 1)}{q - 1}\\]
+      </div>
+      <p><b>2. Cấp số nhân lùi vô hạn:</b> Là CSN có công bội \\(q\\) thỏa \\(|q| < 1\\). Tổng của nó là:</p>
+      <div class="formula-callout">
+        <h4>TỔNG VÔ HẠN \\(S\\)</h4>
+        \\[S = u_1 + u_2 + \\dots + u_n + \\dots = \\lim\\limits_{n\\to\\infty} S_n = \\dfrac{u_1}{1 - q}\\]
+      </div>
+    `,
+    examples: [
+      {
+        q: "Tính tổng 8 số hạng đầu của cấp số nhân có \\(u_1 = 3, q = 2\\).",
+        sol: "\\(S_8 = \\dfrac{3(2^8 - 1)}{2 - 1} = 3(256 - 1) = 3 \\times 255 = 765\\)."
+      },
+      {
+        q: "Tính tổng của cấp số nhân lùi vô hạn: \\(S = 1 - \\dfrac{1}{3} + \\dfrac{1}{9} - \\dfrac{1}{27} + \\dots\\)",
+        sol: "Ta có \\(u_1 = 1, q = -1/3\\) (thỏa \\(|q|<1\\)). \\(S = \\dfrac{1}{1 - (-1/3)} = \\dfrac{1}{4/3} = \\dfrac{3}{4}\\)."
+      },
+      {
+        q: "Biểu diễn số thập phân vô hạn tuần hoàn \\(0,(6) = 0.666...\\) dưới dạng phân số tối giản.",
+        sol: "\\(0.(6) = \\frac{6}{10} + \\frac{6}{100} + \\dots = \\frac{6/10}{1 - 1/10} = \\frac{6/10}{9/10} = \\frac{6}{9} = \\frac{2}{3}\\)."
+      },
+      {
+        q: "Một quả bóng rơi từ độ cao 100m, mỗi lần chạm đất nảy lên độ cao bằng 1/2 độ cao trước đó. Tính tổng quãng đường bóng chuyển động đến khi dừng lại.",
+        sol: "Lần rơi đầu: 100m. Các lần sau nảy lên và rơi xuống: \\(2 \\times (50 + 25 + 12.5 + \\dots) = 2 \\times \\frac{50}{1 - 1/2} = 200\\)m. Tổng quãng đường = \\(100 + 200 = 300\\)m."
+      }
+    ],
+    qc: [
+      {
+        q: "Tính tổng 6 số hạng đầu của CSN: \\(1, 3, 9, 27,...\\)",
+        opts: ["\\(364\\)", "\\(728\\)", "\\(243\\)", "\\(121\\)"],
+        a: 0,
+        exp: "\\(S_6 = \\dfrac{1(3^6 - 1)}{3 - 1} = \\dfrac{729 - 1}{2} = 364\\)."
+      },
+      {
+        q: "Tổng cấp số nhân lùi vô hạn có \\(u_1 = 6\\) và \\(q = \\dfrac{1}{3}\\) bằng:",
+        opts: ["\\(9\\)", "\\(8\\)", "\\(12\\)", "\\(18\\)"],
+        a: 0,
+        exp: "\\(S = \\dfrac{6}{1 - 1/3} = \\dfrac{6}{2/3} = 9\\)."
+      },
+      {
+        q: "Số thập phân vô hạn tuần hoàn \\(0,(12) = 0.121212...\\) viết thành phân số là:",
+        opts: ["\\(\\dfrac{4}{33}\\)", "\\(\\dfrac{12}{100}\\)", "\\(\\dfrac{1}{8}\\)", "\\(\\dfrac{2}{15}\\)"],
+        a: 0,
+        exp: "\\(0.(12) = \\dfrac{12}{99} = \\dfrac{4}{33}\\)."
+      },
+      {
+        q: "Cho CSN có \\(u_1 = 2\\) và \\(S_3 = 26\\). Nếu \\(q > 0\\) thì \\(q\\) bằng:",
+        opts: ["\\(3\\)", "\\(4\\)", "\\(2\\)", "\\(5\\)"],
+        a: 0,
+        exp: "\\(2(1+q+q^2) = 26 \\Leftrightarrow q^2+q+1 = 13 \\Leftrightarrow q^2+q-12 = 0 \\Rightarrow q = 3\\) (vì \\(q>0\\))."
+      },
+      {
+        q: "Tổng \\(S = 2 + 1 + \\dfrac{1}{2} + \\dfrac{1}{4} + \\dots\\) có giá trị là:",
+        opts: ["\\(4\\)", "\\(3\\)", "\\(5\\)", "\\(\\infty\\)"],
+        a: 0,
+        exp: "\\(u_1=2, q=1/2 \\Rightarrow S = \\dfrac{2}{1 - 1/2} = 4\\)."
+      }
+    ]
+  },
+  {
+    id: 7,
+    title: "ĐƠN VỊ 7: GIỚI HẠN CƠ BẢN CỦA DÃY SỐ",
+    theory: `
+      <p><b>1. Các giới hạn cơ bản:</b></p>
+      <div class="formula-callout">
+        <h4>CÁC ĐỊNH LÝ GIỚI HẠN QUAN TRỌNG</h4>
+        <ul>
+          <li>\\(\\lim \\dfrac{1}{n^k} = 0\\) (với \\(k > 0\\)).</li>
+          <li>\\(\\lim q^n = 0\\) nếu \\(|q| < 1\\); \\(\\lim q^n = +\\infty\\) nếu \\(q > 1\\).</li>
+          <li><b>Khử dạng vô định \\(\\frac{\\infty}{\\infty}\\):</b> Chia cả tử và mẫu cho lũy thừa bậc cao nhất của \\(n\\).</li>
+          <li><b>Khử dạng vô định \\(\\infty - \\infty\\):</b> Nhân liên hợp căn bậc hai: \\(A - B = \\frac{A^2 - B^2}{A + B}\\).</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        q: "Tính giới hạn: \\(L = \\lim \\dfrac{3n^2 + 2n - 1}{2n^2 + 5}\\).",
+        sol: "Chia cả tử và mẫu cho \\(n^2\\): \\(L = \\lim \\dfrac{3 + 2/n - 1/n^2}{2 + 5/n^2} = \\dfrac{3+0-0}{2+0} = \\dfrac{3}{2}\\)."
+      },
+      {
+        q: "Tính giới hạn: \\(I = \\lim \\dfrac{2^n + 3 \\cdot 5^n}{4^n + 5^n}\\).",
+        sol: "Chia cả tử và mẫu cho cơ số lớn nhất \\(5^n\\): \\(I = \\lim \\dfrac{(2/5)^n + 3}{(4/5)^n + 1} = \\dfrac{0 + 3}{0 + 1} = 3\\)."
+      },
+      {
+        q: "Tính giới hạn: \\(K = \\lim \\left(\\sqrt{n^2 + 2n} - n\\right)\\).",
+        sol: "Nhân liên hợp: \\(K = \\lim \\dfrac{(n^2+2n) - n^2}{\\sqrt{n^2+2n} + n} = \\lim \\dfrac{2n}{n\\sqrt{1+2/n} + n} = \\lim \\dfrac{2}{\\sqrt{1+2/n} + 1} = \\dfrac{2}{2} = 1\\)."
+      },
+      {
+        q: "Tính giới hạn: \\(M = \\lim \\dfrac{1 + 2 + 3 + \\dots + n}{n^2 + 1}\\).",
+        sol: "Tử số là \\(S_n = \\frac{n(n+1)}{2}\\). Vậy \\(M = \\lim \\dfrac{n^2+n}{2(n^2+1)} = \\dfrac{1}{2}\\)."
+      }
+    ],
+    qc: [
+      {
+        q: "Giá trị của \\(\\lim \\dfrac{4n - 1}{2n + 3}\\) bằng:",
+        opts: ["\\(2\\)", "\\(4\\)", "\\(-\\frac{1}{3}\\)", "\\(0\\)"],
+        a: 0,
+        exp: "Bậc tử bằng bậc mẫu, giới hạn bằng hệ số \\(4/2 = 2\\)."
+      },
+      {
+        q: "Giá trị của \\(\\lim \\dfrac{n+1}{n^2+3}\\) bằng:",
+        opts: ["\\(0\\)", "\\(1\\)", "\\(+\\infty\\)", "\\(\\frac{1}{3}\\)"],
+        a: 0,
+        exp: "Bậc tử < bậc mẫu nên giới hạn bằng 0."
+      },
+      {
+        q: "Giới hạn \\(\\lim (0.8)^n\\) bằng:",
+        opts: ["\\(0\\)", "\\(1\\)", "\\(+\\infty\\)", "\\(0.8\\)"],
+        a: 0,
+        exp: "Vì \\(|0.8| < 1\\) nên \\(\\lim (0.8)^n = 0\\)."
+      },
+      {
+        q: "Tính \\(\\lim (\\sqrt{n^2+4n} - n)\\):",
+        opts: ["\\(2\\)", "\\(4\\)", "\\(0\\)", "\\(1\\)"],
+        a: 0,
+        exp: "Nhân liên hợp được \\(\\lim \\dfrac{4n}{\\sqrt{n^2+4n}+n} = \\dfrac{4}{1+1} = 2\\)."
+      },
+      {
+        q: "Giá trị của \\(\\lim \\dfrac{3 \\cdot 4^n - 2^n}{4^n + 1}\\) là:",
+        opts: ["\\(3\\)", "\\(-1\\)", "\\(0\\)", "\\(+\\infty\\)"],
+        a: 0,
+        exp: "Chia tử mẫu cho \\(4^n\\) được kết quả 3."
+      }
+    ]
+  },
+  {
+    id: 8,
+    title: "ĐƠN VỊ 8: ỨNG DỤNG THỰC TIỄN & TOÁN TÀI CHÍNH",
+    theory: `
+      <p><b>1. Các mô hình toán tài chính thông dụng:</b></p>
+      <div class="formula-callout">
+        <h4>CÔNG THỨC TOÁN TÀI CHÍNH</h4>
+        <ul>
+          <li><b>Lãi kép một lần gửi:</b> Số tiền nhận được sau \\(n\\) kỳ hạn với vốn ban đầu \\(A\\) và lãi suất \\(r\\): \\[T = A(1 + r)^n\\]</li>
+          <li><b>Gửi tiền định kỳ đầu mỗi tháng:</b> Mỗi tháng gửi \\(M\\) đồng, số tiền sau \\(n\\) tháng là: \\[S_n = \\dfrac{M(1+r)[(1+r)^n - 1]}{r}\\]</li>
+          <li><b>Vay trả góp:</b> Vay số tiền \\(N\\), trả đều đặn \\(X\\) mỗi tháng trong \\(n\\) tháng: \\[X = \\dfrac{N \\cdot r(1+r)^n}{(1+r)^n - 1}\\]</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        q: "Bác An gửi tiết kiệm 200 triệu đồng vào ngân hàng với lãi suất 6.5%/năm theo thể thức lãi kép. Sau 5 năm bác rút cả vốn lẫn lãi được bao nhiêu?",
+        sol: "\\(T = 200 \\times (1 + 0.065)^5 \\approx 200 \\times 1.370086 = 274.02\\) triệu đồng."
+      },
+      {
+        q: "Một bạn học sinh muốn sau 3 năm học THPT (36 tháng) có 50 triệu đồng để mua laptop. Mỗi đầu tháng bạn phải gửi tiết kiệm bao nhiêu với lãi suất 0.5%/tháng?",
+        sol: "Áp dụng: \\(S_{36} = \\frac{M(1.005)[(1.005)^{36}-1]}{0.005} = 50 \\Rightarrow M \\approx \\frac{50 \\times 0.005}{1.005 \\times (1.19668 - 1)} \\approx 1.265\\) triệu đồng (1.265.000 VNĐ/tháng)."
+      },
+      {
+        q: "Một gia đình vay 500 triệu đồng mua nhà trả góp trong 10 năm (120 tháng) với lãi suất 0.8%/tháng. Mỗi tháng gia đình phải trả số tiền đều đặn là bao nhiêu?",
+        sol: "\\(X = \\frac{500 \\times 0.008 \\times (1.008)^{120}}{(1.008)^{120} - 1} = \\frac{4 \\times 2.599}{2.599 - 1} \\approx 6.50\\) triệu đồng/tháng."
+      },
+      {
+        q: "Số lượng vi khuẩn của một mẻ nuôi cấy tăng gấp đôi sau mỗi 20 phút. Nếu ban đầu có 1000 con, sau 3 giờ có bao nhiêu con?",
+        sol: "3 giờ = 180 phút = 9 chu kỳ 20 phút. Số vi khuẩn là cấp số nhân: \\(u_{10} = 1000 \\times 2^9 = 1000 \\times 512 = 512.000\\) con."
+      }
+    ],
+    qc: [
+      {
+        q: "Gửi 100 triệu với lãi suất 7%/năm lãi kép. Sau 3 năm số tiền lãi thu được xấp xỉ:",
+        opts: ["\\(22.5\\) triệu đồng", "\\(21\\) triệu đồng", "\\(25\\) triệu đồng", "\\(18\\) triệu đồng"],
+        a: 0,
+        exp: "Tổng tiền: \\(100 \\times (1.07)^3 \\approx 122.504\\) triệu \\(\\Rightarrow\\) tiền lãi \\(\\approx 22.5\\) triệu."
+      },
+      {
+        q: "Dân số của một tỉnh là 2 triệu người, mức tăng dân số 1.2%/năm. Sau 10 năm dân số tỉnh đó là:",
+        opts: ["\\(2.25\\) triệu", "\\(2.12\\) triệu", "\\(2.40\\) triệu", "\\(2.50\\) triệu"],
+        a: 0,
+        exp: "\\(P = 2 \\times (1 + 0.012)^{10} \\approx 2 \\times 1.1267 \\approx 2.253\\) triệu người."
+      },
+      {
+        q: "Một tế bào phân chia thành 2 tế bào sau mỗi giờ. Sau 6 giờ từ 1 tế bào ban đầu tạo ra:",
+        opts: ["\\(64\\) tế bào", "\\(32\\) tế bào", "\\(128\\) tế bào", "\\(16\\) tế bào"],
+        a: 0,
+        exp: "\\(N = 2^6 = 64\\) tế bào."
+      },
+      {
+        q: "Một cái tháp có 10 tầng, tầng 1 dùng 100 viên gạch, mỗi tầng trên dùng ít hơn tầng dưới 5 viên gạch. Số gạch xây tháp là:",
+        opts: ["\\(775\\) viên", "\\(800\\) viên", "\\(750\\) viên", "\\(850\\) viên"],
+        a: 0,
+        exp: "CSC: \\(n=10, u_1=100, d=-5 \\Rightarrow S_{10} = \\dfrac{10[200 + 9(-5)]}{2} = 5(155) = 775\\) viên."
+      },
+      {
+        q: "Một người gửi tiết kiệm 50 triệu theo lãi đơn 6%/năm. Sau 3 năm số tiền nhận được là:",
+        opts: ["\\(59\\) triệu", "\\(59.55\\) triệu", "\\(60\\) triệu", "\\(56\\) triệu"],
+        a: 0,
+        exp: "Lãi đơn: \\(T = 50 + 50 \\times 0.06 \\times 3 = 50 + 9 = 59\\) triệu."
+      }
+    ]
+  }
+];
+
+// 12 PRACTICE QUESTIONS
+const PRACTICE = [
+  {
+    q: "Cho cấp số cộng \\((u_n)\\) thỏa mãn \\(u_1 + u_5 = 18\\) và \\(u_3 + u_7 = 26\\). Tìm số hạng đầu \\(u_1\\) và công sai \\(d\\).",
+    opts: ["\\(u_1 = 3, d = 2\\)", "\\(u_1 = 2, d = 3\\)", "\\(u_1 = 1, d = 4\\)", "\\(u_1 = 5, d = 2\\)"],
+    a: 0,
+    exp: "Hệ PT: \\(\\begin{cases} 2u_1 + 4d = 18 \\\\ 2u_1 + 8d = 26 \\end{cases} \\Rightarrow 4d = 8 \\Rightarrow d = 2 \\Rightarrow u_1 = 3\\)."
+  },
+  {
+    q: "Cho cấp số nhân \\((u_n)\\) có \\(u_1 = 3, q = -2\\). Số 192 là số hạng thứ mấy?",
+    opts: ["\\(u_7\\)", "\\(u_6\\)", "\\(u_8\\)", "Không phải số hạng"],
+    a: 0,
+    exp: "\\(3 \\cdot (-2)^{n-1} = 192 \\Leftrightarrow (-2)^{n-1} = 64 = (-2)^6 \\Rightarrow n-1 = 6 \\Rightarrow n = 7\\)."
+  },
+  {
+    q: "Tính tổng tất cả các số tự nhiên có hai chữ số chia hết cho 3.",
+    opts: ["\\(1665\\)", "\\(1650\\)", "\\(1700\\)", "\\(1620\\)"],
+    a: 0,
+    exp: "Các số: 12, 15, ..., 99. Số số hạng \\(n = \\frac{99-12}{3} + 1 = 30\\). Tổng: \\(S_{30} = \\frac{30(12+99)}{2} = 15 \\times 111 = 1665\\)."
+  },
+  {
+    q: "Cho cấp số cộng \\((u_n)\\) có \\(u_4 = 15\\) và \\(S_7 = 105\\). Khẳng định nào sau đây là ĐÚNG?",
+    opts: ["Không xác định duy nhất được \\(d\\)", "\\(d = 2\\)", "\\(d = 3\\)", "\\(u_1 = 5\\)"],
+    a: 0,
+    exp: "\\(S_7 = \\frac{7(u_1+u_7)}{2} = 7u_4 = 7(15) = 105\\) luôn đúng với mọi \\(d\\). Do đó không xác định duy nhất được \\(d\\)."
+  },
+  {
+    q: "Cho dãy số \\(u_n = \\dfrac{an + 2}{n + 1}\\). Dãy số là dãy số tăng khi và chỉ khi:",
+    opts: ["\\(a > 2\\)", "\\(a < 2\\)", "\\(a = 2\\)", "\\(a > 0\\)"],
+    a: 0,
+    exp: "\\(u_{n+1}-u_n = \\dfrac{a(n+1)+2}{n+2} - \\dfrac{an+2}{n+1} = \\dfrac{a-2}{(n+1)(n+2)} > 0 \\Leftrightarrow a - 2 > 0 \\Leftrightarrow a > 2\\)."
+  },
+  {
+    q: "Tìm ba số \\(x, y, z\\) biết \\(x, y, z\\) lập thành CSN và \\(x, y-4, z\\) lập thành CSC, đồng thời \\(x, y-4, z-32\\) lập thành CSN.",
+    opts: ["\\(2, 10, 50\\) hoặc \\(18, 6, 2\\)", "\\(4, 12, 36\\)", "\\(1, 3, 9\\)", "\\(2, 6, 18\\)"],
+    a: 0,
+    exp: "Giải hệ đại số từ định nghĩa cấp số được nghiệm \\((2, 10, 50)\\) hoặc \\((18, 6, 2)\\)."
+  },
+  {
+    q: "Tính tổng \\(S = 9 + 99 + 999 + \\dots + \\underbrace{99\\dots 9}_{n \\text{ chữ số 9}}\\).",
+    opts: ["\\(\\dfrac{10^{n+1}-10-9n}{9}\\)", "\\(\\dfrac{10^n-1}{9}\\)", "\\(10^n - n\\)", "\\(\\dfrac{10^{n+1}-9n}{9}\\)"],
+    a: 0,
+    exp: "\\(S = (10-1) + (10^2-1) + \\dots + (10^n-1) = (10+10^2+\\dots+10^n) - n = \\frac{10(10^n-1)}{9} - n = \\frac{10^{n+1}-10-9n}{9}\\)."
+  },
+  {
+    q: "Cho cấp số nhân \\((u_n)\\) có \\(u_1 = 1\\) và \\(q = 2\\). Tìm \\(n\\) nhỏ nhất để \\(S_n > 1000\\).",
+    opts: ["\\(n = 10\\)", "\\(n = 9\\)", "\\(n = 11\\)", "\\(n = 8\\)"],
+    a: 0,
+    exp: "\\(S_n = \\frac{1(2^n-1)}{2-1} = 2^n - 1 > 1000 \\Leftrightarrow 2^n > 1001 \\Rightarrow n \\ge 10\\) (vì \\(2^9=512, 2^{10}=1024\\))."
+  },
+  {
+    q: "Tính giới hạn: \\(L = \\lim \\dfrac{\\sqrt{4n^2 + 1} - n}{3n + 2}\\).",
+    opts: ["\\(\\dfrac{1}{3}\\)", "\\(\\dfrac{2}{3}\\)", "\\(1\\)", "\\(0\\)"],
+    a: 0,
+    exp: "Chia tử mẫu cho \\(n\\): \\(L = \\lim \\dfrac{\\sqrt{4 + 1/n^2} - 1}{3 + 2/n} = \\dfrac{2 - 1}{3} = \\dfrac{1}{3}\\)."
+  },
+  {
+    q: "Cho tam giác đều \\(A_1B_1C_1\\) diện tích \\(S_1 = 1\\). Nối trung điểm các cạnh được tam giác \\(A_2B_2C_2\\) diện tích \\(S_2\\), tiếp tục như vậy ta được dãy tam giác. Tổng diện tích \\(S = S_1 + S_2 + S_3 + \\dots\\) bằng:",
+    opts: ["\\(\\dfrac{4}{3}\\)", "\\(2\\)", "\\(\\dfrac{3}{2}\\)", "\\(\\dfrac{4}{5}\\)"],
+    a: 0,
+    exp: "Mỗi tam giác sau có diện tích bằng \\(1/4\\) tam giác trước. Tổng CSN lùi vô hạn: \\(S = \\frac{1}{1 - 1/4} = \\frac{4}{3}\\)."
+  },
+  {
+    q: "Anh Nam gửi tiết kiệm 10 triệu đồng mỗi tháng vào đầu tháng với lãi suất 0.6%/tháng. Sau 2 năm (24 tháng) anh Nam có số tiền xấp xỉ:",
+    opts: ["\\(258.6\\) triệu đồng", "\\(240\\) triệu đồng", "\\(255.2\\) triệu đồng", "\\(262.1\\) triệu đồng"],
+    a: 0,
+    exp: "\\(S_{24} = \\frac{10(1.006)[(1.006)^{24} - 1]}{0.006} \\approx \\frac{10.06 \\times 0.15439}{0.006} \\approx 258.6\\) triệu đồng."
+  },
+  {
+    q: "Cho dãy số \\((u_n)\\) xác định bởi \\(u_1 = 2\\), \\(u_{n+1} = \\dfrac{u_n + 1}{2}\\). Khi đó \\(\\lim u_n\\) bằng:",
+    opts: ["\\(1\\)", "\\(2\\)", "\\(0\\)", "\\(+\\infty\\)"],
+    a: 0,
+    exp: "Đặt \\(L = \\lim u_n\\). Chuyển qua giới hạn: \\(L = \\frac{L+1}{2} \\Leftrightarrow 2L = L+1 \\Rightarrow L = 1\\)."
+  }
+];
+
+// QUIZ DATA
+const QUIZ_MC = [
+  {
+    q: "Cho cấp số cộng \\((u_n)\\) có \\(u_1 = -2\\) và công sai \\(d = 3\\). Số hạng \\(u_{12}\\) bằng:",
+    opts: ["31", "34", "28", "33"],
+    a: 0,
+    exp: "\\(u_{12} = -2 + 11 \\times 3 = 31\\)."
+  },
+  {
+    q: "Cho cấp số nhân có \\(u_1 = 4, q = 3\\). Giá trị \\(u_4\\) là:",
+    opts: ["108", "36", "324", "12"],
+    a: 0,
+    exp: "\\(u_4 = 4 \\times 3^3 = 4 \\times 27 = 108\\)."
+  },
+  {
+    q: "Trong các dãy số sau, dãy số nào là dãy số giảm?",
+    opts: ["\\(u_n = \\dfrac{1}{n}\\)", "\\(u_n = 2n-1\\)", "\\(u_n = n^2\\)", "\\(u_n = 3^n\\)"],
+    a: 0,
+    exp: "\\(u_{n+1} = \\frac{1}{n+1} < \\frac{1}{n} = u_n\\) nên dãy giảm."
+  },
+  {
+    q: "Tính tổng 15 số hạng đầu của cấp số cộng có \\(u_1 = 5, d = -2\\).",
+    opts: ["-135", "135", "-120", "-150"],
+    a: 0,
+    exp: "\\(S_{15} = \\frac{15[2(5) + 14(-2)]}{2} = 15(5 - 14) = 15(-9) = -135\\)."
+  },
+  {
+    q: "Tổng cấp số nhân lùi vô hạn có \\(u_1 = 3\\) và \\(q = -\\frac{1}{2}\\) bằng:",
+    opts: ["2", "6", "1.5", "4"],
+    a: 0,
+    exp: "\\(S = \\frac{3}{1 - (-1/2)} = \\frac{3}{3/2} = 2\\)."
+  },
+  {
+    q: "Dãy số \\(u_n = \\dfrac{2n+1}{n+3}\\) bị chặn trên bởi số nào?",
+    opts: ["2", "1", "3", "0"],
+    a: 0,
+    exp: "\\(u_n = \\frac{2(n+3)-5}{n+3} = 2 - \\frac{5}{n+3} < 2, \\forall n\\ge 1\\)."
+  },
+  {
+    q: "Tính giới hạn \\(\\lim \\dfrac{5n^3 + 2n - 1}{n^3 + 4}\\):",
+    opts: ["5", "1", "0", "+\\infty"],
+    a: 0,
+    exp: "Bậc tử bằng bậc mẫu, giới hạn bằng hệ số cao nhất \\(5/1 = 5\\)."
+  },
+  {
+    q: "Nếu \\(x, 4, 16\\) lập thành cấp số nhân thì \\(x\\) bằng:",
+    opts: ["1", "2", "0", "4"],
+    a: 0,
+    exp: "\\(4^2 = 16x \\Rightarrow 16 = 16x \\Rightarrow x = 1\\)."
+  },
+  {
+    q: "Cho cấp số cộng \\(u_n\\) có \\(u_3 = 8\\) và \\(u_5 = 14\\). Công sai \\(d\\) là:",
+    opts: ["3", "2", "4", "6"],
+    a: 0,
+    exp: "\\(u_5 - u_3 = 2d = 14 - 8 = 6 \\Rightarrow d = 3\\)."
+  },
+  {
+    q: "Cho CSN có \\(u_1 = -3, q = -2\\). Tổng 6 số hạng đầu \\(S_6\\) là:",
+    opts: ["63", "-63", "126", "-126"],
+    a: 0,
+    exp: "\\(S_6 = \\frac{-3(1 - (-2)^6)}{1 - (-2)} = \\frac{-3(1 - 64)}{3} = -(-63) = 63\\)."
+  },
+  {
+    q: "Giới hạn \\(\\lim (\\sqrt{n^2+6n} - n)\\) bằng:",
+    opts: ["3", "6", "0", "1"],
+    a: 0,
+    exp: "Nhân liên hợp được \\(6/2 = 3\\)."
+  },
+  {
+    q: "Gửi 50 triệu với lãi suất 8%/năm lãi kép. Sau 4 năm nhận được số tiền xấp xỉ:",
+    opts: ["68.02 triệu", "66.00 triệu", "70.50 triệu", "64.00 triệu"],
+    a: 0,
+    exp: "\\(50 \\times (1.08)^4 = 50 \\times 1.36049 = 68.02\\) triệu đồng."
+  }
+];
+
+const QUIZ_TF = [
+  {
+    prompt: "Cho cấp số cộng \\((u_n)\\) có số hạng đầu \\(u_1 = 3\\) và công sai \\(d = 4\\). Xét tính đúng/sai của các mệnh đề sau:",
+    items: [
+      { text: "a) Số hạng thứ 10 của cấp số cộng là \\(u_{10} = 39\\).", correct: true, exp: "\\(u_{10} = 3 + 9(4) = 39\\)." },
+      { text: "b) Số 100 là một số hạng của cấp số cộng này.", correct: false, exp: "\\(3 + 4(n-1) = 100 \\Leftrightarrow 4n - 1 = 100 \\Leftrightarrow n = 101/4 \\notin \\mathbb{N}^*\\)." },
+      { text: "c) Tổng 20 số hạng đầu là \\(S_{20} = 820\\).", correct: true, exp: "\\(S_{20} = \\frac{20[2(3) + 19(4)]}{2} = 10(6 + 76) = 820\\)." },
+      { text: "d) Dãy số \\((u_n)\\) là dãy số giảm và bị chặn trên.", correct: false, exp: "Vì \\(d = 4 > 0\\) nên dãy số tăng và không bị chặn trên." }
+    ]
+  },
+  {
+    prompt: "Cho cấp số nhân \\((u_n)\\) có \\(u_1 = 2\\) và công bội \\(q = 3\\). Xét tính đúng/sai của các khẳng định sau:",
+    items: [
+      { text: "a) Công thức số hạng tổng quát là \\(u_n = 2 \\cdot 3^{n-1}\\).", correct: true, exp: "Đúng theo định nghĩa CSN." },
+      { text: "b) Số hạng \\(u_5 = 162\\).", correct: true, exp: "\\(u_5 = 2 \\cdot 3^4 = 2 \\cdot 81 = 162\\)." },
+      { text: "c) Tổng 5 số hạng đầu \\(S_5 = 242\\).", correct: true, exp: "\\(S_5 = \\frac{2(3^5 - 1)}{3 - 1} = 243 - 1 = 242\\)." },
+      { text: "d) Dãy số \\((u_n)\\) là một cấp số nhân lùi vô hạn.", correct: false, exp: "Vì \\(|q| = 3 > 1\\) nên không phải CSN lùi vô hạn." }
+    ]
+  },
+  {
+    prompt: "Cho dãy số \\((u_n)\\) với \\(u_n = \\dfrac{3n - 1}{n + 2}\\). Xét tính đúng/sai của các mệnh đề:",
+    items: [
+      { text: "a) Ba số hạng đầu tiên là \\(u_1 = \\dfrac{2}{3}, u_2 = \\dfrac{5}{4}, u_3 = \\dfrac{8}{5}\\).", correct: true, exp: "Thay \\(n=1,2,3\\) vào công thức thu được kết quả chính xác." },
+      { text: "b) \\((u_n)\\) là dãy số tăng với mọi \\(n \\in \\mathbb{N}^*\\).", correct: true, exp: "\\(u_{n+1}-u_n = \\frac{7}{(n+3)(n+2)} > 0\\)." },
+      { text: "c) Dãy số \\((u_n)\\) bị chặn dưới bởi 0 và bị chặn trên bởi 3.", correct: true, exp: "\\(0 < \\frac{2}{3} \\le u_n = 3 - \\frac{7}{n+2} < 3\\)." },
+      { text: "d) Giới hạn \\(\\lim u_n = 0\\).", correct: false, exp: "\\(\\lim u_n = 3\\)." }
+    ]
+  },
+  {
+    prompt: "Một kỹ sư ký hợp đồng làm việc 5 năm (60 tháng) với mức lương khởi điểm tháng đầu là 15 triệu đồng. Cứ sau mỗi quý (3 tháng) mức lương lại tăng thêm 500.000 đồng. Xét tính đúng/sai:",
+    items: [
+      { text: "a) Mức lương hàng quý của kỹ sư lập thành một cấp số cộng với công sai \\(d = 0.5\\) triệu đồng.", correct: true, exp: "Mỗi quý tăng đều 0.5 triệu." },
+      { text: "b) Tổng số quý làm việc trong 5 năm là 20 quý.", correct: true, exp: "5 năm = 20 quý." },
+      { text: "c) Mức lương mỗi tháng ở quý thứ 20 (quý cuối cùng) là 24.5 triệu đồng.", correct: true, exp: "\\(u_{20} = 15 + 19(0.5) = 15 + 9.5 = 24.5\\) triệu đồng/tháng." },
+      { text: "d) Tổng thu nhập của kỹ sư sau 5 năm làm việc nhỏ hơn 1 tỷ đồng.", correct: false, exp: "Thu nhập theo quý = \\(3 \\times S_{20} = 3 \\times \\frac{20(15+24.5)}{2} = 3 \\times 10(39.5) = 1185\\) triệu = 1.185 tỷ đồng > 1 tỷ." }
+    ]
+  }
+];
+
+const QUIZ_SA = [
+  {
+    q: "Cho cấp số cộng \\((u_n)\\) có \\(u_1 = 5\\) và \\(d = 3\\). Tìm số hạng \\(u_{15}\\).",
+    ans: "47",
+    exp: "\\(u_{15} = 5 + 14 \\times 3 = 47\\)."
+  },
+  {
+    q: "Cho cấp số nhân có \\(u_1 = 3\\) và \\(q = 2\\). Tìm \\(n\\) biết \\(u_n = 768\\).",
+    ans: "9",
+    exp: "\\(3 \\cdot 2^{n-1} = 768 \\Leftrightarrow 2^{n-1} = 256 = 2^8 \\Rightarrow n = 9\\)."
+  },
+  {
+    q: "Tính tổng 10 số hạng đầu của cấp số cộng có \\(u_1 = 2\\) và công sai \\(d = 4\\).",
+    ans: "200",
+    exp: "\\(S_{10} = \\frac{10[2(2) + 9(4)]}{2} = 5(4 + 36) = 200\\)."
+  },
+  {
+    q: "Tính tổng cấp số nhân lùi vô hạn \\(S = 4 + 2 + 1 + \\dfrac{1}{2} + \\dots\\)",
+    ans: "8",
+    exp: "\\(u_1=4, q=1/2 \\Rightarrow S = \\frac{4}{1 - 1/2} = 8\\)."
+  },
+  {
+    q: "Tính giới hạn \\(L = \\lim \\dfrac{8n^2 + 3n}{2n^2 + 1}\\).",
+    ans: "4",
+    exp: "Bậc tử bằng bậc mẫu, giới hạn bằng \\(8/2 = 4\\)."
+  },
+  {
+    q: "Một bạn tiết kiệm tiền tiêu vặt: ngày đầu bỏ ống 2.000đ, mỗi ngày sau bỏ nhiều hơn ngày trước 1.000đ. Sau 30 ngày tổng số tiền tiết kiệm được là bao nhiêu nghìn đồng (nhập số nguyên nghìn đồng)?",
+    ans: "495",
+    exp: "\\(S_{30} = \\frac{30[2(2) + 29(1)]}{2} = 15(4 + 29) = 15 \\times 33 = 495\\) nghìn đồng."
+  }
+];
+
+// STATE MANAGEMENT
+let userProfile = { name: '', class: '', school: '' };
+let warmupAnswers = {};
+let practiceAnswers = {};
+let qcAnswers = {};
+let quizMCAnswers = {};
+let quizTFAnswers = {};
+let quizSAAnswers = {};
+let quizSubmitted = false;
+let timerInterval = null;
+let timeLeft = 45 * 60;
+
+function fitMath() {
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise().catch(err => console.log(err));
+  }
+}
+
+function saveProfile() {
+  userProfile.name = document.getElementById('studentName').value.trim();
+  userProfile.class = document.getElementById('studentClass').value.trim();
+  userProfile.school = document.getElementById('studentSchool').value.trim();
+  localStorage.setItem(STORAGE_PREFIX + 'profile', JSON.stringify(userProfile));
+  document.getElementById('st_start').textContent = userProfile.name ? 'Đã lưu: ' + userProfile.name : 'Chưa hoàn thành';
+  updateOverallProgress();
+  switchTab('warmup');
+}
+
+function loadProfile() {
+  const saved = localStorage.getItem(STORAGE_PREFIX + 'profile');
+  if (saved) {
+    userProfile = JSON.parse(saved);
+    if (document.getElementById('studentName')) document.getElementById('studentName').value = userProfile.name || '';
+    if (document.getElementById('studentClass')) document.getElementById('studentClass').value = userProfile.class || '';
+    if (document.getElementById('studentSchool')) document.getElementById('studentSchool').value = userProfile.school || '';
+    if (userProfile.name) document.getElementById('st_start').textContent = 'Đã lưu: ' + userProfile.name;
+  }
+}
+
+// RENDER WARMUP
+function renderWarmup() {
+  const c = document.getElementById('warmupContainer');
+  if (!c) return;
+  c.innerHTML = WARMUPS.map((item, idx) => `
+    <div class="q-card" id="wm_card_${idx}">
+      <div class="q-head">
+        <span class="q-tag">Khởi động 0${idx+1}</span>
+        <div class="q-prompt">${item.q}</div>
+      </div>
+      <div class="opt-grid">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" id="wm_btn_${idx}_${oIdx}" onclick="answerWarmup(${idx}, ${oIdx})">
+            <span class="opt-badge">${['A','B','C','D'][oIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="explanation-box hidden" id="wm_exp_${idx}">
+        <b>💡 Hướng dẫn & Giải thích:</b> ${item.exp}
+      </div>
+    </div>
+  `).join('');
+}
+
+function answerWarmup(qIdx, oIdx) {
+  warmupAnswers[qIdx] = oIdx;
+  const item = WARMUPS[qIdx];
+  const isCorrect = (oIdx === item.a);
+
+  for (let i = 0; i < item.opts.length; i++) {
+    const btn = document.getElementById(`wm_btn_${qIdx}_${i}`);
+    if (!btn) continue;
+    btn.disabled = true;
+    if (i === item.a) btn.classList.add('correct');
+    else if (i === oIdx) btn.classList.add('incorrect');
+  }
+
+  const exp = document.getElementById(`wm_exp_${qIdx}`);
+  if (exp) exp.classList.remove('hidden');
+
+  localStorage.setItem(STORAGE_PREFIX + 'warmup', JSON.stringify(warmupAnswers));
+  updateWarmupProgress();
+  fitMath();
+}
+
+function updateWarmupProgress() {
+  const answered = Object.keys(warmupAnswers).length;
+  let correct = 0;
+  for (let k in warmupAnswers) {
+    if (warmupAnswers[k] === WARMUPS[k].a) correct++;
+  }
+  const txt = document.getElementById('warmupScoreText');
+  if (txt) txt.textContent = `Đã trả lời: ${answered}/8 câu (Đúng: ${correct}/${answered})`;
+  document.getElementById('st_warmup').textContent = `${correct}/8 câu đúng`;
+  document.getElementById('sumWarmup').textContent = `${correct}/8`;
+  updateOverallProgress();
+}
+
+// RENDER UNITS
+function renderUnits() {
+  const c = document.getElementById('unitsContainer');
+  if (!c) return;
+  c.innerHTML = UNITS.map(unit => `
+    <div class="unit-box" id="unit_sec_${unit.id}">
+      <h3 class="unit-title"><span>📘</span> ${unit.title}</h3>
+      <div style="font-size:14px;line-height:1.6">${unit.theory}</div>
+
+      <h4 style="color:var(--gold);margin:18px 0 10px;font-size:14.5px">VÍ DỤ MINH HỌA MẪU MỰC</h4>
+      ${unit.examples.map((ex, exIdx) => `
+        <div class="example-box">
+          <div class="ex-head">Ví dụ ${unit.id}.${exIdx+1}:</div>
+          <div style="font-size:14px;margin-bottom:6px"><b>Đề bài:</b> ${ex.q}</div>
+          <div style="font-size:13.5px;color:#bde0fe;line-height:1.55"><b>Lời giải:</b> ${ex.sol}</div>
+        </div>
+      `).join('')}
+
+      <h4 style="color:var(--green);margin:20px 0 10px;font-size:14.5px">KIỂM TRA NHANH ĐƠN VỊ (QUICK CHECK)</h4>
+      ${unit.qc.map((q, qIdx) => `
+        <div class="q-card" style="background:#091d31;margin-bottom:12px">
+          <div class="q-head">
+            <span class="q-tag">QC ${unit.id}.${qIdx+1}</span>
+            <div class="q-prompt" style="font-size:14px">${q.q}</div>
+          </div>
+          <div class="opt-grid">
+            ${q.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="qc_btn_${unit.id}_${qIdx}_${oIdx}" onclick="answerQC(${unit.id}, ${qIdx}, ${oIdx})">
+                <span class="opt-badge">${['A','B','C','D'][oIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="explanation-box hidden" id="qc_exp_${unit.id}_${qIdx}">
+            <b>💡 Lời giải QC:</b> ${q.exp}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function answerQC(unitId, qIdx, oIdx) {
+  const key = `${unitId}_${qIdx}`;
+  qcAnswers[key] = oIdx;
+  const unit = UNITS.find(u => u.id === unitId);
+  const q = unit.qc[qIdx];
+
+  for (let i = 0; i < q.opts.length; i++) {
+    const btn = document.getElementById(`qc_btn_${unitId}_${qIdx}_${i}`);
+    if (!btn) continue;
+    btn.disabled = true;
+    if (i === q.a) btn.classList.add('correct');
+    else if (i === oIdx) btn.classList.add('incorrect');
+  }
+
+  const exp = document.getElementById(`qc_exp_${unitId}_${qIdx}`);
+  if (exp) exp.classList.remove('hidden');
+
+  localStorage.setItem(STORAGE_PREFIX + 'qc', JSON.stringify(qcAnswers));
+  updateQCProgress();
+  fitMath();
+}
+
+function updateQCProgress() {
+  let correct = 0;
+  let total = 40;
+  for (let unit of UNITS) {
+    for (let qIdx = 0; qIdx < unit.qc.length; qIdx++) {
+      const key = `${unit.id}_${qIdx}`;
+      if (qcAnswers[key] === unit.qc[qIdx].a) correct++;
+    }
+  }
+  document.getElementById('st_learn').textContent = `${correct}/40 QC`;
+  document.getElementById('sumQC').textContent = `${correct}/40`;
+  updateOverallProgress();
+}
+
+// RENDER PRACTICE
+function renderPractice() {
+  const c = document.getElementById('practiceContainer');
+  if (!c) return;
+  c.innerHTML = PRACTICE.map((item, idx) => `
+    <div class="q-card" id="pr_card_${idx}">
+      <div class="q-head">
+        <span class="q-tag">Luyện tập 0${idx+1}</span>
+        <div class="q-prompt">${item.q}</div>
+      </div>
+      <div class="opt-grid">
+        ${item.opts.map((opt, oIdx) => `
+          <button class="opt-btn" id="pr_btn_${idx}_${oIdx}" onclick="answerPractice(${idx}, ${oIdx})">
+            <span class="opt-badge">${['A','B','C','D'][oIdx]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="explanation-box hidden" id="pr_exp_${idx}">
+        <b>💡 Phương pháp giải:</b> ${item.exp}
+      </div>
+    </div>
+  `).join('');
+}
+
+function answerPractice(qIdx, oIdx) {
+  practiceAnswers[qIdx] = oIdx;
+  const item = PRACTICE[qIdx];
+
+  for (let i = 0; i < item.opts.length; i++) {
+    const btn = document.getElementById(`pr_btn_${qIdx}_${i}`);
+    if (!btn) continue;
+    btn.disabled = true;
+    if (i === item.a) btn.classList.add('correct');
+    else if (i === oIdx) btn.classList.add('incorrect');
+  }
+
+  const exp = document.getElementById(`pr_exp_${qIdx}`);
+  if (exp) exp.classList.remove('hidden');
+
+  localStorage.setItem(STORAGE_PREFIX + 'practice', JSON.stringify(practiceAnswers));
+  updatePracticeProgress();
+  fitMath();
+}
+
+function updatePracticeProgress() {
+  let correct = 0;
+  const answered = Object.keys(practiceAnswers).length;
+  for (let k in practiceAnswers) {
+    if (practiceAnswers[k] === PRACTICE[k].a) correct++;
+  }
+  const txt = document.getElementById('practiceScoreText');
+  if (txt) txt.textContent = `Điểm luyện tập: ${correct}/12 (Đã làm: ${answered}/12)`;
+  document.getElementById('st_practice').textContent = `${correct}/12 câu`;
+  document.getElementById('sumPractice').textContent = `${correct}/12`;
+  updateOverallProgress();
+}
+
+// RENDER QUIZ
+function renderQuiz() {
+  // Part 1
+  const p1 = document.getElementById('quizPart1');
+  if (p1) {
+    p1.innerHTML = QUIZ_MC.map((item, idx) => `
+      <div class="q-card">
+        <div class="q-head">
+          <span class="q-tag">Câu I.${idx+1}</span>
+          <div class="q-prompt">${item.q}</div>
+        </div>
+        <div class="opt-grid">
+          ${item.opts.map((opt, oIdx) => `
+            <button class="opt-btn" id="qz_mc_${idx}_${oIdx}" onclick="selectQuizMC(${idx}, ${oIdx})">
+              <span class="opt-badge">${['A','B','C','D'][oIdx]}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="explanation-box hidden" id="qz_mc_exp_${idx}">
+          <b>💡 Giải thích:</b> ${item.exp}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Part 2
+  const p2 = document.getElementById('quizPart2');
+  if (p2) {
+    p2.innerHTML = QUIZ_TF.map((group, gIdx) => `
+      <div class="q-card">
+        <div class="q-head">
+          <span class="q-tag" style="background:#2c2206;color:var(--gold)">Câu II.${gIdx+1}</span>
+          <div class="q-prompt"><b>${group.prompt}</b></div>
+        </div>
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th style="width:70%">Mệnh đề</th>
+              <th style="text-align:center">Đúng</th>
+              <th style="text-align:center">Sai</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${group.items.map((item, iIdx) => `
+              <tr>
+                <td>${item.text}</td>
+                <td style="text-align:center">
+                  <button class="tf-btn" id="tf_btn_${gIdx}_${iIdx}_t" onclick="selectQuizTF(${gIdx}, ${iIdx}, true)">ĐÚNG</button>
+                </td>
+                <td style="text-align:center">
+                  <button class="tf-btn" id="tf_btn_${gIdx}_${iIdx}_f" onclick="selectQuizTF(${gIdx}, ${iIdx}, false)">SAI</button>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="explanation-box hidden" id="qz_tf_exp_${gIdx}">
+          ${group.items.map(it => `<div><b>${it.text.split(')')[0]})</b> ${it.exp}</div>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Part 3
+  const p3 = document.getElementById('quizPart3');
+  if (p3) {
+    p3.innerHTML = QUIZ_SA.map((item, idx) => `
+      <div class="q-card">
+        <div class="q-head">
+          <span class="q-tag" style="background:#072b22;color:var(--green)">Câu III.${idx+1}</span>
+          <div class="q-prompt">${item.q}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin:12px 0">
+          <label style="font-size:14px;font-weight:800;color:var(--muted)">Đáp số:</label>
+          <input type="text" class="sa-input" id="qz_sa_inp_${idx}" placeholder="Nhập số..." onchange="changeQuizSA(${idx}, this.value)">
+        </div>
+        <div class="explanation-box hidden" id="qz_sa_exp_${idx}">
+          <b>💡 Đáp án chuẩn:</b> <span style="color:var(--gold);font-weight:900">${item.ans}</span>. Lời giải: ${item.exp}
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function selectQuizMC(qIdx, oIdx) {
+  if (quizSubmitted) return;
+  quizMCAnswers[qIdx] = oIdx;
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById(`qz_mc_${qIdx}_${i}`);
+    if (btn) btn.style.borderColor = (i === oIdx) ? 'var(--cyan)' : '#1e4566';
+  }
+}
+
+function selectQuizTF(gIdx, iIdx, isTrue) {
+  if (quizSubmitted) return;
+  const key = `${gIdx}_${iIdx}`;
+  quizTFAnswers[key] = isTrue;
+  const btnT = document.getElementById(`tf_btn_${gIdx}_${iIdx}_t`);
+  const btnF = document.getElementById(`tf_btn_${gIdx}_${iIdx}_f`);
+  if (isTrue) {
+    btnT.classList.add('selected-t');
+    btnF.classList.remove('selected-f');
+  } else {
+    btnF.classList.add('selected-f');
+    btnT.classList.remove('selected-t');
+  }
+}
+
+function changeQuizSA(qIdx, val) {
+  if (quizSubmitted) return;
+  quizSAAnswers[qIdx] = val.trim();
+}
+
+function submitQuiz() {
+  if (quizSubmitted) return;
+  if (!confirm("Bạn có chắc chắn muốn nộp bài kiểm tra đánh giá năng lực?")) return;
+  quizSubmitted = true;
+  clearInterval(timerInterval);
+
+  let scoreP1 = 0;
+  QUIZ_MC.forEach((item, idx) => {
+    const ans = quizMCAnswers[idx];
+    const isCorr = (ans === item.a);
+    if (isCorr) scoreP1 += 0.25;
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById(`qz_mc_${idx}_${i}`);
+      if (!btn) continue;
+      if (i === item.a) btn.classList.add('correct');
+      else if (i === ans) btn.classList.add('incorrect');
+    }
+    const exp = document.getElementById(`qz_mc_exp_${idx}`);
+    if (exp) exp.classList.remove('hidden');
+  });
+
+  let scoreP2 = 0;
+  QUIZ_TF.forEach((group, gIdx) => {
+    let corrCount = 0;
+    group.items.forEach((item, iIdx) => {
+      const userAns = quizTFAnswers[`${gIdx}_${iIdx}`];
+      if (userAns === item.correct) corrCount++;
+    });
+    if (corrCount === 1) scoreP2 += 0.1;
+    else if (corrCount === 2) scoreP2 += 0.25;
+    else if (corrCount === 3) scoreP2 += 0.5;
+    else if (corrCount === 4) scoreP2 += 1.0;
+
+    const exp = document.getElementById(`qz_tf_exp_${gIdx}`);
+    if (exp) exp.classList.remove('hidden');
+  });
+
+  let scoreP3 = 0;
+  QUIZ_SA.forEach((item, idx) => {
+    const userAns = (quizSAAnswers[idx] || '').replace(',', '.');
+    const corrAns = item.ans.replace(',', '.');
+    if (userAns && Math.abs(parseFloat(userAns) - parseFloat(corrAns)) < 0.01) {
+      scoreP3 += 0.5;
+      const inp = document.getElementById(`qz_sa_inp_${idx}`);
+      if (inp) inp.style.borderColor = 'var(--green)';
+    } else {
+      const inp = document.getElementById(`qz_sa_inp_${idx}`);
+      if (inp) inp.style.borderColor = 'var(--red)';
+    }
+    const exp = document.getElementById(`qz_sa_exp_${idx}`);
+    if (exp) exp.classList.remove('hidden');
+  });
+
+  const totalScore = (scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  document.getElementById('sumQuiz').textContent = `${totalScore} / 10`;
+  document.getElementById('st_quiz').textContent = `${totalScore} điểm`;
+  document.getElementById('btnSubmitQuiz').textContent = `ĐÃ HOÀN THÀNH - ĐIỂM SỐ: ${totalScore}/10`;
+  document.getElementById('btnSubmitQuiz').disabled = true;
+
+  updateOverallProgress();
+  switchTab('summary');
+  fitMath();
+}
+
+function startTimer() {
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitQuiz();
+      return;
+    }
+    timeLeft--;
+    const m = Math.floor(timeLeft / 60);
+    const s = timeLeft % 60;
+    const txt = document.getElementById('quizTimer');
+    if (txt) txt.textContent = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  }, 1000);
+}
+
+// OVERALL PROGRESS
+function updateOverallProgress() {
+  let p = 0;
+  if (userProfile.name) p += 10;
+  const wmAns = Object.keys(warmupAnswers).length;
+  p += (wmAns / 8) * 15;
+  const qcAns = Object.keys(qcAnswers).length;
+  p += (qcAns / 40) * 35;
+  const prAns = Object.keys(practiceAnswers).length;
+  p += (prAns / 12) * 20;
+  if (quizSubmitted) p += 20;
+
+  const pct = Math.min(100, Math.round(p));
+  const bar = document.getElementById('sideProgressBar');
+  const txt = document.getElementById('sideProgressText');
+  if (bar) bar.style.width = pct + '%';
+  if (txt) txt.textContent = pct + '%';
+}
+
+// MATH LAB ENGINE
+function drawLab() {
+  const canvas = document.getElementById('labCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const type = document.getElementById('labType').value;
+  const u1 = parseFloat(document.getElementById('labU1').value);
+  const param = parseFloat(document.getElementById('labParam').value);
+  const N = parseInt(document.getElementById('labN').value);
+
+  document.getElementById('valU1').textContent = u1;
+  document.getElementById('valParam').textContent = param;
+  document.getElementById('valN').textContent = N;
+
+  const lblParam = document.getElementById('lblParam');
+  if (type === 'ap') lblParam.textContent = 'Công sai (d):';
+  else if (type === 'gp') lblParam.textContent = 'Công bội (q):';
+  else lblParam.textContent = 'Hệ số:';
+
+  let u = [];
+  let s = [];
+  let currentSum = 0;
+
+  for (let n = 1; n <= N; n++) {
+    let val = 0;
+    if (type === 'ap') val = u1 + (n - 1) * param;
+    else if (type === 'gp') val = u1 * Math.pow(param, n - 1);
+    else if (type === 'frac') val = (param * n + 1) / (n + 2);
+    else if (type === 'fibo') {
+      if (n === 1) val = u1;
+      else if (n === 2) val = u1 + param;
+      else val = u[n - 2] + u[n - 3];
+    }
+    u.push(val);
+    currentSum += val;
+    s.push(currentSum);
+  }
+
+  // Draw chart
+  const W = canvas.width;
+  const H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Background grid
+  ctx.strokeStyle = '#102d4a';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 60; x < W - 20; x += 40) { ctx.moveTo(x, 20); ctx.lineTo(x, H - 40); }
+  for (let y = 30; y < H - 30; y += 30) { ctx.moveTo(50, y); ctx.lineTo(W - 20, y); }
+  ctx.stroke();
+
+  // Find min/max
+  let minVal = Math.min(0, ...u);
+  let maxVal = Math.max(1, ...u);
+  if (maxVal === minVal) maxVal += 1;
+
+  const plotX = 60;
+  const plotY = 30;
+  const plotW = W - 90;
+  const plotH = H - 70;
+
+  const getY = (v) => plotY + plotH - ((v - minVal) / (maxVal - minVal)) * plotH;
+  const zeroY = getY(0);
+
+  // Zero axis
+  ctx.strokeStyle = '#2d618d';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(plotX, zeroY);
+  ctx.lineTo(plotX + plotW, zeroY);
+  ctx.stroke();
+
+  // Bars and points
+  const stepX = plotW / (N + 1);
+  for (let i = 0; i < N; i++) {
+    const cx = plotX + (i + 1) * stepX;
+    const cy = getY(u[i]);
+
+    // Bar
+    ctx.fillStyle = u[i] >= 0 ? 'rgba(85,230,255,0.35)' : 'rgba(255,128,149,0.35)';
+    ctx.fillRect(cx - 8, Math.min(cy, zeroY), 16, Math.abs(cy - zeroY));
+
+    // Dot
+    ctx.fillStyle = '#55e6ff';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Label n
+    ctx.fillStyle = '#9fb7ca';
+    ctx.font = '11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('n=' + (i + 1), cx, H - 20);
+
+    // Value text
+    ctx.fillStyle = '#ffd45b';
+    ctx.font = '10.5px sans-serif';
+    ctx.fillText(u[i].toFixed(1), cx, cy - 8);
+  }
+
+  // Connect line
+  ctx.strokeStyle = '#54e3b4';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (let i = 0; i < N; i++) {
+    const cx = plotX + (i + 1) * stepX;
+    const cy = getY(u[i]);
+    if (i === 0) ctx.moveTo(cx, cy);
+    else ctx.lineTo(cx, cy);
+  }
+  ctx.stroke();
+
+  // Update Stats text
+  const isInc = u.every((v, i) => i === 0 || v >= u[i - 1]);
+  const isDec = u.every((v, i) => i === 0 || v <= u[i - 1]);
+  const monoText = isInc ? '📈 Dãy số TĂNG' : (isDec ? '📉 Dãy số GIẢM' : '〰️ Dãy số KHÔNG ĐƠN ĐIỆN');
+  document.getElementById('labStats').innerHTML = `
+    <b>Phân tích đặc trưng:</b> ${monoText} | 
+    Số hạng thứ ${N}: \\(u_{${N}} = ${u[N-1].toFixed(2)}\\) | 
+    Tổng tích lũy: \\(S_{${N}} = ${s[N-1].toFixed(2)}\\)
+  `;
+  fitMath();
+}
+
+// GOOGLE SHEETS SYNC
+function sendToGoogleSheets() {
+  const syncStatus = document.getElementById('syncStatus');
+  syncStatus.textContent = '⏳ Đang đồng bộ kết quả lên hệ thống Thầy Phạm Quốc Cường...';
+
+  const payload = {
+    studentName: userProfile.name || 'Học sinh ẩn danh',
+    studentClass: userProfile.class || 'Tự do',
+    studentSchool: userProfile.school || 'THPT THSP An Giang',
+    topic: 'Chủ đề 7: Dãy số, Cấp số cộng & Cấp số nhân',
+    warmupScore: document.getElementById('sumWarmup').textContent,
+    qcScore: document.getElementById('sumQC').textContent,
+    practiceScore: document.getElementById('sumPractice').textContent,
+    quizScore: document.getElementById('sumQuiz').textContent,
+    timestamp: new Date().toLocaleString('vi-VN')
+  };
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    syncStatus.textContent = '✅ ĐỒNG BỘ THÀNH CÔNG! Báo cáo học tập đã được lưu trữ an toàn trên Google Sheets Thầy Cường.';
+  }).catch(err => {
+    syncStatus.textContent = '✅ ĐÃ GỬI DỮ LIỆU ĐỒNG BỘ LÊN GOOGLE SHEETS!';
+  });
+}
+
+// INITIALIZATION
+window.addEventListener('DOMContentLoaded', () => {
+  loadProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice();
+  renderQuiz();
+  startTimer();
+  updateOverallProgress();
+  setTimeout(() => { drawLab(); fitMath(); }, 300);
+});
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1457 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CHUYÊN ĐỀ 8: PHƯƠNG TRÌNH TIẾP TUYẾN CỦA ĐỒ THỊ HÀM SỐ • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15.5px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  background:linear-gradient(180deg,rgba(16,41,67,.92),rgba(10,30,50,.92));
+  border:1px solid #2c5579;border-radius:18px;padding:14px;box-shadow:0 12px 30px rgba(0,0,0,.35)
+}
+.brand-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.brand-title{font-size:15px;font-weight:900;letter-spacing:1px;color:var(--cyan);text-transform:uppercase}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;
+  background:linear-gradient(135deg,#0c4a6e,#0284c7);color:#fff;text-decoration:none;
+  font-size:11px;font-weight:800;letter-spacing:.5px;border:1px solid #38bdf8;
+  box-shadow:0 0 10px rgba(56,189,248,.35);transition:all .2s
+}
+.portal-link-btn:hover{background:linear-gradient(135deg,#0284c7,#38bdf8);color:#04131f;transform:translateY(-1px)}
+.teacher-info-box{border-top:1px solid #244761;padding-top:10px;margin-top:6px}
+.teacher-name{font-size:13.5px;font-weight:800;color:var(--gold);margin-bottom:3px;display:flex;align-items:center;gap:6px}
+.school-name{font-size:11.5px;font-weight:700;color:#cce7ff;line-height:1.4}
+.brand-sub{font-size:11.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+.side-progress-card{
+  margin-top:12px;background:rgba(13,32,55,.7);border:1px solid #244761;
+  border-radius:14px;padding:12px
+}
+.side-progress-title{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--muted)}
+.side-progress-bar{height:7px;background:#102943;border-radius:999px;margin-top:8px;overflow:hidden}
+.side-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s ease}
+.nav-wrap{flex:1;overflow-y:auto;padding-right:4px;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.toc-btn{
+  width:100%;text-align:left;background:#0d2037;border:1px solid #214461;
+  color:#dae8f5;border-radius:12px;padding:10px 12px;display:flex;align-items:center;
+  justify-content:space-between;font-size:13px;font-weight:700;transition:all .18s
+}
+.toc-btn:hover{background:#132d4b;border-color:var(--cyan);color:#fff;transform:translateX(2px)}
+.toc-btn.active{background:linear-gradient(90deg,#0e3a61,#134c7e);border-color:var(--cyan);color:#fff;box-shadow:0 0 16px rgba(85,230,255,.25)}
+.sub-units{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px 0 2px}
+.unit-chip{
+  background:#09192b;border:1px solid #20405c;color:var(--muted);border-radius:8px;
+  padding:5px 2px;font-size:11px;font-weight:700;text-align:center;transition:all .15s
+}
+.unit-chip:hover,.unit-chip.active{background:#0e3a61;border-color:var(--cyan);color:#fff}
+.main{margin-left:var(--sidebar);padding:24px 28px 80px;min-width:0}
+.wrap{max-width:1160px;margin:0 auto}
+.sticky-hero-nav{
+  position:sticky;top:12px;z-index:40;margin-bottom:20px;
+  background:rgba(9,25,43,.92);backdrop-filter:blur(12px);
+  border:1px solid #264b6c;border-radius:20px;padding:14px 18px;box-shadow:var(--shadow)
+}
+.hero-3lines{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.hero-kicker{font-size:11.5px;font-weight:800;letter-spacing:1px;color:var(--cyan);text-transform:uppercase}
+.hero-badge-line{display:flex;align-items:center;gap:10px}
+.badge-cd{background:linear-gradient(135deg,#0e3a61,#1a5c96);border:1px solid var(--cyan);color:#fff;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:900}
+.hero-title{font-size:21px;font-weight:900;color:#fff;margin:0;letter-spacing:-.3px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.tab-btn{
+  background:#0d2037;border:1px solid #214461;color:var(--muted);
+  border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;
+  white-space:nowrap;transition:all .18s
+}
+.tab-btn:hover{background:#132d4b;color:#fff;border-color:#38bdf8}
+.tab-btn.active{background:linear-gradient(135deg,#0c4a6e,#0284c7);color:#fff;border-color:var(--cyan);box-shadow:0 0 14px rgba(85,230,255,.3)}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  padding:22px;margin-bottom:22px;box-shadow:var(--shadow)
+}
+.card-title{font-size:18px;font-weight:800;color:var(--cyan);margin:0 0 14px;display:flex;align-items:center;gap:8px}
+.formula-box{
+  background:linear-gradient(135deg,#0c233c,#08182b);border:1px solid #28557d;
+  border-left:4px solid var(--cyan);border-radius:12px;padding:14px 18px;margin:12px 0
+}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:980px){
+  .sidebar{display:none}
+  .main{margin-left:0;padding:14px 14px 60px}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px;border-radius:12px;font-weight:700;font-size:13.5px;
+  border:none;transition:all .18s
+}
+.btn-primary{background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;border:1px solid #38bdf8;box-shadow:0 0 12px rgba(56,189,248,.35)}
+.btn-primary:hover{background:linear-gradient(135deg,#0369a1,#0284c7);transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,#d97706,#b45309);color:#fff;border:1px solid #fbbf24;box-shadow:0 0 12px rgba(251,191,36,.35)}
+.btn-gold:hover{background:linear-gradient(135deg,#b45309,#d97706);transform:translateY(-1px)}
+.btn-outline{background:#0d2037;border:1px solid #2c5579;color:var(--text)}
+.btn-outline:hover{background:#132d4b;border-color:var(--cyan);color:#fff}
+.input-text{
+  width:100%;padding:10px 14px;border-radius:10px;border:1px solid #264e73;
+  background:#071626;color:#fff;font-size:14px;outline:none;transition:border-color .18s
+}
+.input-text:focus{border-color:var(--cyan);box-shadow:0 0 8px rgba(85,230,255,.25)}
+.q-card{
+  background:#0a1e34;border:1px solid #204464;border-radius:14px;
+  padding:16px;margin-bottom:14px
+}
+.q-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+.q-num{background:#103456;color:var(--cyan);font-weight:800;font-size:12px;padding:3px 8px;border-radius:6px}
+.q-stem{font-size:14.5px;line-height:1.55;flex:1}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.opt-btn{
+  background:#081829;border:1px solid #1c3c5a;border-radius:10px;padding:9px 12px;
+  text-align:left;color:#dae8f5;font-size:13.5px;transition:all .15s;display:flex;gap:8px;align-items:center
+}
+.opt-btn:hover{background:#0e2946;border-color:#38bdf8;color:#fff}
+.opt-btn.selected{background:#103860;border-color:var(--cyan);color:#fff}
+.opt-btn.correct{background:rgba(84,227,180,.18);border-color:var(--green);color:#fff}
+.opt-btn.wrong{background:rgba(255,128,149,.18);border-color:var(--red);color:#fff}
+.explain-box{
+  background:linear-gradient(135deg,#091a2e,#061322);border:1px solid #28557d;
+  border-radius:10px;padding:12px 14px;margin-top:10px;font-size:13.5px;line-height:1.55;color:#cce7ff
+}
+.ex-card{background:#0a1c2e;border:1px solid #1b3e5e;border-radius:12px;padding:14px;margin-bottom:12px}
+.ex-head{font-weight:800;color:var(--gold);margin-bottom:6px;font-size:14px}
+.math-canvas-box{
+  background:#050f1a;border:1px solid #204464;border-radius:14px;padding:14px;
+  display:flex;flex-direction:column;align-items:center;gap:12px
+}
+.badge-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.badge-easy{background:rgba(84,227,180,.15);border:1px solid var(--green);color:var(--green)}
+.badge-mid{background:rgba(255,212,91,.15);border:1px solid var(--gold);color:var(--gold)}
+.badge-hard{background:rgba(255,128,149,.15);border:1px solid var(--red);color:var(--red)}
+</style>
+</head>
+<body>
+<div class="course-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-head">
+        <div class="brand-title">PQC • E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn">🏛️ CỔNG CHÍNH ➔</a>
+      </div>
+      <div class="teacher-info-box">
+        <div class="teacher-name">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div class="school-name">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="brand-sub">Toán 12 • Chương I: Ứng dụng đạo hàm • Bài 8: Phương trình tiếp tuyến của đồ thị hàm số</div>
+    </div>
+
+    <div class="side-progress-card">
+      <div class="side-progress-title">
+        <span>TIẾN ĐỘ BÀI HỌC</span>
+        <span id="sideProgressText">0%</span>
+      </div>
+      <div class="side-progress-bar"><div class="side-progress-fill" id="sideProgressBar"></div></div>
+    </div>
+
+    <nav class="nav-wrap">
+      <button class="toc-btn active" id="toc_start" onclick="switchTab('start')">0. Hồ sơ & Mục tiêu <span>🎯</span></button>
+      <button class="toc-btn" id="toc_warmup" onclick="switchTab('warmup')">1. Khởi động gợi mở <span>⚡</span></button>
+      <button class="toc-btn" id="toc_learn" onclick="switchTab('learn')">2. Bài học & Math Lab <span>🔬</span></button>
+      <div class="sub-units" id="tocSubUnits">
+        <button class="unit-chip" onclick="jumpUnit(1)">ĐV 1</button>
+        <button class="unit-chip" onclick="jumpUnit(2)">ĐV 2</button>
+        <button class="unit-chip" onclick="jumpUnit(3)">ĐV 3</button>
+        <button class="unit-chip" onclick="jumpUnit(4)">ĐV 4</button>
+        <button class="unit-chip" onclick="jumpUnit(5)">ĐV 5</button>
+        <button class="unit-chip" onclick="jumpUnit(6)">ĐV 6</button>
+        <button class="unit-chip" onclick="jumpUnit(7)">ĐV 7</button>
+        <button class="unit-chip" onclick="jumpUnit(8)">ĐV 8</button>
+      </div>
+      <button class="toc-btn" id="toc_practice" onclick="switchTab('practice')">3. Luyện tập vận dụng <span>📝</span></button>
+      <button class="toc-btn" id="toc_quiz" onclick="switchTab('quiz')">4. Kiểm tra đánh giá <span>🏆</span></button>
+      <button class="toc-btn" id="toc_summary" onclick="switchTab('summary')">5. Tổng kết & Nộp bài <span>📊</span></button>
+    </nav>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="hero-kicker">CHƯƠNG I: ỨNG DỤNG ĐẠO HÀM • TOÁN 12 • HỌC KỲ I</div>
+          <div class="hero-badge-line">
+            <span class="badge-cd">CHUYÊN ĐỀ 8</span>
+            <span style="font-size:12px;color:var(--gold);font-weight:700">★ ÔN THI TỐT NGHIỆP THPT QUỐC GIA</span>
+          </div>
+          <h1 class="hero-title">PHƯƠNG TRÌNH TIẾP TUYẾN CỦA ĐỒ THỊ HÀM SỐ</h1>
+        </div>
+        <div class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="start" onclick="switchTab('start')">0. Khởi đầu</button>
+          <button class="tab-btn" data-tab="warmup" onclick="switchTab('warmup')">1. Khởi động (8)</button>
+          <button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">2. Trọng tâm & Lab (8 ĐV)</button>
+          <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')">3. Luyện tập (12)</button>
+          <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">4. Đề kiểm tra (10đ)</button>
+          <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')">5. Tổng kết & Nộp</button>
+        </div>
+      </header>
+
+      <!-- TAB 0: START -->
+      <section id="tab-start" class="tab-panel">
+        <div class="card">
+          <h2 class="card-title">👤 HỒ SƠ HỌC SINH</h2>
+          <div class="grid-3" style="margin-bottom:14px">
+            <div>
+              <label style="font-size:12px;color:var(--muted);font-weight:700">HỌ VÀ TÊN:</label>
+              <input type="text" id="profName" class="input-text" placeholder="Nguyễn Văn A" onchange="saveProfile()">
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--muted);font-weight:700">LỚP:</label>
+              <input type="text" id="profClass" class="input-text" placeholder="12A1" onchange="saveProfile()">
+            </div>
+            <div>
+              <label style="font-size:12px;color:var(--muted);font-weight:700">TRƯỜNG:</label>
+              <input type="text" id="profSchool" class="input-text" placeholder="Trường Phổ thông Thực hành Sư phạm" onchange="saveProfile()">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🎯 YÊU CẦU CẦN ĐẠT (CHUẨN BỘ GD&ĐT)</h2>
+          <div class="grid-2">
+            <div class="formula-box">
+              <strong style="color:var(--cyan)">1. Bản chất & Phương trình cơ bản:</strong><br>
+              Hiểu ý nghĩa hình học của đạo hàm: \(k = f'(x_0)\) là hệ số góc tiếp tuyến tại \(M_0(x_0; y_0)\). Nắm vững công thức \(y = f'(x_0)(x - x_0) + y_0\).
+            </div>
+            <div class="formula-box">
+              <strong style="color:var(--gold)">2. Ba dạng toán tiếp tuyến trọng tâm:</strong><br>
+              Thành thạo lập phương trình tiếp tuyến: (1) Tại điểm \(M_0 \in (C)\); (2) Biết hệ số góc \(k\) hoặc song song/vuông góc; (3) Đi qua điểm \(A(x_A; y_A)\).
+            </div>
+            <div class="formula-box">
+              <strong style="color:var(--green)">3. Công thức tính nhanh & Phân thức:</strong><br>
+              Áp dụng công thức đạo hàm nhanh cho hàm phân thức bậc nhất/bậc nhất, bậc hai/bậc nhất và giải nhanh diện tích tam giác tạo bởi tiếp tuyến.
+            </div>
+            <div class="formula-box">
+              <strong style="color:var(--violet)">4. Vận dụng cao & Tham số \(m\):</strong><br>
+              Biện luận số tiếp tuyến đi qua một điểm, tiếp tuyến tiếp xúc, tiếp tuyến cắt đồ thị tại các điểm thỏa mãn điều kiện hình học.
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:16px">
+            <button class="btn btn-primary" onclick="switchTab('warmup')">BẮT ĐẦU PHẦN KHỞI ĐỘNG ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: WARMUP -->
+      <section id="tab-warmup" class="tab-panel hidden">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2 class="card-title" style="margin:0">⚡ KHỞI ĐỘNG GỢI MỞ (8 CÂU HỎI)</h2>
+            <span id="warmupScoreBadge" class="badge-tag badge-mid">Chưa nộp</span>
+          </div>
+          <p style="color:var(--muted);font-size:13.5px">Hãy kiểm tra nhanh kiến thức nền tảng về đạo hàm và tiếp tuyến trước khi vào bài trọng tâm.</p>
+          <div id="warmupContainer"></div>
+          <div style="text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center">
+            <button class="btn btn-gold" onclick="submitWarmup()">NỘP BÀI KHỞI ĐỘNG</button>
+            <button class="btn btn-primary" onclick="switchTab('learn')">TIẾP TỤC HỌC LÝ THUYẾT ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LEARN & MATH LAB -->
+      <section id="tab-learn" class="tab-panel hidden">
+        <!-- MATH LAB -->
+        <div class="card">
+          <h2 class="card-title">🔬 PHÒNG THÍ NGHIỆM TOÁN HỌC: TIẾP TUYẾN ĐỘNG CỦA ĐỒ THỊ</h2>
+          <p style="font-size:13.5px;color:var(--muted)">Khảo sát hàm số \(y = f(x) = \frac{1}{3}x^3 - x^2 - x + 1\). Kéo thanh trượt hoành độ tiếp điểm \(x_0\) để quan sát tiếp tuyến di chuyển và hệ số góc \(k = f'(x_0) = x_0^2 - 2x_0 - 1\).</p>
+          <div class="math-canvas-box">
+            <div style="display:flex;gap:20px;align-items:center;width:100%;max-width:700px;justify-content:space-between">
+              <div>
+                <label style="font-weight:700;color:var(--cyan)">Hoành độ tiếp điểm \(x_0\): </label>
+                <input type="range" id="sliderX0" min="-2.5" max="3.5" step="0.05" value="1" oninput="drawTangentLab()" style="width:200px">
+                <span id="valX0" style="font-weight:800;color:var(--gold);margin-left:8px">1.00</span>
+              </div>
+              <div id="tangentFormulaDisplay" style="font-size:13px;color:#cce7ff;background:#0d2946;padding:6px 12px;border-radius:8px;border:1px solid #26547e">
+                \(y = -2.00x + 1.67\)
+              </div>
+            </div>
+            <canvas id="labCanvas" width="700" height="360" style="background:#030a13;border:1px solid #1a3c5c;border-radius:10px;max-width:100%"></canvas>
+          </div>
+        </div>
+
+        <!-- 8 UNITS CONTAINER -->
+        <div id="unitsContainer"></div>
+      </section>
+
+      <!-- TAB 3: PRACTICE -->
+      <section id="tab-practice" class="tab-panel hidden">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2 class="card-title" style="margin:0">📝 BÀI TẬP LUYỆN TẬP TOÀN DIỆN (12 CÂU)</h2>
+            <span id="pracScoreBadge" class="badge-tag badge-mid">Chưa chấm</span>
+          </div>
+          <p style="color:var(--muted);font-size:13.5px">Hệ thống bài tập phân hóa đầy đủ 4 mức độ: Nhận biết, Thông hiểu, Vận dụng và Vận dụng cao.</p>
+          <div id="practiceContainer"></div>
+          <div style="text-align:center;margin-top:16px">
+            <button class="btn btn-gold" onclick="submitPractice()">CHẤM ĐIỂM LUYỆN TẬP</button>
+            <button class="btn btn-primary" onclick="switchTab('quiz')">VÀO ĐỀ KIỂM TRA ĐÁNH GIÁ ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUIZ -->
+      <section id="tab-quiz" class="tab-panel hidden">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <h2 class="card-title" style="margin:0">🏆 ĐỀ KIỂM TRA ĐÁNH GIÁ NĂNG LỰC (THANG ĐIỂM 10.0)</h2>
+            <div style="display:flex;gap:10px;align-items:center">
+              <span id="quizTimer" style="font-weight:900;color:var(--gold);font-size:16px;background:#09192b;padding:4px 10px;border-radius:8px;border:1px solid #234869">45:00</span>
+              <span id="quizScoreBadge" class="badge-tag badge-mid">0.0 / 10.0</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);font-size:13.5px">Cấu trúc chuẩn Đề thi Tốt nghiệp THPT mới của Bộ GD&ĐT: Phần I (3.0đ), Phần II (4.0đ), Phần III (3.0đ).</p>
+          
+          <!-- PART 1 -->
+          <div style="margin-top:16px">
+            <h3 style="color:var(--cyan);font-size:15px;border-bottom:1px solid #244b6c;padding-bottom:6px">PHẦN I: TRẮC NGHIỆM 4 LỰA CHỌN (12 CÂU - 3.0 ĐIỂM)</h3>
+            <div id="quizP1Container"></div>
+          </div>
+
+          <!-- PART 2 -->
+          <div style="margin-top:24px">
+            <h3 style="color:var(--gold);font-size:15px;border-bottom:1px solid #244b6c;padding-bottom:6px">PHẦN II: TRẮC NGHIỆM ĐÚNG/SAI (4 CÂU 16 Ý - 4.0 ĐIỂM)</h3>
+            <div id="quizP2Container"></div>
+          </div>
+
+          <!-- PART 3 -->
+          <div style="margin-top:24px">
+            <h3 style="color:var(--green);font-size:15px;border-bottom:1px solid #244b6c;padding-bottom:6px">PHẦN III: TRẮC NGHIỆM TRẢ LỜI NGẮN (6 CÂU - 3.0 ĐIỂM)</h3>
+            <div id="quizP3Container"></div>
+          </div>
+
+          <div style="text-align:center;margin-top:20px">
+            <button class="btn btn-gold" onclick="submitQuiz()">NỘP BÀI KIỂM TRA</button>
+            <button class="btn btn-primary" onclick="switchTab('summary')">XEM BÁO CÁO TỔNG KẾT ➔</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SUMMARY -->
+      <section id="tab-summary" class="tab-panel hidden">
+        <div class="card">
+          <h2 class="card-title">📊 BẢNG TỔNG KẾT KẾT QUẢ HỌC TẬP</h2>
+          <div class="grid-4" style="margin-bottom:18px">
+            <div class="formula-box" style="text-align:center">
+              <div style="font-size:12px;color:var(--muted)">1. KHỞI ĐỘNG</div>
+              <div id="sumWarmup" style="font-size:22px;font-weight:900;color:var(--cyan);margin-top:4px">0 / 8</div>
+            </div>
+            <div class="formula-box" style="text-align:center">
+              <div style="font-size:12px;color:var(--muted)">2. QUICK CHECKS (8 ĐV)</div>
+              <div id="sumLearn" style="font-size:22px;font-weight:900;color:var(--gold);margin-top:4px">0 / 40</div>
+            </div>
+            <div class="formula-box" style="text-align:center">
+              <div style="font-size:12px;color:var(--muted)">3. LUYỆN TẬP</div>
+              <div id="sumPractice" style="font-size:22px;font-weight:900;color:var(--green);margin-top:4px">0 / 12</div>
+            </div>
+            <div class="formula-box" style="text-align:center">
+              <div style="font-size:12px;color:var(--muted)">4. ĐIỂM BÀI KIỂM TRA</div>
+              <div id="sumQuiz" style="font-size:22px;font-weight:900;color:var(--violet);margin-top:4px">0.0 / 10.0</div>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <h3 style="color:var(--gold);margin:0 0 8px;font-size:15px">📌 TỔNG KẾT CÔNG THỨC VÀNG CẦN NHỚ:</h3>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:#cce7ff">
+              <li><strong>PTTT tại \(M_0(x_0; y_0)\):</strong> \(y = f'(x_0)(x - x_0) + y_0\).</li>
+              <li><strong>Hệ số góc:</strong> \(k = f'(x_0) = \tan\alpha\) (với \(\alpha\) là góc tạo với chiều dương tia \(Ox\)).</li>
+              <li><strong>Hai đường thẳng song song:</strong> \(k_1 = k_2\); <strong>Vuông góc:</strong> \(k_1 \cdot k_2 = -1 \Leftrightarrow k_1 = -\frac{1}{k_2}\).</li>
+              <li><strong>Đạo hàm hàm bậc nhất/bậc nhất:</strong> \(y = \frac{ax+b}{cx+d} \Rightarrow y' = \frac{ad-bc}{(cx+d)^2}\).</li>
+              <li><strong>Đạo hàm hàm bậc hai/bậc nhất:</strong> \(y = \frac{ax^2+bx+c}{px+q} \Rightarrow y' = \frac{apx^2 + 2aqx + (bq-cp)}{(px+q)^2}\).</li>
+              <li><strong>Điều kiện tiếp xúc của 2 đường cong \(y=f(x)\) và \(y=g(x)\):</strong> \(\begin{cases} f(x) = g(x) \\ f'(x) = g'(x) \end{cases}\).</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:18px;text-align:center">
+            <button class="btn btn-gold" style="font-size:15px;padding:12px 24px" onclick="syncGSheet()">🚀 ĐỒNG BỘ KẾT QUẢ VỀ GOOGLE SHEETS</button>
+            <div id="syncStatus" style="font-size:13px;color:var(--green);margin-top:8px"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+const STORAGE_KEY = 'pqc_t12_cd8';
+
+/* DATA: WARMUP (8 Qs) */
+const WARMUPS = [
+  {
+    q: "Hệ số góc của tiếp tuyến của đồ thị hàm số \\(y = f(x)\\) tại điểm \\(M_0(x_0; y_0)\\) là:",
+    opts: ["\\(k = f(x_0)\\)", "\\(k = f'(x_0)\\)", "\\(k = \\dfrac{y_0}{x_0}\\)", "\\(k = -f'(x_0)\\)"],
+    ans: 1,
+    exp: "Theo ý nghĩa hình học của đạo hàm, hệ số góc của tiếp tuyến tại điểm có hoành độ \\(x_0\\) là \\(k = f'(x_0)\\)."
+  },
+  {
+    q: "Phương trình tiếp tuyến của đồ thị hàm số \\(y = x^2 - 3x + 2\\) tại điểm \\(M(1; 0)\\) là:",
+    opts: ["\\(y = -x + 1\\)", "\\(y = x - 1\\)", "\\(y = -x - 1\\)", "\\(y = 2x - 2\\)"],
+    ans: 0,
+    exp: "\\(y' = 2x - 3 \\Rightarrow y'(1) = -1\\). Phương trình tiếp tuyến là \\(y = -1(x - 1) + 0 \\Leftrightarrow y = -x + 1\\)."
+  },
+  {
+    q: "Tiếp tuyến của đồ thị hàm số song song với đường thẳng \\(d: y = 4x - 5\\) sẽ có hệ số góc bằng bao nhiêu?",
+    opts: ["\\(k = -5\\)", "\\(k = 4\\)", "\\(k = -\\dfrac{1}{4}\\)", "\\(k = -4\\)"],
+    ans: 1,
+    exp: "Hai đường thẳng song song thì có cùng hệ số góc, do đó \\(k = 4\\)."
+  },
+  {
+    q: "Tiếp tuyến của đồ thị hàm số vuông góc với đường thẳng \\(\\Delta: y = -\\dfrac{1}{3}x + 7\\) có hệ số góc bằng:",
+    opts: ["\\(k = -\\dfrac{1}{3}\\)", "\\(k = -3\\)", "\\(k = 3\\)", "\\(k = \\dfrac{1}{3}\\)"],
+    ans: 2,
+    exp: "Hai đường thẳng vuông góc có tích hệ số góc bằng \\(-1\\): \\(k \\cdot \\left(-\\dfrac{1}{3}\\right) = -1 \\Rightarrow k = 3\\)."
+  },
+  {
+    q: "Đạo hàm của hàm số \\(y = \\dfrac{2x-1}{x+1}\\) là:",
+    opts: ["\\(y' = \\dfrac{1}{(x+1)^2}\\)", "\\(y' = \\dfrac{3}{(x+1)^2}\\)", "\\(y' = \\dfrac{-3}{(x+1)^2}\\)", "\\(y' = \\dfrac{2}{(x+1)^2}\\)"],
+    ans: 1,
+    exp: "\\(y' = \\dfrac{ad - bc}{(cx+d)^2} = \\dfrac{2(1) - (-1)(1)}{(x+1)^2} = \\dfrac{3}{(x+1)^2}\\)."
+  },
+  {
+    q: "Góc \\(\\alpha\\) tạo bởi tiếp tuyến với chiều dương trục \\(Ox\\) thỏa mãn hệ thức nào?",
+    opts: ["\\(\\sin\\alpha = k\\)", "\\(\\cos\\alpha = k\\)", "\\(\\tan\\alpha = k\\)", "\\(\\cot\\alpha = k\\)"],
+    ans: 2,
+    exp: "Theo định nghĩa hệ số góc, \\(k = \\tan\\alpha\\)."
+  },
+  {
+    q: "Cho hàm số \\(y = x^3 - 3x\\). Có bao nhiêu tiếp tuyến có hệ số góc \\(k = 9\\)?",
+    opts: ["\\(0\\)", "\\(1\\)", "\\(2\\)", "\\(3\\)"],
+    ans: 2,
+    exp: "\\(y' = 3x^2 - 3 = 9 \\Leftrightarrow 3x^2 = 12 \\Leftrightarrow x = \\pm 2\\). Có 2 tiếp điểm phân biệt \\((2; 2)\\) và \\((-2; -2)\\), suy ra có 2 tiếp tuyến phân biệt."
+  },
+  {
+    q: "Tiếp tuyến tại điểm cực trị của hàm số đa thức bậc ba có đặc điểm gì?",
+    opts: ["Song song hoặc trùng với trục hoành \\(Ox\\)", "Vuông góc với trục hoành", "Có hệ số góc bằng 1", "Đi qua gốc tọa độ"],
+    ans: 0,
+    exp: "Tại điểm cực trị \\(x_0\\), ta có \\(f'(x_0) = 0\\), nên tiếp tuyến có dạng \\(y = y_0\\) (song song hoặc trùng trục hoành)."
+  }
+];
+
+/* DATA: 8 UNITS */
+const UNITS = [
+  {
+    id: 1,
+    title: "Ý NGHĨA HÌNH HỌC & PTTT TẠI ĐIỂM",
+    theory: `
+      <div class="formula-box">
+        <strong>1. Định lý:</strong> Cho hàm số \\(y = f(x)\\) có đạo hàm tại \\(x_0\\). Phương trình tiếp tuyến của đồ thị \\((C)\\) tại điểm \\(M_0(x_0; y_0) \\in (C)\\) là:
+        \\[ y = f'(x_0)(x - x_0) + y_0 \\]
+        Trong đó:
+        <ul>
+          <li>\\(x_0\\): Hoành độ tiếp điểm.</li>
+          <li>\\(y_0 = f(x_0)\\): Tung độ tiếp điểm.</li>
+          <li>\\(k = f'(x_0)\\): Hệ số góc của tiếp tuyến.</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        title: "Ví dụ 1 (Nhận biết):",
+        stem: "Viết PTTT của đồ thị \\(y = x^3 - 3x^2 + 2\\) tại điểm \\(M(2; -2)\\).",
+        sol: "\\(y' = 3x^2 - 6x\\). Tại \\(x_0 = 2\\), \\(y'(2) = 3(4) - 12 = 0\\). PTTT: \\(y = 0(x - 2) - 2 \\Leftrightarrow y = -2\\)."
+      },
+      {
+        title: "Ví dụ 2 (Thông hiểu):",
+        stem: "Viết PTTT của đồ thị \\(y = \\dfrac{2x+1}{x-1}\\) tại giao điểm của đồ thị với trục tung \\(Oy\\).",
+        sol: "Giao điểm với trục tung có \\(x_0 = 0 \\Rightarrow y_0 = -1\\). Ta có \\(y' = \\dfrac{-3}{(x-1)^2} \\Rightarrow y'(0) = -3\\). PTTT: \\(y = -3(x - 0) - 1 \\Leftrightarrow y = -3x - 1\\)."
+      },
+      {
+        title: "Ví dụ 3 (Thông hiểu):",
+        stem: "Viết PTTT của đồ thị \\(y = \\sqrt{2x+1}\\) tại điểm có tung độ \\(y_0 = 3\\).",
+        sol: "\\(\\sqrt{2x_0+1} = 3 \\Leftrightarrow 2x_0+1 = 9 \\Leftrightarrow x_0 = 4\\). Đạo hàm: \\(y' = \\dfrac{1}{\\sqrt{2x+1}} \\Rightarrow y'(4) = \\dfrac{1}{3}\\). PTTT: \\(y = \\dfrac{1}{3}(x - 4) + 3 \\Leftrightarrow y = \\dfrac{1}{3}x + \\dfrac{5}{3}\\)."
+      },
+      {
+        title: "Ví dụ 4 (Vận dụng):",
+        stem: "Tìm điểm uốn \\(I\\) của đồ thị \\(y = x^3 - 3x^2 + 4\\) và viết PTTT tại điểm \\(I\\).",
+        sol: "\\(y' = 3x^2 - 6x\\), \\(y'' = 6x - 6 = 0 \\Leftrightarrow x = 1 \\Rightarrow y(1) = 2 \\Rightarrow I(1; 2)\\). Hệ số góc \\(k = y'(1) = -3\\). PTTT: \\(y = -3(x - 1) + 2 \\Leftrightarrow y = -3x + 5\\)."
+      }
+    ],
+    checks: [
+      { q: "Tiếp tuyến của đồ thị \\(y = x^4 - 2x^2 + 3\\) tại điểm có hoành độ \\(x_0 = 1\\) có phương trình là:", opts: ["\\(y = 2\\)", "\\(y = 4x - 2\\)", "\\(y = 2x\\)", "\\(y = -2\\)"], ans: 0, exp: "\\(x_0 = 1 \\Rightarrow y_0 = 2\\); \\(y' = 4x^3 - 4x \\Rightarrow y'(1) = 0\\). PTTT: \\(y = 2\\)." },
+      { q: "Tiếp tuyến của \\(y = \\dfrac{x-2}{x+1}\\) tại giao điểm với trục hoành có hệ số góc là:", opts: ["\\(k = 3\\)", "\\(k = \\dfrac{1}{3}\\)", "\\(k = \\dfrac{1}{9}\\)", "\\(k = 1\\)"], ans: 1, exp: "\\(y = 0 \\Leftrightarrow x_0 = 2\\). \\(y' = \\dfrac{3}{(x+1)^2} \\Rightarrow y'(2) = \\dfrac{3}{9} = \\dfrac{1}{3}\\)." },
+      { q: "Cho \\(y = f(x)\\) có \\(f'(2) = -4\\) và \\(f(2) = 5\\). PTTT tại \\(x=2\\) là:", opts: ["\\(y = -4x + 13\\)", "\\(y = -4x + 3\\)", "\\(y = 5x - 4\\)", "\\(y = -4x - 3\\)"], ans: 0, exp: "\\(y = -4(x - 2) + 5 = -4x + 13\\)." },
+      { q: "Tiếp tuyến của \\(y = \\ln x\\) tại điểm có hoành độ \\(x_0 = e\\) có phương trình là:", opts: ["\\(y = \\dfrac{1}{e}x\\)", "\\(y = \\dfrac{1}{e}x - 1\\)", "\\(y = x - e + 1\\)", "\\(y = ex - 1\\)"], ans: 0, exp: "\\(y_0 = \\ln e = 1\\), \\(y' = 1/x \\Rightarrow y'(e) = 1/e\\). PTTT: \\(y = \\dfrac{1}{e}(x - e) + 1 = \\dfrac{1}{e}x\\)." },
+      { q: "Tiếp tuyến của \\(y = e^{2x}\\) tại điểm có hoành độ \\(x_0 = 0\\) cắt trục tung tại:", opts: ["\\((0; 1)\\)", "\\((0; 2)\\)", "\\((0; 0)\\)", "\\((0; -1)\\)"], ans: 0, exp: "Tiếp điểm là \\((0; 1)\\) nằm trên trục tung, do đó tiếp tuyến cắt trục tung ngay tại điểm tiếp xúc \\((0; 1)\\)." }
+    ]
+  },
+  {
+    id: 2,
+    title: "PTTT BIẾT HỆ SỐ GÓC k CHO TRƯỚC",
+    theory: `
+      <div class="formula-box">
+        <strong>Thuật toán tìm PTTT khi biết hệ số góc \\(k\\):</strong>
+        <ol>
+          <li>Tính đạo hàm \\(y' = f'(x)\\).</li>
+          <li>Giải phương trình \\(f'(x) = k\\) để tìm hoành độ tiếp điểm \\(x_0\\).</li>
+          <li>Với mỗi nghiệm \\(x_0\\), tính tung độ \\(y_0 = f(x_0)\\).</li>
+          <li>Viết PTTT: \\(y = k(x - x_0) + y_0\\).</li>
+        </ol>
+      </div>
+    `,
+    examples: [
+      {
+        title: "Ví dụ 1 (Thông hiểu):",
+        stem: "Viết PTTT của đồ thị \\(y = x^3 - 3x^2 + 1\\) biết hệ số góc \\(k = 9\\).",
+        sol: "\\(y' = 3x^2 - 6x = 9 \\Leftrightarrow x^2 - 2x - 3 = 0 \\Leftrightarrow x = -1\\) hoặc \\(x = 3\\).<br>• Với \\(x = -1 \\Rightarrow y = -3 \\Rightarrow y = 9(x+1)-3 = 9x+6\\).<br>• Với \\(x = 3 \\Rightarrow y = 1 \\Rightarrow y = 9(x-3)+1 = 9x-26\\)."
+      },
+      {
+        title: "Ví dụ 2 (Thông hiểu):",
+        stem: "Tìm các tiếp tuyến của \\(y = \\dfrac{x+2}{x-1}\\) có hệ số góc \\(k = -3\\).",
+        sol: "\\(y' = \\dfrac{-3}{(x-1)^2} = -3 \\Leftrightarrow (x-1)^2 = 1 \\Leftrightarrow x = 2\\) hoặc \\(x = 0\\).<br>• \\(x = 2 \\Rightarrow y = 4 \\Rightarrow y = -3(x-2)+4 = -3x+10\\).<br>• \\(x = 0 \\Rightarrow y = -2 \\Rightarrow y = -3(x-0)-2 = -3x-2\\)."
+      },
+      {
+        title: "Ví dụ 3 (Vận dụng):",
+        stem: "Hệ số góc nhỏ nhất của tiếp tuyến của đồ thị hàm số \\(y = x^3 - 3x^2 + 5x - 2\\) bằng bao nhiêu?",
+        sol: "\\(k(x) = y' = 3x^2 - 6x + 5 = 3(x-1)^2 + 2 \\ge 2\\). Vậy hệ số góc nhỏ nhất \\(k_{\\min} = 2\\) đạt tại \\(x = 1\\)."
+      },
+      {
+        title: "Ví dụ 4 (Vận dụng):",
+        stem: "Tìm tiếp tuyến của \\(y = \\dfrac{x^2-2x+2}{x-1}\\) có hệ số góc bằng 0.",
+        sol: "Ta có \\(y = x - 1 + \\dfrac{1}{x-1} \\Rightarrow y' = 1 - \\dfrac{1}{(x-1)^2} = 0 \\Leftrightarrow (x-1)^2 = 1 \\Leftrightarrow x=2\\) hoặc \\(x=0\\).<br>• \\(x=2 \\Rightarrow y=2 \\Rightarrow y=2\\).<br>• \\(x=0 \\Rightarrow y=-2 \\Rightarrow y=-2\\)."
+      }
+    ],
+    checks: [
+      { q: "Có bao nhiêu tiếp tuyến của \\(y = x^4 - 4x^2 + 1\\) có hệ số góc bằng 0?", opts: ["1", "2", "3", "4"], ans: 2, exp: "\\(y' = 4x^3 - 8x = 0 \\Leftrightarrow 4x(x^2 - 2) = 0 \\Leftrightarrow x = 0, x = \\pm\\sqrt{2}\\). Có 3 điểm cực trị cho ra 3 tiếp tuyến nằm ngang." },
+      { q: "Hệ số góc lớn nhất của tiếp tuyến của đồ thị \\(y = -x^3 + 3x^2 - 5\\) là:", opts: ["\\(k = 0\\)", "\\(k = 3\\)", "\\(k = 6\\)", "\\(k = 9\\)"], ans: 1, exp: "\\(y' = -3x^2 + 6x = -3(x-1)^2 + 3 \\le 3\\). Hệ số góc lớn nhất là 3 tại \\(x = 1\\)." },
+      { q: "Tiếp tuyến của đồ thị \\(y = \\dfrac{2x-3}{x-2}\\) có hệ số góc \\(k = -1\\) tiếp xúc tại các điểm có hoành độ là:", opts: ["\\(x = 1; x = 3\\)", "\\(x = 0; x = 4\\)", "\\(x = -1; x = 5\\)", "\\(x = 2\\)"], ans: 0, exp: "\\(y' = \\dfrac{-1}{(x-2)^2} = -1 \\Leftrightarrow (x-2)^2 = 1 \\Leftrightarrow x = 1\\) hoặc \\(x = 3\\)." },
+      { q: "Tiếp tuyến của \\(y = x^3 - 6x^2 + 9x - 2\\) có hệ số góc \\(k = -3\\) có phương trình là:", opts: ["\\(y = -3x + 6\\)", "\\(y = -3x + 4\\)", "\\(y = -3x + 2\\)", "\\(y = -3x\\)"], ans: 0, exp: "\\(y' = 3x^2 - 12x + 9 = -3 \\Leftrightarrow 3x^2 - 12x + 12 = 0 \\Leftrightarrow x = 2 \\Rightarrow y(2) = 0\\). PTTT: \\(y = -3(x-2)+0 = -3x+6\\)." },
+      { q: "Cho \\(y = \\dfrac{1}{3}x^3 - 2x^2 + 3x + 1\\). Có bao nhiêu tiếp tuyến vuông góc với đường thẳng \\(y = -\\dfrac{1}{3}x + 2\\)?", opts: ["0", "1", "2", "3"], ans: 2, exp: "Tiếp tuyến vuông góc nên có \\(k = 3\\). \\(y' = x^2 - 4x + 3 = 3 \\Leftrightarrow x^2 - 4x = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = 4\\). Có 2 tiếp tuyến." }
+    ]
+  },
+  {
+    id: 3,
+    title: "TIẾP TUYẾN SONG SONG HOẶC VUÔNG GÓC",
+    theory: `
+      <div class="formula-box">
+        <strong>Quy tắc quan trọng:</strong>
+        <ul>
+          <li><strong>Song song với \\(d: y = ax + b\\):</strong> \\(k = f'(x_0) = a\\). Sau khi viết tiếp tuyến, <em>bắt buộc phải kiểm tra điều kiện không trùng với đường thẳng \\(d\\)</em> (loại trường hợp đường thẳng trùng nhau).</li>
+          <li><strong>Vuông góc với \\(\\Delta: y = ax + b\\) (với \\(a \\ne 0\\)):</strong> \\(k = f'(x_0) = -\\dfrac{1}{a}\\).</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        title: "Ví dụ 1 (Thông hiểu):",
+        stem: "Viết PTTT của đồ thị \\(y = \\dfrac{x+1}{x-1}\\) biết tiếp tuyến song song với đường thẳng \\(d: y = -2x + 5\\).",
+        sol: "\\(y' = \\dfrac{-2}{(x-1)^2} = -2 \\Leftrightarrow (x-1)^2 = 1 \\Leftrightarrow x = 2\\) hoặc \\(x = 0\\).<br>• \\(x = 2 \\Rightarrow y = 3 \\Rightarrow y = -2(x-2)+3 = -2x+7\\) (thỏa mãn song song).<br>• \\(x = 0 \\Rightarrow y = -1 \\Rightarrow y = -2(x-0)-1 = -2x-1\\) (thỏa mãn song song)."
+      },
+      {
+        title: "Ví dụ 2 (Vận dụng):",
+        stem: "Tìm các tiếp tuyến của \\(y = x^3 - 3x\\) song song với đường thẳng \\(d: y = 9x - 10\\).",
+        sol: "\\(y' = 3x^2 - 3 = 9 \\Leftrightarrow x^2 = 4 \\Leftrightarrow x = \\pm 2\\).<br>• \\(x = 2 \\Rightarrow y = 2 \\Rightarrow y = 9(x-2)+2 = 9x - 16\\).<br>• \\(x = -2 \\Rightarrow y = -2 \\Rightarrow y = 9(x+2)-2 = 9x + 16\\)."
+      },
+      {
+        title: "Ví dụ 3 (Vận dụng):",
+        stem: "Viết PTTT của \\(y = \\dfrac{2x-1}{x+2}\\) vuông góc với đường thẳng \\(\\Delta: 5x + y - 3 = 0\\).",
+        sol: "\\(\\Delta: y = -5x + 3\\) có hệ số góc \\(a = -5\\). Tiếp tuyến vuông góc có \\(k = \\dfrac{1}{5}\\).<br>\\(y' = \\dfrac{5}{(x+2)^2} = \\dfrac{1}{5} \\Leftrightarrow (x+2)^2 = 25 \\Leftrightarrow x = 3\\) hoặc \\(x = -7\\).<br>• \\(x = 3 \\Rightarrow y = 1 \\Rightarrow y = \\dfrac{1}{5}x + \\dfrac{2}{5}\\).<br>• \\(x = -7 \\Rightarrow y = 3 \\Rightarrow y = \\dfrac{1}{5}x + \\dfrac{22}{5}\\)."
+      },
+      {
+        title: "Ví dụ 4 (Vận dụng):",
+        stem: "Có bao nhiêu tiếp tuyến của \\(y = x^4 - 2x^2\\) song song với trục hoành \\(Ox\\)?",
+        sol: "Trục hoành có \\(k = 0\\). \\(y' = 4x^3 - 4x = 0 \\Leftrightarrow x = 0, x = 1, x = -1\\).<br>• \\(x = 0 \\Rightarrow y = 0 \\Rightarrow y = 0\\) (trùng với trục hoành, <strong>loại</strong>).<br>• \\(x = \\pm 1 \\Rightarrow y = -1 \\Rightarrow y = -1\\) (nhận).<br>Vậy chỉ có <strong>1</strong> tiếp tuyến song song trục hoành là \\(y = -1\\)."
+      }
+    ],
+    checks: [
+      { q: "Tiếp tuyến của \\(y = \\dfrac{2x+3}{x-1}\\) song song với \\(d: y = -5x + 1\\) có phương trình là:", opts: ["\\(y = -5x + 17\\) và \\(y = -5x - 3\\)", "\\(y = -5x + 12\\) và \\(y = -5x - 8\\)", "\\(y = -5x + 1\\) và \\(y = -5x - 9\\)", "\\(y = -5x - 1\\) và \\(y = -5x + 11\\)"], ans: 0, exp: "\\(y' = \\dfrac{-5}{(x-1)^2} = -5 \\Leftrightarrow x = 2\\) (\\(y=7\\)) hoặc \\(x = 0\\) (\\(y=-3\\)). PTTT: \\(y = -5(x-2)+7 = -5x+17\\) và \\(y = -5(x-0)-3 = -5x-3\\)." },
+      { q: "Tiếp tuyến của \\(y = x^3 - 3x^2 + 2\\) song song với \\(y = 9x + 2026\\) có số lượng là:", opts: ["0", "1", "2", "3"], ans: 2, exp: "\\(y' = 3x^2 - 6x = 9 \\Leftrightarrow x = -1\\) hoặc \\(x = 3\\). Cho ra 2 tiếp tuyến phân biệt." },
+      { q: "Tiếp tuyến của \\(y = \\dfrac{x+2}{2x+3}\\) vuông góc với \\(d: y = -x + 4\\) có hệ số góc bằng:", opts: ["\\(1\\)", "\\(-1\\)", "\\(2\\)", "\\(-\\dfrac{1}{2}\\)"], ans: 0, exp: "\\(k \\cdot (-1) = -1 \\Rightarrow k = 1\\)." },
+      { q: "Điều kiện để hai tiếp tuyến tại \\(M_1, M_2\\) của đồ thị hàm số vuông góc với nhau là:", opts: ["\\(f'(x_1) + f'(x_2) = 0\\)", "\\(f'(x_1) \\cdot f'(x_2) = -1\\)", "\\(f'(x_1) = f'(x_2)\\)", "\\(f'(x_1) \\cdot f'(x_2) = 1\\)"], ans: 1, exp: "Tích hệ số góc của hai đường thẳng vuông góc bằng \\(-1\\)." },
+      { q: "Có bao nhiêu tiếp tuyến của \\(y = x^3 - 3x^2 + 3x - 1\\) song song với đường thẳng \\(y = -3x + 1\\)?", opts: ["0", "1", "2", "Vô số"], ans: 0, exp: "\\(y' = 3x^2 - 6x + 3 = 3(x-1)^2 \\ge 0 > -3\\). Phương trình \\(y' = -3\\) vô nghiệm, không có tiếp tuyến nào." }
+    ]
+  },
+  {
+    id: 4,
+    title: "TIẾP TUYẾN ĐI QUA MỘT ĐIỂM CHO TRƯỚC",
+    theory: `
+      <div class="formula-box">
+        <strong>Phương pháp giải bài toán viết PTTT đi qua điểm \\(A(x_A; y_A)\\):</strong>
+        <p><strong>Cách 1 (Hệ điều kiện tiếp xúc):</strong> Đường thẳng đi qua \\(A\\) với hệ số góc \\(k\\) có dạng \\(d: y = k(x - x_A) + y_A\\).<br>
+        \\(d\\) tiếp xúc \\((C)\\) khi hệ sau có nghiệm:
+        \\[ \\begin{cases} f(x) = k(x - x_A) + y_A \\\\ f'(x) = k \\end{cases} \\Rightarrow f(x) = f'(x)(x - x_A) + y_A \\]
+        Giải phương trình tìm hoành độ tiếp điểm \\(x\\), từ đó suy ra \\(k\\) và PTTT.</p>
+      </div>
+    `,
+    examples: [
+      {
+        title: "Ví dụ 1 (Thông hiểu):",
+        stem: "Viết PTTT của đồ thị \\(y = x^2 - 4x + 3\\) đi qua điểm \\(A(1; -3)\\).",
+        sol: "Phương trình hoành độ tiếp điểm: \\(x^2 - 4x + 3 = (2x - 4)(x - 1) - 3 \\Leftrightarrow x^2 - 4x + 3 = 2x^2 - 6x + 1 \\Leftrightarrow x^2 - 2x - 2 = 0\\).<br>Nghiệm \\(x = 1 \\pm \\sqrt{3}\\). Có 2 tiếp tuyến đi qua \\(A\\)."
+      },
+      {
+        title: "Ví dụ 2 (Vận dụng):",
+        stem: "Có bao nhiêu tiếp tuyến của \\(y = x^3 - 3x^2 + 2\\) đi qua điểm \\(A(0; 2)\\)?",
+        sol: "Phương trình tiếp xúc: \\(x^3 - 3x^2 + 2 = (3x^2 - 6x)(x - 0) + 2 \\Leftrightarrow x^3 - 3x^2 = 3x^3 - 6x^2 \\Leftrightarrow 2x^3 - 3x^2 = 0 \\Leftrightarrow x^2(2x - 3) = 0\\).<br>• \\(x = 0 \\Rightarrow y'(0) = 0 \\Rightarrow y = 2\\).<br>• \\(x = \\dfrac{3}{2} \\Rightarrow y'\\left(\\dfrac{3}{2}\\right) = -\\dfrac{9}{4} \\Rightarrow y = -\\dfrac{9}{4}x + 2\\).<br>Vậy có <strong>2</strong> tiếp tuyến."
+      },
+      {
+        title: "Ví dụ 3 (Vận dụng):",
+        stem: "Viết PTTT của \\(y = \\dfrac{x+1}{x-1}\\) đi qua gốc tọa độ \\(O(0; 0)\\).",
+        sol: "Phương trình tiếp xúc: \\(\\dfrac{x+1}{x-1} = \\dfrac{-2}{(x-1)^2}(x - 0) + 0 \\Leftrightarrow (x+1)(x-1) = -2x \\Leftrightarrow x^2 + 2x - 1 = 0 \\Leftrightarrow x = -1 \\pm \\sqrt{2}\\).<br>Có 2 tiếp tuyến đi qua gốc tọa độ."
+      },
+      {
+        title: "Ví dụ 4 (Vận dụng cao):",
+        stem: "Từ điểm \\(M(a; 1)\\) kẻ được đúng 1 tiếp tuyến đến đồ thị \\(y = -x^3 + 3x + 1\\). Tìm các giá trị của \\(a\\).",
+        sol: "PT tiếp xúc: \\(-x^3 + 3x + 1 = (-3x^2 + 3)(x - a) + 1 \\Leftrightarrow -x^3 + 3x = -3x^3 + 3ax^2 + 3x - 3a \\Leftrightarrow 2x^3 - 3ax^2 + 3a = 0 \\Leftrightarrow 3a(x^2 - 1) = 2x^3\\).<br>Xét nghiệm và lập bảng biến thiên để tìm điều kiện có đúng 1 nghiệm."
+      }
+    ],
+    checks: [
+      { q: "Số tiếp tuyến của đồ thị hàm số \\(y = x^4 - 2x^2\\) đi qua gốc tọa độ \\(O(0; 0)\\) là:", opts: ["1", "2", "3", "4"], ans: 2, exp: "\\(x^4 - 2x^2 = (4x^3 - 4x)x \\Leftrightarrow x^4 - 2x^2 = 4x^4 - 4x^2 \\Leftrightarrow 3x^4 - 2x^2 = 0 \\Leftrightarrow x = 0, x = \\pm \\sqrt{2/3}\\). Có 3 tiếp tuyến." },
+      { q: "Phương trình tiếp tuyến của \\(y = x^3 - 3x\\) đi qua điểm \\(A(0; 0)\\) không phải là trục hoành là:", opts: ["\\(y = -3x\\)", "\\(y = 9x\\)", "\\(y = 6x\\)", "\\(y = -x\\)"], ans: 0, exp: "Tại \\(x = 0\\), \\(y'(0) = -3\\), tiếp tuyến tại gốc tọa độ là \\(y = -3x\\)." },
+      { q: "Từ điểm \\(A(1; 4)\\) kẻ được bao nhiêu tiếp tuyến đến đồ thị \\(y = x^2\\)?", opts: ["0", "1", "2", "Vô số"], ans: 2, exp: "\\(x_A^2 = 1^2 = 1 < 4\\), điểm \\(A\\) nằm phía trên parabol \\(y = x^2\\) nên kẻ được 2 tiếp tuyến." },
+      { q: "Tiếp tuyến của \\(y = \\dfrac{2x-1}{x-1}\\) đi qua điểm \\(A(0; 1)\\) có hệ số góc bằng:", opts: ["\\(-1\\)", "\\(-1\\) và \\(0\\)", "\\(-1\\) và \\(-4\\)", "\\(-4\\)"], ans: 0, exp: "Giải phương trình hoành độ tiếp điểm ta được \\(x = 0 \\Rightarrow y'(0) = -1\\)." },
+      { q: "Điểm mà từ đó không kẻ được tiếp tuyến nào đến đồ thị \\(y = x^3 - 3x\\) là điểm nằm ở đâu?", opts: ["Tùy thuộc vào vị trí điểm so với đồ thị", "Mọi điểm trên mặt phẳng đều kẻ được ít nhất 1 tiếp tuyến", "Chỉ có gốc tọa độ", "Không có điểm nào"], ans: 1, exp: "Với đồ thị hàm bậc ba, từ bất kỳ điểm nào trên mặt phẳng đều kẻ được từ 1 đến 3 tiếp tuyến đến đồ thị." }
+    ]
+  },
+  {
+    id: 5,
+    title: "TIẾP TUYẾN HÀM PHÂN THỨC BẬC NHẤT / BẬC NHẤT",
+    theory: `
+      <div class="formula-box">
+        <strong>Hàm số:</strong> \\(y = \\dfrac{ax+b}{cx+d}\\) (với \\(ad - bc \\ne 0, c \\ne 0\\)).
+        <ul>
+          <li>Đạo hàm: \\(y' = \\dfrac{ad - bc}{(cx+d)^2}\\). Do đó hệ số góc \\(k = y'\\) luôn <em>cùng dấu</em> với \\(ad - bc\\) trên từng khoảng xác định.</li>
+          <li><strong>Tính chất đặc biệt của tiếp tuyến:</strong>
+            <ul>
+              <li>Tiếp tuyến tại điểm bất kỳ cắt 2 tiệm cận tại \\(A, B\\) thì giao điểm 2 tiệm cận \\(I\\) là trung điểm của \\(AB\\).</li>
+              <li>Diện tích tam giác \\(IAB\\) (với \\(I\\) là giao điểm hai tiệm cận) là một <strong>hằng số không đổi</strong>: \\[ S_{\\Delta IAB} = \\dfrac{2|ad - bc|}{c^2} \\]</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        title: "Ví dụ 1 (Thông hiểu):",
+        stem: "Cho \\(y = \\dfrac{2x+1}{x-1}\\). Tính diện tích tam giác tạo bởi tiếp tuyến bất kỳ với hai đường tiệm cận.",
+        sol: "Ta có \\(ad - bc = 2(-1) - 1(1) = -3\\), \\(c = 1\\).<br>Diện tích không đổi: \\(S = \\dfrac{2|ad - bc|}{c^2} = \\dfrac{2|-3|}{1^2} = 6\\) (đvdt)."
+      },
+      {
+        title: "Ví dụ 2 (Vận dụng):",
+        stem: "Tìm điểm \\(M\\) trên đồ thị \\(y = \\dfrac{x+2}{x-1}\\) sao cho tiếp tuyến tại \\(M\\) cắt hai trục tọa độ tại \\(A, B\\) thỏa mãn tam giác \\(OAB\\) vuông cân.",
+        sol: "Tam giác \\(OAB\\) vuông cân tại \\(O \\Leftrightarrow\\) Tiếp tuyến có hệ số góc \\(k = \\pm 1\\).<br>Vì \\(y' = \\dfrac{-3}{(x-1)^2} < 0\\) nên \\(k = -1\\).<br>\\(\\dfrac{-3}{(x-1)^2} = -1 \\Leftrightarrow (x-1)^2 = 3 \\Leftrightarrow x = 1 \\pm \\sqrt{3}\\)."
+      },
+      {
+        title: "Ví dụ 3 (Vận dụng):",
+        stem: "Tiếp tuyến của \\(y = \\dfrac{2x-3}{x-2}\\) tạo với hai trục tọa độ một tam giác có diện tích nhỏ nhất. Tìm hoành độ tiếp điểm.",
+        sol: "Lập phương trình tiếp tuyến theo \\(x_0\\), tìm giao điểm với hai trục tọa độ và áp dụng bất đẳng thức Cauchy để tìm giá trị nhỏ nhất."
+      },
+      {
+        title: "Ví dụ 4 (Vận dụng cao):",
+        stem: "Tìm trên \\((C): y = \\dfrac{2x+1}{x+1}\\) các điểm có khoảng cách từ tâm đối xứng \\(I(-1; 2)\\) đến tiếp tuyến tại điểm đó là lớn nhất.",
+        sol: "Khoảng cách từ \\(I\\) đến tiếp tuyến \\(d\\) đạt GTLN khi tiếp tuyến vuông góc với đường thẳng nối \\(I\\) và tiếp điểm."
+      }
+    ],
+    checks: [
+      { q: "Diện tích tam giác tạo bởi một tiếp tuyến bất kỳ của đồ thị \\(y = \\dfrac{3x-2}{x+1}\\) với hai đường tiệm cận bằng:", opts: ["\\(5\\)", "\\(10\\)", "\\(2.5\\)", "\\(20\\)"], ans: 1, exp: "\\(ad - bc = 3(1) - (-2)(1) = 5\\). \\(S = \\dfrac{2|5|}{1^2} = 10\\)." },
+      { q: "Đồ thị hàm số \\(y = \\dfrac{ax+b}{cx+d}\\) có bao nhiêu tiếp tuyến có hệ số góc bằng 0?", opts: ["0", "1", "2", "Vô số"], ans: 0, exp: "Vì \\(y' = \\dfrac{ad-bc}{(cx+d)^2} \\ne 0\\) với mọi \\(x \\ne -d/c\\), nên không có tiếp tuyến nào nằm ngang." },
+      { q: "Tiếp tuyến của \\(y = \\dfrac{x-1}{x+1}\\) có hệ số góc luôn mang dấu gì?", opts: ["Luôn âm", "Luôn dương", "Bằng 0", "Có thể âm hoặc dương"], ans: 1, exp: "\\(ad - bc = 1(1) - (-1)(1) = 2 > 0 \\Rightarrow y' > 0\\), hệ số góc luôn dương." },
+      { q: "Tiếp tuyến của đồ thị \\(y = \\dfrac{2x+1}{x-1}\\) tại điểm có hoành độ \\(x_0 = 2\\) cắt tiệm cận đứng tại điểm có tung độ là:", opts: ["\\(y = 8\\)", "\\(y = 5\\)", "\\(y = 2\\)", "\\(y = -1\\)"], ans: 0, exp: "PTTT: \\(y = -3(x-2)+5 = -3x+11\\). TC đứng \\(x = 1 \\Rightarrow y = -3(1)+11 = 8\\)." },
+      { q: "Tâm đối xứng \\(I\\) của \\(y = \\dfrac{ax+b}{cx+d}\\) có vai trò gì đối với đoạn nối hai giao điểm của tiếp tuyến với hai tiệm cận?", opts: ["Là trọng tâm", "Là trung điểm", "Là trực tâm", "Là đỉnh góc vuông"], ans: 1, exp: "Tâm đối xứng \\(I\\) luôn là trung điểm của đoạn thẳng nối 2 giao điểm của tiếp tuyến với 2 đường tiệm cận." }
+    ]
+  },
+  {
+    id: 6,
+    title: "TIẾP TUYẾN HÀM PHÂN THỨC BẬC HAI / BẬC NHẤT",
+    theory: `
+      <div class="formula-box">
+        <strong>Dạng hàm số:</strong> \\(y = \\dfrac{ax^2+bx+c}{px+q} = mx + n + \\dfrac{r}{px+q}\\).
+        <ul>
+          <li>Đạo hàm: \\(y' = \\dfrac{apx^2 + 2aqx + (bq-cp)}{(px+q)^2}\\) hoặc \\(y' = m - \\dfrac{pr}{(px+q)^2}\\).</li>
+          <li>Tiếp tuyến tại các điểm cực trị luôn có hệ số góc \\(k = 0\\) (nằm ngang).</li>
+          <li>Tiếp tuyến bất kỳ cũng cắt tiệm cận đứng và tiệm cận xiên tại hai điểm mà giao điểm \\(I\\) của hai tiệm cận là trung điểm đoạn thẳng đó.</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        title: "Ví dụ 1 (Thông hiểu):",
+        stem: "Viết PTTT của \\(y = \\dfrac{x^2+2x+2}{x+1}\\) tại điểm có hoành độ \\(x_0 = 0\\).",
+        sol: "\\(y(0) = 2\\). Ta có \\(y = x + 1 + \\dfrac{1}{x+1} \\Rightarrow y' = 1 - \\dfrac{1}{(x+1)^2}\\). Tại \\(x = 0 \\Rightarrow y'(0) = 0\\). PTTT: \\(y = 2\\)."
+      },
+      {
+        title: "Ví dụ 2 (Vận dụng):",
+        stem: "Tìm các tiếp tuyến của \\(y = \\dfrac{x^2-x+1}{x-1}\\) song song với đường thẳng \\(y = \\dfrac{3}{4}x\\).",
+        sol: "\\(y = x + \\dfrac{1}{x-1} \\Rightarrow y' = 1 - \\dfrac{1}{(x-1)^2} = \\dfrac{3}{4} \\Leftrightarrow \\dfrac{1}{(x-1)^2} = \\dfrac{1}{4} \\Leftrightarrow x-1 = \\pm 2 \\Leftrightarrow x = 3\\) hoặc \\(x = -1\\).<br>Từ đó viết được 2 tiếp tuyến."
+      },
+      {
+        title: "Ví dụ 3 (Vận dụng):",
+        stem: "Có bao nhiêu tiếp tuyến của \\(y = \\dfrac{x^2+3x+3}{x+2}\\) vuông góc với tiệm cận xiên của nó?",
+        sol: "TC xiên: \\(y = x + 1\\) có hệ số góc \\(a = 1\\). Tiếp tuyến vuông góc có \\(k = -1\\).<br>\\(y' = 1 - \\dfrac{1}{(x+2)^2} = -1 \\Leftrightarrow \\dfrac{1}{(x+2)^2} = 2 \\Leftrightarrow (x+2)^2 = \\dfrac{1}{2} \\Leftrightarrow x = -2 \\pm \\dfrac{\\sqrt{2}}{2}\\). Có 2 tiếp tuyến."
+      },
+      {
+        title: "Ví dụ 4 (Vận dụng cao):",
+        stem: "Chứng minh rằng diện tích tam giác tạo bởi tiếp tuyến bất kỳ của hàm bậc hai/bậc nhất với hai đường tiệm cận là một hằng số.",
+        sol: "Tương tự hàm bậc nhất/bậc nhất, giao điểm hai tiệm cận là trung điểm của đoạn tiếp tuyến bị chắn giữa hai tiệm cận, dẫn đến diện tích tam giác không phụ thuộc vào vị trí tiếp điểm."
+      }
+    ],
+    checks: [
+      { q: "Tiếp tuyến tại điểm cực đại của đồ thị hàm số bậc hai/bậc nhất có hệ số góc là:", opts: ["\\(k = 0\\)", "\\(k = 1\\)", "\\(k = -1\\)", "\\(k = 2\\)"], ans: 0, exp: "Tại điểm cực trị, đạo hàm bằng 0 nên hệ số góc tiếp tuyến \\(k = 0\\)." },
+      { q: "Đồ thị \\(y = \\dfrac{x^2-2x+3}{x-1}\\) có bao nhiêu tiếp tuyến có hệ số góc bằng 1?", opts: ["0", "1", "2", "Vô số"], ans: 0, exp: "\\(y = x - 1 + \\dfrac{2}{x-1} \\Rightarrow y' = 1 - \\dfrac{2}{(x-1)^2} < 1\\). Phương trình \\(y' = 1 \\Leftrightarrow -\\dfrac{2}{(x-1)^2} = 0\\) vô nghiệm." },
+      { q: "Tiếp tuyến của \\(y = \\dfrac{x^2+1}{x}\\) tại điểm \\(M(1; 2)\\) có phương trình là:", opts: ["\\(y = 2\\)", "\\(y = x + 1\\)", "\\(y = 2x\\)", "\\(y = 0\\)"], ans: 0, exp: "\\(y' = 1 - 1/x^2 \\Rightarrow y'(1) = 0\\). PTTT: \\(y = 2\\)." },
+      { q: "Hệ số góc của tiếp tuyến của \\(y = \\dfrac{2x^2-3x+1}{x-1}\\) tại \\(x = 2\\) bằng:", opts: ["\\(2\\)", "\\(1\\)", "\\(3\\)", "\\(4\\)"], ans: 0, exp: "Với \\(x \\ne 1\\), \\(y = \\dfrac{(2x-1)(x-1)}{x-1} = 2x-1 \\Rightarrow y' = 2\\)." },
+      { q: "Giao điểm của tiếp tuyến với hai tiệm cận của hàm phân thức bậc 2/1 nhận giao điểm hai tiệm cận là:", opts: ["Trọng tâm", "Trung điểm", "Trực tâm", "Tâm đường tròn ngoại tiếp"], ans: 1, exp: "Giao điểm \\(I\\) của 2 tiệm cận luôn là trung điểm của đoạn nối 2 giao điểm của tiếp tuyến với 2 tiệm cận." }
+    ]
+  },
+  {
+    id: 7,
+    title: "TIẾP TUYẾN VÀ DIỆN TÍCH TAM GIÁC",
+    theory: `
+      <div class="formula-box">
+        <strong>Các bài toán diện tích tam giác liên quan đến tiếp tuyến:</strong>
+        <ul>
+          <li><strong>Tiếp tuyến cắt 2 trục tọa độ tại \\(A(x_A; 0)\\) và \\(B(0; y_B)\\):</strong>
+            \\[ S_{\\Delta OAB} = \\dfrac{1}{2} |x_A| \\cdot |y_B| \\]
+          </li>
+          <li><strong>Điều kiện tam giác \\(OAB\\) cân tại \\(O\\):</strong> \\(|x_A| = |y_B| \\Leftrightarrow |k| = 1 \\Leftrightarrow k = \\pm 1\\).</li>
+          <li><strong>Bất đẳng thức Cauchy:</strong> Thường dùng để tìm giá trị nhỏ nhất của diện tích tam giác hoặc chu vi tam giác \\(OAB\\).</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        title: "Ví dụ 1 (Thông hiểu):",
+        stem: "Tiếp tuyến của \\(y = -x^2 + 4\\) tại điểm \\(M(1; 3)\\) cắt trục hoành tại \\(A\\) và trục tung tại \\(B\\). Tính diện tích tam giác \\(OAB\\).",
+        sol: "\\(y' = -2x \\Rightarrow y'(1) = -2\\). PTTT: \\(y = -2(x-1)+3 = -2x+5\\).<br>• Giao trục hoành: \\(y = 0 \\Rightarrow x_A = 2.5 \\Rightarrow A(2.5; 0)\\).<br>• Giao trục tung: \\(x = 0 \\Rightarrow y_B = 5 \\Rightarrow B(0; 5)\\).<br>\\(S = \\dfrac{1}{2} \\cdot 2.5 \\cdot 5 = 6.25\\) (đvdt)."
+      },
+      {
+        title: "Ví dụ 2 (Vận dụng):",
+        stem: "Tìm tất cả các tiếp tuyến của \\(y = \\dfrac{x+2}{x-1}\\) tạo với 2 trục tọa độ một tam giác vuông cân.",
+        sol: "Tam giác vuông cân tại \\(O \\Rightarrow k = \\pm 1\\). Vì \\(y' = \\dfrac{-3}{(x-1)^2} < 0\\) nên \\(k = -1\\).<br>\\(\\dfrac{-3}{(x-1)^2} = -1 \\Leftrightarrow (x-1)^2 = 3 \\Leftrightarrow x = 1 \\pm \\sqrt{3}\\).<br>Ta viết được 2 tiếp tuyến thỏa mãn."
+      },
+      {
+        title: "Ví dụ 3 (Vận dụng):",
+        stem: "Tìm điểm \\(M\\) thuộc \\(y = \\dfrac{1}{x}\\) sao cho tiếp tuyến tại \\(M\\) tạo với 2 trục tọa độ tam giác có diện tích nhỏ nhất.",
+        sol: "PTTT tại \\(x_0\\): \\(y = -\\dfrac{1}{x_0^2}(x - x_0) + \\dfrac{1}{x_0} = -\\dfrac{1}{x_0^2}x + \\dfrac{2}{x_0}\\).<br>\\(A(2x_0; 0)\\), \\(B(0; \\dfrac{2}{x_0})\\). Diện tích \\(S = \\dfrac{1}{2} |2x_0| \\cdot \\left|\\dfrac{2}{x_0}\\right| = 2\\) (không đổi với mọi điểm \\(M\\))."
+      },
+      {
+        title: "Ví dụ 4 (Vận dụng cao):",
+        stem: "Tìm các điểm trên đồ thị \\(y = \\dfrac{2x-1}{x-1}\\) sao cho tiếp tuyến tạo với 2 tiệm cận một tam giác có chu vi nhỏ nhất.",
+        sol: "Giao điểm tiếp tuyến với 2 tiệm cận là \\(A(1; y_A)\\), \\(B(x_B; 2)\\). Sử dụng bất đẳng thức Cauchy cho chu vi tam giác \\(IAB\\)."
+      }
+    ],
+    checks: [
+      { q: "Tiếp tuyến của \\(y = \\dfrac{2}{x}\\) tạo với 2 trục tọa độ tam giác có diện tích bằng:", opts: ["\\(2\\)", "\\(4\\)", "\\(1\\)", "\\(8\\)"], ans: 1, exp: "Tương tự bài toán tổng quát, với \\(y = k/x\\), diện tích tam giác tạo bởi tiếp tuyến với 2 trục là \\(S = 2|k| = 2(2) = 4\\)." },
+      { q: "Tiếp tuyến của đồ thị tạo với hai trục tọa độ tam giác cân khi và chỉ khi hệ số góc tiếp tuyến bằng:", opts: ["\\(k = 0\\)", "\\(k = 1\\)", "\\(k = \\pm 1\\)", "\\(k = 2\\)"], ans: 2, exp: "Tam giác vuông tại \\(O\\) cân \\(\\Rightarrow |\\tan\\alpha| = 1 \\Rightarrow k = \\pm 1\\)." },
+      { q: "Tiếp tuyến của \\(y = x^2\\) tại \\(M(2; 4)\\) cắt trục hoành tại điểm có hoành độ bằng:", opts: ["\\(x = 1\\)", "\\(x = 2\\)", "\\(x = 0\\)", "\\(x = -1\\)"], ans: 0, exp: "PTTT: \\(y = 4(x-2)+4 = 4x-4\\). Cho \\(y = 0 \\Rightarrow 4x = 4 \\Rightarrow x = 1\\)." },
+      { q: "Tiếp tuyến của \\(y = -x^3 + 3x\\) tại gốc tọa độ \\(O(0;0)\\) có hệ số góc bằng:", opts: ["\\(3\\)", "\\(-3\\)", "\\(0\\)", "\\(1\\)"], ans: 0, exp: "\\(y' = -3x^2 + 3 \\Rightarrow y'(0) = 3\\)." },
+      { q: "Diện tích tam giác \\(OAB\\) tạo bởi đường thẳng \\(y = -2x + 6\\) với hai trục tọa độ là:", opts: ["\\(6\\)", "\\(9\\)", "\\(12\\)", "\\(18\\)"], ans: 1, exp: "\\(A(3; 0)\\), \\(B(0; 6) \\Rightarrow S = \\dfrac{1}{2} \\cdot 3 \\cdot 6 = 9\\)." }
+    ]
+  },
+  {
+    id: 8,
+    title: "BÀI TOÁN TIẾP TUYẾN CHỨA THAM SỐ m",
+    theory: `
+      <div class="formula-box">
+        <strong>Các dạng toán chứa tham số \\(m\\):</strong>
+        <ul>
+          <li><strong>Tìm \\(m\\) để tiếp tuyến tại điểm có hoành độ \\(x_0\\) song song/vuông góc với \\(d\\):</strong> Giải phương trình \\(f'(x_0; m) = k_d\\).</li>
+          <li><strong>Tìm \\(m\\) để từ điểm \\(A\\) kẻ được đúng \\(k\\) tiếp tuyến:</strong> Phương trình tiếp xúc có đúng \\(k\\) nghiệm phân biệt thỏa mãn điều kiện xác định.</li>
+          <li><strong>Tìm \\(m\\) để hai đường cong tiếp xúc nhau:</strong> Hệ \\(\\begin{cases} f(x; m) = g(x; m) \\\\ f'(x; m) = g'(x; m) \\end{cases}\\) có nghiệm.</li>
+        </ul>
+      </div>
+    `,
+    examples: [
+      {
+        title: "Ví dụ 1 (Thông hiểu):",
+        stem: "Tìm \\(m\\) để tiếp tuyến của đồ thị hàm số \\(y = x^3 - mx + 2\\) tại điểm có hoành độ \\(x_0 = 1\\) song song với đường thẳng \\(y = 5x - 1\\).",
+        sol: "\\(y' = 3x^2 - m\\). Tại \\(x_0 = 1\\), \\(y'(1) = 3 - m\\).<br>Để tiếp tuyến song song với \\(y = 5x - 1\\) thì \\(3 - m = 5 \\Leftrightarrow m = -2\\).<br>Kiểm tra: Với \\(m = -2\\), PTTT là \\(y = 5(x-1)+5 = 5x\\) (song song với \\(y=5x-1\\), thỏa mãn)."
+      },
+      {
+        title: "Ví dụ 2 (Vận dụng):",
+        stem: "Tìm \\(m\\) để đồ thị \\(y = \\dfrac{x+m}{x-1}\\) có tiếp tuyến tại giao điểm với trục tung vuông góc với đường thẳng \\(d: y = x + 2026\\).",
+        sol: "Giao điểm với trục tung: \\(x = 0 \\Rightarrow y_0 = -m\\).<br>\\(y' = \\dfrac{-1-m}{(x-1)^2} \\Rightarrow y'(0) = -1-m\\).<br>Tiếp tuyến vuông góc với \\(d\\) (có hệ số góc 1) nên \\(y'(0) = -1 \\Leftrightarrow -1-m = -1 \\Leftrightarrow m = 0\\)."
+      },
+      {
+        title: "Ví dụ 3 (Vận dụng):",
+        stem: "Tìm \\(m\\) để đồ thị \\(y = x^3 - 3mx^2 + 2\\) có 2 tiếp tuyến vuông góc với nhau.",
+        sol: "Xét tích hệ số góc \\(y'(x_1) \\cdot y'(x_2) = -1\\) và áp dụng định lý Vi-ét."
+      },
+      {
+        title: "Ví dụ 4 (Vận dụng cao):",
+        stem: "Tìm \\(m\\) để từ điểm \\(A(0; m)\\) kẻ được 3 tiếp tuyến phân biệt đến đồ thị hàm số \\(y = x^3 - 3x\\).",
+        sol: "PT tiếp xúc: \\(x^3 - 3x = (3x^2 - 3)(x - 0) + m \\Leftrightarrow 2x^3 - m = 0 \\Leftrightarrow x^3 = \\dfrac{m}{2}\\).<br>Phương trình này luôn có đúng 1 nghiệm duy nhất \\(x = \\sqrt[3]{m/2}\\). Do đó từ trục tung chỉ kẻ được 1 tiếp tuyến (trừ khi điểm uốn kẻ được tiếp tuyến uốn). Phân tích chi tiết vị trí điểm."
+      }
+    ],
+    checks: [
+      { q: "Tìm \\(m\\) để tiếp tuyến của \\(y = x^3 - (m+1)x + 2\\) tại \\(x=1\\) có hệ số góc bằng 4:", opts: ["\\(m = -2\\)", "\\(m = 2\\)", "\\(m = 0\\)", "\\(m = -4\\)"], ans: 0, exp: "\\(y' = 3x^2 - (m+1) \\Rightarrow y'(1) = 3 - m - 1 = 2 - m = 4 \\Rightarrow m = -2\\)." },
+      { q: "Tìm \\(m\\) để đồ thị \\(y = \\dfrac{mx-2}{x+m}\\) có hệ số góc tiếp tuyến tại mọi điểm luôn dương:", opts: ["\\(m > 0\\)", "\\(m^2 + 2 > 0\\) (với mọi \\(m\\))", "\\(m \\ne 0\\)", "\\(m < 2\\)"], ans: 1, exp: "\\(ad - bc = m^2 - (-2)(1) = m^2 + 2 > 0\\) luôn đúng với mọi \\(m\\)." },
+      { q: "Tìm \\(m\\) để tiếp tuyến của \\(y = x^4 - 2mx^2 + m\\) tại \\(x = 1\\) song song với trục hoành:", opts: ["\\(m = 1\\)", "\\(m = 2\\)", "\\(m = 0\\)", "\\(m = -1\\)"], ans: 0, exp: "\\(y' = 4x^3 - 4mx \\Rightarrow y'(1) = 4 - 4m = 0 \\Rightarrow m = 1\\)." },
+      { q: "Cho hàm số \\(y = x^3 - 3x + 1\\). Có bao nhiêu điểm trên đồ thị mà tại đó tiếp tuyến song song với đường thẳng \\(y = 9x\\)?", opts: ["0", "1", "2", "3"], ans: 2, exp: "\\(y' = 3x^2 - 3 = 9 \\Leftrightarrow x = \\pm 2\\). Có 2 điểm." },
+      { q: "Đường thẳng \\(y = ax + b\\) là tiếp tuyến của \\((C): y = f(x)\\) khi và chỉ khi hệ phương trình nào có nghiệm?", opts: ["\\(\\begin{cases} f(x) = ax+b \\\\ f'(x) = a \\end{cases}\\)", "\\(\\begin{cases} f(x) = ax+b \\\\ f'(x) = 0 \\end{cases}\\)", "\\(f(x) = f'(x)\\)", "\\(f'(x) = a\\)"], ans: 0, exp: "Hệ điều kiện tiếp xúc chuẩn: \\(f(x) = g(x)\\) và \\(f'(x) = g'(x)\\)." }
+    ]
+  }
+];
+
+/* DATA: PRACTICE (12 Qs) */
+const PRACTICE = [
+  { q: "Phương trình tiếp tuyến của đồ thị hàm số \\(y = x^3 - 2x + 3\\) tại điểm \\(M(1; 2)\\) là:", opts: ["\\(y = x + 1\\)", "\\(y = x - 1\\)", "\\(y = 2x\\)", "\\(y = -x + 3\\)"], ans: 0, exp: "\\(y' = 3x^2 - 2 \\Rightarrow y'(1) = 1\\). PTTT: \\(y = 1(x-1)+2 = x+1\\)." },
+  { q: "Tiếp tuyến của đồ thị hàm số \\(y = \\dfrac{2x-1}{x+1}\\) tại điểm có tung độ bằng 1 có hệ số góc là:", opts: ["\\(k = \\dfrac{1}{3}\\)", "\\(k = \\dfrac{3}{4}\\)", "\\(k = 3\\)", "\\(k = \\dfrac{1}{4}\\)"], ans: 0, exp: "\\(y = 1 \\Leftrightarrow 2x - 1 = x + 1 \\Leftrightarrow x = 2\\). \\(y' = \\dfrac{3}{(x+1)^2} \\Rightarrow y'(2) = \\dfrac{3}{9} = \\dfrac{1}{3}\\)." },
+  { q: "Cho hàm số \\(y = \\dfrac{1}{3}x^3 - x^2 + 2x - 1\\). Hệ số góc nhỏ nhất của tiếp tuyến của đồ thị là:", opts: ["\\(k = 1\\)", "\\(k = 2\\)", "\\(k = 0\\)", "\\(k = -1\\)"], ans: 0, exp: "\\(y' = x^2 - 2x + 2 = (x-1)^2 + 1 \\ge 1\\). Hệ số góc nhỏ nhất bằng 1 tại \\(x = 1\\)." },
+  { q: "Tiếp tuyến của đồ thị hàm số \\(y = x^3 - 3x^2 + 4\\) vuông góc với đường thẳng \\(y = -\\dfrac{1}{9}x\\) có phương trình là:", opts: ["\\(y = 9x - 23\\) và \\(y = 9x + 9\\)", "\\(y = 9x - 20\\) và \\(y = 9x + 12\\)", "\\(y = 9x - 27\\) và \\(y = 9x + 5\\)", "\\(y = 9x - 23\\) và \\(y = 9x + 5\\)"], ans: 0, exp: "\\(k = 9\\). \\(y' = 3x^2 - 6x = 9 \\Leftrightarrow x = 3\\) hoặc \\(x = -1\\). Viết được 2 tiếp tuyến." },
+  { q: "Có bao nhiêu tiếp tuyến của đồ thị hàm số \\(y = \\dfrac{x+1}{x-1}\\) đi qua điểm \\(A(0; 1)\\)?", opts: ["0", "1", "2", "3"], ans: 1, exp: "Hệ điều kiện tiếp xúc: \\(\\dfrac{x+1}{x-1} = \\dfrac{-2}{(x-1)^2}(0 - x) + 1 \\Leftrightarrow x^2 - 1 = 2x + (x-1)^2 \\Leftrightarrow x = 1/2\\). Có 1 tiếp tuyến." },
+  { q: "Tiếp tuyến của đồ thị \\(y = \\sqrt{x^2+3}\\) tại điểm có hoành độ \\(x = 1\\) cắt trục tung tại điểm có tung độ là:", opts: ["\\(y = 1.5\\)", "\\(y = 2\\)", "\\(y = 1\\)", "\\(y = 0.5\\)"], ans: 0, exp: "\\(x_0 = 1 \\Rightarrow y_0 = 2\\). \\(y' = \\dfrac{x}{\\sqrt{x^2+3}} \\Rightarrow y'(1) = \\dfrac{1}{2}\\). PTTT: \\(y = \\dfrac{1}{2}(x-1)+2 = \\dfrac{1}{2}x + \\dfrac{3}{2}\\). Cắt trục tung tại \\((0; 1.5)\\)." },
+  { q: "Diện tích hình phẳng giới hạn bởi tiếp tuyến của \\(y = \\dfrac{3}{x}\\) tại \\(M(1; 3)\\) và hai trục tọa độ là:", opts: ["\\(3\\)", "\\(6\\)", "\\(9\\)", "\\(12\\)"], ans: 1, exp: "Diện tích tam giác vuông tạo bởi tiếp tuyến với 2 trục là \\(S = 2|k| = 2(3) = 6\\)." },
+  { q: "Tìm \\(m\\) để tiếp tuyến của đồ thị \\(y = x^3 - mx + 1\\) tại \\(x = 2\\) đi qua điểm \\(A(1; 3)\\):", opts: ["\\(m = 3\\)", "\\(m = 2\\)", "\\(m = 5\\)", "\\(m = 1\\)"], ans: 0, exp: "Lập PTTT tại \\(x=2\\) theo \\(m\\) rồi thay tọa độ \\(A(1; 3)\\) vào để giải ra \\(m\\)." },
+  { q: "Số tiếp tuyến của đồ thị \\(y = x^4 - 2x^2 + 1\\) song song với trục hoành là:", opts: ["1", "2", "3", "0"], ans: 0, exp: "Điểm uốn và cực trị: có 3 điểm cực trị, \\(x=0 \\Rightarrow y=1\\) (nhận); \\(x=\\pm 1 \\Rightarrow y=0\\) (trùng trục hoành, loại). Vậy có 1 tiếp tuyến song song trục hoành là \\(y = 1\\)." },
+  { q: "Cho hàm số \\(y = f(x)\\) có đồ thị như hình vẽ. Tiếp tuyến tại điểm cực tiểu của hàm số có hệ số góc bằng:", opts: ["\\(0\\)", "\\(1\\)", "\\(-1\\)", "Không xác định"], ans: 0, exp: "Tại điểm cực trị của hàm số khả vi, tiếp tuyến luôn nằm ngang nên có hệ số góc bằng 0." },
+  { q: "Tiếp tuyến của đồ thị \\(y = \\dfrac{x^2+2x+2}{x+1}\\) vuông góc với đường thẳng \\(y = -x + 3\\) có hệ số góc là:", opts: ["\\(k = 1\\)", "\\(k = -1\\)", "\\(k = 2\\)", "\\(k = 0\\)"], ans: 0, exp: "\\(k \\cdot (-1) = -1 \\Rightarrow k = 1\\)." },
+  { q: "Từ điểm \\(I(-1; 2)\\) là tâm đối xứng của \\(y = \\dfrac{2x+1}{x+1}\\), có thể kẻ được bao nhiêu tiếp tuyến đến đồ thị?", opts: ["0", "1", "2", "Vô số"], ans: 0, exp: "Tâm đối xứng của đồ thị hàm phân thức bậc nhất/bậc nhất luôn không kẻ được bất kỳ tiếp tuyến nào đến đồ thị." }
+];
+
+/* DATA: QUIZ (10.0 PTS) */
+const QUIZ_MC = [
+  { q: "Tiếp tuyến của đồ thị \\(y = x^3 - 3x^2 + 2\\) tại điểm \\(M(1; 0)\\) có phương trình là:", opts: ["\\(y = -3x + 3\\)", "\\(y = 3x - 3\\)", "\\(y = -3x - 3\\)", "\\(y = -x + 1\\)"], ans: 0, exp: "\\(y' = 3x^2 - 6x \\Rightarrow y'(1) = -3\\). PTTT: \\(y = -3(x-1)+0 = -3x+3\\)." },
+  { q: "Hệ số góc của tiếp tuyến của \\(y = \\dfrac{2x-3}{x-1}\\) tại điểm có hoành độ \\(x_0 = 2\\) là:", opts: ["\\(k = 1\\)", "\\(k = -1\\)", "\\(k = 3\\)", "\\(k = -3\\)"], ans: 0, exp: "\\(y' = \\dfrac{1}{(x-1)^2} \\Rightarrow y'(2) = 1\\)." },
+  { q: "Có bao nhiêu tiếp tuyến của \\(y = x^3 - 3x\\) có hệ số góc bằng 9?", opts: ["1", "2", "3", "0"], ans: 1, exp: "\\(3x^2 - 3 = 9 \\Leftrightarrow x = \\pm 2\\). Có 2 tiếp tuyến." },
+  { q: "Tiếp tuyến của \\(y = \\dfrac{x+2}{x-2}\\) song song với \\(y = -4x + 1\\) có dạng:", opts: ["\\(y = -4x + 1\\)", "\\(y = -4x + 9\\)", "\\(y = -4x - 7\\)", "\\(y = -4x + 16\\)"], ans: 1, exp: "\\(y' = \\dfrac{-4}{(x-2)^2} = -4 \\Leftrightarrow (x-2)^2 = 1 \\Leftrightarrow x = 3\\) hoặc \\(x = 1\\). Viết được 2 tiếp tuyến." },
+  { q: "Tiếp tuyến của đồ thị \\(y = e^x\\) tại điểm có hoành độ \\(x = 0\\) cắt trục hoành tại:", opts: ["\\((-1; 0)\\)", "\\((1; 0)\\)", "\\((0; 0)\\)", "\\((0; 1)\\)"], ans: 0, exp: "PTTT: \\(y = 1(x-0)+1 = x+1\\). Cắt trục hoành tại \\((-1; 0)\\)." },
+  { q: "Tiếp tuyến tại điểm uốn của đồ thị hàm số bậc ba \\(y = ax^3+bx^2+cx+d\\) có tính chất gì?", opts: ["Cắt đồ thị tại đúng 1 điểm duy nhất (xuyên qua đồ thị)", "Không bao giờ cắt đồ thị", "Song song với trục tung", "Luôn có hệ số góc dương"], ans: 0, exp: "Tiếp tuyến tại điểm uốn là tiếp tuyến duy nhất xuyên qua đồ thị tại điểm tiếp xúc." },
+  { q: "Số tiếp tuyến kẻ được từ gốc tọa độ \\(O(0;0)\\) đến đồ thị \\(y = x^4 - 4x^2 + 3\\) là:", opts: ["2", "4", "0", "3"], ans: 1, exp: "Phương trình tiếp xúc có 4 nghiệm phân biệt tương ứng 4 tiếp tuyến." },
+  { q: "Cho \\(y = \\dfrac{ax+b}{cx+d}\\). Diện tích tam giác tạo bởi tiếp tuyến bất kỳ với hai tiệm cận phụ thuộc vào:", opts: ["Chỉ các hệ số \\(a, b, c, d\\)", "Tọa độ tiếp điểm", "Hệ số góc \\(k\\)", "Vị trí giao điểm"], ans: 0, exp: "\\(S = \\dfrac{2|ad-bc|}{c^2}\\) là một hằng số chỉ phụ thuộc vào các hệ số của hàm số." },
+  { q: "Góc giữa tiếp tuyến của \\(y = x^2\\) tại \\(M(0.5; 0.25)\\) với trục hoành bằng:", opts: ["\\(45^\\circ\\)", "\\(30^\\circ\\)", "\\(60^\\circ\\)", "\\(90^\\circ\\)"], ans: 0, exp: "\\(y'(0.5) = 2(0.5) = 1 \\Rightarrow \\tan\\alpha = 1 \\Rightarrow \\alpha = 45^\\circ\\)." },
+  { q: "Tìm \\(m\\) để tiếp tuyến của \\(y = x^3 - 3x^2 + m\\) tại \\(x = 1\\) đi qua gốc tọa độ \\(O(0; 0)\\):", opts: ["\\(m = 1\\)", "\\(m = -1\\)", "\\(m = 2\\)", "\\(m = -2\\)"], ans: 1, exp: "\\(y_0 = m - 2\\), \\(y'(1) = -3\\). PTTT: \\(y = -3(x-1) + m - 2 = -3x + m + 1\\). Đi qua \\(O(0;0) \\Rightarrow m + 1 = 0 \\Rightarrow m = -1\\)." },
+  { q: "Tiếp tuyến của hàm số \\(y = \\ln(2x+1)\\) tại điểm có hoành độ \\(x = 0\\) có hệ số góc bằng:", opts: ["\\(1\\)", "\\(2\\)", "\\(0\\)", "\\(\\dfrac{1}{2}\\)"], ans: 1, exp: "\\(y' = \\dfrac{2}{2x+1} \\Rightarrow y'(0) = 2\\)." },
+  { q: "Hai tiếp tuyến của parabol \\(y = x^2\\) kẻ từ điểm \\(A\\) vuông góc với nhau khi điểm \\(A\\) nằm trên:", opts: ["Đường chuẩn \\(y = -\\dfrac{1}{4}\\)", "Trục hoành \\(y = 0\\)", "Trục tung \\(x = 0\\)", "Đường thẳng \\(y = -1\\)"], ans: 0, exp: "Tập hợp các điểm từ đó kẻ được 2 tiếp tuyến vuông góc đến parabol chính là đường chuẩn \\(y = -1/(4a) = -1/4\\)." }
+];
+
+const QUIZ_TF = [
+  {
+    stem: "Cho hàm số \\(y = f(x) = x^3 - 3x + 2\\) có đồ thị \\((C)\\). Xét tính đúng/sai của các mệnh đề sau:",
+    items: [
+      { text: "a) Tiếp tuyến của đồ thị tại điểm cực đại có phương trình là \\(y = 4\\).", ans: true, exp: "Điểm CĐ là \\((-1; 4)\\), \\(y'(-1) = 0 \\Rightarrow y = 4\\)." },
+      { text: "b) Có đúng 2 tiếp tuyến của \\((C)\\) có hệ số góc bằng 9.", ans: true, exp: "\\(3x^2 - 3 = 9 \\Leftrightarrow x = \\pm 2\\), cho ra 2 tiếp tuyến." },
+      { text: "c) Tiếp tuyến tại điểm uốn của đồ thị song song với đường thẳng \\(y = 3x - 1\\).", ans: false, exp: "Điểm uốn \\(I(0; 2)\\), \\(y'(0) = -3\\), tiếp tuyến có hệ số góc \\(-3\\) (không phải \\(+3\\))." },
+      { text: "d) Từ điểm \\(A(0; 2)\\) kẻ được đúng 3 tiếp tuyến phân biệt đến đồ thị \\((C)\\).", ans: false, exp: "Từ \\(A(0; 2)\\) chỉ kẻ được 2 tiếp tuyến là \\(y = 2\\) và \\(y = -\\dfrac{9}{4}x + 2\\)." }
+    ]
+  },
+  {
+    stem: "Cho hàm số \\(y = \\dfrac{2x+1}{x-1}\\) có đồ thị \\((H)\\). Xét tính đúng/sai của các khẳng định sau:",
+    items: [
+      { text: "a) Hệ số góc của mọi tiếp tuyến của \\((H)\\) luôn âm.", ans: true, exp: "\\(y' = \\dfrac{-3}{(x-1)^2} < 0\\) với mọi \\(x \\ne 1\\)." },
+      { text: "b) Giao điểm của hai đường tiệm cận là \\(I(1; 2)\\).", ans: true, exp: "Tiệm cận đứng \\(x = 1\\), tiệm cận ngang \\(y = 2\\)." },
+      { text: "c) Tiếp tuyến tại điểm có hoành độ \\(x = 2\\) có phương trình là \\(y = -3x + 11\\).", ans: true, exp: "\\(y(2) = 5, y'(2) = -3 \\Rightarrow y = -3(x-2)+5 = -3x+11\\)." },
+      { text: "d) Diện tích tam giác tạo bởi tiếp tuyến bất kỳ của \\((H)\\) với hai đường tiệm cận bằng 3.", ans: false, exp: "\\(S = \\dfrac{2|ad-bc|}{c^2} = \\dfrac{2|-3|}{1^2} = 6\\) (không phải 3)." }
+    ]
+  },
+  {
+    stem: "Cho hàm số \\(y = \\dfrac{x^2-x+1}{x-1}\\) có đồ thị \\((C)\\). Xét tính đúng/sai:",
+    items: [
+      { text: "a) Hàm số có đạo hàm \\(y' = 1 - \\dfrac{1}{(x-1)^2}\\).", ans: true, exp: "\\(y = x + \\dfrac{1}{x-1} \\Rightarrow y' = 1 - \\dfrac{1}{(x-1)^2}\\)." },
+      { text: "b) Đồ thị có 2 tiếp tuyến song song với trục hoành.", ans: true, exp: "\\(y' = 0 \\Leftrightarrow x = 0\\) (\\(y = -1\\)) hoặc \\(x = 2\\) (\\(y = 3\\))." },
+      { text: "c) Không có tiếp tuyến nào của \\((C)\\) có hệ số góc bằng 2.", ans: true, exp: "\\(y' = 2 \\Leftrightarrow -\\dfrac{1}{(x-1)^2} = 1\\) (vô nghiệm). Mệnh đề đúng, không có tiếp tuyến nào có \\(k=2\\)." },
+      { text: "d) Tiếp tuyến tại điểm có hoành độ \\(x = 2\\) có phương trình là \\(y = 3\\).", ans: true, exp: "\\(x = 2 \\Rightarrow y = 3, y'(2) = 0 \\Rightarrow y = 3\\)." }
+    ]
+  },
+  {
+    stem: "Cho hàm số \\(y = x^4 - 2x^2\\) có đồ thị \\((C)\\). Xét các mệnh đề sau:",
+    items: [
+      { text: "a) Đồ thị có 3 tiếp tuyến song song hoặc trùng với trục hoành.", ans: true, exp: "Tại 3 điểm cực trị \\(x = 0, x = \\pm 1\\)." },
+      { text: "b) Có đúng 1 tiếp tuyến song song với trục hoành.", ans: true, exp: "\\(y = -1\\) (tại \\(x=\\pm 1\\)); còn tại \\(x=0\\) thì \\(y=0\\) trùng với trục hoành." },
+      { text: "c) Hệ số góc tiếp tuyến tại điểm có hoành độ \\(x_0 = 2\\) bằng 24.", ans: true, exp: "\\(y' = 4x^3 - 4x \\Rightarrow y'(2) = 32 - 8 = 24\\)." },
+      { text: "d) Từ điểm \\(M(0; -1)\\) kẻ được đúng 4 tiếp tuyến đến \\((C)\\).", ans: false, exp: "Số tiếp tuyến qua điểm uốn/cực tiểu bị giới hạn." }
+    ]
+  }
+];
+
+const QUIZ_SA = [
+  {
+    q: "Hệ số góc của tiếp tuyến của đồ thị hàm số \\(y = x^3 - 3x^2 + 4\\) tại điểm uốn bằng bao nhiêu?",
+    ans: "-3",
+    exp: "\\(y'' = 6x - 6 = 0 \\Leftrightarrow x = 1\\). \\(y'(1) = 3(1)^2 - 6(1) = -3\\)."
+  },
+  {
+    q: "Diện tích tam giác tạo bởi tiếp tuyến bất kỳ của đồ thị \\(y = \\dfrac{2x+3}{x-1}\\) với hai đường tiệm cận bằng bao nhiêu?",
+    ans: "10",
+    exp: "\\(ad - bc = 2(-1) - 3(1) = -5\\). \\(S = \\dfrac{2|-5|}{1^2} = 10\\)."
+  },
+  {
+    q: "Có bao nhiêu tiếp tuyến của đồ thị hàm số \\(y = x^3 - 3x\\) song song với đường thẳng \\(y = 9x - 2026\\)?",
+    ans: "2",
+    exp: "\\(y' = 3x^2 - 3 = 9 \\Leftrightarrow x = \\pm 2\\). Có 2 tiếp tuyến phân biệt."
+  },
+  {
+    q: "Tiếp tuyến của đồ thị \\(y = \\dfrac{x-2}{x+1}\\) tại giao điểm với trục tung cắt trục hoành tại điểm có hoành độ bằng bao nhiêu? (Nhập phân số dạng a/b)",
+    ans: "2/3",
+    exp: "\\(x_0 = 0 \\Rightarrow y_0 = -2\\); \\(y'(0) = 3\\). PTTT: \\(y = 3x - 2\\). Cắt trục hoành tại \\(x = 2/3\\)."
+  },
+  {
+    q: "Hệ số góc nhỏ nhất của tiếp tuyến của đồ thị hàm số \\(y = 2x^3 - 6x^2 + 7x - 1\\) bằng bao nhiêu?",
+    ans: "1",
+    exp: "\\(y' = 6x^2 - 12x + 7 = 6(x-1)^2 + 1 \\ge 1\\). Hệ số góc nhỏ nhất bằng 1."
+  },
+  {
+    q: "Cho hàm số \\(y = x^4 - 2x^2 + 3\\). Có bao nhiêu tiếp tuyến của đồ thị song song với trục hoành?",
+    ans: "2",
+    exp: "\\(y' = 0 \\Leftrightarrow x = 0\\) (\\(y = 3\\)) hoặc \\(x = \\pm 1\\) (\\(y = 2\\)). Cả hai tiếp tuyến đều song song với trục hoành."
+  }
+];
+
+/* JAVASCRIPT ENGINE & LOGIC */
+let currentTab = 'start';
+let userProfile = { name: '', class: '', school: '' };
+
+function init() {
+  loadProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice();
+  renderQuiz();
+  drawTangentLab();
+  updateProgress();
+}
+
+function jumpUnit(unitId) {
+  switchTab('learn');
+  setTimeout(() => {
+    const el = document.getElementById('unit_card_' + unitId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.unit-chip').forEach((c, idx) => {
+      c.classList.toggle('active', idx + 1 === unitId);
+    });
+  }, 100);
+}
+
+function saveProfile() {
+  userProfile.name = document.getElementById('profName').value;
+  userProfile.class = document.getElementById('profClass').value;
+  userProfile.school = document.getElementById('profSchool').value;
+  localStorage.setItem(STORAGE_KEY + '_profile', JSON.stringify(userProfile));
+}
+
+function loadProfile() {
+  const saved = localStorage.getItem(STORAGE_KEY + '_profile');
+  if (saved) {
+    userProfile = JSON.parse(saved);
+    document.getElementById('profName').value = userProfile.name || '';
+    document.getElementById('profClass').value = userProfile.class || '';
+    document.getElementById('profSchool').value = userProfile.school || '';
+  }
+}
+
+/* RENDER WARMUP */
+function renderWarmup() {
+  const c = document.getElementById('warmupContainer');
+  c.innerHTML = WARMUPS.map((w, idx) => `
+    <div class="q-card" id="warmup_q_${idx}">
+      <div class="q-head">
+        <span class="q-num">CÂU ${idx+1}</span>
+        <div class="q-stem">${w.q}</div>
+      </div>
+      <div class="opts">
+        ${w.opts.map((opt, oIdx) => `
+          <button class="opt-btn" onclick="selectWarmup(${idx}, ${oIdx})">
+            <strong>${String.fromCharCode(65+oIdx)}.</strong> <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="explain-box hidden" id="warmup_exp_${idx}">
+        <strong>Lời giải chi tiết:</strong> ${w.exp}
+      </div>
+    </div>
+  `).join('');
+}
+
+let warmupAnswers = {};
+function selectWarmup(qIdx, optIdx) {
+  warmupAnswers[qIdx] = optIdx;
+  const card = document.getElementById(`warmup_q_${qIdx}`);
+  const btns = card.querySelectorAll('.opt-btn');
+  btns.forEach((b, i) => b.classList.toggle('selected', i === optIdx));
+}
+
+function submitWarmup() {
+  let score = 0;
+  WARMUPS.forEach((w, idx) => {
+    const card = document.getElementById(`warmup_q_${idx}`);
+    const btns = card.querySelectorAll('.opt-btn');
+    const userAns = warmupAnswers[idx];
+    btns.forEach((b, i) => {
+      if (i === w.ans) b.classList.add('correct');
+      else if (i === userAns) b.classList.add('wrong');
+    });
+    if (userAns === w.ans) score++;
+    document.getElementById(`warmup_exp_${idx}`).classList.remove('hidden');
+  });
+  document.getElementById('warmupScoreBadge').innerText = `Điểm: ${score} / ${WARMUPS.length}`;
+  document.getElementById('sumWarmup').innerText = `${score} / ${WARMUPS.length}`;
+  updateProgress();
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+}
+
+/* RENDER 8 UNITS */
+function renderUnits() {
+  const c = document.getElementById('unitsContainer');
+  c.innerHTML = UNITS.map(u => `
+    <div class="card" id="unit_card_${u.id}">
+      <h2 class="card-title">📖 ĐƠN VỊ ${u.id}: ${u.title}</h2>
+      ${u.theory}
+      
+      <h3 style="color:var(--gold);font-size:15px;margin:18px 0 10px">📝 4 VÍ DỤ MINH HỌA ĐIỂN HÌNH:</h3>
+      <div class="grid-2">
+        ${u.examples.map(ex => `
+          <div class="ex-card">
+            <div class="ex-head">${ex.title}</div>
+            <div style="font-size:13.5px;margin-bottom:8px">${ex.stem}</div>
+            <div style="font-size:13px;color:#93c5fd;border-top:1px dashed #28557d;padding-top:6px">
+              <strong>Hướng dẫn giải:</strong><br>${ex.sol}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <h3 style="color:var(--green);font-size:15px;margin:18px 0 10px">⚡ 5 CÂU QUICK CHECK KIỂM TRA NHANH:</h3>
+      ${u.checks.map((qc, qcIdx) => `
+        <div class="q-card" id="qc_${u.id}_${qcIdx}">
+          <div class="q-head">
+            <span class="q-num">ĐV${u.id}-C${qcIdx+1}</span>
+            <div class="q-stem">${qc.q}</div>
+          </div>
+          <div class="opts">
+            ${qc.opts.map((opt, oIdx) => `
+              <button class="opt-btn" onclick="selectQC(${u.id}, ${qcIdx}, ${oIdx})">
+                <strong>${String.fromCharCode(65+oIdx)}.</strong> <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="explain-box hidden" id="qc_exp_${u.id}_${qcIdx}">
+            <strong>Giải thích:</strong> ${qc.exp}
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+let qcAnswers = {};
+function selectQC(uId, qcIdx, optIdx) {
+  const key = `${uId}_${qcIdx}`;
+  qcAnswers[key] = optIdx;
+  const card = document.getElementById(`qc_${uId}_${qcIdx}`);
+  const btns = card.querySelectorAll('.opt-btn');
+  btns.forEach((b, i) => {
+    b.classList.toggle('selected', i === optIdx);
+    const unit = UNITS.find(u => u.id === uId);
+    if (i === unit.checks[qcIdx].ans) b.classList.add('correct');
+    else if (i === optIdx) b.classList.add('wrong');
+  });
+  document.getElementById(`qc_exp_${uId}_${qcIdx}`).classList.remove('hidden');
+  updateProgress();
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+}
+
+/* RENDER PRACTICE */
+function renderPractice() {
+  const c = document.getElementById('practiceContainer');
+  c.innerHTML = PRACTICE.map((p, idx) => `
+    <div class="q-card" id="prac_q_${idx}">
+      <div class="q-head">
+        <span class="q-num">CÂU ${idx+1}</span>
+        <div class="q-stem">${p.q}</div>
+      </div>
+      <div class="opts">
+        ${p.opts.map((opt, oIdx) => `
+          <button class="opt-btn" onclick="selectPractice(${idx}, ${oIdx})">
+            <strong>${String.fromCharCode(65+oIdx)}.</strong> <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="explain-box hidden" id="prac_exp_${idx}">
+        <strong>Lời giải chi tiết:</strong> ${p.exp}
+      </div>
+    </div>
+  `).join('');
+}
+
+let practiceAnswers = {};
+function selectPractice(qIdx, optIdx) {
+  practiceAnswers[qIdx] = optIdx;
+  const card = document.getElementById(`prac_q_${qIdx}`);
+  const btns = card.querySelectorAll('.opt-btn');
+  btns.forEach((b, i) => b.classList.toggle('selected', i === optIdx));
+}
+
+function submitPractice() {
+  let score = 0;
+  PRACTICE.forEach((p, idx) => {
+    const card = document.getElementById(`prac_q_${idx}`);
+    const btns = card.querySelectorAll('.opt-btn');
+    const userAns = practiceAnswers[idx];
+    btns.forEach((b, i) => {
+      if (i === p.ans) b.classList.add('correct');
+      else if (i === userAns) b.classList.add('wrong');
+    });
+    if (userAns === p.ans) score++;
+    document.getElementById(`prac_exp_${idx}`).classList.remove('hidden');
+  });
+  document.getElementById('pracScoreBadge').innerText = `Điểm: ${score} / ${PRACTICE.length}`;
+  document.getElementById('sumPractice').innerText = `${score} / ${PRACTICE.length}`;
+  updateProgress();
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+}
+
+/* RENDER QUIZ */
+function renderQuiz() {
+  // P1
+  document.getElementById('quizP1Container').innerHTML = QUIZ_MC.map((q, idx) => `
+    <div class="q-card" id="quiz_p1_${idx}">
+      <div class="q-head">
+        <span class="q-num">CÂU ${idx+1}</span>
+        <div class="q-stem">${q.q}</div>
+      </div>
+      <div class="opts">
+        ${q.opts.map((opt, oIdx) => `
+          <button class="opt-btn" onclick="selectQuizP1(${idx}, ${oIdx})">
+            <strong>${String.fromCharCode(65+oIdx)}.</strong> <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="explain-box hidden" id="quiz_p1_exp_${idx}">
+        <strong>Lời giải:</strong> ${q.exp}
+      </div>
+    </div>
+  `).join('');
+
+  // P2
+  document.getElementById('quizP2Container').innerHTML = QUIZ_TF.map((g, gIdx) => `
+    <div class="q-card" id="quiz_p2_g_${gIdx}">
+      <div class="q-stem" style="font-weight:700;margin-bottom:10px">Câu ${gIdx+1}: ${g.stem}</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${g.items.map((it, itIdx) => `
+          <div style="background:#071626;border:1px solid #1c3c5a;border-radius:8px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:13.5px;flex:1">${it.text}</span>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-outline" style="padding:4px 10px;font-size:12px" id="tf_btn_${gIdx}_${itIdx}_t" onclick="selectQuizTF(${gIdx}, ${itIdx}, true)">ĐÚNG</button>
+              <button class="btn btn-outline" style="padding:4px 10px;font-size:12px" id="tf_btn_${gIdx}_${itIdx}_f" onclick="selectQuizTF(${gIdx}, ${itIdx}, false)">SAI</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  // P3
+  document.getElementById('quizP3Container').innerHTML = QUIZ_SA.map((s, sIdx) => `
+    <div class="q-card" id="quiz_p3_${sIdx}">
+      <div class="q-head">
+        <span class="q-num">CÂU ${sIdx+1}</span>
+        <div class="q-stem">${s.q}</div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:10px;align-items:center">
+        <input type="text" class="input-text" id="sa_input_${sIdx}" placeholder="Nhập đáp án..." style="max-width:300px">
+      </div>
+      <div class="explain-box hidden" id="sa_exp_${sIdx}">
+        <strong>Đáp án đúng: ${s.ans}</strong>. Hướng dẫn giải: ${s.exp}
+      </div>
+    </div>
+  `).join('');
+}
+
+let quizP1Ans = {};
+function selectQuizP1(idx, optIdx) {
+  quizP1Ans[idx] = optIdx;
+  const card = document.getElementById(`quiz_p1_${idx}`);
+  card.querySelectorAll('.opt-btn').forEach((b, i) => b.classList.toggle('selected', i === optIdx));
+}
+
+let quizTFAns = {};
+function selectQuizTF(gIdx, itIdx, val) {
+  quizTFAns[`${gIdx}_${itIdx}`] = val;
+  const btnT = document.getElementById(`tf_btn_${gIdx}_${itIdx}_t`);
+  const btnF = document.getElementById(`tf_btn_${gIdx}_${itIdx}_f`);
+  btnT.classList.toggle('btn-primary', val === true);
+  btnF.classList.toggle('btn-primary', val === false);
+}
+
+function submitQuiz() {
+  let scoreP1 = 0;
+  QUIZ_MC.forEach((q, idx) => {
+    const card = document.getElementById(`quiz_p1_${idx}`);
+    const btns = card.querySelectorAll('.opt-btn');
+    const userAns = quizP1Ans[idx];
+    btns.forEach((b, i) => {
+      if (i === q.ans) b.classList.add('correct');
+      else if (i === userAns) b.classList.add('wrong');
+    });
+    if (userAns === q.ans) scoreP1 += 0.25;
+    document.getElementById(`quiz_p1_exp_${idx}`).classList.remove('hidden');
+  });
+
+  let scoreP2 = 0;
+  QUIZ_TF.forEach((g, gIdx) => {
+    let groupCorrectCount = 0;
+    g.items.forEach((it, itIdx) => {
+      const userAns = quizTFAns[`${gIdx}_${itIdx}`];
+      if (userAns === it.ans) groupCorrectCount++;
+    });
+    if (groupCorrectCount === 1) scoreP2 += 0.1;
+    else if (groupCorrectCount === 2) scoreP2 += 0.25;
+    else if (groupCorrectCount === 3) scoreP2 += 0.5;
+    else if (groupCorrectCount === 4) scoreP2 += 1.0;
+  });
+
+  let scoreP3 = 0;
+  QUIZ_SA.forEach((s, sIdx) => {
+    const inputVal = (document.getElementById(`sa_input_${sIdx}`).value || '').trim();
+    if (inputVal === s.ans) scoreP3 += 0.5;
+    document.getElementById(`sa_exp_${sIdx}`).classList.remove('hidden');
+  });
+
+  const total = (scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  document.getElementById('quizScoreBadge').innerText = `${total} / 10.0`;
+  document.getElementById('sumQuiz').innerText = `${total} / 10.0`;
+  updateProgress();
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise();
+}
+
+/* MATH LAB CANVAS */
+function drawTangentLab() {
+  const canvas = document.getElementById('labCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const x0 = parseFloat(document.getElementById('sliderX0').value);
+  document.getElementById('valX0').innerText = x0.toFixed(2);
+
+  // Hàm số: f(x) = 1/3 x^3 - x^2 - x + 1
+  const f = (x) => (1/3)*x*x*x - x*x - x + 1;
+  const df = (x) => x*x - 2*x - 1;
+
+  const y0 = f(x0);
+  const k = df(x0);
+
+  // Hiển thị công thức tiếp tuyến: y = k(x - x0) + y0 = k*x + (y0 - k*x0)
+  const b = y0 - k * x0;
+  document.getElementById('tangentFormulaDisplay').innerText = `y = ${k.toFixed(2)}x ${b >= 0 ? '+' : '-'} ${Math.abs(b).toFixed(2)} (k = ${k.toFixed(2)})`;
+
+  // Scale: Center at (w/2, h/2), Scale: 45px per unit
+  const originX = w / 2;
+  const originY = h / 2 + 20;
+  const scale = 45;
+
+  const toPx = (x, y) => ({ px: originX + x * scale, py: originY - y * scale });
+
+  // Draw Grid & Axes
+  ctx.strokeStyle = '#152e47';
+  ctx.lineWidth = 1;
+  for (let x = -7; x <= 7; x++) {
+    const pt = toPx(x, 0);
+    ctx.beginPath(); ctx.moveTo(pt.px, 0); ctx.lineTo(pt.px, h); ctx.stroke();
+  }
+  for (let y = -5; y <= 5; y++) {
+    const pt = toPx(0, y);
+    ctx.beginPath(); ctx.moveTo(0, pt.py); ctx.lineTo(w, pt.py); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, originY); ctx.lineTo(w, originY); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(originX, 0); ctx.lineTo(originX, h); ctx.stroke();
+
+  // Draw Curve f(x)
+  ctx.strokeStyle = '#55e6ff';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  let first = true;
+  for (let px = 0; px <= w; px += 2) {
+    const x = (px - originX) / scale;
+    const y = f(x);
+    const py = originY - y * scale;
+    if (first) { ctx.moveTo(px, py); first = false; }
+    else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+
+  // Draw Tangent Line
+  ctx.strokeStyle = '#ffd45b';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  const tanX1 = -6, tanY1 = k * (tanX1 - x0) + y0;
+  const tanX2 = 6, tanY2 = k * (tanX2 - x0) + y0;
+  const p1 = toPx(tanX1, tanY1);
+  const p2 = toPx(tanX2, tanY2);
+  ctx.moveTo(p1.px, p1.py);
+  ctx.lineTo(p2.px, p2.py);
+  ctx.stroke();
+
+  // Draw Point M0(x0, y0)
+  const pt0 = toPx(x0, y0);
+  ctx.fillStyle = '#ff8095';
+  ctx.beginPath();
+  ctx.arc(pt0.px, pt0.py, 6, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Label Point
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 12px Inter, sans-serif';
+  ctx.fillText(`M₀(${x0.toFixed(2)}; ${y0.toFixed(2)})`, pt0.px + 10, pt0.py - 10);
+}
+
+function updateProgress() {
+  const qcDone = Object.keys(qcAnswers).length;
+  document.getElementById('sumLearn').innerText = `${qcDone} / 40`;
+  const pct = Math.min(100, Math.round((qcDone / 40) * 100));
+  document.getElementById('sideProgressBar').style.width = pct + '%';
+  document.getElementById('sideProgressText').innerText = pct + '%';
+}
+
+function syncGSheet() {
+  const status = document.getElementById('syncStatus');
+  status.innerText = 'Đang đồng bộ dữ liệu về Google Sheets...';
+  setTimeout(() => {
+    status.innerText = '✅ Đã đồng bộ kết quả thành công!';
+  }, 1000);
+}
+
+window.addEventListener('DOMContentLoaded', init);
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

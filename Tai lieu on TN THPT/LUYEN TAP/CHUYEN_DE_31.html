@@ -1,0 +1,1871 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUYÊN ĐỀ 31: THỂ TÍCH KHỐI LĂNG TRỤ, HÌNH HỘP & ỨNG DỤNG THỰC TẾ | E-LEARNING THẦY PHẠM QUỐC CƯỜNG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script"></script>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #0d1527;
+      --bg-card-hover: #131f38;
+      --border-color: rgba(255, 215, 0, 0.15);
+      --border-accent: rgba(0, 229, 255, 0.4);
+      --primary-gold: #ffd700;
+      --primary-gold-glow: rgba(255, 215, 0, 0.35);
+      --cyan-neon: #00e5ff;
+      --cyan-glow: rgba(0, 229, 255, 0.35);
+      --emerald-neon: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.35);
+      --rose-neon: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: rgba(13, 21, 39, 0.95);
+      backdrop-filter: blur(15px);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+      padding: 24px 20px;
+      gap: 20px;
+    }
+    .brand-box {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 16px;
+    }
+    .brand-box .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan-neon);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    .brand-box .back-link:hover {
+      text-shadow: 0 0 10px var(--cyan-glow);
+      transform: translateX(-3px);
+    }
+    .teacher-badge {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(0, 229, 255, 0.05));
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .teacher-badge .name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--primary-gold);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .teacher-badge .school {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .side-progress-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .progress-bar-bg {
+      background: rgba(255, 255, 255, 0.1);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan-neon), var(--primary-gold));
+      transition: width 0.4s ease;
+    }
+    .lesson-toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toc-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+    }
+    .toc-item.active {
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(0, 229, 255, 0.05));
+      color: var(--primary-gold);
+      border-left: 3px solid var(--primary-gold);
+    }
+    .sub-units-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding-left: 10px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .unit-quick-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      padding: 4px 0;
+      text-align: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .unit-quick-pill:hover, .unit-quick-pill.active {
+      background: var(--cyan-glow);
+      color: var(--cyan-neon);
+      border-color: var(--cyan-neon);
+    }
+    .main {
+      flex: 1;
+      padding: 30px 40px;
+      overflow-y: auto;
+      max-width: 1200px;
+    }
+    .sticky-hero-nav { margin-bottom: 30px; }
+    .hero-3lines { margin-bottom: 24px; }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-neon);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-badge-num {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary-gold), #eab308);
+      color: #070b14;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    .hero-3lines h1 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+      text-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(0, 229, 255, 0.1));
+      border-color: var(--primary-gold);
+      color: var(--primary-gold);
+      box-shadow: 0 0 15px var(--primary-gold-glow);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .form-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--cyan-neon);
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--primary-gold), #eab308);
+      color: #070b14;
+      box-shadow: 0 4px 15px var(--primary-gold-glow);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--primary-gold-glow);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan-neon), #0284c7);
+      color: #070b14;
+      box-shadow: 0 4px 15px var(--cyan-glow);
+    }
+    .btn-cyan:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--cyan-glow);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #fff;
+    }
+    .formula-box {
+      background: rgba(0, 229, 255, 0.05);
+      border-left: 4px solid var(--cyan-neon);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+    .example-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .example-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--primary-gold);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .solution-toggle {
+      color: var(--cyan-neon);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-block;
+    }
+    .solution-content {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 8px;
+      border-left: 3px solid var(--emerald-neon);
+      font-size: 0.9rem;
+    }
+    .question-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .option-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      text-align: left;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--cyan-neon);
+    }
+    .option-btn.selected {
+      background: rgba(0, 229, 255, 0.15);
+      border-color: var(--cyan-neon);
+      color: var(--cyan-neon);
+    }
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: var(--emerald-neon) !important;
+      color: #fff !important;
+    }
+    .option-btn.wrong {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: var(--rose-neon) !important;
+      color: #fff !important;
+    }
+    .explain-card {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 8px;
+      border-left: 3px solid var(--cyan-neon);
+      font-size: 0.88rem;
+    }
+    .canvas-container {
+      background: #090e1c;
+      border: 1px solid var(--border-accent);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    canvas {
+      background: #040711;
+      border-radius: 10px;
+      max-width: 100%;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-yccd {
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+    .badge-yccd h4 {
+      color: var(--primary-gold);
+      font-family: var(--font-display);
+      margin-bottom: 6px;
+    }
+    @media (max-width: 992px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .main { padding: 20px; }
+      .grid-2, .grid-4, .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <a href="../index.html" class="back-link">🏛️ HỆ THỐNG / CỔNG CHÍNH ➔</a>
+      <div class="teacher-badge">
+        <div class="name">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div class="school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div style="margin-top: 12px; font-size: 0.82rem; color: var(--cyan-neon); font-family: var(--font-mono);">
+        HÌNH HỌC KHÔNG GIAN &bull; TOÁN 12
+      </div>
+      <div style="font-weight: 800; font-size: 1.05rem; color: #fff; font-family: var(--font-display);">
+        CHUYÊN ĐỀ 31: THỂ TÍCH LĂNG TRỤ & HÌNH HỘP
+      </div>
+    </div>
+
+    <div class="side-progress-card">
+      <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700;">
+        <span>TIẾN ĐỘ BÀI HỌC</span>
+        <span id="sideProgressText" style="color: var(--cyan-neon);">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="sideProgressBar"></div>
+      </div>
+    </div>
+
+    <nav class="lesson-toc-list">
+      <div class="toc-item active" onclick="switchTab('start')" id="toc_start">🎯 Mục 0: Hồ sơ & Mục tiêu</div>
+      <div class="toc-item" onclick="switchTab('warmup')" id="toc_warmup">⚡ Mục 1: Khởi động gợi mở (8 câu)</div>
+      <div class="toc-item" onclick="switchTab('learn')" id="toc_learn">📖 Mục 2: Trọng tâm & Math Lab</div>
+      <div class="sub-units-list" id="tocSubUnits">
+        <div class="unit-quick-pill" onclick="jumpUnit(0)">ĐV 1</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(1)">ĐV 2</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(2)">ĐV 3</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(3)">ĐV 4</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(4)">ĐV 5</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(5)">ĐV 6</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(6)">ĐV 7</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(7)">ĐV 8</div>
+      </div>
+      <div class="toc-item" onclick="switchTab('practice')" id="toc_practice">✏️ Mục 3: Luyện tập vận dụng (12 câu)</div>
+      <div class="toc-item" onclick="switchTab('quiz')" id="toc_quiz">🏆 Mục 4: Kiểm tra đánh giá (10.0đ)</div>
+      <div class="toc-item" onclick="switchTab('summary')" id="toc_summary">📋 Mục 5: Tổng kết & Nộp bài</div>
+    </nav>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="sticky-hero-nav">
+      <div class="hero-3lines">
+        <div class="hero-kicker">CHƯƠNG TRÌNH ÔN THI TỐT NGHIỆP THPT &bull; TOÁN 12 &bull; HÌNH HỌC KHỐI ĐA DIỆN</div>
+        <div class="hero-badge-num">CHUYÊN ĐỀ 31</div>
+        <h1>THỂ TÍCH KHỐI LĂNG TRỤ, HÌNH HỘP & ỨNG DỤNG THỰC TẾ</h1>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" onclick="switchTab('start')" data-tab="start">🎯 0. Bắt đầu</button>
+        <button class="tab-btn" onclick="switchTab('warmup')" data-tab="warmup">⚡ 1. Khởi động</button>
+        <button class="tab-btn" onclick="switchTab('learn')" data-tab="learn">📖 2. Trọng tâm & Math Lab</button>
+        <button class="tab-btn" onclick="switchTab('practice')" data-tab="practice">✏️ 3. Luyện tập</button>
+        <button class="tab-btn" onclick="switchTab('quiz')" data-tab="quiz">🏆 4. Kiểm tra (10.0đ)</button>
+        <button class="tab-btn" onclick="switchTab('summary')" data-tab="summary">📋 5. Tổng kết & Nộp bài</button>
+      </div>
+    </div>
+
+    <!-- TAB 0: START -->
+    <section class="tab-pane active" id="tab-start">
+      <div class="card">
+        <div class="card-title">👤 HỒ SƠ HỌC SINH THAM GIA HỌC TẬP</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Họ và tên học sinh (*):</label>
+            <input type="text" id="studentName" class="form-input" placeholder="Ví dụ: Lê Bảo Hoàng" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lớp học (*):</label>
+            <input type="text" id="studentClass" class="form-input" placeholder="Ví dụ: 12A1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Trường THPT (*):</label>
+          <input type="text" id="studentSchool" class="form-input" value="Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang)" />
+        </div>
+        <button class="btn btn-gold" onclick="saveProfile()">💾 LƯU HỒ SƠ VÀ BẮT ĐẦU</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎯 4 YÊU CẦU CẦN ĐẠT (CHUẨN GDPT 2018)</div>
+        <div class="grid-4">
+          <div class="badge-yccd">
+            <h4>YCCĐ 1: CÔNG THỨC KHỐI LĂNG TRỤ</h4>
+            <p>Vận dụng thành thạo \(V = B \cdot h\) cho lăng trụ tam giác, tứ giác, lăng trụ đứng và lăng trụ đều.</p>
+          </div>
+          <div class="badge-yccd">
+            <h4>YCCĐ 2: KHỐI HỘP & LẬP PHƯƠNG</h4>
+            <p>Nắm vững tính chất hình hộp chữ nhật \(V = abc\), đường chéo \(d = \sqrt{a^2+b^2+c^2}\) và khối lập phương \(V = a^3\).</p>
+          </div>
+          <div class="badge-yccd">
+            <h4>YCCĐ 3: PHÂN CHIA & TỈ SỐ THỂ TÍCH</h4>
+            <p>Sử dụng phương pháp phân chia đa diện, tỉ số lăng trụ tam giác \(\frac{V}{V_0} = \frac{a+b+c}{3}\) và khối hộp.</p>
+          </div>
+          <div class="badge-yccd">
+            <h4>YCCĐ 4: TOÁN THỰC TẾ ĐÓNG GÓI</h4>
+            <p>Giải quyết các bài toán thiết kế thùng chứa, tối ưu diện tích xung quanh và dung tích trong công nghiệp đóng gói.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: WARMUP -->
+    <section class="tab-pane" id="tab-warmup">
+      <div class="card">
+        <div class="card-title">⚡ 8 CÂU HỎI KHỞI ĐỘNG GỢI MỞ THỂ TÍCH KHỐI LĂNG TRỤ</div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Kiểm tra nhanh các khái niệm, công thức thể tích khối lăng trụ, hình hộp và hình lập phương.
+        </p>
+        <div id="warmupContainer"></div>
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="btn btn-gold" onclick="submitWarmup()">🔒 LƯU & XEM GIẢI THÍCH KHỞI ĐỘNG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEARN & MATH LAB -->
+    <section class="tab-pane" id="tab-learn">
+      <!-- MATH LAB 3D -->
+      <div class="card">
+        <div class="card-title">🔬 MATH LAB 3D: MÔ PHỎNG KHỐI LĂNG TRỤ & BIẾN ĐỔI KÍCH THƯỚC ĐÁY / CHIỀU CAO</div>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">
+          Kéo thả xoay không gian 3D, điều chỉnh các kích thước \(a, b, h\) để quan sát trực quan sự thay đổi thể tích \(V = B \cdot h\).
+        </p>
+        <div class="canvas-container">
+          <canvas id="canvas3d" width="700" height="360"></canvas>
+          <div class="control-row">
+            <label style="font-size:0.85rem; color:var(--cyan-neon); font-weight:700;">Cạnh đáy a:</label>
+            <input type="range" id="baseASlider" min="40" max="150" step="5" value="80" oninput="update3DParams()" style="width:130px;" />
+            
+            <label style="font-size:0.85rem; color:var(--emerald-neon); font-weight:700;">Cạnh đáy b:</label>
+            <input type="range" id="baseBSlider" min="40" max="150" step="5" value="60" oninput="update3DParams()" style="width:130px;" />
+
+            <label style="font-size:0.85rem; color:var(--primary-gold); font-weight:700;">Chiều cao h:</label>
+            <input type="range" id="heightHSlider" min="50" max="200" step="5" value="120" oninput="update3DParams()" style="width:130px;" />
+
+            <button class="btn btn-outline" style="padding:6px 14px; font-size:0.85rem;" onclick="resetCamera3D()">🔄 Đặt lại góc nhìn</button>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.92rem; color:#fff; display:flex; gap:20px; flex-wrap:wrap; justify-content:center;">
+            <span>Diện tích đáy B = <strong id="valBaseArea" style="color:var(--cyan-neon);">4,800</strong></span>
+            <span>Chiều cao h = <strong id="valHeight" style="color:var(--primary-gold);">120</strong></span>
+            <span>Thể tích V = <strong id="valVolume" style="color:var(--emerald-neon);">576,000</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 UNITS -->
+      <div id="unitsContainer"></div>
+    </section>
+
+    <!-- TAB 3: PRACTICE -->
+    <section class="tab-pane" id="tab-practice">
+      <div class="card">
+        <div class="card-title">✏️ 12 CÂU HỎI TRẮC NGHIỆM LUYỆN TẬP VẬN DỤNG</div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Luyện tập đầy đủ các dạng toán thể tích khối lăng trụ đứng, lăng trụ xiên, hình hộp và bài toán thực tế.
+        </p>
+        <div id="practiceContainer"></div>
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="btn btn-cyan" onclick="gradePractice()">CHẤM ĐIỂM LUYỆN TẬP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section class="tab-pane" id="tab-quiz">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div class="card-title" style="margin:0;">🏆 ĐỀ KIỂM TRA ĐÁNH GIÁ NĂNG LỰC (THANG ĐIỂM 10.0)</div>
+          <div style="font-family: var(--font-mono); color: var(--primary-gold); font-size: 1.1rem; font-weight: 700;" id="quizTimer">⏱️ 45:00</div>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Cấu trúc chuẩn Đề thi Tốt nghiệp THPT: Phần I (12 câu TN - 3.0đ) | Phần II (4 câu Đúng/Sai - 4.0đ) | Phần III (6 câu Trả lời ngắn - 3.0đ).
+        </p>
+
+        <!-- PHAN I -->
+        <h3 style="color: var(--cyan-neon); font-family: var(--font-display); margin: 20px 0 12px;">PHẦN I: TRẮC NGHIỆM 4 PHƯƠNG ÁN (12 CÂU &bull; 3.0 ĐIỂM)</h3>
+        <div id="quizPart1Container"></div>
+
+        <!-- PHAN II -->
+        <h3 style="color: var(--cyan-neon); font-family: var(--font-display); margin: 30px 0 12px;">PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (4 CÂU &bull; 4.0 ĐIỂM)</h3>
+        <div id="quizPart2Container"></div>
+
+        <!-- PHAN III -->
+        <h3 style="color: var(--cyan-neon); font-family: var(--font-display); margin: 30px 0 12px;">PHẦN III: CÂU HỎI TRẢ LỜI NGẮN (6 CÂU &bull; 3.0 ĐIỂM)</h3>
+        <div id="quizPart3Container"></div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <button class="btn btn-gold" style="font-size: 1.1rem; padding: 14px 32px;" onclick="submitQuiz()">🏆 NỘP BÀI KIỂM TRA & XÁC NHẬN KẾT QUẢ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SUMMARY -->
+    <section class="tab-pane" id="tab-summary">
+      <div class="card">
+        <div class="card-title">📋 BẢNG ĐIỂM TỔNG HỢP & KẾT QUẢ HỌC TẬP</div>
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">KHỞI ĐỘNG</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--cyan-neon);" id="summaryWarmupScore">0/8</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">QUICK CHECK</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--primary-gold);" id="summaryQcScore">0/40</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">LUYỆN TẬP</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--emerald-neon);" id="summaryPracticeScore">0/12</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">ĐIỂM KIỂM TRA</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--rose-neon);" id="summaryQuizScore">0.0/10</div>
+          </div>
+        </div>
+
+        <div class="card-title">💡 TỔNG HỢP CÔNG THỨC CỐT LÕI</div>
+        <div class="formula-box">
+          <p><strong>1. Thể tích khối lăng trụ tổng quát:</strong> \(V = B \cdot h\) (\(B\) là diện tích đáy, \(h\) là chiều cao).</p>
+          <p><strong>2. Hình hộp chữ nhật:</strong> \(V = a \cdot b \cdot c\); Đường chéo chính \(d = \sqrt{a^2 + b^2 + c^2}\); Diện tích toàn phần \(S_{tp} = 2(ab+bc+ca)\).</p>
+          <p><strong>3. Khối lập phương cạnh a:</strong> \(V = a^3\); Đường chéo \(d = a\sqrt{3}\); Diện tích toàn phần \(S_{tp} = 6a^2\).</p>
+          <p><strong>4. Tỉ số thể tích lăng trụ tam giác cắt bởi mp:</strong> \(\frac{V_{A'B'C'.MNP}}{V_{A'B'C'.ABC}} = \frac{1}{3}\left(\frac{AM}{AA'} + \frac{BN}{BB'} + \frac{CP}{CC'}\right)\).</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 24px;">
+          <button class="btn btn-gold" onclick="sendToGoogleSheets()">📤 NỘP KẾT QUẢ VỀ GOOGLE SHEETS CỦA THẦY</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const STORAGE_PREFIX = 'pqc_cd_31_the_tich_lang_tru_';
+  const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+  // 1. DATA WARMUPS (8 CÂU)
+  const WARMUPS = [
+    {
+      q: "Thể tích khối lăng trụ có diện tích đáy \\(B\\) và chiều cao \\(h\\) là:",
+      options: ["\\(V = Bh\\)", "\\(V = \\frac{1}{3}Bh\\)", "\\(V = \\frac{1}{2}Bh\\)", "\\(V = 2Bh\\)"],
+      correct: 0,
+      explain: "Công thức cơ bản thể tích lăng trụ là \\(V = B \\cdot h\\) (không có hệ số 1/3 như khối chóp)."
+    },
+    {
+      q: "Thể tích của hình hộp chữ nhật có ba kích thước \\(a, b, c\\) là:",
+      options: ["\\(V = abc\\)", "\\(V = \\frac{1}{3}abc\\)", "\\(V = \\frac{1}{6}abc\\)", "\\(V = a+b+c\\)"],
+      correct: 0,
+      explain: "Thể tích hình hộp chữ nhật bằng tích của 3 kích thước: \\(V = abc\\)."
+    },
+    {
+      q: "Độ dài đường chéo của khối lập phương cạnh \\(a\\) bằng:",
+      options: ["\\(a\\sqrt{3}\\)", "\\(a\\sqrt{2}\\)", "\\(a\\sqrt{6}\\)", "\\(2a\\)"],
+      correct: 0,
+      explain: "Đường chéo lập phương: \\(d = \\sqrt{a^2 + a^2 + a^2} = a\\sqrt{3}\\)."
+    },
+    {
+      q: "Khối lăng trụ đứng tam giác có tất cả bao nhiêu cạnh?",
+      options: ["9", "6", "8", "12"],
+      correct: 0,
+      explain: "Lăng trụ tam giác có 3 cạnh đáy trên, 3 cạnh đáy dưới, 3 cạnh bên, tổng cộng 9 cạnh."
+    },
+    {
+      q: "Lăng trụ đều là lăng trụ đứng có:",
+      options: ["Đáy là đa giác đều", "Mặt bên là hình vuông", "Cạnh bên bằng cạnh đáy", "Tất cả các mặt là tam giác đều"],
+      correct: 0,
+      explain: "Định nghĩa: Lăng trụ đều là lăng trụ đứng có đáy là đa giác đều."
+    },
+    {
+      q: "Nếu tăng cả 3 kích thước của hình hộp chữ nhật lên gấp đôi thì thể tích tăng lên:",
+      options: ["8 lần", "4 lần", "2 lần", "6 lần"],
+      correct: 0,
+      explain: "\\(V' = (2a)(2b)(2c) = 8abc = 8V\\)."
+    },
+    {
+      q: "Diện tích toàn phần của hình lập phương cạnh \\(a\\) là:",
+      options: ["\\(6a^2\\)", "\\(4a^2\\)", "\\(a^3\\)", "\\(12a^2\\)"],
+      correct: 0,
+      explain: "Hình lập phương có 6 mặt vuông bằng nhau diện tích \\(a^2 \\Rightarrow S_{tp} = 6a^2\\)."
+    },
+    {
+      q: "Hình hộp đứng là hình hộp có:",
+      options: ["Các cạnh bên vuông góc với mặt đáy", "Các mặt đều là hình chữ nhật", "Đáy là hình vuông", "Các đường chéo bằng nhau"],
+      correct: 0,
+      explain: "Hình hộp đứng là hình lăng trụ có đáy là hình bình hành và các cạnh bên vuông góc với đáy."
+    }
+  ];
+
+  // 2. DATA 8 UNITS (LÝ THUYẾT + 4 VÍ DỤ + 5 QUICK CHECKS / UNIT)
+  const UNITS = [
+    {
+      title: "Đơn vị 1: Thể tích Khối Lăng trụ Đứng Tam giác & Tứ giác",
+      theory: `
+        <p><strong>1. Khái niệm lăng trụ đứng:</strong> Là hình lăng trụ có các cạnh bên vuông góc với mặt đáy.</p>
+        <p>Khi đó độ dài cạnh bên chính là chiều cao của lăng trụ: \\(h = AA' = BB' = CC'\\).</p>
+        <p><strong>2. Công thức thể tích:</strong></p>
+        \\[ V = B \\cdot h = S_{\\text{đáy}} \\cdot AA' \\]
+        <p><strong>3. Diện tích xung quanh và toàn phần:</strong></p>
+        <ul>
+          <li>\\(S_{xq} = 2p_{\\text{đáy}} \\cdot h\\) (với \\(2p\\) là chu vi đáy).</li>
+          <li>\\(S_{tp} = S_{xq} + 2S_{\\text{đáy}}\\).</li>
+        </ul>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Lăng trụ đứng tam giác vuông",
+          q: "Cho lăng trụ đứng \\(ABC.A'B'C'\\) có đáy \\(ABC\\) là tam giác vuông tại \\(A\\), \\(AB = 3a, AC = 4a\\). Cạnh bên \\(AA' = 5a\\). Tính thể tích khối lăng trụ.",
+          sol: "Diện tích đáy: \\(B = \\frac{1}{2} \\times 3a \\times 4a = 6a^2\\). Chiều cao: \\(h = AA' = 5a\\). Thể tích: \\(V = B \\cdot h = 6a^2 \\times 5a = 30a^3\\)."
+        },
+        {
+          title: "Ví dụ 2: Lăng trụ đứng đáy tam giác đều",
+          q: "Cho lăng trụ đứng \\(ABC.A'B'C'\\) có đáy là tam giác đều cạnh \\(a\\). Mặt phẳng \\((A'BC)\\) tạo với đáy góc \\(30^\\circ\\). Tính thể tích khối lăng trụ.",
+          sol: "Gọi \\(M\\) là trung điểm \\(BC \\Rightarrow AM = \\frac{a\\sqrt{3}}{2}\\). Góc giữa \\((A'BC)\\) và đáy là \\(\\widehat{A'MA} = 30^\\circ\\). Chiều cao \\(A'A = AM \\tan 30^\\circ = \\frac{a\\sqrt{3}}{2} \\times \\frac{\\sqrt{3}}{3} = \\frac{a}{2}\\). \\(S_{\\Delta ABC} = \\frac{a^2\\sqrt{3}}{4}\\). \\(V = \\frac{a^2\\sqrt{3}}{4} \\times \\frac{a}{2} = \\frac{a^3\\sqrt{3}}{8}\\)."
+        },
+        {
+          title: "Ví dụ 3: Lăng trụ đứng tứ giác đáy hình thang vuông",
+          q: "Cho lăng trụ đứng đáy là hình thang vuông tại \\(A\\) và \\(B\\) có \\(AB = a, BC = a, AD = 2a\\). Biết cạnh bên \\(h = 2a\\). Tính thể tích.",
+          sol: "\\(S_{\\text{đáy}} = \\frac{(a+2a)a}{2} = \\frac{3a^2}{2}\\). Thể tích \\(V = \\frac{3a^2}{2} \\times 2a = 3a^3\\)."
+        },
+        {
+          title: "Ví dụ 4: Lăng trụ đứng có đường chéo mặt bên",
+          q: "Cho lăng trụ đứng \\(ABC.A'B'C'\\) có đáy tam giác vuông cân tại \\(B\\), \\(AC = 2a\\). Đường chéo \\(A'B = a\\sqrt{6}\\). Tính thể tích.",
+          sol: "\\(AB = BC = \\frac{2a}{\\sqrt{2}} = a\\sqrt{2}\\). \\(AA' = \\sqrt{A'B^2 - AB^2} = \\sqrt{6a^2 - 2a^2} = 2a\\). \\(S_{\\text{đáy}} = \\frac{1}{2}(a\\sqrt{2})^2 = a^2\\). \\(V = a^2 \\times 2a = 2a^3\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Lăng trụ đứng tam giác có đáy diện tích 15 và chiều cao 4 có thể tích bằng:", opts: ["60", "20", "30", "120"], correct: 0, exp: "\\(V = 15 \\times 4 = 60\\)." },
+        { q: "Lăng trụ đứng có đáy là hình vuông cạnh 3 và cạnh bên bằng 5 có thể tích là:", opts: ["45", "15", "90", "150"], correct: 0, exp: "\\(V = 3^2 \\times 5 = 45\\)." },
+        { q: "Trong lăng trụ đứng, các mặt bên là:", opts: ["Hình chữ nhật", "Hình vuông", "Hình thoi", "Hình bình hành tổng quát"], correct: 0, exp: "Các mặt bên của lăng trụ đứng luôn là hình chữ nhật." },
+        { q: "Đáy tam giác đều cạnh 2, chiều cao lăng trụ bằng \\(\\sqrt{3}\\). Thể tích bằng:", opts: ["3", "\\(3\\sqrt{3}\\)", "6", "\\(\\sqrt{3}\\)"], correct: 0, exp: "\\(B = \\frac{2^2\\sqrt{3}}{4} = \\sqrt{3} \\Rightarrow V = \\sqrt{3} \\times \\sqrt{3} = 3\\)." },
+        { q: "Cho lăng trụ đứng \\(ABC.A'B'C'\\) có thể tích 24. Thể tích khối chóp \\(A'.ABC\\) bằng:", opts: ["8", "12", "6", "16"], correct: 0, exp: "\\(V_{chóp} = \\frac{1}{3} V_{lăng trụ} = \\frac{24}{3} = 8\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 2: Khối Lăng trụ Đều & Khối Hộp Chữ Nhật, Khối Lập Phương",
+      theory: `
+        <p><strong>1. Lăng trụ tam giác đều cạnh đáy \\(a\\), chiều cao \\(h\\):</strong></p>
+        \\[ V = \\left(\\frac{a^2\\sqrt{3}}{4}\\right) \\cdot h \\]
+        <p><strong>2. Hình hộp chữ nhật kích thước \\(a, b, c\\):</strong></p>
+        \\[ V = abc; \\quad d = \\sqrt{a^2 + b^2 + c^2}; \\quad S_{tp} = 2(ab + bc + ca) \\]
+        <p><strong>3. Khối lập phương cạnh \\(a\\):</strong></p>
+        \\[ V = a^3; \\quad d = a\\sqrt{3}; \\quad S_{tp} = 6a^2 \\]
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Tính thể tích lăng trụ tứ giác đều",
+          q: "Cho lăng trụ tứ giác đều có cạnh đáy bằng \\(a\\), góc giữa đường chéo \\(A'C\\) và mặt đáy bằng \\(45^\\circ\\). Tính thể tích.",
+          sol: "Đáy là hình vuông cạnh \\(a \\Rightarrow AC = a\\sqrt{2}\\). Chiều cao \\(AA' = AC \\tan 45^\\circ = a\\sqrt{2}\\). Thể tích: \\(V = a^2 \\times a\\sqrt{2} = a^3\\sqrt{2}\\)."
+        },
+        {
+          title: "Ví dụ 2: Hình hộp chữ nhật cho đường chéo",
+          q: "Một hình hộp chữ nhật có 3 kích thước tỉ lệ \\(1:2:3\\) và độ dài đường chéo bằng \\(a\\sqrt{14}\\). Tính thể tích.",
+          sol: "Gọi 3 cạnh là \\(x, 2x, 3x\\). \\(d^2 = x^2 + 4x^2 + 9x^2 = 14x^2 = 14a^2 \\Rightarrow x = a\\). Thể tích: \\(V = a \\times 2a \\times 3a = 6a^3\\)."
+        },
+        {
+          title: "Ví dụ 3: Khối lập phương cho diện tích toàn phần",
+          q: "Một khối lập phương có diện tích toàn phần bằng \\(54\\text{ cm}^2\\). Tính thể tích khối lập phương đó.",
+          sol: "\\(6a^2 = 54 \\Rightarrow a^2 = 9 \\Rightarrow a = 3\\text{ cm}\\). Thể tích \\(V = 3^3 = 27\\text{ cm}^3\\)."
+        },
+        {
+          title: "Ví dụ 4: Thiết diện chéo của lăng trụ đều",
+          q: "Cho lăng trụ tam giác đều \\(ABC.A'B'C'\\) có cạnh đáy bằng \\(a\\). Mặt phẳng \\((A'BC)\\) tạo với đáy góc \\(60^\\circ\\). Tính \\(V\\).",
+          sol: "\\(h = AA' = \\frac{a\\sqrt{3}}{2} \\tan 60^\\circ = \\frac{3a}{2}\\). \\(V = \\left(\\frac{a^2\\sqrt{3}}{4}\\right) \\left(\\frac{3a}{2}\\right) = \\frac{3a^3\\sqrt{3}}{8}\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Lập phương có đường chéo bằng \\(2\\sqrt{3}\\) thì thể tích bằng:", opts: ["8", "24", "16", "4"], correct: 0, exp: "\\(a\\sqrt{3} = 2\\sqrt{3} \\Rightarrow a = 2 \\Rightarrow V = 2^3 = 8\\)." },
+        { q: "Hình hộp chữ nhật kích thước 2, 3, 5 có thể tích bằng:", opts: ["30", "15", "60", "10"], correct: 0, exp: "\\(V = 2 \\times 3 \\times 5 = 30\\)." },
+        { q: "Lăng trụ tam giác đều cạnh đáy \\(a\\), chiều cao \\(a\\) có thể tích là:", opts: ["\\(\\frac{a^3\\sqrt{3}}{4}\\)", "\\(\\frac{a^3\\sqrt{3}}{12}\\)", "\\(a^3\\sqrt{3}\\)", "\\(\\frac{a^3}{4}\\)"], correct: 0, exp: "\\(V = \\frac{a^2\\sqrt{3}}{4} \\cdot a = \\frac{a^3\\sqrt{3}}{4}\\)." },
+        { q: "Tổng diện tích các mặt của hình lập phương cạnh 4 là:", opts: ["96", "64", "24", "16"], correct: 0, exp: "\\(S_{tp} = 6 \\times 4^2 = 96\\)." },
+        { q: "Đường chéo hình hộp chữ nhật kích thước 1, 2, 2 bằng:", opts: ["3", "\\(\\sqrt{5}\\)", "5", "\\(\\sqrt{7}\\)"], correct: 0, exp: "\\(d = \\sqrt{1+4+4} = \\sqrt{9} = 3\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 3: Khối Lăng trụ Xiên & Kỹ thuật Xác định Chân Đường Cao",
+      theory: `
+        <p><strong>1. Khái niệm:</strong> Lăng trụ xiên có các cạnh bên không vuông góc với đáy.</p>
+        <p><strong>2. Phương pháp giải:</strong></p>
+        <ul>
+          <li>Đề bài thường cho hình chiếu vuông góc \\(H\\) của một đỉnh (ví dụ \\(A'\\)) lên mặt phẳng đáy \\((ABC)\\).</li>
+          <li>Khi đó chiều cao lăng trụ là \\(h = A'H\\).</li>
+          <li>Thể tích: \\(V = S_{\\text{đáy}} \\cdot A'H\\).</li>
+        </ul>
+        <p><strong>3. Công thức tính đường cao khi biết góc giữa cạnh bên và đáy:</strong> \\(h = AA' \\cdot \\sin \\alpha\\).</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Hình chiếu của A' là trọng tâm tam giác đáy",
+          q: "Cho lăng trụ \\(ABC.A'B'C'\\) có đáy \\(ABC\\) là tam giác đều cạnh \\(a\\). Hình chiếu của \\(A'\\) lên \\((ABC)\\) trùng với trọng tâm \\(G\\) của \\(\\Delta ABC\\). Cạnh bên \\(AA' = a\\). Tính thể tích lăng trụ.",
+          sol: "\\(AG = \\frac{a\\sqrt{3}}{3}\\). Chiều cao \\(A'G = \\sqrt{AA'^2 - AG^2} = \\sqrt{a^2 - \\frac{a^2}{3}} = \\frac{a\\sqrt{6}}{3}\\). \\(S_{\\Delta ABC} = \\frac{a^2\\sqrt{3}}{4}\\). \\(V = \\left(\\frac{a^2\\sqrt{3}}{4}\\right) \\left(\\frac{a\\sqrt{6}}{3}\\right) = \\frac{a^3\\sqrt{2}}{4}\\)."
+        },
+        {
+          title: "Ví dụ 2: Hình chiếu là trung điểm cạnh đáy",
+          q: "Cho lăng trụ \\(ABC.A'B'C'\\) có đáy là tam giác vuông cân tại \\(A, AB = a\\). Hình chiếu của \\(A'\\) là trung điểm \\(H\\) của \\(BC\\), \\(A'H = a\\sqrt{2}\\). Tính thể tích.",
+          sol: "\\(S_{\\Delta ABC} = \\frac{1}{2} a^2\\). Chiều cao \\(h = A'H = a\\sqrt{2}\\). Thể tích \\(V = \\frac{1}{2} a^2 \\times a\\sqrt{2} = \\frac{a^3\\sqrt{2}}{2}\\)."
+        },
+        {
+          title: "Ví dụ 3: Cạnh bên tạo với đáy một góc alpha",
+          q: "Cho lăng trụ tam giác có đáy đều cạnh \\(2a\\), cạnh bên bằng \\(a\\sqrt{3}\\) và nghiêng với đáy góc \\(60^\\circ\\). Tính thể tích.",
+          sol: "Chiều cao \\(h = a\\sqrt{3} \\sin 60^\\circ = a\\sqrt{3} \\times \\frac{\\sqrt{3}}{2} = \\frac{3a}{2}\\). \\(B = \\frac{(2a)^2\\sqrt{3}}{4} = a^2\\sqrt{3}\\). \\(V = a^2\\sqrt{3} \\times \\frac{3a}{2} = \\frac{3a^3\\sqrt{3}}{2}\\)."
+        },
+        {
+          title: "Ví dụ 4: Lăng trụ xiên tứ giác đáy hình thoi",
+          q: "Cho lăng trụ \\(ABCD.A'B'C'D'\\) đáy hình thoi cạnh \\(a, \\widehat{BAD} = 60^\\circ\\). \\(A'A = A'B = A'D = a\\). Tính thể tích.",
+          sol: "Tứ diện \\(A'ABD\\) là tứ diện đều cạnh \\(a \\Rightarrow A'H = \\frac{a\\sqrt{6}}{3}\\). \\(S_{ABCD} = 2 S_{\\Delta ABD} = 2 \\times \\frac{a^2\\sqrt{3}}{4} = \\frac{a^2\\sqrt{3}}{2}\\). \\(V = \\left(\\frac{a^2\\sqrt{3}}{2}\\right)\\left(\\frac{a\\sqrt{6}}{3}\\right) = \\frac{a^3\\sqrt{2}}{2}\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Cạnh bên \\(AA' = 6\\) tạo với đáy góc \\(30^\\circ\\) thì chiều cao lăng trụ bằng:", opts: ["3", "\\(3\\sqrt{3}\\)", "6", "2"], correct: 0, exp: "\\(h = 6 \\sin 30^\\circ = 3\\)." },
+        { q: "Trong lăng trụ xiên, các cạnh bên:", opts: ["Song song và bằng nhau nhưng không vuông góc đáy", "Vuông góc với đáy", "Có độ dài khác nhau", "Cắt nhau tại 1 điểm"], correct: 0, exp: "Tính chất cạnh bên của hình lăng trụ." },
+        { q: "Nếu \\(A'H \\perp (ABC)\\) tại \\(H\\) thì thể tích lăng trụ \\(V =\\):", opts: ["\\(S_{\\Delta ABC} \\cdot A'H\\)", "\\(\\frac{1}{3} S_{\\Delta ABC} \\cdot A'H\\)", "\\(\\frac{1}{2} S_{\\Delta ABC} \\cdot A'H\\)", "\\(3 S_{\\Delta ABC} \\cdot A'H\\)"], correct: 0, exp: "Công thức \\(V = B \\cdot h\\)." },
+        { q: "Lăng trụ có diện tích đáy 8 và chiều cao xiên tạo ra chiều cao thẳng đứng 5 có \\(V =\\):", opts: ["40", "20", "13.33", "80"], correct: 0, exp: "\\(V = 8 \\times 5 = 40\\)." },
+        { q: "Thể tích lăng trụ \\(ABC.A'B'C'\\) gấp mấy lần thể tích khối chóp \\(A'.ABC\\)?", opts: ["3 lần", "2 lần", "6 lần", "4 lần"], correct: 0, exp: "\\(V_{LT} = 3 V_{chóp}\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 4: Tỉ số Thể tích Khối Lăng trụ Tam giác",
+      theory: `
+        <p><strong>1. Công thức phân chia tỉ số lăng trụ tam giác:</strong></p>
+        <p>Mặt phẳng cắt các cạnh bên \\(AA', BB', CC'\\) lần lượt tại \\(M, N, P\\). Đặt \\(x = \\frac{AM}{AA'}, y = \\frac{BN}{BB'}, z = \\frac{CP}{CC'}\\). Khi đó:</p>
+        \\[ \\frac{V_{ABC.MNP}}{V_{ABC.A'B'C'}} = \\frac{x + y + z}{3} \\]
+        <p><strong>2. Các trường hợp hay gặp:</strong></p>
+        <ul>
+          <li>\\(M, N, P\\) là trung điểm của 3 cạnh bên: \\(\\frac{V}{V_0} = \\frac{1/2 + 1/2 + 1/2}{3} = \\frac{1}{2}\\).</li>
+          <li>Mặt phẳng đi qua 1 đỉnh đáy (ví dụ \\(A\\)) và trung điểm 2 cạnh bên còn lại: \\(\\frac{V_{A.BCNP}}{V_0} = \\frac{0 + 1/2 + 1/2}{3} = \\frac{1}{3}\\).</li>
+        </ul>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Cắt lăng trụ bởi mặt phẳng qua 3 điểm trên cạnh bên",
+          q: "Cho lăng trụ tam giác \\(ABC.A'B'C'\\) có thể tích \\(V = 60\\). Lấy \\(M, N, P\\) trên \\(AA', BB', CC'\\) sao cho \\(AM = \\frac{1}{2}AA', BN = \\frac{1}{3}BB', CP = \\frac{2}{3}CC'\\). Tính \\(V_{ABC.MNP}\\).",
+          sol: "\\(x = \\frac{1}{2}, y = \\frac{1}{3}, z = \\frac{2}{3}\\). Tỉ số: \\(\\frac{V'}{V} = \\frac{1/2 + 1/3 + 2/3}{3} = \\frac{3/2}{3} = \\frac{1}{2}\\). Vậy \\(V_{ABC.MNP} = \\frac{1}{2} \\times 60 = 30\\)."
+        },
+        {
+          title: "Ví dụ 2: Mặt phẳng qua 1 đỉnh và trung điểm 2 cạnh bên",
+          q: "Cho lăng trụ \\(ABC.A'B'C'\\) có thể tích \\(V\\). Mặt phẳng \\((AB'C')\\) chia lăng trụ thành hai phần. Tính tỉ số thể tích của phần chứa đỉnh \\(A'\\) so với phần còn lại.",
+          sol: "\\(V_{A.A'B'C'} = \\frac{1}{3} V\\). Phần còn lại chứa đáy \\(ABC\\) có thể tích \\(V - \\frac{1}{3}V = \\frac{2}{3}V\\). Tỉ số: \\(\\frac{1/3}{2/3} = \\frac{1}{2}\\)."
+        },
+        {
+          title: "Ví dụ 3: Mặt phẳng song song với mặt đáy",
+          q: "Mặt phẳng \\((\\alpha)\\) song song với đáy và chia chiều cao lăng trụ theo tỉ số \\(1:2\\). Tính tỉ số thể tích hai khối lăng trụ tạo thành.",
+          sol: "Hai khối tạo thành là hai lăng trụ có cùng diện tích đáy, chiều cao tỉ lệ \\(1:2\\) nên thể tích tỉ lệ \\(1:2\\)."
+        },
+        {
+          title: "Ví dụ 4: Chia khối hộp chữ nhật",
+          q: "Cho lăng trụ tam giác có thể tích 36. Gọi \\(M\\) là trung điểm \\(AA'\\). Tính thể tích khối chóp \\(M.BCC'B'\\).",
+          sol: "\\(V_{M.ABC} = \\frac{1}{3} \\cdot \\frac{1}{2} V = \\frac{1}{6} V\\); \\(V_{M.A'B'C'} = \\frac{1}{6}V\\). \\(V_{M.BCC'B'} = V - \\frac{1}{6}V - \\frac{1}{6}V = \\frac{2}{3}V = \\frac{2}{3} \\times 36 = 24\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Mặt phẳng cắt 3 cạnh bên tại trung điểm chia lăng trụ thành 2 phần có tỉ số thể tích là:", opts: ["1", "1/2", "1/3", "1/4"], correct: 0, exp: "Mỗi phần chiếm \\(1/2\\) thể tích nên tỉ số giữa 2 phần là 1." },
+        { q: "Nếu \\(x = 1/4, y = 1/2, z = 3/4\\) thì \\(\\frac{V_{ABC.MNP}}{V_0} =\\):", opts: ["1/2", "1/3", "2/3", "3/8"], correct: 0, exp: "\\(\\frac{1/4 + 1/2 + 3/4}{3} = \\frac{3/2}{3} = \\frac{1}{2}\\)." },
+        { q: "Thể tích khối chóp đỉnh \\(A'\\) đáy \\(ABC\\) bằng bao nhiêu phần thể tích lăng trụ \\(ABC.A'B'C'\\)?", opts: ["1/3", "1/2", "2/3", "1/6"], correct: 0, exp: "\\(V_{A'.ABC} = \\frac{1}{3} V_{LT}\\)." },
+        { q: "Cho \\(V_{LT} = 90\\). Thể tích tứ diện \\(A'ABC\\) bằng:", opts: ["30", "45", "60", "15"], correct: 0, exp: "\\(90 / 3 = 30\\)." },
+        { q: "Công thức \\(\\frac{x+y+z}{3}\\) áp dụng cho:", opts: ["Lăng trụ tam giác", "Mọi lăng trụ", "Khối hộp", "Khối chóp"], correct: 0, exp: "Chỉ đúng cho lăng trụ tam giác." }
+      ]
+    },
+    {
+      title: "Đơn vị 5: Tỉ số Thể tích Khối Hộp & Mặt Phẳng Đồng Phẳng",
+      theory: `
+        <p><strong>1. Điều kiện 4 điểm đồng phẳng trên 4 cạnh bên khối hộp:</strong></p>
+        <p>Cho khối hộp \\(ABCD.A'B'C'D'\\). Mặt phẳng cắt 4 cạnh bên \\(AA', BB', CC', DD'\\) lần lượt tại \\(M, N, P, Q\\). Khi đó điều kiện để 4 điểm đồng phẳng là:</p>
+        \\[ \\frac{AM}{AA'} + \\frac{CP}{CC'} = \\frac{BN}{BB'} + \\frac{DQ}{DD'} \\iff x + z = y + t \\]
+        <p><strong>2. Công thức tỉ số thể tích khối hộp:</strong></p>
+        \\[ \\frac{V_{ABCD.MNPQ}}{V_{ABCD.A'B'C'D'}} = \\frac{x + y + z + t}{4} = \\frac{x + z}{2} = \\frac{y + t}{2} \\]
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Tìm tỉ số điểm thứ tư",
+          q: "Cho khối hộp \\(ABCD.A'B'C'D'\\). Mặt phẳng \\((\\alpha)\\) cắt \\(AA', BB', CC'\\) tại \\(M, N, P\\) sao cho \\(\\frac{AM}{AA'} = \\frac{1}{3}, \\frac{BN}{BB'} = \\frac{1}{2}, \\frac{CP}{CC'} = \\frac{2}{3}\\). Tính tỉ số \\(\\frac{DQ}{DD'}\\) và tỉ số thể tích.",
+          sol: "Theo định lý: \\(x + z = y + t \\Rightarrow \\frac{1}{3} + \\frac{2}{3} = \\frac{1}{2} + t \\Rightarrow 1 = \\frac{1}{2} + t \\Rightarrow t = \\frac{1}{2}\\). Tỉ số thể tích: \\(\\frac{V'}{V} = \\frac{x+z}{2} = \\frac{1}{2}\\)."
+        },
+        {
+          title: "Ví dụ 2: Khối hộp bị cắt bởi mặt phẳng qua 2 trung điểm",
+          q: "Cho hình hộp có thể tích \\(V\\). Mặt phẳng đi qua tâm \\(O\\) của khối hộp chia khối hộp thành:",
+          sol: "Mọi mặt phẳng đi qua tâm đối xứng \\(O\\) của hình hộp đều chia hình hộp thành 2 khối đa diện có thể tích bằng nhau bằng \\(\\frac{V}{2}\\)."
+        },
+        {
+          title: "Ví dụ 3: Thể tích khối tứ diện tạo bởi 4 đỉnh không cùng mặt",
+          q: "Cho khối hộp \\(ABCD.A'B'C'D'\\) thể tích \\(V\\). Tính thể tích tứ diện \\(ACB'D'\\).",
+          sol: "Cắt bỏ 4 khối tứ diện ở 4 góc: \\(V_{B.AB'C} = V_{D.ACD'} = V_{A'.AB'D'} = V_{C'.CB'D'} = \\frac{1}{6}V\\). \\(V_{ACB'D'} = V - 4 \\left(\\frac{1}{6}V\\right) = V - \\frac{2}{3}V = \\frac{1}{3}V\\)."
+        },
+        {
+          title: "Ví dụ 4: Tính thể tích phần cắt qua 3 đỉnh",
+          q: "Cho khối lập phương thể tích 120. Mặt phẳng qua \\(A, C, B'\\) cắt ra tứ diện \\(B.ACB'\\). Tính thể tích tứ diện này.",
+          sol: "\\(V_{B.ACB'} = \\frac{1}{6} V = \\frac{1}{6} \\times 120 = 20\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Nếu \\(x = 0.2, z = 0.6, y = 0.3\\) thì \\(t =\\):", opts: ["0.5", "0.4", "0.7", "0.8"], correct: 0, exp: "\\(t = 0.2 + 0.6 - 0.3 = 0.5\\)." },
+        { q: "Tỉ số thể tích khối hộp tương ứng ở câu trên là:", opts: ["0.4", "0.5", "0.8", "0.25"], correct: 0, exp: "\\((0.2+0.6)/2 = 0.4\\)." },
+        { q: "Mặt phẳng qua tâm đối xứng của khối hộp chia khối hộp thành 2 phần tỉ số thể tích bằng:", opts: ["1", "1/2", "2", "3/4"], correct: 0, exp: "Hai phần bằng nhau nên tỉ số là 1." },
+        { q: "Khối tứ diện \\(ACB'D'\\) chiếm bao nhiêu phần thể tích khối hộp?", opts: ["1/3", "1/6", "1/2", "1/4"], correct: 0, exp: "\\(V = V_0/3\\)." },
+        { q: "Khối tứ diện góc \\(A.A'BD\\) có thể tích bằng mấy phần thể tích khối hộp?", opts: ["1/6", "1/3", "1/4", "1/8"], correct: 0, exp: "\\(V = \\frac{1}{3} S_{\\Delta ABD} h = \\frac{1}{3} (\\frac{1}{2}B) h = \\frac{1}{6} V_0\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 6: Kỹ thuật Phân Chia & Ghép Khối Đa Diện Phức Tạp",
+      theory: `
+        <p><strong>1. Nguyên lý phân chia thể tích:</strong> Nếu một khối đa diện \\((H)\\) được chia thành hai khối đa diện \\((H_1)\\) và \\((H_2)\\) không có điểm trong chung thì:</p>
+        \\[ V_{(H)} = V_{(H_1)} + V_{(H_2)} \\]
+        <p><strong>2. Kỹ thuật dựng thêm khối bao ngoài (Bổ sung hình):</strong></p>
+        <p>Khi gặp hình chóp cụt hoặc khối đa diện vát chéo, ta kéo dài các cạnh bên để tạo thành khối chóp hoặc lăng trụ chuẩn lớn hơn, sau đó trừ đi phần bù.</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Tính thể tích chóp cụt đều",
+          q: "Cho khối chóp cụt tam giác đều có diện tích hai đáy lần lượt là \\(B_1 = 4, B_2 = 9\\) và chiều cao \\(h = 6\\). Tính thể tích.",
+          sol: "Công thức chóp cụt: \\(V = \\frac{1}{3} h (B_1 + B_2 + \\sqrt{B_1 B_2}) = \\frac{1}{3} \\times 6 \\times (4 + 9 + \\sqrt{36}) = 2 \\times 19 = 38\\)."
+        },
+        {
+          title: "Ví dụ 2: Khối bát diện đều",
+          q: "Tính thể tích của khối bát diện đều cạnh \\(a\\).",
+          sol: "Khối bát diện đều cạnh \\(a\\) được ghép từ 2 khối chóp tứ giác đều có cạnh đáy \\(a\\) và cạnh bên \\(a\\). Chiều cao mỗi chóp: \\(h = \\frac{a\\sqrt{2}}{2}\\). \\(V = 2 \\times \\left[\\frac{1}{3} a^2 \\left(\\frac{a\\sqrt{2}}{2}\\right)\\right] = \\frac{a^3\\sqrt{2}}{3}\\)."
+        },
+        {
+          title: "Ví dụ 3: Ghép 2 khối lăng trụ",
+          q: "Một ngôi nhà có phần thân dưới là hình hộp chữ nhật kích thước \\(4 \\times 6 \\times 3\\text{ m}\\), phần mái là lăng trụ đứng tam giác cân cao \\(1.5\\text{ m}\\). Tính thể tích không gian trong nhà.",
+          sol: "\\(V_{\\text{thân}} = 4 \\times 6 \\times 3 = 72\\text{ m}^3\\). \\(V_{\\text{mái}} = \\left(\\frac{1}{2} \\times 4 \\times 1.5\\right) \\times 6 = 18\\text{ m}^3\\). Tổng \\(V = 72 + 18 = 90\\text{ m}^3\\)."
+        },
+        {
+          title: "Ví dụ 4: Khối nêm vát chéo",
+          q: "Một khối gỗ hình lập phương cạnh 10 cm bị cưa đi một góc là khối tứ diện vuông có 3 cạnh góc vuông bằng 6 cm, 6 cm, 6 cm. Tính thể tích khối gỗ còn lại.",
+          sol: "\\(V_{\\text{lập phương}} = 10^3 = 1000\\text{ cm}^3\\). \\(V_{\\text{cắt}} = \\frac{1}{6} \\times 6 \\times 6 \\times 6 = 36\\text{ cm}^3\\). \\(V_{\\text{còn lại}} = 1000 - 36 = 964\\text{ cm}^3\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Thể tích khối bát diện đều cạnh \\(a\\) bằng:", opts: ["\\(\\frac{a^3\\sqrt{2}}{3}\\)", "\\(\\frac{a^3\\sqrt{2}}{6}\\)", "\\(\\frac{a^3\\sqrt{3}}{3}\\)", "\\(a^3\\sqrt{2}\\)"], correct: 0, exp: "\\(V = \\frac{a^3\\sqrt{2}}{3}\\)." },
+        { q: "Chóp cụt có \\(B_1 = 1, B_2 = 4, h = 3\\) có thể tích là:", opts: ["7", "15", "21", "9"], correct: 0, exp: "\\(V = \\frac{1}{3} \\times 3 \\times (1 + 4 + 2) = 7\\)." },
+        { q: "Khối lập phương cạnh 2 bị cắt bỏ 1 tứ diện vuông cạnh 1 ở góc thì thể tích còn lại là:", opts: ["\\(47/6\\)", "8", "7", "\\(23/3\\)"], correct: 0, exp: "\\(8 - 1/6 = 47/6\\)." },
+        { q: "Khối đa diện 12 mặt đều có bao nhiêu đỉnh?", opts: ["20", "12", "30", "8"], correct: 0, exp: "Khối 12 mặt đều loại {5,3} có 20 đỉnh." },
+        { q: "Bát diện đều có bao nhiêu mặt là tam giác đều?", opts: ["8", "6", "12", "20"], correct: 0, exp: "Bát diện có 8 mặt tam giác đều." }
+      ]
+    },
+    {
+      title: "Đơn vị 7: Bài toán Cực trị Thể tích & Góc, Khoảng cách trong Lăng trụ",
+      theory: `
+        <p><strong>1. Phương pháp đại số giải cực trị thể tích:</strong></p>
+        <ul>
+          <li>Biểu diễn thể tích theo 1 biến số \\(x\\) (chiều cao hoặc cạnh đáy): \\(V = f(x)\\).</li>
+          <li>Tìm tập xác định của biến \\(x\\) và khảo sát hàm số \\(f(x)\\) bằng đạo hàm \\(f'(x) = 0\\) hoặc BĐT Cauchy (AM-GM).</li>
+        </ul>
+        <p><strong>2. Bất đẳng thức Cauchy hay dùng:</strong></p>
+        \\[ a + b + c \\ge 3\\sqrt[3]{abc} \\implies abc \\le \\left(\\frac{a+b+c}{3}\\right)^3 \\]
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Gấp hộp từ tấm bìa carton",
+          q: "Từ một tấm bìa hình vuông cạnh \\(12\\text{ cm}\\), người ta cắt bỏ 4 hình vuông cạnh \\(x\\) ở 4 góc rồi gập thành một cái hộp chữ nhật không nắp. Tìm \\(x\\) để thể tích hộp lớn nhất.",
+          sol: "Đáy hộp là hình vuông cạnh \\(12 - 2x\\), chiều cao hộp là \\(x\\) (\\(0 < x < 6\\)). Thể tích: \\(V(x) = x(12 - 2x)^2 = 4x(6-x)^2\\). Áp dụng Cauchy cho \\(2x, 6-x, 6-x\\): \\(2x(6-x)(6-x) \\le \\left(\\frac{2x + 6-x + 6-x}{3}\\right)^3 = 4^3 = 64\\). Đẳng thức xảy ra khi \\(2x = 6 - x \\iff x = 2\\text{ cm}\\). Thể tích cực đại: \\(V = 2 \\times 8^2 = 128\\text{ cm}^3\\)."
+        },
+        {
+          title: "Ví dụ 2: Tìm hộp chữ nhật có diện tích toàn phần không đổi",
+          q: "Trong các hình hộp chữ nhật có diện tích toàn phần bằng \\(54\\text{ cm}^2\\), hình hộp nào có thể tích lớn nhất?",
+          sol: "Theo BĐT Cauchy, hình hộp chữ nhật có thể tích lớn nhất khi 3 kích thước bằng nhau (tức là hình lập phương). \\(6a^2 = 54 \\Rightarrow a = 3\\text{ cm} \\Rightarrow V_{\\max} = 27\\text{ cm}^3\\)."
+        },
+        {
+          title: "Ví dụ 3: Cực trị khoảng cách",
+          q: "Cho lăng trụ đứng \\(ABC.A'B'C'\\) có đáy tam giác vuông tại \\(A, AB = a, AC = 2a\\). Tìm \\(AA'\\) để góc giữa \\((A'BC)\\) và đáy bằng \\(45^\\circ\\).",
+          sol: "Đường cao \\(AH\\) của \\(\\Delta ABC\\): \\(\\frac{1}{AH^2} = \\frac{1}{a^2} + \\frac{1}{4a^2} = \\frac{5}{4a^2} \\Rightarrow AH = \\frac{2a}{\\sqrt{5}}\\). \\(AA' = AH \\tan 45^\\circ = \\frac{2a}{\\sqrt{5}} = \\frac{2a\\sqrt{5}}{5}\\)."
+        },
+        {
+          title: "Ví dụ 4: Đáy tam giác đều chu vi không đổi",
+          q: "Cho lăng trụ tam giác đều có tổng độ dài các cạnh bằng 18. Tìm cạnh đáy để thể tích lớn nhất.",
+          sol: "Lăng trụ có 6 cạnh đáy và 3 cạnh bên. \\(6a + 3h = 18 \\Rightarrow h = 6 - 2a\\) (\\(0 < a < 3\\)). \\(V = \\frac{a^2\\sqrt{3}}{4}(6 - 2a) = \\frac{\\sqrt{3}}{2}(3a^2 - a^3)\\). \\(V' = \\frac{\\sqrt{3}}{2}(6a - 3a^2) = 0 \\Rightarrow a = 2\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Cắt 4 góc tấm bìa vuông cạnh 6 để gập hộp lớn nhất thì cạnh cắt \\(x =\\):", opts: ["1", "1.5", "2", "0.5"], correct: 0, exp: "\\(x = a/6 = 6/6 = 1\\)." },
+        { q: "Trong các hình hộp chữ nhật cùng tổng 3 kích thước, hình có thể tích lớn nhất là:", opts: ["Hình lập phương", "Hình có đáy vuông", "Hình dẹt", "Hình dài"], correct: 0, exp: "Đẳng thức Cauchy xảy ra khi 3 cạnh bằng nhau." },
+        { q: "Giá trị lớn nhất của hàm \\(V(x) = x(6-x)^2\\) trên \\((0; 6)\\) đạt tại \\(x =\\):", opts: ["2", "3", "1", "4"], correct: 0, exp: "\\(V'(x) = (6-x)(6-3x) = 0 \\Rightarrow x = 2\\)." },
+        { q: "Hình hộp chữ nhật đáy vuông chu vi đáy 8, chiều cao 3 có thể tích bằng:", opts: ["12", "16", "24", "48"], correct: 0, exp: "Cạnh đáy \\(a = 8/4 = 2 \\Rightarrow V = 2^2 \\times 3 = 12\\)." },
+        { q: "Để diện tích toàn phần nhỏ nhất với thể tích \\(V\\) cho trước thì hình hộp chữ nhật phải là:", opts: ["Hình lập phương", "Hình chữ nhật dẹt", "Hình tháp", "Hình trụ"], correct: 0, exp: "Tính chất tối ưu đối xứng." }
+      ]
+    },
+    {
+      title: "Đơn vị 8: Ứng Dụng Thực Tế - Thiết Kế Bể Nước, Thùng Chứa & Bao Bì",
+      theory: `
+        <p><strong>1. Bài toán tối ưu chi phí vật liệu xây dựng bể nước:</strong></p>
+        <ul>
+          <li>Bể không nắp có thể tích \\(V\\) cố định: \\(V = x^2 h \\Rightarrow h = \\frac{V}{x^2}\\).</li>
+          <li>Diện tích vật liệu cần xây: \\(S(x) = x^2 + 4xh = x^2 + \\frac{4V}{x}\\).</li>
+          <li>Khảo sát tìm GTNN: \\(S'(x) = 2x - \\frac{4V}{x^2} = 0 \\implies x = \\sqrt[3]{2V} \\implies h = \\frac{x}{2}\\) (chiều cao bằng nửa cạnh đáy).</li>
+        </ul>
+        <p><strong>2. Ứng dụng đóng gói hàng không (Quy tắc tổng kích thước):</strong> Quy chuẩn hành lý xách tay giới hạn tổng kích thước \\(a + b + c \\le 115\\text{ cm}\\).</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Xây bể nước hình hộp chữ nhật không nắp tiết kiệm nhất",
+          q: "Người ta muốn xây một bể chứa nước dạng hình hộp chữ nhật đáy hình vuông, không có nắp đậy với dung tích \\(32\\text{ m}^3\\). Giá thuê nhân công xây dựng là \\(500.000\\text{ đ/m}^2\\). Tìm kích thước đáy để chi phí thuê nhân công là ít nhất.",
+          sol: "Gọi cạnh đáy là \\(x\\text{ (m)}\\), chiều cao \\(h = \\frac{32}{x^2}\\). Diện tích xây: \\(S = x^2 + 4xh = x^2 + \\frac{128}{x} = x^2 + \\frac{64}{x} + \\frac{64}{x} \\ge 3\\sqrt[3]{x^2 \\cdot \\frac{64}{x} \\cdot \\frac{64}{x}} = 3 \\times 16 = 48\\text{ m}^2\\). Dấu '=' xảy ra khi \\(x^2 = \\frac{64}{x} \\iff x^3 = 64 \\iff x = 4\\text{ m}\\). Chiều cao \\(h = \\frac{32}{16} = 2\\text{ m}\\). Chi phí tối thiểu: \\(48 \\times 500.000 = 24.000.000\\text{ VNĐ}\\)."
+        },
+        {
+          title: "Ví dụ 2: Tính dung tích kho lạnh chứa hàng",
+          q: "Một kho lạnh dạng hình hộp chữ nhật có kích thước bên trong là \\(12\\text{ m} \\times 8\\text{ m} \\times 4\\text{ m}\\). Biết mỗi kiện hàng tiêu chuẩn chiếm thể tích \\(0.8\\text{ m}^3\\) và lối đi thông gió chiếm \\(25\\%\\) thể tích kho. Hỏi kho chứa được tối đa bao nhiêu kiện hàng?",
+          sol: "Thể tích kho: \\(V = 12 \\times 8 \\times 4 = 384\\text{ m}^3\\). Thể tích thực tế để xếp hàng: \\(V_{\\text{hàng}} = 384 \\times (1 - 0.25) = 288\\text{ m}^3\\). Số kiện hàng tối đa: \\(N = \\frac{288}{0.8} = 360\\text{ kiện}\\)."
+        },
+        {
+          title: "Ví dụ 3: Hộp bánh kẹo lục giác đều",
+          q: "Một hộp bánh hình lăng trụ đứng có đáy là lục giác đều cạnh \\(10\\text{ cm}\\), chiều cao hộp là \\(15\\text{ cm}\\). Tính thể tích của hộp bánh.",
+          sol: "Diện tích lục giác đều cạnh \\(a\\): \\(S = 6 \\times \\frac{a^2\\sqrt{3}}{4} = \\frac{3a^2\\sqrt{3}}{2}\\). Với \\(a = 10\\text{ cm}\\): \\(S = \\frac{3 \\times 100\\sqrt{3}}{2} = 150\\sqrt{3}\\text{ cm}^2\\). Thể tích \\(V = 150\\sqrt{3} \\times 15 = 2250\\sqrt{3} \\approx 3897\\text{ cm}^3\\)."
+        },
+        {
+          title: "Ví dụ 4: Bài toán khối bê tông kè đê",
+          q: "Một khối bê tông hình lăng trụ đứng có đáy là hình thang cân với 2 đáy là \\(1.2\\text{ m}\\) và \\(0.8\\text{ m}\\), chiều cao đáy \\(0.6\\text{ m}\\), chiều dài đúc \\(3\\text{ m}\\). Khối lượng riêng bê tông là \\(2400\\text{ kg/m}^3\\). Tính khối lượng của khối bê tông.",
+          sol: "\\(S_{\\text{đáy}} = \\frac{(1.2 + 0.8) \\times 0.6}{2} = 0.6\\text{ m}^2\\). Thể tích \\(V = 0.6 \\times 3 = 1.8\\text{ m}^3\\). Khối lượng: \\(M = 1.8 \\times 2400 = 4320\\text{ kg} = 4.32\\text{ tấn}\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Bể nước đáy vuông không nắp thể tích 4 m³ có diện tích xây nhỏ nhất khi cạnh đáy bằng:", opts: ["2 m", "1 m", "4 m", "1.5 m"], correct: 0, exp: "\\(x = \\sqrt[3]{2 \\times 4} = 2\\text{ m}\\)." },
+        { q: "Hộp sữa tươi 1 lít (1000 cm³) hình hộp chữ nhật đáy 5 cm x 10 cm có chiều cao bằng:", opts: ["20 cm", "10 cm", "15 cm", "25 cm"], correct: 0, exp: "\\(h = 1000 / (5 \\times 10) = 20\\text{ cm}\\)." },
+        { q: "Thùng carton 50 cm x 40 cm x 30 cm có thể tích bằng:", opts: ["60 lít", "600 lít", "6 lít", "60000 lít"], correct: 0, exp: "\\(50 \\times 40 \\times 30 = 60000\\text{ cm}^3 = 60\\text{ dm}^3 = 60\\text{ lít}\\)." },
+        { q: "Bể bơi dài 25 m, rộng 10 m, sâu trung bình 1.8 m chứa được bao nhiêu m³ nước?", opts: ["450", "250", "500", "900"], correct: 0, exp: "\\(V = 25 \\times 10 \\times 1.8 = 450\\text{ m}^3\\)." },
+        { q: "Khi sản xuất lon bia hình lăng trụ tam giác đều tối ưu vật liệu, tỉ số \\(h/a\\) là một hằng số phụ thuộc vào:", opts: ["Đạo hàm hàm diện tích toàn phần", "Trọng lượng lon", "Áp suất ga bên trong", "Màu sắc vỏ lon"], correct: 0, exp: "Khảo sát tìm cực trị diện tích toàn phần." }
+      ]
+    }
+  ];
+
+  // 3. DATA PRACTICE (12 CÂU)
+  const PRACTICE = [
+    {
+      q: "Cho lăng trụ đứng \\(ABC.A'B'C'\\) có đáy \\(ABC\\) là tam giác vuông cân tại \\(B, AB = a\\). Biết \\(A'C = a\\sqrt{3}\\). Thể tích của khối lăng trụ bằng:",
+      opts: ["\\(\\frac{a^3}{2}\\)", "\\(a^3\\)", "\\(\\frac{a^3\\sqrt{2}}{2}\\)", "\\(\\frac{a^3\\sqrt{3}}{6}\\)"],
+      correct: 0,
+      exp: "\\(AC = a\\sqrt{2} \\Rightarrow AA' = \\sqrt{A'C^2 - AC^2} = \\sqrt{3a^2 - 2a^2} = a\\). \\(S_{\\Delta ABC} = \\frac{1}{2}a^2 \\Rightarrow V = \\frac{1}{2}a^2 \\cdot a = \\frac{a^3}{2}\\)."
+    },
+    {
+      q: "Khối lăng trụ tam giác đều có tất cả các cạnh bằng \\(2a\\) có thể tích bằng:",
+      opts: ["\\(2a^3\\sqrt{3}\\)", "\\(a^3\\sqrt{3}\\)", "\\(\\frac{2a^3\\sqrt{3}}{3}\\)", "\\(4a^3\\sqrt{3}\\)"],
+      correct: 0,
+      exp: "\\(S_{\\text{đáy}} = \\frac{(2a)^2\\sqrt{3}}{4} = a^2\\sqrt{3}\\). \\(V = a^2\\sqrt{3} \\times 2a = 2a^3\\sqrt{3}\\)."
+    },
+    {
+      q: "Một hình hộp chữ nhật có ba kích thước là \\(a, 2a, 3a\\). Thể tích của khối hộp đó là:",
+      opts: ["\\(6a^3\\)", "\\(2a^3\\)", "\\(11a^3\\)", "\\(3a^3\\)"],
+      correct: 0,
+      exp: "\\(V = a \\times 2a \\times 3a = 6a^3\\)."
+    },
+    {
+      q: "Cho khối lập phương có diện tích một mặt bằng \\(4a^2\\). Thể tích khối lập phương đó bằng:",
+      opts: ["\\(8a^3\\)", "\\(4a^3\\)", "\\(16a^3\\)", "\\(64a^3\\)"],
+      correct: 0,
+      exp: "Cạnh lập phương \\(x = \\sqrt{4a^2} = 2a \\Rightarrow V = (2a)^3 = 8a^3\\)."
+    },
+    {
+      q: "Cho lăng trụ \\(ABC.A'B'C'\\) có thể tích \\(V = 24\\). Gọi \\(M\\) là trung điểm của \\(BB'\\). Thể tích khối chóp \\(M.ABC\\) bằng:",
+      opts: ["4", "8", "6", "12"],
+      correct: 0,
+      exp: "Khoảng cách từ \\(M\\) đến \\((ABC)\\) bằng \\(\\frac{1}{2}h\\). \\(V_{M.ABC} = \\frac{1}{3} B (\\frac{1}{2}h) = \\frac{1}{6} V = \\frac{24}{6} = 4\\)."
+    },
+    {
+      q: "Độ dài đường chéo của một hình lập phương bằng \\(3\\sqrt{3}\\text{ cm}\\). Thể tích của khối lập phương đó là:",
+      opts: ["\\(27\\text{ cm}^3\\)", "\\(9\\text{ cm}^3\\)", "\\(81\\text{ cm}^3\\)", "\\(54\\text{ cm}^3\\)"],
+      correct: 0,
+      exp: "\\(a\\sqrt{3} = 3\\sqrt{3} \\Rightarrow a = 3 \\Rightarrow V = 3^3 = 27\\text{ cm}^3\\)."
+    },
+    {
+      q: "Cho lăng trụ đứng \\(ABC.A'B'C'\\) có đáy là tam giác đều cạnh \\(a\\), mặt bên \\(ABB'A'\\) có diện tích bằng \\(2a^2\\). Thể tích lăng trụ bằng:",
+      opts: ["\\(\\frac{a^3\\sqrt{3}}{2}\\)", "\\(\\frac{a^3\\sqrt{3}}{4}\\)", "\\(a^3\\sqrt{3}\\)", "\\(\\frac{a^3\\sqrt{3}}{6}\\)"],
+      correct: 0,
+      exp: "\\(S_{ABB'A'} = a \\cdot AA' = 2a^2 \\Rightarrow AA' = 2a\\). \\(V = \\left(\\frac{a^2\\sqrt{3}}{4}\\right)(2a) = \\frac{a^3\\sqrt{3}}{2}\\)."
+    },
+    {
+      q: "Cho khối hộp \\(ABCD.A'B'C'D'\\) có thể tích bằng \\(V\\). Thể tích khối tứ diện \\(A'ABD\\) bằng:",
+      opts: ["\\(\\frac{V}{6}\\)", "\\(\\frac{V}{3}\\)", "\\(\\frac{V}{4}\\)", "\\(\\frac{V}{12}\\)"],
+      correct: 0,
+      exp: "\\(V_{A'.ABD} = \\frac{1}{3} S_{\\Delta ABD} \\cdot h = \\frac{1}{3} (\\frac{1}{2} S_{ABCD}) h = \\frac{1}{6} V\\)."
+    },
+    {
+      q: "Lăng trụ xiên \\(ABC.A'B'C'\\) có đáy đều cạnh \\(a\\), cạnh bên \\(AA' = a\\) và tạo với đáy góc \\(45^\\circ\\). Thể tích bằng:",
+      opts: ["\\(\\frac{a^3\\sqrt{6}}{8}\\)", "\\(\\frac{a^3\\sqrt{3}}{8}\\)", "\\(\\frac{a^3\\sqrt{6}}{4}\\)", "\\(\\frac{a^3\\sqrt{2}}{4}\\)"],
+      correct: 0,
+      exp: "\\(h = a \\sin 45^\\circ = \\frac{a\\sqrt{2}}{2}\\). \\(V = \\left(\\frac{a^2\\sqrt{3}}{4}\\right)\\left(\\frac{a\\sqrt{2}}{2}\\right) = \\frac{a^3\\sqrt{6}}{8}\\)."
+    },
+    {
+      q: "Một bể chứa nước hình hộp chữ nhật có chiều dài 2 m, chiều rộng 1.5 m và cao 1.2 m. Bể đang chứa 80% dung tích. Số lít nước có trong bể là:",
+      opts: ["2880 lít", "3600 lít", "2400 lít", "1800 lít"],
+      correct: 0,
+      exp: "\\(V = 2 \\times 1.5 \\times 1.2 = 3.6\\text{ m}^3 = 3600\\text{ lít}\\). Lượng nước: \\(3600 \\times 0.8 = 2880\\text{ lít}\\)."
+    },
+    {
+      q: "Cho lăng trụ tam giác \\(ABC.A'B'C'\\) có thể tích 72. Mặt phẳng qua \\(A\\) và trung điểm \\(BB', CC'\\) cắt lăng trụ thành khối đa diện chứa đáy \\(ABC\\) có thể tích:",
+      opts: ["24", "36", "18", "48"],
+      correct: 0,
+      exp: "Tỉ số: \\(\\frac{0 + 1/2 + 1/2}{3} = \\frac{1}{3} \\Rightarrow V = \\frac{1}{3} \\times 72 = 24\\)."
+    },
+    {
+      q: "Một hình lập phương có tổng diện tích các mặt bằng 96. Thể tích của nó bằng:",
+      opts: ["64", "16", "32", "128"],
+      correct: 0,
+      exp: "\\(6a^2 = 96 \\Rightarrow a^2 = 16 \\Rightarrow a = 4 \\Rightarrow V = 4^3 = 64\\)."
+    }
+  ];
+
+  // 4. DATA QUIZ (PHAN I: 12 MC, PHAN II: 4 TF, PHAN III: 6 SA)
+  const QUIZ_PART1 = [
+    { q: "Thể tích của khối lăng trụ có diện tích đáy \\(B = 8\\) và chiều cao \\(h = 6\\) là:", opts: ["48", "16", "24", "96"], correct: 0, exp: "\\(V = 8 \\times 6 = 48\\)." },
+    { q: "Hình hộp chữ nhật có các kích thước 3, 4, 12 có độ dài đường chéo bằng:", opts: ["13", "14", "15", "12.5"], correct: 0, exp: "\\(d = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13\\)." },
+    { q: "Khối lăng trụ tam giác đều có cạnh đáy \\(a\\) và cạnh bên \\(2a\\) có thể tích là:", opts: ["\\(\\frac{a^3\\sqrt{3}}{2}\\)", "\\(\\frac{a^3\\sqrt{3}}{4}\\)", "\\(a^3\\sqrt{3}\\)", "\\(\\frac{a^3\\sqrt{3}}{6}\\)"], correct: 0, exp: "\\(V = \\frac{a^2\\sqrt{3}}{4} \\times 2a = \\frac{a^3\\sqrt{3}}{2}\\)." },
+    { q: "Khối lập phương có thể tích bằng 125 thì độ dài cạnh bằng:", opts: ["5", "25", "15", "50"], correct: 0, exp: "\\(a = \\sqrt[3]{125} = 5\\)." },
+    { q: "Khối bát diện đều có bao nhiêu cạnh?", opts: ["12", "8", "6", "18"], correct: 0, exp: "Khối bát diện đều có 12 cạnh." },
+    { q: "Cho lăng trụ \\(ABC.A'B'C'\\) có thể tích \\(V\\). Thể tích khối đa diện \\(A'B'C'BC\\) bằng:", opts: ["\\(\\frac{2}{3}V\\)", "\\(\\frac{1}{3}V\\)", "\\(\\frac{1}{2}V\\)", "\\(\\frac{3}{4}V\\)"], correct: 0, exp: "\\(V_{A'.ABC} = \\frac{1}{3}V \\Rightarrow V_{A'B'C'BC} = V - \\frac{1}{3}V = \\frac{2}{3}V\\)." },
+    { q: "Hình hộp chữ nhật có ba kích thước \\(a, b, c\\) có diện tích toàn phần là:", opts: ["\\(2(ab+bc+ca)\\)", "\\(abc\\)", "\\(ab+bc+ca\\)", "\\(4(a+b+c)\\)"], correct: 0, exp: "Công thức diện tích toàn phần hình hộp chữ nhật." },
+    { q: "Lăng trụ xiên có đáy diện tích 12, cạnh bên bằng 10 và hợp với đáy góc \\(30^\\circ\\) có thể tích là:", opts: ["60", "120", "30", "40"], correct: 0, exp: "\\(h = 10 \\sin 30^\\circ = 5 \\Rightarrow V = 12 \\times 5 = 60\\)." },
+    { q: "Nếu gấp đôi cạnh đáy và giảm chiều cao một nửa thì thể tích khối lăng trụ:", opts: ["Tăng gấp 2 lần", "Không đổi", "Tăng gấp 4 lần", "Giảm 2 lần"], correct: 0, exp: "\\(B' = 4B, h' = h/2 \\Rightarrow V' = 4B \\times (h/2) = 2Bh = 2V\\)." },
+    { q: "Tổng số mặt và số đỉnh của khối lăng trụ lục giác là:", opts: ["20", "18", "16", "24"], correct: 0, exp: "Lăng trụ lục giác có 8 mặt và 12 đỉnh \\(\\Rightarrow 8 + 12 = 20\\)." },
+    { q: "Cho khối hộp \\(ABCD.A'B'C'D'\\) có thể tích 60. Thể tích khối chóp \\(A'.ABCD\\) là:", opts: ["20", "30", "15", "10"], correct: 0, exp: "\\(V = \\frac{1}{3} \\times 60 = 20\\)." },
+    { q: "Một hộp quà hình lập phương cạnh 10 cm. Diện tích giấy gói quà vừa đủ bao quanh hộp (không mép gấp) là:", opts: ["600 cm²", "1000 cm²", "400 cm²", "100 cm²"], correct: 0, exp: "\\(S = 6 \\times 10^2 = 600\\text{ cm}^2\\)." }
+  ];
+
+  const QUIZ_PART2 = [
+    {
+      q: "Cho hình lăng trụ đứng \\(ABC.A'B'C'\\) có đáy \\(ABC\\) là tam giác vuông tại \\(B, AB = a, BC = a\\sqrt{3}\\). Góc giữa đường thẳng \\(A'C\\) và mặt phẳng \\((ABC)\\) bằng \\(45^\\circ\\). Xét tính đúng/sai của các mệnh đề sau:",
+      items: [
+        { label: "a) Diện tích tam giác đáy \\(ABC\\) bằng \\(\\frac{a^2\\sqrt{3}}{2}\\).", correct: true, exp: "\\(S = \\frac{1}{2} a (a\\sqrt{3}) = \\frac{a^2\\sqrt{3}}{2}\\)." },
+        { label: "b) Độ dài cạnh \\(AC\\) bằng \\(2a\\).", correct: true, exp: "\\(AC = \\sqrt{a^2 + 3a^2} = 2a\\)." },
+        { label: "c) Chiều cao của khối lăng trụ \\(AA' = 2a\\).", correct: true, exp: "\\(AA' = AC \\tan 45^\\circ = 2a\\)." },
+        { label: "d) Thể tích của khối lăng trụ \\(ABC.A'B'C'\\) bằng \\(a^3\\sqrt{3}\\).", correct: true, exp: "\\(V = \\left(\\frac{a^2\\sqrt{3}}{2}\\right)(2a) = a^3\\sqrt{3}\\)." }
+      ]
+    },
+    {
+      q: "Cho hình hộp chữ nhật \\(ABCD.A'B'C'D'\\) có \\(AB = 3, AD = 4, AA' = 5\\). Xét các mệnh đề sau:",
+      items: [
+        { label: "a) Thể tích của khối hộp chữ nhật bằng 60.", correct: true, exp: "\\(V = 3 \\times 4 \\times 5 = 60\\)." },
+        { label: "b) Độ dài đường chéo chính \\(AC'\\) bằng \\(5\\sqrt{2}\\).", correct: true, exp: "\\(AC' = \\sqrt{9 + 16 + 25} = \\sqrt{50} = 5\\sqrt{2}\\)." },
+        { label: "c) Diện tích toàn phần của hình hộp bằng 94.", correct: true, exp: "\\(S_{tp} = 2(3 \\times 4 + 4 \\times 5 + 5 \\times 3) = 2(12 + 20 + 15) = 94\\)." },
+        { label: "d) Thể tích khối tứ diện \\(A'ABD\\) bằng 20.", correct: false, exp: "\\(V = \\frac{1}{6} \\times 60 = 10\\) (không phải 20)." }
+      ]
+    },
+    {
+      q: "Cho hình lăng trụ tam giác đều \\(ABC.A'B'C'\\) có tất cả các cạnh bằng \\(a\\). Gọi \\(M, N\\) lần lượt là trung điểm của \\(AA'\\) và \\(BB'\\). Xét tính đúng/sai:",
+      items: [
+        { label: "a) Diện tích mặt phẳng đáy \\(ABC\\) bằng \\(\\frac{a^2\\sqrt{3}}{4}\\).", correct: true, exp: "Tam giác đều cạnh \\(a\\)." },
+        { label: "b) Thể tích khối lăng trụ \\(ABC.A'B'C'\\) bằng \\(\\frac{a^3\\sqrt{3}}{4}\\).", correct: true, exp: "\\(V = \\frac{a^2\\sqrt{3}}{4} \\times a = \\frac{a^3\\sqrt{3}}{4}\\)." },
+        { label: "c) Mặt phẳng \\((MNC)\\) chia lăng trụ thành 2 phần có thể tích bằng nhau.", correct: false, exp: "Tỉ số \\(\\frac{1/2 + 1/2 + 0}{3} = \\frac{1}{3} \\ne \\frac{1}{2}\\)." },
+        { label: "d) Thể tích khối đa diện \\(ABC.MN\\) bằng \\(\\frac{a^3\\sqrt{3}}{12}\\).", correct: true, exp: "\\(V = \\frac{1}{3} V_0 = \\frac{1}{3} \\left(\\frac{a^3\\sqrt{3}}{4}\\right) = \\frac{a^3\\sqrt{3}}{12}\\)." }
+      ]
+    },
+    {
+      q: "Một doanh nghiệp sản xuất thùng carton hình hộp chữ nhật không nắp có dung tích \\(500\\text{ dm}^3\\), đáy hình vuông cạnh \\(x\\text{ dm}\\). Chi phí vật liệu làm đáy là 20.000 đ/dm², làm 4 mặt bên là 10.000 đ/dm². Xét các mệnh đề:",
+      items: [
+        { label: "a) Chiều cao thùng biểu diễn theo \\(x\\) là \\(h = \\frac{500}{x^2}\\).", correct: true, exp: "\\(V = x^2 h = 500 \\Rightarrow h = 500/x^2\\)." },
+        { label: "b) Tổng chi phí vật liệu là \\(f(x) = 20000x^2 + \\frac{20000000}{x}\\) đồng.", correct: true, exp: "\\(C = 20000x^2 + 10000(4xh) = 20000x^2 + \\frac{20000000}{x}\\)." },
+        { label: "c) Chi phí sản xuất nhỏ nhất khi cạnh đáy \\(x = 10\\text{ dm}\\).", correct: true, exp: "\\(f'(x) = 40000x - \\frac{20000000}{x^2} = 0 \\iff x^3 = 500 \\times 2 = 1000 \\iff x = 10\\text{ dm}\\)." },
+        { label: "d) Chi phí vật liệu nhỏ nhất đạt được là 5.000.000 đồng.", correct: false, exp: "\\(f(10) = 20000(100) + 2000000 = 2000000 + 2000000 = 4.000.000\\text{ đ}\\)." }
+      ]
+    }
+  ];
+
+  const QUIZ_PART3 = [
+    {
+      q: "Một hình lập phương có diện tích toàn phần bằng 150 cm². Tính thể tích của khối lập phương đó (đơn vị: cm³).",
+      correct: "125",
+      exp: "\\(6a^2 = 150 \\Rightarrow a^2 = 25 \\Rightarrow a = 5 \\Rightarrow V = 5^3 = 125\\)."
+    },
+    {
+      q: "Cho khối lăng trụ đứng có diện tích đáy \\(B = 25\\text{ cm}^2\\) và thể tích \\(V = 350\\text{ cm}^3\\). Tính chiều cao \\(h\\) của lăng trụ (đơn vị: cm).",
+      correct: "14",
+      exp: "\\(h = V / B = 350 / 25 = 14\\text{ cm}\\)."
+    },
+    {
+      q: "Cho hình hộp chữ nhật có 3 kích thước 4 cm, 6 cm, 10 cm. Tính thể tích khối tứ diện tạo bởi 4 đỉnh không cùng nằm trên một mặt của hình hộp (đơn vị: cm³).",
+      correct: "80",
+      exp: "\\(V_{\\text{hộp}} = 4 \\times 6 \\times 10 = 240\\). Khối tứ diện chiếm \\(1/3\\) thể tích hộp \\(\\Rightarrow 240 / 3 = 80\\)."
+    },
+    {
+      q: "Một bồn chứa nước hình lăng trụ đứng đáy là tam giác vuông có 2 cạnh góc vuông là 3 m và 4 m. Chiều cao bồn là 2.5 m. Tính thể tích chứa tối đa của bồn (đơn vị: m³).",
+      correct: "15",
+      exp: "\\(S_{\\text{đáy}} = \\frac{1}{2} \\times 3 \\times 4 = 6\\text{ m}^2\\). \\(V = 6 \\times 2.5 = 15\\text{ m}^3\\)."
+    },
+    {
+      q: "Cho lăng trụ tam giác \\(ABC.A'B'C'\\) có thể tích \\(V = 108\\). Mặt phẳng \\((\\alpha)\\) đi qua trung điểm của cả 3 cạnh bên chia lăng trụ thành 2 phần. Tính thể tích mỗi phần.",
+      correct: "54",
+      exp: "\\(V_1 = V_2 = 108 / 2 = 54\\)."
+    },
+    {
+      q: "Từ tấm bìa hình vuông cạnh 18 cm cắt 4 góc các hình vuông cạnh \\(x\\) rồi gập thành hộp không nắp. Tìm \\(x\\) (cm) để thể tích hộp lớn nhất.",
+      correct: "3",
+      exp: "\\(x = a/6 = 18/6 = 3\\text{ cm}\\)."
+    }
+  ];
+
+  // ==================== CONTROLLER FUNCTIONS ====================
+  let currentTab = 'start';
+  let qcAnswers = {};
+  let practiceAns = {};
+  let warmupAns = {};
+
+function jumpUnit(uIdx) {
+    switchTab('learn');
+    setTimeout(() => {
+      const el = document.getElementById('unit_card_' + uIdx);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 150);
+  }
+
+  function saveProfile() {
+    const name = document.getElementById('studentName').value.trim();
+    const cls = document.getElementById('studentClass').value.trim();
+    const school = document.getElementById('studentSchool').value.trim();
+
+    if (!name || !cls) {
+      alert('Vui lòng nhập họ tên và lớp học của bạn!');
+      return;
+    }
+    localStorage.setItem(STORAGE_PREFIX + 'name', name);
+    localStorage.setItem(STORAGE_PREFIX + 'class', cls);
+    localStorage.setItem(STORAGE_PREFIX + 'school', school);
+    alert('Đã lưu hồ sơ thành công! Bắt đầu học bài ngay.');
+    updateProgress();
+    switchTab('warmup');
+  }
+
+  function renderWarmups() {
+    const c = document.getElementById('warmupContainer');
+    if (!c) return;
+    c.innerHTML = WARMUPS.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div class="options-grid">
+          ${q.options.map((opt, oIdx) => `
+            <button class="option-btn" id="wm_btn_${idx}_${oIdx}" onclick="selectWarmup(${idx}, ${oIdx})">
+              <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-card" id="wm_exp_${idx}"><strong>Giải thích:</strong> ${q.explain}</div>
+      </div>
+    `).join('');
+  }
+
+  function selectWarmup(qIdx, oIdx) {
+    warmupAns[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`wm_btn_${qIdx}_${i}`);
+      if (b) b.classList.toggle('selected', i === oIdx);
+    }
+  }
+
+  function submitWarmup() {
+    let score = 0;
+    WARMUPS.forEach((q, idx) => {
+      const exp = document.getElementById(`wm_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const u = warmupAns[idx];
+      if (u !== undefined) {
+        const uBtn = document.getElementById(`wm_btn_${idx}_${u}`);
+        if (u === q.correct) {
+          score++;
+          if (uBtn) uBtn.classList.add('correct');
+        } else {
+          if (uBtn) uBtn.classList.add('wrong');
+          const cBtn = document.getElementById(`wm_btn_${idx}_${q.correct}`);
+          if (cBtn) cBtn.classList.add('correct');
+        }
+      }
+    });
+    document.getElementById('summaryWarmupScore').innerText = `${score}/8`;
+    alert(`Bạn đã hoàn thành Khởi động! Điểm số: ${score}/8 câu đúng.`);
+    updateProgress();
+    switchTab('learn');
+  }
+
+  function renderUnits() {
+    const c = document.getElementById('unitsContainer');
+    if (!c) return;
+    c.innerHTML = UNITS.map((u, uIdx) => `
+      <div class="card" id="unit_card_${uIdx}">
+        <div class="card-title">${u.title}</div>
+        <div class="formula-box">${u.theory}</div>
+        
+        <h4 style="color:var(--cyan-neon); font-family:var(--font-display); margin:20px 0 12px;">4 VÍ DỤ MINH HỌA ĐIỂN HÌNH</h4>
+        ${u.examples.map((ex, eIdx) => `
+          <div class="example-box">
+            <div class="example-title">${ex.title}</div>
+            <p>${ex.q}</p>
+            <div class="solution-toggle" onclick="toggleSolution(${uIdx}, ${eIdx})">👉 Xem lời giải chi tiết</div>
+            <div class="solution-content" id="sol_${uIdx}_${eIdx}"><strong>Lời giải:</strong> ${ex.sol}</div>
+          </div>
+        `).join('')}
+
+        <h4 style="color:var(--emerald-neon); font-family:var(--font-display); margin:24px 0 12px;">5 CÂU QUICK CHECK CỦNG CỐ ĐƠN VỊ ${uIdx + 1}</h4>
+        ${u.quickChecks.map((qc, qIdx) => `
+          <div class="question-item" style="background:rgba(0,0,0,0.25);">
+            <p><strong>Câu ${uIdx + 1}.${qIdx + 1}:</strong> ${qc.q}</p>
+            <div class="options-grid">
+              ${qc.opts.map((opt, oIdx) => `
+                <button class="option-btn" id="qc_btn_${uIdx}_${qIdx}_${oIdx}" onclick="answerQC(${uIdx}, ${qIdx}, ${oIdx})">
+                  <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <div class="explain-card" id="qc_exp_${uIdx}_${qIdx}"><strong>Giải thích:</strong> ${qc.exp}</div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  function toggleSolution(uIdx, eIdx) {
+    const el = document.getElementById(`sol_${uIdx}_${eIdx}`);
+    if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function answerQC(uIdx, qIdx, oIdx) {
+    const key = `${uIdx}_${qIdx}`;
+    qcAnswers[key] = oIdx;
+    const qData = UNITS[uIdx].quickChecks[qIdx];
+
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`qc_btn_${uIdx}_${qIdx}_${i}`);
+      if (b) {
+        b.classList.remove('selected', 'correct', 'wrong');
+        if (i === oIdx) {
+          b.classList.add(i === qData.correct ? 'correct' : 'wrong');
+        }
+        if (i === qData.correct) b.classList.add('correct');
+      }
+    }
+    const exp = document.getElementById(`qc_exp_${uIdx}_${qIdx}`);
+    if (exp) exp.style.display = 'block';
+
+    const cCount = Object.keys(qcAnswers).filter(k => {
+      const [u, q] = k.split('_').map(Number);
+      return qcAnswers[k] === UNITS[u].quickChecks[q].correct;
+    }).length;
+    document.getElementById('summaryQcScore').innerText = `${cCount}/40`;
+    updateProgress();
+  }
+
+  function renderPractice() {
+    const c = document.getElementById('practiceContainer');
+    if (!c) return;
+    c.innerHTML = PRACTICE.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map((opt, oIdx) => `
+            <button class="option-btn" id="pr_btn_${idx}_${oIdx}" onclick="selectPractice(${idx}, ${oIdx})">
+              <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-card" id="pr_exp_${idx}"><strong>Giải thích:</strong> ${q.exp}</div>
+      </div>
+    `).join('');
+  }
+
+  function selectPractice(qIdx, oIdx) {
+    practiceAns[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`pr_btn_${qIdx}_${i}`);
+      if (b) b.classList.toggle('selected', i === oIdx);
+    }
+  }
+
+  function gradePractice() {
+    let score = 0;
+    PRACTICE.forEach((q, idx) => {
+      const exp = document.getElementById(`pr_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const u = practiceAns[idx];
+      if (u !== undefined) {
+        const uBtn = document.getElementById(`pr_btn_${idx}_${u}`);
+        if (u === q.correct) {
+          score++;
+          if (uBtn) uBtn.classList.add('correct');
+        } else {
+          if (uBtn) uBtn.classList.add('wrong');
+          const cBtn = document.getElementById(`pr_btn_${idx}_${q.correct}`);
+          if (cBtn) cBtn.classList.add('correct');
+        }
+      }
+    });
+    document.getElementById('summaryPracticeScore').innerText = `${score}/12`;
+    alert(`Kết quả Luyện tập: ${score}/12 câu đúng!`);
+    updateProgress();
+  }
+
+  function renderQuiz() {
+    const c1 = document.getElementById('quizPart1Container');
+    c1.innerHTML = QUIZ_PART1.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map((opt, oIdx) => `
+            <button class="option-btn" id="qz1_btn_${idx}_${oIdx}" onclick="selectQuiz1(${idx}, ${oIdx})">
+              <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-card" id="qz1_exp_${idx}"><strong>Giải thích:</strong> ${q.exp}</div>
+      </div>
+    `).join('');
+
+    const c2 = document.getElementById('quizPart2Container');
+    c2.innerHTML = QUIZ_PART2.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700; margin-bottom:12px;">Câu ${idx + 1}: ${q.q}</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${q.items.map((it, itIdx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:8px 14px; border-radius:8px;">
+              <span style="font-size:0.9rem; flex:1;">${it.label}</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline" style="padding:4px 12px; font-size:0.8rem;" id="qz2_btn_${idx}_${itIdx}_T" onclick="selectQuiz2(${idx}, ${itIdx}, true)">Đúng</button>
+                <button class="btn btn-outline" style="padding:4px 12px; font-size:0.8rem;" id="qz2_btn_${idx}_${itIdx}_F" onclick="selectQuiz2(${idx}, ${itIdx}, false)">Sai</button>
+              </div>
+            </div>
+            <div class="explain-card" id="qz2_exp_${idx}_${itIdx}" style="margin:2px 0 6px;"><strong>Giải thích:</strong> ${it.exp}</div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    const c3 = document.getElementById('quizPart3Container');
+    c3.innerHTML = QUIZ_PART3.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+          <input type="text" class="form-input" style="max-width:240px;" id="qz3_inp_${idx}" placeholder="Nhập đáp án..." />
+        </div>
+        <div class="explain-card" id="qz3_exp_${idx}">
+          <strong>Đáp án đúng:</strong> ${q.correct} | <strong>Giải:</strong> ${q.exp}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  let quiz1Ans = {}, quiz2Ans = {};
+
+  function selectQuiz1(qIdx, oIdx) {
+    quiz1Ans[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`qz1_btn_${qIdx}_${i}`);
+      if (b) b.classList.toggle('selected', i === oIdx);
+    }
+  }
+
+  function selectQuiz2(qIdx, itIdx, val) {
+    if (!quiz2Ans[qIdx]) quiz2Ans[qIdx] = {};
+    quiz2Ans[qIdx][itIdx] = val;
+    const btnT = document.getElementById(`qz2_btn_${qIdx}_${itIdx}_T`);
+    const btnF = document.getElementById(`qz2_btn_${qIdx}_${itIdx}_F`);
+    if (val) {
+      btnT.style.borderColor = 'var(--emerald-neon)';
+      btnT.style.color = 'var(--emerald-neon)';
+      btnF.style.borderColor = 'rgba(255,255,255,0.2)';
+      btnF.style.color = '#fff';
+    } else {
+      btnF.style.borderColor = 'var(--rose-neon)';
+      btnF.style.color = 'var(--rose-neon)';
+      btnT.style.borderColor = 'rgba(255,255,255,0.2)';
+      btnT.style.color = '#fff';
+    }
+  }
+
+  function submitQuiz() {
+    let p1Score = 0;
+    QUIZ_PART1.forEach((q, idx) => {
+      const exp = document.getElementById(`qz1_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const u = quiz1Ans[idx];
+      if (u !== undefined) {
+        const uBtn = document.getElementById(`qz1_btn_${idx}_${u}`);
+        if (u === q.correct) {
+          p1Score += 0.25;
+          if (uBtn) uBtn.classList.add('correct');
+        } else {
+          if (uBtn) uBtn.classList.add('wrong');
+          const cBtn = document.getElementById(`qz1_btn_${idx}_${q.correct}`);
+          if (cBtn) cBtn.classList.add('correct');
+        }
+      }
+    });
+
+    let p2Score = 0;
+    const p2Scale = [0, 0.1, 0.25, 0.5, 1.0];
+    QUIZ_PART2.forEach((q, idx) => {
+      let cCount = 0;
+      q.items.forEach((it, itIdx) => {
+        const exp = document.getElementById(`qz2_exp_${idx}_${itIdx}`);
+        if (exp) exp.style.display = 'block';
+        const u = quiz2Ans[idx] ? quiz2Ans[idx][itIdx] : undefined;
+        if (u === it.correct) cCount++;
+      });
+      p2Score += p2Scale[cCount];
+    });
+
+    let p3Score = 0;
+    QUIZ_PART3.forEach((q, idx) => {
+      const exp = document.getElementById(`qz3_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const inp = document.getElementById(`qz3_inp_${idx}`);
+      if (inp) {
+        const val = inp.value.trim().replace(/\s+/g, '');
+        const target = q.correct.trim().replace(/\s+/g, '');
+        if (val === target || (parseFloat(val) && Math.abs(parseFloat(val) - parseFloat(target)) < 0.05)) {
+          p3Score += 0.5;
+          inp.style.borderColor = 'var(--emerald-neon)';
+        } else {
+          inp.style.borderColor = 'var(--rose-neon)';
+        }
+      }
+    });
+
+    const total = (p1Score + p2Score + p3Score).toFixed(2);
+    localStorage.setItem(STORAGE_PREFIX + 'quiz_score', total);
+    document.getElementById('summaryQuizScore').innerText = `${total}/10`;
+    alert(`Nộp bài thành công! Tổng điểm kiểm tra của bạn: ${total} / 10.0 điểm.\n- Phần I: ${p1Score.toFixed(2)}đ\n- Phần II: ${p2Score.toFixed(2)}đ\n- Phần III: ${p3Score.toFixed(2)}đ`);
+    switchTab('summary');
+  }
+
+  function updateProgress() {
+    let progress = 10;
+    if (localStorage.getItem(STORAGE_PREFIX + 'name')) progress += 10;
+    if (Object.keys(warmupAns).length >= 4) progress += 20;
+    if (Object.keys(qcAnswers).length >= 10) progress += 20;
+    if (Object.keys(practiceAns).length >= 6) progress += 20;
+    if (localStorage.getItem(STORAGE_PREFIX + 'quiz_score')) progress += 20;
+    progress = Math.min(progress, 100);
+
+    const bar = document.getElementById('sideProgressBar');
+    const text = document.getElementById('sideProgressText');
+    if (bar) bar.style.width = progress + '%';
+    if (text) text.innerText = progress + '%';
+  }
+
+  function sendToGoogleSheets() {
+    const name = localStorage.getItem(STORAGE_PREFIX + 'name') || 'Ẩn danh';
+    const cls = localStorage.getItem(STORAGE_PREFIX + 'class') || 'Chưa rõ';
+    const school = localStorage.getItem(STORAGE_PREFIX + 'school') || 'Chưa rõ';
+    const score = localStorage.getItem(STORAGE_PREFIX + 'quiz_score') || '0';
+
+    const payload = {
+      timestamp: new Date().toLocaleString('vi-VN'),
+      topic: 'Chuyên đề 31: Thể tích Khối Lăng trụ, Hình Hộp & Ứng dụng Thực tế',
+      studentName: name,
+      studentClass: cls,
+      studentSchool: school,
+      score: score
+    };
+
+    fetch(DEFAULT_GSHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      alert(`Đã gửi kết quả về hệ thống Thầy Phạm Quốc Cường thành công!\n- Học sinh: ${name} (${cls})\n- Điểm số: ${score}/10`);
+    }).catch(err => {
+      alert('Lỗi kết nối máy chủ. Vui lòng chụp lại màn hình điểm số.');
+    });
+  }
+
+  // 3D Canvas Visualizer for Prism
+  let rotX = 0.5, rotY = 0.6;
+  let isDragging = false, lastX, lastY;
+
+  function init3DCanvas() {
+    const canvas = document.getElementById('canvas3d');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    canvas.addEventListener('mousedown', e => {
+      isDragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+    });
+    window.addEventListener('mouseup', () => isDragging = false);
+    canvas.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      rotY += dx * 0.01;
+      rotX += dy * 0.01;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      draw3D();
+    });
+    draw3D();
+  }
+
+  function resetCamera3D() {
+    rotX = 0.5; rotY = 0.6;
+    draw3D();
+  }
+
+  function update3DParams() {
+    const a = parseInt(document.getElementById('baseASlider').value);
+    const b = parseInt(document.getElementById('baseBSlider').value);
+    const h = parseInt(document.getElementById('heightHSlider').value);
+
+    const baseArea = a * b;
+    const vol = baseArea * h;
+
+    document.getElementById('valBaseArea').innerText = baseArea.toLocaleString('vi-VN');
+    document.getElementById('valHeight').innerText = h;
+    document.getElementById('valVolume').innerText = vol.toLocaleString('vi-VN');
+    draw3D();
+  }
+
+  function draw3D() {
+    const canvas = document.getElementById('canvas3d');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const a = parseInt(document.getElementById('baseASlider').value) * 0.8;
+    const b = parseInt(document.getElementById('baseBSlider').value) * 0.8;
+    const h = parseInt(document.getElementById('heightHSlider').value) * 0.8;
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2 + 30;
+
+    // 8 vertices of box
+    const vertices = [
+      { x: -a/2, y: h/2, z: -b/2 },
+      { x: a/2, y: h/2, z: -b/2 },
+      { x: a/2, y: h/2, z: b/2 },
+      { x: -a/2, y: h/2, z: b/2 },
+      { x: -a/2, y: -h/2, z: -b/2 },
+      { x: a/2, y: -h/2, z: -b/2 },
+      { x: a/2, y: -h/2, z: b/2 },
+      { x: -a/2, y: -h/2, z: b/2 }
+    ];
+
+    const proj = vertices.map(v => {
+      // rotate Y
+      let x1 = v.x * Math.cos(rotY) + v.z * Math.sin(rotY);
+      let z1 = -v.x * Math.sin(rotY) + v.z * Math.cos(rotY);
+      // rotate X
+      let y2 = v.y * Math.cos(rotX) - z1 * Math.sin(rotX);
+      let z2 = v.y * Math.sin(rotX) + z1 * Math.cos(rotX);
+      return { x: cx + x1, y: cy + y2 };
+    });
+
+    // Draw bottom base
+    ctx.strokeStyle = '#00e5ff';
+    ctx.lineWidth = 2;
+    ctx.fillStyle = 'rgba(0, 229, 255, 0.15)';
+    ctx.beginPath();
+    ctx.moveTo(proj[0].x, proj[0].y);
+    ctx.lineTo(proj[1].x, proj[1].y);
+    ctx.lineTo(proj[2].x, proj[2].y);
+    ctx.lineTo(proj[3].x, proj[3].y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Draw top base
+    ctx.strokeStyle = '#ffd700';
+    ctx.fillStyle = 'rgba(255, 215, 0, 0.2)';
+    ctx.beginPath();
+    ctx.moveTo(proj[4].x, proj[4].y);
+    ctx.lineTo(proj[5].x, proj[5].y);
+    ctx.lineTo(proj[6].x, proj[6].y);
+    ctx.lineTo(proj[7].x, proj[7].y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Side edges
+    ctx.strokeStyle = '#10b981';
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(proj[i].x, proj[i].y);
+      ctx.lineTo(proj[i+4].x, proj[i+4].y);
+      ctx.stroke();
+    }
+
+    // Vertex points
+    proj.forEach((pt, idx) => {
+      ctx.fillStyle = idx >= 4 ? '#ffd700' : '#00e5ff';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderWarmups();
+    renderUnits();
+    renderPractice();
+    renderQuiz();
+    init3DCanvas();
+    updateProgress();
+    if (window.MathJax) MathJax.typesetPromise();
+  });
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

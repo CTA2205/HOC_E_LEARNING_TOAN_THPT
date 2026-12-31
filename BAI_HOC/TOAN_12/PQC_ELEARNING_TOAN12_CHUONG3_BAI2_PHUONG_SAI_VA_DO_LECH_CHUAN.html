@@ -1,0 +1,2581 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BÀI 2: PHƯƠNG SAI VÀ ĐỘ LỆCH CHUẨN CỦA MẪU SỐ LIỆU GHÉP NHÓM • TOÁN 12 • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.studentbar{
+  position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:9px 18px;background:rgba(5,17,30,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid #29485f;font-size:13px
+}
+.studentbar .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+.studentbar button{border:1px solid #345a74;background:#0c2238;color:#dff5ff;border-radius:9px;padding:7px 10px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:13px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;align-items:center;gap:12px;cursor:pointer}
+.unit-no{
+  width:34px;height:34px;border-radius:10px;background:#10314f;border:1px solid #2a587d;
+  display:grid;place-items:center;font-weight:950;color:#55e6ff;flex-shrink:0
+}
+.unit-head .title{flex:1}
+.unit-head .title b{display:block;font-size:15.5px}
+.unit-head .title small{color:var(--muted);font-size:12.5px}
+.unit-state{font-size:11.5px;font-weight:900;padding:5px 10px;border-radius:8px;background:#172b3c;color:#9ebfd7}
+.unit-body{display:none;margin-top:16px;padding-top:16px;border-top:1px solid #214460}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051422;border:1px dashed #285b82;border-radius:12px;padding:14px;margin:12px 0;
+  color:#ffd45b;overflow-x:auto
+}
+.examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:12px 0}
+.example{background:#081b2e;border:1px solid #1e4566;border-radius:12px;padding:12px}
+.example b{color:var(--cyan);display:block;margin-bottom:6px;font-size:14px}
+.example p{margin:0;font-size:13.5px;line-height:1.55}
+
+.micro{background:#07192a;border:1px solid #1c3e5c;border-radius:14px;padding:14px;margin:14px 0}
+.micro-msg{margin-top:6px;font-size:13px}
+.qa-pass{color:#54e3b4;font-weight:900}
+.qa-fail{color:#ff8095;font-weight:900}
+
+.option{
+  display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border:1px solid #21435f;
+  background:#081a2b;border-radius:10px;margin:6px 0;cursor:pointer;transition:.15s
+}
+.option:hover{background:#0d263d;border-color:#396e95}
+.option.selected{border-color:#55e6ff;background:#0d2f4d}
+.option.correct{border-color:#29b98d;background:#072e23}
+.option.wrong{border-color:#c83b54;background:#2d0f17}
+.option input[type="radio"]{display:none}
+.option .letter{
+  width:24px;height:24px;border-radius:7px;background:#0e2840;border:1px solid #275276;
+  display:grid;place-items:center;font-weight:900;font-size:12px;color:var(--cyan);flex-shrink:0
+}
+.option.selected .letter{background:var(--cyan);color:#041624}
+.option.correct .letter{background:#30cca0;color:#041e17}
+.option.wrong .letter{background:#e04662;color:#fff}
+.option .text{font-size:14.5px;line-height:1.45;flex:1}
+
+.btn{
+  border:none;border-radius:12px;padding:10px 18px;font-weight:900;font-size:14px;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s
+}
+.btn.primary{background:linear-gradient(135deg,#1da899,#45d8f6);color:#041623;box-shadow:0 4px 14px rgba(69,216,246,.3)}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(69,216,246,.45)}
+.btn.secondary{background:#0d2842;color:#d5ebf9;border:1px solid #2a567c}
+.btn.secondary:hover{background:#12375a;border-color:#48a2d8}
+.btn.danger{background:#2f1019;color:#ff9cb0;border:1px solid #732335}
+.btn.danger:hover{background:#451423;border-color:#b53954}
+
+.interactive-lab-container{background:#061626;border:1px solid #1c4263;border-radius:16px;padding:16px;margin:12px 0}
+.canvas-holder{position:relative;background:#040d16;border-radius:12px;overflow:hidden;border:1px solid #18334b}
+.lab-ctrl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.ctrl-item{background:#071b2d;border:1px solid #1b3d5b;padding:10px 12px;border-radius:10px}
+.ctrl-item label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:900;margin-bottom:6px}
+.ctrl-item input[type="range"]{width:100%;accent-color:var(--cyan);cursor:pointer}
+
+mjx-container[jax="SVG"]{max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;vertical-align:middle!important}
+
+@media(max-width:1024px){
+  .sidebar{position:static;width:100%;inset:auto;border-right:none;border-bottom:1px solid #244761}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+  .wrap{padding:12px 14px 40px}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+}
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="course-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="font-size:12px;font-weight:950;color:#ffd45b;margin-top:6px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+      <div style="font-size:11px;color:#85a6c0;margin-top:2px;line-height:1.35">🏫 TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      <div class="course-name" style="margin-top:8px;color:#d8edff">TOÁN 12 • HỌC KỲ I</div>
+      <div class="course-meta">CHƯƠNG 3: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm<br><b>BÀI 2: PHƯƠNG SAI VÀ ĐỘ LỆCH CHUẨN CỦA MẪU SỐ LIỆU GHÉP NHÓM</b></div>
+    </div>
+
+    <div class="side-progress-card">
+      <div class="side-head">
+        <b>Tiến độ bài học</b>
+        <span id="sideProgressText">0%</span>
+      </div>
+      <div class="progress"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="lesson-toc-list">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Bắt đầu & Hồ sơ</span>
+          <span class="toc-status">Mục tiêu bài học</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động gợi mở</span>
+          <span class="toc-status" id="st_warmup">8 câu tình huống</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập tương tác</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG 3: Các số đặc trưng đo mức độ phân tán của mẫu số liệu ghép nhóm • TOÁN 12 • HỌC KỲ I</div>
+          <div class="lesson-num-line">BÀI 2</div>
+          <h1 class="lesson-title-line">PHƯƠNG SAI VÀ ĐỘ LỆCH CHUẨN CỦA MẪU SỐ LIỆU GHÉP NHÓM</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 12A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường PT Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu bài học</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+              
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 3.2.1</span>
+                  <span style="font-size:11px;color:#54e3b4">SỐ TRUNG BÌNH</span>
+                </div>
+                <p class="goal-text">Tính thành thạo số trung bình \(\bar{x}\) của mẫu số liệu ghép nhóm dựa trên giá trị đại diện và tần số của từng nhóm.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 3.2.2</span>
+                  <span style="font-size:11px;color:#54e3b4">PHƯƠNG SAI</span>
+                </div>
+                <p class="goal-text">Nắm vững định nghĩa và công thức tính phương sai \(s^2\) của mẫu số liệu ghép nhóm.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 3.2.3</span>
+                  <span style="font-size:11px;color:#54e3b4">ĐỘ LỆCH CHUẨN</span>
+                </div>
+                <p class="goal-text">Tính chính xác độ lệch chuẩn \(s = \sqrt{s^2}\) có cùng đơn vị đo với đại lượng nghiên cứu.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 3.2.4</span>
+                  <span style="font-size:11px;color:#54e3b4">ỨNG DỤNG THỰC TẾ</span>
+                </div>
+                <p class="goal-text">Sử dụng độ lệch chuẩn để đánh giá, so sánh mức độ phân tán, độ rủi ro và độ ổn định trong thực tiễn.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành bài học</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Dự đoán tình huống thực tế</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống thực tế và nhận biết trực quan dưới đây để kích hoạt tư duy Toán học.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+        <!-- MATH LAB -->
+        
+<div class="panel">
+  <h2>🔬 Math Lab: Khám phá Trực quan Số trung bình & Độ lệch chuẩn (Phân bố chuẩn / Chuông Gauss)</h2>
+  <p class="muted">Điều chỉnh phân bố tần số để quan sát hình dạng đường cong phân bố, vị trí số trung bình \(\bar{x}\) và khoảng tin cậy \([\bar{x} - s; \bar{x} + s]\) chứa ~68% dữ liệu.</p>
+  <div class="interactive-lab-container">
+    <div class="canvas-holder">
+      <canvas id="mathLabCanvas" width="900" height="380" style="width:100%;max-width:900px;display:block"></canvas>
+    </div>
+    <div class="lab-ctrl-grid">
+      <div class="ctrl-item">
+        <label><span>Nhóm [10; 20):</span> <b id="valN1" style="color:var(--cyan)">6</b></label>
+        <input type="range" id="slN1" min="1" max="40" step="1" value="6" oninput="updateLab()">
+      </div>
+      <div class="ctrl-item">
+        <label><span>Nhóm [20; 30):</span> <b id="valN2" style="color:var(--cyan)">16</b></label>
+        <input type="range" id="slN2" min="1" max="40" step="1" value="16" oninput="updateLab()">
+      </div>
+      <div class="ctrl-item">
+        <label><span>Nhóm [30; 40):</span> <b id="valN3" style="color:var(--gold)">28</b></label>
+        <input type="range" id="slN3" min="1" max="40" step="1" value="28" oninput="updateLab()">
+      </div>
+      <div class="ctrl-item">
+        <label><span>Nhóm [40; 50):</span> <b id="valN4" style="color:var(--green)">14</b></label>
+        <input type="range" id="slN4" min="1" max="40" step="1" value="14" oninput="updateLab()">
+      </div>
+      <div class="ctrl-item">
+        <label><span>Nhóm [50; 60):</span> <b id="valN5" style="color:var(--violet)">4</b></label>
+        <input type="range" id="slN5" min="1" max="40" step="1" value="4" oninput="updateLab()">
+      </div>
+    </div>
+    <div id="labStats" class="callout" style="margin-top:12px;background:#051726;border-color:#204f75">
+      Đang tải thống kê...
+    </div>
+  </div>
+</div>
+
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, công thức đóng khung, 4 ví dụ minh họa step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn được biên soạn chuẩn theo các cấp độ Nhận biết, Thông hiểu, Vận dụng của Kỳ thi Tốt nghiệp THPT.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Cấu trúc chuẩn Đề thi Tốt nghiệp THPT theo định hướng GDPT 2018 của Bộ GD&ĐT.</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+
+          <!-- PHẦN I -->
+          <div id="quizP1Sec">
+            <!-- PHẦN II -->
+          <div id="quizP2Sec">
+            <!-- PHẦN III -->
+          <div id="quizP3Sec">
+            <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+          </div>
+
+          <!-- PHẦN II -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • Đúng 2 ý = 0.25đ • Đúng 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+          </div>
+
+          <!-- PHẦN III -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+          </div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div class="card" style="background:#071c2e;border-color:#1e4c70;margin-top:16px">
+            <h3 style="color:#ffd45b;margin:0 0 10px">📌 BẢNG TỔNG HỢP CÔNG THỨC VÀ GHI NHỚ CỐT LÕI BÀI 2</h3>
+            
+<ul style="line-height:1.75;padding-left:20px;color:#d8ecfb;font-size:14.5px">
+  <li><b>Số trung bình ghép nhóm:</b> \[\bar{x} = \frac{1}{n} \sum_{i=1}^k m_i c_i\]</li>
+  <li><b>Phương sai ghép nhóm:</b> \[s^2 = \frac{1}{n} \sum_{i=1}^k m_i (c_i - \bar{x})^2 = \frac{1}{n} \sum_{i=1}^k m_i c_i^2 - (\bar{x})^2\]</li>
+  <li><b>Độ lệch chuẩn ghép nhóm:</b> \[s = \sqrt{s^2}\]</li>
+  <li><b>Tính chất biến đổi:</b> Nếu \(y_i = a x_i + b\) thì \(\bar{y} = a\bar{x} + b\), \(s_y^2 = a^2 s_x^2\) và \(s_y = |a| s_x\).</li>
+  <li><b>Ý nghĩa thực tiễn:</b> \(s\) càng nhỏ \(\implies\) dữ liệu càng tập trung quanh trung bình, tính ổn định và độ đồng đều càng cao.</li>
+</ul>
+
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại bài học</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+const STORAGE = {
+  profile: 'pqc_t12_c3_b02_profile',
+  warmup: 'pqc_t12_c3_b02_warmup',
+  units: 'pqc_t12_c3_b02_units',
+  practice: 'pqc_t12_c3_b02_practice',
+  quiz: 'pqc_t12_c3_b02_quiz'
+};
+
+/* ==================== MATH DATA ==================== */
+const WARMUPS = [
+  {
+    "q": "Số trung bình \\(\\bar{x}\\) của mẫu số liệu ghép nhóm phản ánh đặc trưng nào của dữ liệu?",
+    "o": [
+      "Mức độ phân tán",
+      "Xu thế trung tâm của mẫu số liệu",
+      "Giá trị lớn nhất",
+      "Cỡ mẫu"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Phương sai \\(s^2\\) của mẫu số liệu là đại lượng đo lường điều gì?",
+    "o": [
+      "Mức độ lệch trung bình bình phương của các giá trị so với số trung bình",
+      "Hiệu giữa số lớn nhất và nhỏ nhất",
+      "Trung vị của mẫu",
+      "Tổng các tần số"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Mối liên hệ giữa độ lệch chuẩn \\(s\\) và phương sai \\(s^2\\) là gì?",
+    "o": [
+      "\\(s = (s^2)^2\\)",
+      "\\(s = \\sqrt{s^2}\\)",
+      "\\(s = 2s^2\\)",
+      "\\(s = s^2 / n\\)"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Tại sao trong thực tế người ta thường dùng độ lệch chuẩn \\(s\\) thay vì phương sai \\(s^2\\) để mô tả dữ liệu?",
+    "o": [
+      "Vì độ lệch chuẩn có cùng đơn vị đo với đại lượng đang xét",
+      "Vì phương sai luôn âm",
+      "Vì độ lệch chuẩn dễ tính hơn",
+      "Vì phương sai luôn bằng 0"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Nếu tất cả các quan sát trong mẫu số liệu đều bằng nhau (không có sự sai khác), phương sai \\(s^2\\) bằng bao nhiêu?",
+    "o": [
+      "1",
+      "0",
+      "\\(+\\infty\\)",
+      "-1"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Độ lệch chuẩn của điểm kiểm tra lớp A là 0.8 điểm, lớp B là 1.6 điểm. Lớp nào có điểm số đồng đều hơn?",
+    "o": [
+      "Lớp B",
+      "Lớp A",
+      "Hai lớp như nhau",
+      "Chưa đủ thông tin"
+    ],
+    "a": 1
+  },
+  {
+    "q": "Công thức rút gọn tính phương sai của mẫu số liệu ghép nhóm là gì?",
+    "o": [
+      "\\(s^2 = \\frac{1}{n}\\sum m_i c_i^2 - (\\bar{x})^2\\)",
+      "\\(s^2 = \\bar{x}^2 - \\frac{1}{n}\\sum m_i c_i\\)",
+      "\\(s^2 = \\frac{\\sum m_i c_i}{n}\\)",
+      "\\(s^2 = (R)^2\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Khi cộng thêm cùng một hằng số \\(k\\) vào tất cả các giá trị của mẫu số liệu, độ lệch chuẩn \\(s\\) thay đổi thế nào?",
+    "o": [
+      "Tăng thêm \\(k\\)",
+      "Không đổi",
+      "Tăng \\(k^2\\)",
+      "Nhân \\(k\\) lần"
+    ],
+    "a": 1
+  }
+];
+const UNITS = [
+  {
+    "title": "Số trung bình của mẫu số liệu ghép nhóm",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Cho mẫu số liệu ghép nhóm gồm \\(k\\) nhóm \\([a_i; a_{i+1})\\) với giá trị đại diện \\(c_i = \\frac{a_i + a_{i+1}}{2}\\) và tần số \\(m_i\\). Số trung bình \\(\\bar{x}\\) được tính theo công thức: \\[\\bar{x} = \\frac{m_1 c_1 + m_2 c_2 + \\dots + m_k c_k}{n} = \\frac{1}{n} \\sum_{i=1}^k m_i c_i\\] trong đó \\(n = \\sum m_i\\).",
+    "formula": "\\[\\bar{x} = \\frac{1}{n} \\sum_{i=1}^k m_i c_i\\]",
+    "note": "Số trung bình chịu ảnh hưởng của tất cả các giá trị trong mẫu số liệu.",
+    "ex": [
+      [
+        "Ví dụ 1: Tính số trung bình cơ bản",
+        "Cho mẫu: \\([0; 10): 4\\), \\([10; 20): 6\\), \\([20; 30): 10\\). Tính \\(\\bar{x}\\).<br><b>Lời giải:</b> Các giá trị đại diện: \\(c_1 = 5, c_2 = 15, c_3 = 25\\). Cỡ mẫu \\(n = 20\\). \\(\\bar{x} = \\frac{4 \\times 5 + 6 \\times 15 + 10 \\times 25}{20} = \\frac{20 + 90 + 250}{20} = \\frac{360}{20} = 18\\)."
+      ],
+      [
+        "Ví dụ 2: Ứng dụng tính điểm trung bình môn",
+        "Điểm kiểm tra của lớp: \\([4; 6): 5\\), \\([6; 8): 25\\), \\([8; 10): 10\\). Tính điểm trung bình.<br><b>Lời giải:</b> \\(c = [5, 7, 9]\\), \\(n = 40\\). \\(\\bar{x} = \\frac{5 \\times 5 + 25 \\times 7 + 10 \\times 9}{40} = \\frac{25 + 175 + 90}{40} = \\frac{290}{40} = 7.25\\)."
+      ],
+      [
+        "Ví dụ 3: Đổi đơn vị biến đổi tuyến tính",
+        "Nếu mỗi giá trị trong mẫu nhân với 2 rồi cộng 3 thì số trung bình mới \\(\\bar{y} = 2\\bar{x} + 3\\)."
+      ],
+      [
+        "Ví dụ 4: Lập bảng tính tự động",
+        "Sử dụng bảng phụ gồm các cột: Nhóm, Giá trị đại diện \\(c_i\\), Tần số \\(m_i\\), Tích \\(m_i c_i\\), Tích \\(m_i c_i^2\\)."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Giá trị đại diện \\(c_i\\) của nhóm \\([20; 40)\\) là:",
+        "o": [
+          "25",
+          "30",
+          "35",
+          "40"
+        ],
+        "a": 1,
+        "e": "\\((20+40)/2 = 30\\)."
+      },
+      {
+        "q": "Cho \\(n = 50\\), tổng \\(\\sum m_i c_i = 1500\\). Số trung bình \\(\\bar{x}\\) bằng:",
+        "o": [
+          "25",
+          "30",
+          "35",
+          "50"
+        ],
+        "a": 1,
+        "e": "\\(\\bar{x} = 1500/50 = 30\\)."
+      },
+      {
+        "q": "Nếu mẫu có 2 nhóm: \\([0; 10): 10\\) và \\([10; 20): 30\\) thì \\(\\bar{x}\\) là:",
+        "o": [
+          "10",
+          "12.5",
+          "15",
+          "11.5"
+        ],
+        "a": 1,
+        "e": "\\(\\bar{x} = (10 \\times 5 + 30 \\times 15)/40 = (50 + 450)/40 = 12.5\\)."
+      },
+      {
+        "q": "Tính chất nào sau đây đúng với số trung bình?",
+        "o": [
+          "Luôn bằng trung vị",
+          "Không bị ảnh hưởng bởi giá trị ngoại lệ",
+          "Phụ thuộc vào mọi giá trị trong mẫu",
+          "Luôn là số nguyên"
+        ],
+        "a": 2,
+        "e": "Mọi giá trị đều tham gia vào tổng tính trung bình."
+      },
+      {
+        "q": "Nếu tất cả các số liệu trong mẫu đều tăng gấp đôi thì số trung bình \\(\\bar{x}\\):",
+        "o": [
+          "Tăng gấp đôi",
+          "Không đổi",
+          "Tăng 4 lần",
+          "Tăng thêm 2 đơn vị"
+        ],
+        "a": 0,
+        "e": "\\(\\overline{2x} = 2\\bar{x}\\)."
+      }
+    ]
+  },
+  {
+    "title": "Khái niệm và Công thức tính Phương sai s^2",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Phương sai của mẫu số liệu ghép nhóm là trung bình cộng của các bình phương độ lệch giữa giá trị đại diện và số trung bình: \\[s^2 = \\frac{1}{n} \\sum_{i=1}^k m_i (c_i - \\bar{x})^2\\] Công thức biến đổi thuận tiện tính toán: \\[s^2 = \\frac{1}{n} \\sum_{i=1}^k m_i c_i^2 - (\\bar{x})^2\\]",
+    "formula": "\\[s^2 = \\frac{1}{n} \\sum_{i=1}^k m_i c_i^2 - (\\bar{x})^2\\]",
+    "note": "Phương sai luôn là một số không âm (\\(s^2 \\ge 0\\)).",
+    "ex": [
+      [
+        "Ví dụ 1: Tính phương sai bằng công thức rút gọn",
+        "Cho mẫu: \\([0; 10): 4 (c_1=5)\\), \\([10; 20): 6 (c_2=15)\\). \\(n=10, \\bar{x} = 11\\). Tính \\(s^2\\).<br><b>Lời giải:</b> \\(\\sum m_i c_i^2 = 4 \\times 5^2 + 6 \\times 15^2 = 4 \\times 25 + 6 \\times 225 = 100 + 1350 = 1450\\). \\(s^2 = \\frac{1450}{10} - 11^2 = 145 - 121 = 24\\)."
+      ],
+      [
+        "Ví dụ 2: Tính phương sai bằng công thức độ lệch",
+        "Cùng dữ liệu ví dụ 1: \\(s^2 = \\frac{4(5-11)^2 + 6(15-11)^2}{10} = \\frac{4(36) + 6(16)}{10} = \\frac{144 + 96}{10} = 24\\)."
+      ],
+      [
+        "Ví dụ 3: Phân tích mẫu có phương sai bằng 0",
+        "Nếu tất cả các quan sát đều tập trung tại cùng 1 nhóm và giá trị như nhau thì \\(s^2 = 0\\)."
+      ],
+      [
+        "Ví dụ 4: Kiểm tra thứ nguyên của phương sai",
+        "Nếu dữ liệu đo bằng mét (m) thì phương sai có đơn vị là \\(\\text{m}^2\\)."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Phương sai \\(s^2\\) của mẫu số liệu luôn thỏa mãn điều kiện nào?",
+        "o": [
+          "\\(s^2 > 0\\)",
+          "\\(s^2 \\ge 0\\)",
+          "\\(s^2 \\le 1\\)",
+          "\\(s^2 < 0\\)"
+        ],
+        "a": 1,
+        "e": "Phương sai là tổng các số chính phương nên \\(s^2 \\ge 0\\)."
+      },
+      {
+        "q": "Công thức rút gọn tính phương sai là:",
+        "o": [
+          "\\(s^2 = \\frac{1}{n}\\sum m_i c_i^2 - \\bar{x}^2\\)",
+          "\\(s^2 = \\bar{x}^2 - \\frac{1}{n}\\sum m_i c_i^2\\)",
+          "\\(s^2 = \\frac{1}{n}\\sum m_i c_i - \\bar{x}\\)",
+          "\\(s^2 = \\sqrt{\\bar{x}}\\)"
+        ],
+        "a": 0,
+        "e": "\\(s^2 = \\frac{1}{n}\\sum m_i c_i^2 - \\bar{x}^2\\)."
+      },
+      {
+        "q": "Cho \\(\\frac{1}{n}\\sum m_i c_i^2 = 100\\) và \\(\\bar{x} = 8\\). Phương sai \\(s^2\\) bằng:",
+        "o": [
+          "36",
+          "64",
+          "16",
+          "20"
+        ],
+        "a": 0,
+        "e": "\\(s^2 = 100 - 8^2 = 100 - 64 = 36\\)."
+      },
+      {
+        "q": "Đơn vị của phương sai so với đơn vị của số liệu ban đầu là:",
+        "o": [
+          "Giống nhau",
+          "Bằng bình phương đơn vị ban đầu",
+          "Không có đơn vị",
+          "Bằng căn bậc hai"
+        ],
+        "a": 1,
+        "e": "Phương sai tính theo bình phương độ lệch."
+      },
+      {
+        "q": "Ý nghĩa của phương sai là đo lường:",
+        "o": [
+          "Độ phân tán của các số liệu xung quanh số trung bình",
+          "Giá trị lớn nhất",
+          "Tốc độ tăng trưởng",
+          "Số lượng phần tử"
+        ],
+        "a": 0,
+        "e": "Phương sai đo mức độ trải rộng quanh trung bình."
+      }
+    ]
+  },
+  {
+    "title": "Độ lệch chuẩn của mẫu số liệu ghép nhóm",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Độ lệch chuẩn của mẫu số liệu ghép nhóm, ký hiệu là \\(s\\), là căn bậc hai số học của phương sai: \\[s = \\sqrt{s^2} = \\sqrt{\\frac{1}{n} \\sum_{i=1}^k m_i (c_i - \\bar{x})^2}\\] Độ lệch chuẩn có cùng đơn vị đo với biến lượng khảo sát, phản ánh khoảng cách biến thiên tiêu biểu xung quanh số trung bình.",
+    "formula": "\\[s = \\sqrt{s^2}\\]",
+    "note": "Độ lệch chuẩn càng nhỏ thì dữ liệu càng tập trung sát với số trung bình (độ ổn định cao).",
+    "ex": [
+      [
+        "Ví dụ 1: Tính độ lệch chuẩn từ phương sai",
+        "Một mẫu dữ liệu có phương sai \\(s^2 = 49\\text{ kg}^2\\). Tính độ lệch chuẩn.<br><b>Lời giải:</b> \\(s = \\sqrt{49} = 7\\text{ kg}\\)."
+      ],
+      [
+        "Ví dụ 2: Trọn gói tính trung bình, phương sai, độ lệch chuẩn",
+        "Khảo sát tuổi 30 nhân viên: \\([20; 30): 10\\), \\([30; 40): 15\\), \\([40; 50): 5\\). Tính \\(s\\).<br><b>Lời giải:</b> \\(c = [25, 35, 45]\\). \\(\\bar{x} = \\frac{250 + 525 + 225}{30} = \\frac{1000}{30} \\approx 33.33\\). \\(\\sum m_i c_i^2 = 10(625) + 15(1225) + 5(2025) = 6250 + 18375 + 10125 = 34750\\). \\(s^2 = \\frac{34750}{30} - (33.33)^2 \\approx 1158.33 - 1111.11 = 47.22\\). \\(s = \\sqrt{47.22} \\approx 6.87\\text{ tuổi}\\)."
+      ],
+      [
+        "Ví dụ 3: So sánh độ lệch chuẩn 2 công nhân",
+        "Công nhân A sản xuất sản phẩm có \\(s_A = 0.2\\text{cm}\\), công nhân B có \\(s_B = 0.5\\text{cm}\\). Công nhân nào tay nghề đều hơn?<br><b>Lời giải:</b> Công nhân A có độ lệch chuẩn nhỏ hơn nên tay nghề vững và chuẩn xác hơn."
+      ],
+      [
+        "Ví dụ 4: Quy tắc thực nghiệm 68-95-99.7",
+        "Với phân bố gần chuẩn, khoảng \\([\\bar{x} - s; \\bar{x} + s]\\) chứa khoảng 68% tổng số quan sát."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Nếu phương sai \\(s^2 = 16\\) thì độ lệch chuẩn \\(s\\) bằng:",
+        "o": [
+          "4",
+          "8",
+          "256",
+          "2"
+        ],
+        "a": 0,
+        "e": "\\(s = \\sqrt{16} = 4\\)."
+      },
+      {
+        "q": "Độ lệch chuẩn \\(s\\) có ưu điểm nào so với phương sai \\(s^2\\)?",
+        "o": [
+          "Có cùng đơn vị đo với số liệu gốc",
+          "Luôn là số âm",
+          "Dễ vẽ đồ thị hơn",
+          "Không cần cỡ mẫu"
+        ],
+        "a": 0,
+        "e": "Cùng đơn vị giúp trực tiếp so sánh và diễn giải ý nghĩa thực tế."
+      },
+      {
+        "q": "Cho \\(s^2 = 50\\), giá trị của \\(s\\) xấp xỉ là:",
+        "o": [
+          "7.07",
+          "25",
+          "10",
+          "5.0"
+        ],
+        "a": 0,
+        "e": "\\(\\sqrt{50} \\approx 7.07\\)."
+      },
+      {
+        "q": "Khi tất cả các giá trị trong mẫu đều tăng thêm 5 đơn vị, độ lệch chuẩn \\(s\\):",
+        "o": [
+          "Tăng thêm 5",
+          "Không thay đổi",
+          "Tăng 25",
+          "Giảm 5"
+        ],
+        "a": 1,
+        "e": "Tịnh tiến toàn bộ dữ liệu không làm thay đổi độ phân tán quanh trung bình."
+      },
+      {
+        "q": "Nếu nhân tất cả các giá trị của mẫu với số dương \\(k\\), độ lệch chuẩn mới là:",
+        "o": [
+          "\\(k \\cdot s\\)",
+          "\\(k^2 \\cdot s\\)",
+          "\\(s\\)",
+          "\\(s / k\\)"
+        ],
+        "a": 0,
+        "e": "\\(s_{kx} = k \\cdot s_x\\)."
+      }
+    ]
+  },
+  {
+    "title": "Ứng dụng so sánh mức độ rủi ro và độ ổn định",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Khi hai tập dữ liệu có cùng đơn vị đo và số trung bình xấp xỉ nhau, tập nào có độ lệch chuẩn \\(s\\) nhỏ hơn thì có mức độ biến động thấp hơn, đồng đều hơn và ít rủi ro hơn. Nếu số trung bình khác nhau đáng kể, ta có thể dùng hệ số biến thiên \\(CV = \\frac{s}{\\bar{x}} \\times 100\\%\\) để so sánh.",
+    "formula": "\\[s_A < s_B \\implies \\text{Mẫu A ổn định, ít phân tán hơn Mẫu B}\\]",
+    "note": "Trong kinh doanh và đầu tư, độ lệch chuẩn là thước đo tiêu chuẩn của rủi ro tài chính.",
+    "ex": [
+      [
+        "Ví dụ 1: Đánh giá độ ổn định của học sinh",
+        "Bạn An có điểm trung bình 8.0 với \\(s = 0.5\\), bạn Bình có điểm trung bình 8.0 với \\(s = 1.4\\). Nhận xét.<br><b>Lời giải:</b> Hai bạn có cùng học lực trung bình nhưng bạn An học đều và ổn định hơn bạn Bình."
+      ],
+      [
+        "Ví dụ 2: Lựa chọn cổ phiếu an toàn",
+        "Cổ phiếu A có suất sinh lời bình quân 15%/năm, \\(s = 4\\%\\). Cổ phiếu B có suất sinh lời 15%/năm, \\(s = 12\\%\\). Nhà đầu tư nên chọn mã nào?<br><b>Lời giải:</b> Chọn cổ phiếu A vì độ rủi ro biến động giá thấp hơn 3 lần."
+      ],
+      [
+        "Ví dụ 3: Kiểm định máy đóng gói tự động",
+        "Máy 1 đóng gói bao đường 1kg có \\(s = 2\\text{g}\\), Máy 2 có \\(s = 8\\text{g}\\). Máy nào đạt chuẩn chất lượng tốt hơn?<br><b>Lời giải:</b> Máy 1 có sai số đóng bao nhỏ hơn nhiều, ít gây hao hụt cho nhà máy và khách hàng."
+      ],
+      [
+        "Ví dụ 4: Giới thiệu hệ số biến thiên CV",
+        "Dùng \\(CV = s / \\bar{x}\\) để so sánh độ phân tán giữa chiều cao (cm) và cân nặng (kg)."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Trong phân tích đầu tư tài chính, độ lệch chuẩn lớn thể hiện:",
+        "o": [
+          "Rủi ro cao do biến động giá mạnh",
+          "Chắc chắn sinh lời",
+          "Không có rủi ro",
+          "Công ty sắp phá sản"
+        ],
+        "a": 0,
+        "e": "Độ lệch chuẩn là thước đo mức độ rủi ro biến động."
+      },
+      {
+        "q": "Hai dây chuyền đóng chai nước ngọt 500ml có \\(s_1 = 1.5\\text{ml}\\) và \\(s_2 = 4.2\\text{ml}\\). Dây chuyền nào tốt hơn?",
+        "o": [
+          "Dây chuyền 1",
+          "Dây chuyền 2",
+          "Hai dây chuyền như nhau",
+          "Không đánh giá được"
+        ],
+        "a": 0,
+        "e": "\\(s\\) nhỏ hơn nghĩa là thể tích đóng chai chuẩn xác và ổn định hơn."
+      },
+      {
+        "q": "Khi so sánh độ đồng đều giữa hai lớp có cùng sĩ số và điểm trung bình, ta căn cứ vào:",
+        "o": [
+          "Độ lệch chuẩn",
+          "Tên lớp trưởng",
+          "Điểm số cao nhất",
+          "Số phòng học"
+        ],
+        "a": 0,
+        "e": "Độ lệch chuẩn nhỏ hơn biểu thị độ đồng đều cao hơn."
+      },
+      {
+        "q": "Một cung thủ có các phát bắn đạt điểm trung bình 9.2 và \\(s = 0.3\\). Điều này cho thấy cung thủ:",
+        "o": [
+          "Bắn rất ổn định quanh điểm 9 và 10",
+          "Bắn rất thất thường",
+          "Luôn bắn trúng tâm 10 điểm",
+          "Chưa bắn lần nào"
+        ],
+        "a": 0,
+        "e": "\\(s = 0.3\\) cho thấy độ chụm của các mũi tên rất cao."
+      },
+      {
+        "q": "Đại lượng \\(CV = \\frac{s}{\\bar{x}}\\) được gọi là:",
+        "o": [
+          "Hệ số biến thiên",
+          "Phương sai mẫu",
+          "Khoảng biến thiên",
+          "Trung vị"
+        ],
+        "a": 0,
+        "e": "\\(CV\\) là hệ số biến thiên đo độ phân tán tương đối."
+      }
+    ]
+  },
+  {
+    "title": "Phân biệt các số đặc trưng đo độ phân tán",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Ba nhóm số đặc trưng đo độ phân tán cốt lõi: 1. Khoảng biến thiên \\(R\\): Dễ tính, bao quát toàn bộ nhưng nhạy cảm với ngoại lệ. 2. Khoảng tứ phân vị \\(\\Delta_Q\\): Đo 50% dữ liệu lõi, kháng nhiễu ngoại lệ cực tốt. 3. Phương sai \\(s^2\\) & Độ lệch chuẩn \\(s\\): Sử dụng toàn bộ thông tin của mọi quan sát, có ý nghĩa toán học và xác suất sâu sắc.",
+    "formula": "\\[R \\text{ (Toàn bộ)} \\quad \\longleftrightarrow \\quad \\Delta_Q \\text{ (50% Lõi)} \\quad \\longleftrightarrow \\quad s \\text{ (Toàn diện)}\\]",
+    "note": "Tùy thuộc vào dạng phân bố của dữ liệu (chuẩn hay lệch, có ngoại lệ hay không) mà ta chọn số đặc trưng phù hợp.",
+    "ex": [
+      [
+        "Ví dụ 1: Lựa chọn số đặc trưng khi có ngoại lệ",
+        "Tập dữ liệu lương công ty có 1 người lương 200 triệu, 99 người từ 10-15 triệu. Nên dùng \\(s\\) hay \\(\\Delta_Q\\)?<br><b>Lời giải:</b> Nên dùng \\(\\Delta_Q\\) vì \\(s\\) và \\(R\\) sẽ bị kéo lệch nghiêm trọng bởi mức lương 200 triệu."
+      ],
+      [
+        "Ví dụ 2: Lựa chọn khi phân bố hình chuông đối xứng",
+        "Khảo sát kích thước chi tiết máy sản xuất hàng loạt. Nên dùng \\(s\\) vì toàn bộ thông tin đều có giá trị."
+      ],
+      [
+        "Ví dụ 3: Bảng so sánh tổng hợp",
+        "Lập bảng đối chiếu ưu nhược điểm của \\(R, \\Delta_Q, s\\)."
+      ],
+      [
+        "Ví dụ 4: Ứng dụng kết hợp",
+        "Báo cáo thống kê chuyên nghiệp luôn trình bày cả \\((\\bar{x}, s)\\) và \\((Me, \\Delta_Q)\\)."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Số đặc trưng nào sử dụng toàn bộ thông tin của tất cả các phần tử trong mẫu số liệu?",
+        "o": [
+          "Khoảng biến thiên \\(R\\)",
+          "Khoảng tứ phân vị \\(\\Delta_Q\\)",
+          "Độ lệch chuẩn \\(s\\)",
+          "Mốt"
+        ],
+        "a": 2,
+        "e": "Độ lệch chuẩn tính toán dựa trên sai lệch của từng phần tử với trung bình."
+      },
+      {
+        "q": "Khi dữ liệu có phân bố lệch nhiều và có nhiều giá trị ngoại lệ, nên ưu tiên dùng cặp chỉ số nào?",
+        "o": [
+          "\\((\\bar{x}, s)\\)",
+          "\\((Me, \\Delta_Q)\\)",
+          "\\((R, \\bar{x})\\)",
+          "\\((s^2, R)\\)"
+        ],
+        "a": 1,
+        "e": "Trung vị và khoảng tứ phân vị có tính vững (kháng ngoại lệ)."
+      },
+      {
+        "q": "Số đặc trưng nào dễ tính toán nhất nhưng lại kém tin cậy nhất khi có ngoại lệ?",
+        "o": [
+          "Khoảng biến thiên \\(R\\)",
+          "Độ lệch chuẩn \\(s\\)",
+          "Khoảng tứ phân vị \\(\\Delta_Q\\)",
+          "Phương sai"
+        ],
+        "a": 0,
+        "e": "\\(R\\) chỉ lấy max trừ min nên rất dễ bị nhiễu."
+      },
+      {
+        "q": "Độ lệch chuẩn \\(s = 0\\) khi và chỉ khi:",
+        "o": [
+          "Mọi quan sát trong mẫu đều có giá trị bằng nhau",
+          "Số trung bình bằng 0",
+          "Cỡ mẫu bằng 0",
+          "Khoảng biến thiên bằng 10"
+        ],
+        "a": 0,
+        "e": "Không có sự phân tán nào giữa các phần tử."
+      },
+      {
+        "q": "Trong các đại lượng sau, đại lượng nào KHÔNG cùng đơn vị đo với số liệu gốc?",
+        "o": [
+          "Số trung bình \\(\\bar{x}\\)",
+          "Độ lệch chuẩn \\(s\\)",
+          "Phương sai \\(s^2\\)",
+          "Khoảng biến thiên \\(R\\)"
+        ],
+        "a": 2,
+        "e": "Phương sai có đơn vị là bình phương đơn vị gốc."
+      }
+    ]
+  },
+  {
+    "title": "Kỹ thuật bấm máy tính cầm tay tính s^2 và s",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Quy trình sử dụng máy tính Casio fx-580VN X / 880BTG: 1. Bật bảng tần số: MENU -> SET UP -> 3 (Statistics) -> 1 (Frequency: On). 2. Vào chế độ Thống kê 1 biến: MENU -> 6 (Statistics) -> 1 (1-Variable). 3. Nhập giá trị đại diện \\(c_i\\) vào cột X và tần số \\(m_i\\) vào cột FREQ. 4. Nhấn OPTN -> 2 (1-Variable Calc) để đọc ngay: \\(\\bar{x}\\), \\(\\sigma_x\\) (độ lệch chuẩn), \\(s_x^2\\) (phương sai mẫu).",
+    "formula": "\\[\\text{MENU } 6 \\to 1 \\to \\text{Nhập } (c_i, m_i) \\to \\text{OPTN } 2 \\to (\\bar{x}, \\sigma_x, \\sigma_x^2)\\]",
+    "note": "Lưu ý nhập đúng giá trị đại diện (trung điểm của từng khoảng nhóm).",
+    "ex": [
+      [
+        "Ví dụ 1: Thực hành nhập dữ liệu vào fx-580VN X",
+        "Nhập bảng: \\([10; 20): 5\\), \\([20; 30): 12\\), \\([30; 40): 8\\).<br><b>Lời giải:</b> Nhập cột X: 15, 25, 35. Nhập cột FREQ: 5, 12, 8. Nhấn OPTN 2 thu được \\(\\bar{x} = 26.2, \\sigma_x \\approx 6.82, \\sigma_x^2 \\approx 46.56\\)."
+      ],
+      [
+        "Ví dụ 2: Phân biệt ký hiệu \\(\\sigma_x\\) và \\(s_x\\) trên máy tính",
+        "Trong SGK GDPT 2018, công thức phương sai mẫu số liệu ghép nhóm tính với mẫu số \\(n\\) tương ứng chính xác với ký hiệu \\(\\sigma_x^2\\) và \\(\\sigma_x\\) trên máy tính Casio."
+      ],
+      [
+        "Ví dụ 3: Kiểm tra tổng \\(\\sum x\\) và \\(\\sum x^2\\)",
+        "Màn hình thống kê hiển thị \\(\\sum x = 655\\), \\(\\sum x^2 = 18325\\), \\(n = 25\\)."
+      ],
+      [
+        "Ví dụ 4: Sửa sai sót khi nhập nhầm",
+        "Dùng phím mũi tên di chuyển đến ô bị sai, nhập lại số đúng và nhấn phím =."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Để bật cột tần số FREQ trên Casio fx-580VN X, ta bấm tổ hợp phím:",
+        "o": [
+          "SHIFT MENU -> Mũi tên xuống -> 3 -> 1",
+          "MENU -> 6 -> 1",
+          "OPTN -> 1",
+          "SHIFT 9 -> 3 -> ="
+        ],
+        "a": 0,
+        "e": "Vào Cài đặt Thống kê chọn Tần số Mở (Frequency: On)."
+      },
+      {
+        "q": "Khi nhập bảng ghép nhóm vào máy tính, giá trị nhập ở cột X là:",
+        "o": [
+          "Đầu mút trái",
+          "Đầu mút phải",
+          "Giá trị đại diện (trung điểm)",
+          "Độ dài nhóm"
+        ],
+        "a": 2,
+        "e": "Cần nhập giá trị đại diện \\(c_i = (a_i+a_{i+1})/2\\)."
+      },
+      {
+        "q": "Ký hiệu nào trên máy tính Casio biểu thị độ lệch chuẩn của SGK Toán 12?",
+        "o": [
+          "\\(\\sigma_x\\)",
+          "\\(s_x\\)",
+          "\\(\\bar{x}\\)",
+          "\\(\\min X\\)"
+        ],
+        "a": 0,
+        "e": "\\(\\sigma_x\\) là độ lệch chuẩn chia cho \\(n\\)."
+      },
+      {
+        "q": "Ký hiệu nào trên máy tính biểu thị tổng cỡ mẫu \\(n\\)?",
+        "o": [
+          "\\(n\\)",
+          "\\(\\sum x\\)",
+          "\\(\\sum x^2\\)",
+          "\\(\\max X\\)"
+        ],
+        "a": 0,
+        "e": "\\(n\\) là tổng tần số cỡ mẫu."
+      },
+      {
+        "q": "Sau khi nhập xong bảng số liệu, bấm phím nào để xem toàn bộ kết quả tính toán?",
+        "o": [
+          "OPTN -> 2",
+          "AC",
+          "SHIFT -> AC",
+          "MENU -> 1"
+        ],
+        "a": 0,
+        "e": "OPTN 2 mở màn hình 1-Variable Calculation."
+      }
+    ]
+  },
+  {
+    "title": "Bài toán thực tiễn tổng hợp và kiểm tra chất lượng",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Giải quyết trọn vẹn bài toán thực tế: 1. Thu thập dữ liệu và ghép nhóm hợp lý. 2. Tính các số đặc trưng đo xu thế trung tâm (\\(\\bar{x}, Me\\)) và đo độ phân tán (\\(R, \\Delta_Q, s^2, s\\)). 3. So sánh, phân tích các chỉ số và đưa ra khuyến nghị thực tiễn.",
+    "formula": "\\[\\text{Báo cáo: } \\bar{x} \\pm s, \\quad Me \\; (\\Delta_Q), \\quad R\\]",
+    "note": "Luôn viết lời kết luận có gắn với bối cảnh thực tiễn của đề bài (học tập, sản xuất, kinh tế...).",
+    "ex": [
+      [
+        "Ví dụ 1: Đánh giá chất lượng 2 dây chuyền sản xuất",
+        "Dây chuyền A: \\(\\bar{x}_A = 50.0\\text{g}, s_A = 0.4\\text{g}\\). Dây chuyền B: \\(\\bar{x}_B = 50.0\\text{g}, s_B = 1.1\\text{g}\\). Đánh giá chất lượng.<br><b>Lời giải:</b> Dây chuyền A có độ lệch chuẩn nhỏ hơn đáng kể, sản phẩm làm ra đồng đều và chất lượng ổn định hơn."
+      ],
+      [
+        "Ví dụ 2: Khảo sát thời gian hoàn thành công việc",
+        "Tổ 1: \\(\\bar{x} = 45\\text{ phút}, s = 3\\text{ phút}\\). Tổ 2: \\(\\bar{x} = 45\\text{ phút}, s = 8\\text{ phút}\\). Nhận xét độ phối hợp nhóm.<br><b>Lời giải:</b> Tổ 1 phối hợp đồng bộ và nhịp nhàng hơn."
+      ],
+      [
+        "Ví dụ 3: Đánh giá điểm thi đua tuần giữa các lớp",
+        "Lớp 12A1 có \\(s = 2.1\\), lớp 12A2 có \\(s = 4.5\\). Lớp 12A1 duy trì nề nếp ổn định hơn."
+      ],
+      [
+        "Ví dụ 4: Kiểm soát rủi ro tiêu hao nhiên liệu",
+        "Xe tải loại 1 tiêu hao bình quân 12 lít/100km (\\(s = 0.5\\)), loại 2 tiêu hao 12 lít/100km (\\(s = 2.0\\)). Chọn loại 1 để dễ dự toán chi phí."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Mục đích chính của việc tính các số đặc trưng đo độ phân tán trong bài toán thực tiễn là:",
+        "o": [
+          "Đánh giá độ ổn định, mức độ rủi ro và sự đồng đều",
+          "Chỉ để làm bài thi",
+          "Để tìm cỡ mẫu",
+          "Để thay thế số trung bình"
+        ],
+        "a": 0,
+        "e": "Đo lường độ ổn định và kiểm soát rủi ro."
+      },
+      {
+        "q": "Khi so sánh hai sản phẩm cùng loại, sản phẩm tốt hơn thường có:",
+        "o": [
+          "Độ lệch chuẩn nhỏ hơn quanh thông số thiết kế chuẩn",
+          "Độ lệch chuẩn càng lớn càng tốt",
+          "Khoảng biến thiên vô cùng",
+          "Phương sai âm"
+        ],
+        "a": 0,
+        "e": "Độ lệch chuẩn nhỏ thể hiện độ chính xác cao."
+      },
+      {
+        "q": "Một công ty muốn giảm thiểu sự bất bình đẳng về thu nhập thì cần phấn đấu làm giảm chỉ số nào?",
+        "o": [
+          "Khoảng tứ phân vị và độ lệch chuẩn của mức lương",
+          "Số lượng nhân viên",
+          "Số lượng ngày nghỉ",
+          "Tên chức danh"
+        ],
+        "a": 0,
+        "e": "Giảm độ phân tán thu nhập để thu hẹp khoảng cách giàu nghèo."
+      },
+      {
+        "q": "Kết luận nào sau đây là chuẩn mực sư phạm nhất?",
+        "o": [
+          "Mẫu A có số trung bình 7.5 và \\(s = 0.4\\) có kết quả đồng đều hơn mẫu B có cùng trung bình nhưng \\(s = 1.2\\)",
+          "Mẫu A luôn tốt hơn mẫu B trong mọi trường hợp",
+          "Mẫu B có điểm cao hơn",
+          "Không kết luận được"
+        ],
+        "a": 0,
+        "e": "Độ lệch chuẩn nhỏ hơn chứng minh sự đồng đều hơn."
+      },
+      {
+        "q": "Chỉ số nào kết hợp đo lường khoảng tin cậy 68% của phân bố chuẩn?",
+        "o": [
+          "\\([\\bar{x} - s; \\bar{x} + s]\\)",
+          "\\([0; R]\\)",
+          "\\([Q_1; Q_3]\\)",
+          "\\([\\min; \\max]\\)"
+        ],
+        "a": 0,
+        "e": "Quy tắc 1 sigma chứa ~68.3% dữ liệu."
+      }
+    ]
+  },
+  {
+    "title": "Phương pháp giải các dạng bài toán nâng cao và tham số",
+    "src": "SGK Toán 12 • Chân Trời Sáng Tạo / Cánh Diều / KNTT",
+    "core": "Các dạng bài toán nâng cao: 1. Tìm tần số chưa biết \\(x, y\\) khi biết cỡ mẫu \\(n\\) và số trung bình \\(\\bar{x}\\) hoặc phương sai \\(s^2\\). 2. So sánh độ phân tán khi ghép các mẫu số liệu lại với nhau (gộp mẫu). 3. Tối ưu hóa bảng ghép nhóm để giảm thiểu sai số xấp xỉ.",
+    "formula": "\\[\\begin{cases} \\sum m_i = n \\\\ \\sum m_i c_i = n \\bar{x} \\end{cases} \\implies \\text{Hệ phương trình bậc nhất tìm } (x, y)\\]",
+    "note": "Tần số tìm được bắt buộc phải là các số nguyên dương thỏa mãn bảng số liệu.",
+    "ex": [
+      [
+        "Ví dụ 1: Tìm 2 tần số chưa biết",
+        "Bảng ghép nhóm có \\(n = 40\\), \\(\\bar{x} = 25\\). Các nhóm: \\([0; 10): 5\\), \\([10; 20): x\\), \\([20; 30): y\\), \\([30; 40): 10\\). Tìm \\(x, y\\).<br><b>Lời giải:</b> \\(c = [5, 15, 25, 35]\\). Ta có hệ: \\(5 + x + y + 10 = 40 \\Rightarrow x + y = 25\\). Và \\(5(5) + 15x + 25y + 10(35) = 40(25) = 1000 \\Rightarrow 15x + 25y + 375 = 1000 \\Rightarrow 15x + 25y = 625 \\Rightarrow 3x + 5y = 125\\). Giải hệ thu được \\(x = 0\\) (loại) hoặc \\(x = 10, y = 15\\)."
+      ],
+      [
+        "Ví dụ 2: Tính phương sai khi gộp hai mẫu số liệu",
+        "Mẫu 1 có \\(n_1, \\bar{x}_1, s_1^2\\), Mẫu 2 có \\(n_2, \\bar{x}_2, s_2^2\\). Tính \\(\\bar{x}\\) gộp và \\(s^2\\) gộp."
+      ],
+      [
+        "Ví dụ 3: Biện luận phương sai theo tham số",
+        "Xét sự biến thiên của \\(s^2\\) khi thay đổi một tần số \\(m_i\\)."
+      ],
+      [
+        "Ví dụ 4: Khắc phục sai số xấp xỉ",
+        "Chia nhỏ độ dài nhóm \\(h\\) sẽ làm giá trị xấp xỉ của \\(\\bar{x}\\) và \\(s^2\\) tiệm cận với giá trị thực tế của dữ liệu thô."
+      ]
+    ],
+    "checks": [
+      {
+        "q": "Để tìm 2 ẩn tần số \\(x, y\\) trong bảng ghép nhóm, ta thường thiết lập:",
+        "o": [
+          "Hệ 2 phương trình bậc nhất gồm phương trình tổng cỡ mẫu và phương trình số trung bình",
+          "Phương trình bậc ba",
+          "Phương trình lượng giác",
+          "Bất phương trình"
+        ],
+        "a": 0,
+        "e": "Sử dụng \\(\\sum m_i = n\\) và \\(\\sum m_i c_i = n\\bar{x}\\)."
+      },
+      {
+        "q": "Điều kiện cần đối với ẩn tần số \\(x\\) là:",
+        "o": [
+          "\\(x \\in \\mathbb{N}^*\\)",
+          "\\(x \\in \\mathbb{R}\\)",
+          "\\(x < 0\\)",
+          "\\(x\\) tùy ý"
+        ],
+        "a": 0,
+        "e": "Tần số phải là số nguyên dương."
+      },
+      {
+        "q": "Nếu gộp hai mẫu có cùng số trung bình \\(\\bar{x}\\) và cùng cỡ mẫu \\(n\\), số trung bình của mẫu gộp bằng:",
+        "o": [
+          "\\(\\bar{x}\\)",
+          "\\(2\\bar{x}\\)",
+          "\\(\\bar{x}/2\\)",
+          "\\(\\bar{x}^2\\)"
+        ],
+        "a": 0,
+        "e": "Trung bình cộng của hai mẫu cùng trung bình là chính nó."
+      },
+      {
+        "q": "Khi độ dài mỗi nhóm \\(h\\) càng nhỏ thì giá trị số trung bình ghép nhóm:",
+        "o": [
+          "Càng gần với số trung bình của mẫu số liệu thô",
+          "Càng sai lệch lớn",
+          "Luôn bằng 0",
+          "Không đổi"
+        ],
+        "a": 0,
+        "e": "Chia nhóm càng mịn thì sai số đại diện càng nhỏ."
+      },
+      {
+        "q": "Độ lệch chuẩn gộp của 2 mẫu độc lập phụ thuộc vào:",
+        "o": [
+          "Cỡ mẫu, số trung bình và phương sai của từng mẫu thành phần",
+          "Chỉ phụ thuộc tên gọi",
+          "Chỉ phụ thuộc số lớn nhất",
+          "Không tính được"
+        ],
+        "a": 0,
+        "e": "Tính toán dựa trên công thức phân rã phương sai toàn phần."
+      }
+    ]
+  }
+];
+const PRACTICE = [
+  {
+    "q": "Cho mẫu số liệu ghép nhóm: \\([10; 20): 4\\), \\([20; 30): 10\\), \\([30; 40): 6\\). Số trung bình \\(\\bar{x}\\) là:",
+    "o": [
+      "26.0",
+      "25.0",
+      "27.5",
+      "24.0"
+    ],
+    "a": 0,
+    "e": "\\(\\bar{x} = (4 \\times 15 + 10 \\times 25 + 6 \\times 35)/20 = (60 + 250 + 210)/20 = 520/20 = 26.0\\).",
+    "tag": "Nhận biết"
+  },
+  {
+    "q": "Với mẫu số liệu trên, giá trị \\(\\frac{1}{n}\\sum m_i c_i^2\\) bằng:",
+    "o": [
+      "715",
+      "720",
+      "700",
+      "680"
+    ],
+    "a": 0,
+    "e": "\\((4 \\times 225 + 10 \\times 625 + 6 \\times 1225)/20 = (900 + 6250 + 7350)/20 = 14500/20 = 725\\).",
+    "tag": "Thông hiểu"
+  },
+  {
+    "q": "Phương sai \\(s^2\\) của mẫu số liệu trên bằng:",
+    "o": [
+      "49.0",
+      "50.0",
+      "48.0",
+      "52.0"
+    ],
+    "a": 0,
+    "e": "\\(s^2 = 725 - 26^2 = 725 - 676 = 49.0\\).",
+    "tag": "Thông hiểu"
+  },
+  {
+    "q": "Độ lệch chuẩn \\(s\\) của mẫu số liệu trên bằng:",
+    "o": [
+      "7.0",
+      "8.0",
+      "6.5",
+      "7.5"
+    ],
+    "a": 0,
+    "e": "\\(s = \\sqrt{49} = 7.0\\).",
+    "tag": "Thông hiểu"
+  },
+  {
+    "q": "Nếu cộng thêm 10 vào tất cả các giá trị của mẫu trên, độ lệch chuẩn mới là:",
+    "o": [
+      "7.0",
+      "17.0",
+      "70.0",
+      "0.0"
+    ],
+    "a": 0,
+    "e": "Độ lệch chuẩn không đổi khi tịnh tiến dữ liệu.",
+    "tag": "Nhận biết"
+  },
+  {
+    "q": "Nếu nhân tất cả các giá trị của mẫu trên với 3, phương sai mới là:",
+    "o": [
+      "441.0",
+      "147.0",
+      "49.0",
+      "9.0"
+    ],
+    "a": 0,
+    "e": "\\(s_{new}^2 = 3^2 \\times s^2 = 9 \\times 49 = 441.0\\).",
+    "tag": "Thông hiểu"
+  },
+  {
+    "q": "Hai xạ thủ bắn 20 phát: Xạ thủ 1 có \\(\\bar{x} = 9.0, s = 0.5\\); Xạ thủ 2 có \\(\\bar{x} = 9.0, s = 1.2\\). Kết luận nào đúng?",
+    "o": [
+      "Xạ thủ 1 bắn ổn định hơn xạ thủ 2",
+      "Xạ thủ 2 bắn tốt hơn xạ thủ 1",
+      "Hai xạ thủ ngang nhau",
+      "Xạ thủ 2 có điểm chụm hơn"
+    ],
+    "a": 0,
+    "e": "\\(s_1 = 0.5 < s_2 = 1.2\\) chứng tỏ xạ thủ 1 bắn ổn định hơn.",
+    "tag": "Thông hiểu"
+  },
+  {
+    "q": "Một mẫu số liệu có \\(n = 50, \\sum m_i c_i = 1000, \\sum m_i c_i^2 = 21800\\). Độ lệch chuẩn \\(s\\) bằng:",
+    "o": [
+      "6.0",
+      "5.5",
+      "36.0",
+      "7.0"
+    ],
+    "a": 0,
+    "e": "\\(\\bar{x} = 20\\). \\(s^2 = 21800/50 - 20^2 = 436 - 400 = 36 \\Rightarrow s = 6.0\\).",
+    "tag": "Vận dụng"
+  },
+  {
+    "q": "Khoảng \\([\\bar{x} - s; \\bar{x} + s]\\) của mẫu số liệu ở câu trên là:",
+    "o": [
+      "\\([14; 26]\\)",
+      "\\([10; 30]\\)",
+      "\\([15; 25]\\)",
+      "\\([12; 28]\\)"
+    ],
+    "a": 0,
+    "e": "\\([20 - 6; 20 + 6] = [14; 26]\\).",
+    "tag": "Vận dụng"
+  },
+  {
+    "q": "Một công ty khảo sát tuổi thọ pin: Loại A có \\(\\bar{x} = 50\\text{h}, s = 2\\text{h}\\); Loại B có \\(\\bar{x} = 50\\text{h}, s = 6\\text{h}\\). Người dùng thích loại nào hơn?",
+    "o": [
+      "Loại A vì độ bền ổn định, đồng đều hơn",
+      "Loại B",
+      "Như nhau",
+      "Không chọn được"
+    ],
+    "a": 0,
+    "e": "Độ lệch chuẩn nhỏ hơn cho chất lượng đồng đều và ít lỗi hơn.",
+    "tag": "Vận dụng"
+  },
+  {
+    "q": "Cho bảng có 2 nhóm: \\([0; 10): x\\) và \\([10; 20): y\\). Biết \\(n = 20\\) và \\(\\bar{x} = 12.5\\). Giá trị của \\(x, y\\) là:",
+    "o": [
+      "\\(x = 5, y = 15\\)",
+      "\\(x = 10, y = 10\\)",
+      "\\(x = 8, y = 12\\)",
+      "\\(x = 4, y = 16\\)"
+    ],
+    "a": 0,
+    "e": "\\(x+y=20\\) và \\(5x+15y = 20(12.5) = 250 \\Rightarrow 5x+15(20-x)=250 \\Rightarrow -10x+300=250 \\Rightarrow x=5, y=15\\).",
+    "tag": "Vận dụng"
+  },
+  {
+    "q": "Phương sai \\(s^2\\) của mẫu số liệu ở câu trên là:",
+    "o": [
+      "18.75",
+      "25.0",
+      "15.0",
+      "20.0"
+    ],
+    "a": 0,
+    "e": "\\(s^2 = \\frac{5(25) + 15(225)}{20} - (12.5)^2 = \\frac{125 + 3375}{20} - 156.25 = 175 - 156.25 = 18.75\\).",
+    "tag": "Vận dụng"
+  }
+];
+const QUIZ_MC = [
+  {
+    "q": "Công thức tính phương sai của mẫu số liệu ghép nhóm là:",
+    "o": [
+      "\\(s^2 = \\frac{1}{n}\\sum m_i c_i^2 - \\bar{x}^2\\)",
+      "\\(s^2 = \\frac{1}{n}\\sum m_i c_i - \\bar{x}\\)",
+      "\\(s^2 = \\sqrt{\\frac{1}{n}\\sum m_i c_i^2}\\)",
+      "\\(s^2 = R^2\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Mối quan hệ giữa độ lệch chuẩn \\(s\\) và phương sai \\(s^2\\) là:",
+    "o": [
+      "\\(s = \\sqrt{s^2}\\)",
+      "\\(s = (s^2)^2\\)",
+      "\\(s = 2s^2\\)",
+      "\\(s = s^2/n\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Đại lượng nào sau đây có cùng đơn vị đo với dữ liệu gốc?",
+    "o": [
+      "Độ lệch chuẩn \\(s\\)",
+      "Phương sai \\(s^2\\)",
+      "Cỡ mẫu \\(n\\)",
+      "Tần số"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Nếu phương sai \\(s^2 = 64\\) thì độ lệch chuẩn \\(s\\) bằng:",
+    "o": [
+      "8",
+      "16",
+      "4",
+      "32"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Cho \\(n = 40, \\sum m_i c_i = 800\\). Số trung bình \\(\\bar{x}\\) bằng:",
+    "o": [
+      "20",
+      "25",
+      "30",
+      "15"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Nếu tất cả các số liệu trong mẫu bằng nhau thì phương sai \\(s^2\\) bằng:",
+    "o": [
+      "0",
+      "1",
+      "-1",
+      "\\(+\\infty\\)"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Khi nhân mọi phần tử của mẫu với số dương \\(k = 4\\), độ lệch chuẩn sẽ:",
+    "o": [
+      "Tăng gấp 4 lần",
+      "Tăng gấp 16 lần",
+      "Không đổi",
+      "Tăng thêm 4"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Giá trị đại diện của nhóm \\([30; 50)\\) là:",
+    "o": [
+      "40",
+      "35",
+      "45",
+      "50"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Cho \\(\\frac{1}{n}\\sum m_i c_i^2 = 250\\) và \\(\\bar{x} = 15\\). Phương sai \\(s^2\\) bằng:",
+    "o": [
+      "25",
+      "50",
+      "225",
+      "100"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Độ lệch chuẩn đo lường đặc trưng nào của mẫu số liệu?",
+    "o": [
+      "Độ phân tán của dữ liệu quanh số trung bình",
+      "Xu thế trung tâm",
+      "Cỡ mẫu",
+      "Tính đối xứng"
+    ],
+    "a": 0
+  },
+  {
+    "q": "So sánh hai mẫu có cùng số trung bình, mẫu có \\(s\\) nhỏ hơn là mẫu:",
+    "o": [
+      "Có dữ liệu tập trung sát trung bình hơn, độ ổn định cao hơn",
+      "Có dữ liệu phân tán rộng hơn",
+      "Có nhiều giá trị ngoại lệ hơn",
+      "Kém chính xác hơn"
+    ],
+    "a": 0
+  },
+  {
+    "q": "Bấm máy tính Casio để xem độ lệch chuẩn của SGK, ta đọc ký hiệu nào?",
+    "o": [
+      "\\(\\sigma_x\\)",
+      "\\(s_x\\)",
+      "\\(\\bar{x}\\)",
+      "\\(\\min X\\)"
+    ],
+    "a": 0
+  }
+];
+const QUIZ_TF = [
+  {
+    "prompt": "Cho bảng số liệu ghép nhóm về điểm kiểm tra môn Toán: \\([2; 4): 2\\), \\([4; 6): 8\\), \\([6; 8): 14\\), \\([8; 10): 6\\).",
+    "items": [
+      {
+        "text": "Cỡ mẫu của cuộc khảo sát là \\(n = 30\\).",
+        "ans": 1
+      },
+      {
+        "text": "Các giá trị đại diện của 4 nhóm lần lượt là 3, 5, 7, 9.",
+        "ans": 1
+      },
+      {
+        "text": "Số trung bình của mẫu số liệu ghép nhóm là \\(\\bar{x} = 6.6\\).",
+        "ans": 0
+      },
+      {
+        "text": "Phương sai \\(s^2\\) của mẫu số liệu nhỏ hơn 4.0.",
+        "ans": 1
+      }
+    ]
+  },
+  {
+    "prompt": "Xét các tính chất của phương sai và độ lệch chuẩn:",
+    "items": [
+      {
+        "text": "Phương sai \\(s^2\\) có thể nhận giá trị âm nếu dữ liệu có nhiều số âm.",
+        "ans": 0
+      },
+      {
+        "text": "Khi cộng thêm cùng một hằng số \\(c\\) vào mọi quan sát, phương sai và độ lệch chuẩn không thay đổi.",
+        "ans": 1
+      },
+      {
+        "text": "Độ lệch chuẩn \\(s\\) luôn lớn hơn hoặc bằng 0.",
+        "ans": 1
+      },
+      {
+        "text": "Độ lệch chuẩn càng lớn chứng tỏ các số liệu càng tập trung gần số trung bình.",
+        "ans": 0
+      }
+    ]
+  },
+  {
+    "prompt": "Khảo sát thời gian di chuyển từ nhà đến trường của 50 học sinh: Nhóm \\([10; 20): 15\\), \\([20; 30): 25\\), \\([30; 40): 10\\).",
+    "items": [
+      {
+        "text": "Số trung bình thời gian đi học là \\(\\bar{x} = 24.0\\text{ phút}\\).",
+        "ans": 1
+      },
+      {
+        "text": "Giá trị \\(\\frac{1}{n}\\sum m_i c_i^2 = 615\\).",
+        "ans": 1
+      },
+      {
+        "text": "Phương sai \\(s^2 = 615 - 24^2 = 39\\text{ phút}^2\\).",
+        "ans": 1
+      },
+      {
+        "text": "Độ lệch chuẩn \\(s = \\sqrt{39} \\approx 6.24\\text{ phút}\\).",
+        "ans": 1
+      }
+    ]
+  },
+  {
+    "prompt": "Hai máy cắt thanh nhôm tự động cùng cài đặt độ dài chuẩn 100cm: Máy 1 có \\(\\bar{x}_1 = 100\\text{cm}, s_1 = 0.15\\text{cm}\\). Máy 2 có \\(\\bar{x}_2 = 100\\text{cm}, s_2 = 0.45\\text{cm}\\).",
+    "items": [
+      {
+        "text": "Hai máy có độ dài cắt trung bình đạt đúng yêu cầu thiết kế.",
+        "ans": 1
+      },
+      {
+        "text": "Máy 2 hoạt động chính xác và ổn định hơn máy 1.",
+        "ans": 0
+      },
+      {
+        "text": "Tỷ lệ thanh nhôm bị lỗi của máy 1 thấp hơn máy 2.",
+        "ans": 1
+      },
+      {
+        "text": "Khoảng biến thiên thực tế của máy 1 hẹp hơn máy 2.",
+        "ans": 1
+      }
+    ]
+  }
+];
+const QUIZ_SA = [
+  {
+    "q": "Cho mẫu số liệu có \\(n = 50\\), \\(\\sum m_i c_i = 1250\\). Tính số trung bình \\(\\bar{x}\\).",
+    "ans": "25",
+    "accepted": [
+      "25",
+      "25.0"
+    ]
+  },
+  {
+    "q": "Cho \\(\\frac{1}{n}\\sum m_i c_i^2 = 425\\) và \\(\\bar{x} = 20\\). Tính phương sai \\(s^2\\).",
+    "ans": "25",
+    "accepted": [
+      "25",
+      "25.0"
+    ]
+  },
+  {
+    "q": "Cho phương sai \\(s^2 = 81\\). Tính độ lệch chuẩn \\(s\\).",
+    "ans": "9",
+    "accepted": [
+      "9",
+      "9.0"
+    ]
+  },
+  {
+    "q": "Cho mẫu có 2 nhóm: \\([0; 10): 10\\) và \\([10; 20): 10\\). Tính số trung bình \\(\\bar{x}\\).",
+    "ans": "10",
+    "accepted": [
+      "10",
+      "10.0"
+    ]
+  },
+  {
+    "q": "Cho phương sai của mẫu \\(X\\) là \\(s_X^2 = 4\\). Xét mẫu \\(Y = 3X\\), tính phương sai \\(s_Y^2\\).",
+    "ans": "36",
+    "accepted": [
+      "36",
+      "36.0"
+    ]
+  },
+  {
+    "q": "Độ lệch chuẩn của một mẫu số liệu gồm các giá trị bằng nhau là bao nhiêu?",
+    "ans": "0",
+    "accepted": [
+      "0",
+      "0.0"
+    ]
+  }
+];
+
+/* ==================== MATHJAX RENDER HELPER (MASTER TEMPLATE V4) ==================== */
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  } else if (window.MathJax && MathJax.typeset) {
+    try { MathJax.typeset(el ? [el] : undefined); } catch(e){}
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+/* ==================== NAVIGATION & INTERACTION ==================== */
+function goTab(id){
+  if(!id) return;
+  const cleanId = id.replace(/^tab-/, '');
+
+  // 1. Update Tabs navigation
+  document.querySelectorAll('.tabs button, #tabs button').forEach(b => {
+    const tabKey = (b.dataset.tab || '').replace(/^tab-/, '');
+    b.classList.toggle('active', tabKey === cleanId);
+  });
+
+  // 2. Update Sections
+  document.querySelectorAll('.section, .tab-content').forEach(s => {
+    const sId = (s.id || '').replace(/^tab-/, '');
+    const isTarget = (sId === cleanId);
+    s.style.display = isTarget ? 'block' : 'none';
+    s.classList.toggle('active', isTarget);
+    s.classList.toggle('hidden', !isTarget);
+  });
+
+  // 3. Update Sidebar TOC
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + cleanId) || document.getElementById('toc_tab-' + cleanId);
+  if(activeToc) activeToc.classList.add('active');
+
+  // 4. Callbacks
+  if(cleanId === 'learn'){
+    if(typeof updateLab === 'function') setTimeout(updateLab, 40);
+    if(typeof updateMathLab === 'function') setTimeout(updateMathLab, 40);
+  }
+  if(cleanId === 'summary'){
+    if(typeof renderSummary === 'function') renderSummary();
+    if(typeof updateSummary === 'function') updateSummary();
+  }
+
+  // 5. Responsive smooth scroll
+  if(window.innerWidth <= 1024){
+    const mainEl = document.querySelector('.sticky-hero-nav') || document.querySelector('.main') || document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    if(mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 6. Typeset MathJax
+  setTimeout(() => {
+    const targetSection = document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    typeset(targetSection);
+  }, 40);
+}
+
+// Global aliases for compatibility
+window.goTab = goTab;
+window.switchTab = goTab;
+
+// Global Delegated Radio/Checkbox state synchronizer
+document.addEventListener('change', function(e) {
+  if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox') && e.target.name) {
+    var groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(r) {
+      var opt = r.closest('.option, .tf-pill, .tf-choices label, .tf-row label, .opt-item');
+      if (opt) {
+        opt.classList.toggle('selected', r.checked);
+        if (r.value === '1') opt.classList.toggle('tf-true', r.checked);
+        if (r.value === '0') opt.classList.toggle('tf-false', r.checked);
+      }
+    });
+  }
+});
+
+function filterQuiz(part){
+  document.querySelectorAll('.quiz-subnav .btn-compact').forEach(b => {
+    b.classList.remove('active', 'primary');
+    b.classList.add('secondary');
+  });
+  const targetBtn = document.getElementById(part === 'all' ? 'btnQzAll' : (part === 'p1' ? 'btnQzP1' : (part === 'p2' ? 'btnQzP2' : 'btnQzP3')));
+  if(targetBtn){
+    targetBtn.classList.remove('secondary');
+    targetBtn.classList.add('primary', 'active');
+  }
+
+  const p1 = document.getElementById('quizP1Sec') || document.getElementById('quizPart1Wrap') || document.getElementById('quizPart1List') || document.getElementById('quizP1Box');
+  const p2 = document.getElementById('quizP2Sec') || document.getElementById('quizPart2Wrap') || document.getElementById('quizPart2List') || document.getElementById('quizP2Box');
+  const p3 = document.getElementById('quizP3Sec') || document.getElementById('quizPart3Wrap') || document.getElementById('quizPart3List') || document.getElementById('quizP3Box');
+  if(!p1 || !p2 || !p3) return;
+
+  const el1 = p1.closest('#quizP1Sec') || (p1.id === 'quizP1Sec' ? p1 : p1.closest('.card') || p1);
+  const el2 = p2.closest('#quizP2Sec') || (p2.id === 'quizP2Sec' ? p2 : p2.closest('.card') || p2);
+  const el3 = p3.closest('#quizP3Sec') || (p3.id === 'quizP3Sec' ? p3 : p3.closest('.card') || p3);
+
+  if(part === 'all'){
+    el1.style.display = 'block';
+    el2.style.display = 'block';
+    el3.style.display = 'block';
+  } else if(part === 'p1'){
+    el1.style.display = 'block';
+    el2.style.display = 'none';
+    el3.style.display = 'none';
+    el1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p2'){
+    el1.style.display = 'none';
+    el2.style.display = 'block';
+    el3.style.display = 'none';
+    el2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p3'){
+    el1.style.display = 'none';
+    el2.style.display = 'none';
+    el3.style.display = 'block';
+    el3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  typeset(document.getElementById('quiz') || document.getElementById('tab-quiz'));
+}
+
+
+
+function renderSidebar(){
+  const subBox = document.getElementById('tocSubUnits');
+  if(!subBox) return;
+  subBox.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+}
+
+/* ==================== PROFILE ==================== */
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || '{}'); } catch(e){ return {}; }
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p.name && document.getElementById('studentName')) studentName.value = p.name;
+  if(p.className && document.getElementById('studentClass')) studentClass.value = p.className;
+  if(p.school && document.getElementById('studentSchool')) studentSchool.value = p.school;
+}
+
+function saveProfile(){
+  const name = (studentName.value || '').trim();
+  const className = (studentClass.value || '').trim();
+  const school = (studentSchool.value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">⚠️ Vui lòng nhập đầy đủ Họ và tên học sinh!</div>';
+    return;
+  }
+  localStorage.setItem(STORAGE.profile, JSON.stringify({ name, className, school, savedAt: Date.now() }));
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chào mừng bạn <b>' + name + '</b>.</div>';
+  updateProgress();
+  setTimeout(() => goTab('warmup'), 700);
+}
+
+/* ==================== PROGRESS ==================== */
+function updateProgress(){
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 CÂU` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+/* ==================== WARMUP ==================== */
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => {
+    const opts = w.o || w.options || [];
+    return `<div class="card" style="margin:10px 0">
+      <b>Tình huống ${i+1}:</b> ${w.q || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => {
+          const isSel = saved[i] === oi;
+          return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+            <span class="letter">${String.fromCharCode(65+oi)}</span>
+            <span class="text">${opt}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+/* ==================== UNITS ==================== */
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    const title = u.title || `Đơn vị kiến thức ${idx+1}`;
+    const src = u.src || "Chuẩn GDPT 2018";
+    const core = u.core || "";
+    const formula = u.formula || "\\[\\text{Công thức cốt lõi}\\]";
+    const note = u.note || "Ghi nhớ phương pháp giải và các trường hợp đặc biệt.";
+    const exList = (u.ex || []).map(e => Array.isArray(e) ? e : [e.title || "Ví dụ", (e.content ? `<b>Đề bài:</b> ${e.content}<br>` : "") + `<b>Lời giải:</b> ${e.solution || e.sol || ""}`]);
+    const checkList = u.checks || [];
+
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${title}</b>
+          <small>${src} • ${exList.length} Ví dụ • ${checkList.length} Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <div>${core}</div>
+        <div class="formula">${formula}</div>
+        <div class="callout warn">${note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 CÁC VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${exList.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${checkList.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  const checkList = u.checks || [];
+  let correct = 0;
+  checkList.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span class="qa-pass">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span class="qa-fail">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: checkList.length || 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+/* ==================== PRACTICE ==================== */
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => {
+    const tag = p.tag || (i < 4 ? "Nhận biết" : (i < 8 ? "Thông hiểu" : "Vận dụng"));
+    const opts = p.o || [];
+    const ans = p.a;
+    const exp = p.e || "";
+    return `<div class="card" style="margin:10px 0" id="prCard${i}">
+      <b>Câu ${i+1} [${tag}]:</b> ${p.q || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === ans ? 'correct' : 'wrong') : ''}">
+          <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+      <div id="prFb${i}" style="margin-top:6px">
+        ${saved[i] ? `<div class="callout ${saved[i].sel === ans ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === ans ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+ans)})<br><small>${exp}</small></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  const ans = p.a;
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === ans };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => {
+    const opts = q.o || [];
+    return `<div class="card" style="margin:8px 0">
+      <b>Câu ${i+1}:</b> ${q.q || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option">
+          <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => {
+    const ctx = q.context || q.prompt || "";
+    const items = q.items || [];
+    return `<div class="card" style="margin:8px 0">
+      <p><b>Câu ${i+1}:</b> ${ctx}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+        ${items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+          <span style="font-size:14px">${it.text || it.t || ""}</span>
+          <div style="display:flex;gap:8px">
+            <label class="tf-pill tf-true ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> ✓ Đúng
+            </label>
+            <label class="tf-pill tf-false ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> ✗ Sai
+            </label>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q || q.prompt || ""}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án số..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const ans = q.a;
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === ans) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    const items = q.items || [];
+    items.forEach((it, ii) => {
+      const expected = (it.ans === true || it.ans === 1 || it.ans === "1" ? 1 : 0);
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === expected) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    const accepted = q.accepted || (Array.isArray(q.ans) ? q.ans : [String(q.ans)]);
+    if(accepted.some(acc => String(acc).trim().toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+/* ==================== SUMMARY ==================== */
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    school: p.school || 'THPT',
+    lesson: document.querySelector('.lesson-title-line') ? document.querySelector('.lesson-title-line').innerText : 'Toán E-Learning',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}. Hãy kiểm tra kết nối mạng.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU bài học này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại bài học thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+function autoFitGoals(){
+  const goalGrid = document.getElementById('goalGrid');
+  if(!goalGrid) return;
+  const cards = goalGrid.querySelectorAll('.goal-card');
+  const count = cards.length;
+  if(count === 0) return;
+  let maxLen = 0;
+  cards.forEach(c => {
+    const p = c.querySelector('.goal-text');
+    if(p && p.textContent.length > maxLen) maxLen = p.textContent.length;
+  });
+  let fontSize = '13px', lineHeight = '1.45', padding = '10px 12px';
+  if(count <= 4){
+    if(maxLen > 140){ fontSize = '12px'; lineHeight = '1.38'; padding = '8px 10px'; }
+    else if(maxLen > 90){ fontSize = '13px'; lineHeight = '1.45'; padding = '10px 12px'; }
+    else { fontSize = '14px'; lineHeight = '1.5'; padding = '12px 14px'; }
+  }
+  cards.forEach(c => {
+    c.style.padding = padding;
+    const p = c.querySelector('.goal-text');
+    if(p){ p.style.fontSize = fontSize; p.style.lineHeight = lineHeight; }
+  });
+}
+
+/* ==================== INIT ==================== */
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  autoFitGoals();
+  setTimeout(() => {
+    if (typeof updateLab === 'function') updateLab();
+    if (typeof initLab === 'function') initLab();
+    typeset();
+    autoFitGoals();
+  }, 120);
+});
+window.addEventListener('resize', autoFitGoals);
+
+/* ==================== MATH LAB CUSTOM JS ==================== */
+
+function updateLab(){
+  const n1 = +document.getElementById('slN1').value;
+  const n2 = +document.getElementById('slN2').value;
+  const n3 = +document.getElementById('slN3').value;
+  const n4 = +document.getElementById('slN4').value;
+  const n5 = +document.getElementById('slN5').value;
+
+  document.getElementById('valN1').textContent = n1;
+  document.getElementById('valN2').textContent = n2;
+  document.getElementById('valN3').textContent = n3;
+  document.getElementById('valN4').textContent = n4;
+  document.getElementById('valN5').textContent = n5;
+
+  const freqs = [n1, n2, n3, n4, n5];
+  const reps = [15, 25, 35, 45, 55];
+  const edges = [10, 20, 30, 40, 50, 60];
+  const n = n1 + n2 + n3 + n4 + n5;
+
+  let sumX = 0, sumX2 = 0;
+  for(let i=0; i<5; i++){
+    sumX += freqs[i] * reps[i];
+    sumX2 += freqs[i] * reps[i] * reps[i];
+  }
+  const mean = sumX / n;
+  const variance = (sumX2 / n) - (mean * mean);
+  const sd = Math.sqrt(Math.max(0, variance));
+
+  const cv = document.getElementById('mathLabCanvas');
+  if(!cv) return;
+  const ctx = cv.getContext('2d');
+  const w = cv.width, h = cv.height;
+  ctx.clearRect(0, 0, w, h);
+
+  ctx.fillStyle = "#040d16";
+  ctx.fillRect(0, 0, w, h);
+
+  const chartLeft = 60, chartRight = w - 40, chartBottom = 310, chartTop = 30;
+  const chartW = chartRight - chartLeft;
+  const chartH = chartBottom - chartTop;
+  const maxF = Math.max(...freqs, 20);
+
+  // Axis
+  ctx.strokeStyle = "#254865";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(chartLeft, chartTop);
+  ctx.lineTo(chartLeft, chartBottom);
+  ctx.lineTo(chartRight, chartBottom);
+  ctx.stroke();
+
+  // Bars
+  const barW = chartW / 5;
+  const colors = ["#22b8cf", "#20c997", "#ffd43b", "#ff922b", "#b197fc"];
+  for(let i = 0; i < 5; i++){
+    const bH = (freqs[i] / maxF) * (chartH - 40);
+    const bx = chartLeft + i * barW;
+    const by = chartBottom - bH;
+    ctx.fillStyle = colors[i];
+    ctx.fillRect(bx + 4, by, barW - 8, bH);
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 12px Inter";
+    ctx.textAlign = "center";
+    ctx.fillText(freqs[i], bx + barW/2, by - 6);
+
+    ctx.fillStyle = "#8ba3b8";
+    ctx.font = "11px Inter";
+    ctx.fillText(`[${edges[i]};${edges[i+1]})`, bx + barW/2, chartBottom + 16);
+  }
+
+  // Draw Mean line and Standard deviation band
+  function mapX(val){ return chartLeft + ((val - 10) / 50) * chartW; }
+
+  const xMean = mapX(mean);
+  const xLow = mapX(Math.max(10, mean - sd));
+  const xHigh = mapX(Math.min(60, mean + sd));
+
+  // SD Band
+  ctx.fillStyle = "rgba(255, 212, 91, 0.18)";
+  ctx.fillRect(xLow, chartTop, xHigh - xLow, chartH);
+  ctx.strokeStyle = "rgba(255, 212, 91, 0.6)";
+  ctx.setLineDash([4, 4]);
+  ctx.strokeRect(xLow, chartTop, xHigh - xLow, chartH);
+  ctx.setLineDash([]);
+
+  // Mean Line
+  ctx.strokeStyle = "#ffd45b";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(xMean, chartTop);
+  ctx.lineTo(xMean, chartBottom);
+  ctx.stroke();
+
+  ctx.fillStyle = "#ffd45b";
+  ctx.font = "bold 13px Inter";
+  ctx.textAlign = "center";
+  ctx.fillText(`x̄ = ${mean.toFixed(2)}`, xMean, chartTop - 8);
+
+  ctx.fillStyle = "#54e3b4";
+  ctx.font = "11px Inter";
+  ctx.fillText(`[x̄ - s; x̄ + s] = [${(mean-sd).toFixed(1)}; ${(mean+sd).toFixed(1)}]`, xMean, chartBottom + 32);
+
+  const statsEl = document.getElementById('labStats');
+  if(statsEl){
+    statsEl.innerHTML = `📊 <b>KẾT QUẢ THỐNG KÊ:</b> Cỡ mẫu \\(n = ${n}\\) • Số trung bình \\(\\bar{x} = ${mean.toFixed(2)}\\) • Phương sai \\(s^2 = ${variance.toFixed(2)}\\) • Độ lệch chuẩn \\(s = \\sqrt{s^2} = ${sd.toFixed(2)}\\)`;
+    typeset(statsEl);
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1322 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BÀI 2: HOÁN VỊ, CHỈNH HỢP VÀ TỔ HỢP • TOÁN 10 • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.studentbar{
+  position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:9px 18px;background:rgba(5,17,30,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid #29485f;font-size:13px
+}
+.studentbar .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+.studentbar button{border:1px solid #345a74;background:#0c2238;color:#dff5ff;border-radius:9px;padding:7px 10px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:13px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15.5px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:14px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+.qa-pass{color:#54e3b4;font-weight:800}
+.qa-fail{color:#ff8095;font-weight:800}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+
+/* === INTERACTIVE SELECTION & OPTION STYLES (MASTER TEMPLATE V4 STANDARD) === */
+.option{transition:all .18s ease}
+.option:hover{background:#0d2944;border-color:#4895c9;transform:translateY(-1px)}
+.option:has(input:checked),
+.option.selected,
+.opt.selected,
+.opt-item.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  box-shadow:0 0 12px rgba(80,220,250,.25)!important
+}
+.option:has(input:checked) .letter,
+.option.selected .letter,
+.opt.selected .letter,
+.opt-item.selected .letter{
+  background:#1cb2d4!important;
+  color:#03141f!important;
+  border-color:#7be8ff!important;
+  font-weight:950!important
+}
+.tf-choices label, .tf-row label, .tf-btns button, .tf-btn{
+  transition:all .18s ease;cursor:pointer
+}
+.tf-choices label:hover, .tf-row label:hover, .tf-btns button:hover, .tf-btn:hover{
+  border-color:#4895c9;background:#0d2944
+}
+.tf-choices label:has(input:checked),
+.tf-row label:has(input:checked),
+.tf-btns button.active,
+.tf-btn.active,
+.tf-btn.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  color:#55e6ff!important;
+  font-weight:800!important;
+  box-shadow:0 0 10px rgba(80,220,250,.22)!important
+}
+
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR (TINH GỌN 100% CHO HỌC SINH) -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900;display:flex;align-items:center;gap:4px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TOÁN 10 • HỌC KỲ II</div>
+      <div class="course-meta">CHƯƠNG VIII: ĐẠI SỐ TỔ HỢP<br><b style="color:#fff">HOÁN VỊ, CHỈNH HỢP VÀ TỔ HỢP</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ BÀI HỌC</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC BÀI HỌC</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động thực tế</span>
+          <span class="toc-status" id="st_warmup">8 câu hỏi dự đoán</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập tương tác</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG VIII • TOÁN 10 • HỌC KỲ II</div>
+          <div class="lesson-num-line">BÀI 2</div>
+          <h1 class="lesson-title-line">HOÁN VỊ, CHỈNH HỢP VÀ TỔ HỢP</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 11A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường PT Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu bài học</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+                          <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 1</span><span class="goal-icon">🎯</span></div>
+              <p class="goal-text">Nhận biết các khái niệm, định nghĩa và tính chất trọng tâm của HOÁN VỊ, CHỈNH HỢP VÀ TỔ HỢP.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 2</span><span class="goal-icon">⚡</span></div>
+              <p class="goal-text">Hiểu và áp dụng thành thạo các định lý, công thức và quy tắc toán học cốt lõi.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 3</span><span class="goal-icon">📐</span></div>
+              <p class="goal-text">Biến đổi, tính toán, rút gọn và giải quyết bài toán với độ chính xác cao.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 4</span><span class="goal-icon">🚀</span></div>
+              <p class="goal-text">Vận dụng linh hoạt giải quyết các bài toán thực tế và đề thi chuẩn Bộ GD&ĐT.</p>
+            </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành bài học</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Dự đoán tình huống</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống thực tế dưới đây để kích hoạt tư duy trước khi vào bài mới.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+                <div class="panel">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="font-size:24px">🧪</span>
+            <h2 style="margin:0">Interactive Math Lab: Khám Phá Trực Quan</h2>
+          </div>
+          <p class="muted">Mô phỏng toán học trực quan giúp hình thành trực giác và nắm vững bản chất kiến thức HOÁN VỊ, CHỈNH HỢP VÀ TỔ HỢP.</p>
+          <div class="card" style="background:#061424;border:1px solid #1f4669;padding:18px;text-align:center">
+            <div style="color:var(--cyan);font-weight:900;font-size:16px;margin-bottom:8px">💡 TRỌNG TÂM KHÁM PHÁ KIẾN THỨC</div>
+            <div style="color:#d5e8f5;font-size:14.5px;line-height:1.6">Khám phá chi tiết 8 đơn vị kiến thức bên dưới với 32 ví dụ mẫu và 40 câu hỏi kiểm tra nhanh để làm chủ hoàn toàn bài học!</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, 4 ví dụ step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để mở khóa hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn được phân bổ theo các mức độ Nhận biết, Thông hiểu và Vận dụng.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Chuẩn cấu trúc Đề thi Tốt nghiệp THPT mới của Bộ GD&ĐT (Phần I: 3.0đ • Phần II: 4.0đ • Phần III: 3.0đ).</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+
+          <!-- PHẦN I -->
+          <div id="quizP1Sec">
+            <!-- PHẦN II -->
+          <div id="quizP2Sec">
+            <!-- PHẦN III -->
+          <div id="quizP3Sec">
+            <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+          </div>
+
+          <!-- PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • 2 ý = 0.25đ • 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+          </div>
+
+          <!-- PHẦN III: TRẢ LỜI NGẮN -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+          </div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại bài học</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+/* ==================== MATHJAX RENDER HELPER (MASTER TEMPLATE V4) ==================== */
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  } else if (window.MathJax && MathJax.typeset) {
+    try { MathJax.typeset(el ? [el] : undefined); } catch(e){}
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+/* ==================== NAVIGATION & INTERACTION ==================== */
+function goTab(id){
+  if(!id) return;
+  const cleanId = id.replace(/^tab-/, '');
+
+  // 1. Update Tabs navigation
+  document.querySelectorAll('.tabs button, #tabs button').forEach(b => {
+    const tabKey = (b.dataset.tab || '').replace(/^tab-/, '');
+    b.classList.toggle('active', tabKey === cleanId);
+  });
+
+  // 2. Update Sections
+  document.querySelectorAll('.section, .tab-content').forEach(s => {
+    const sId = (s.id || '').replace(/^tab-/, '');
+    const isTarget = (sId === cleanId);
+    s.style.display = isTarget ? 'block' : 'none';
+    s.classList.toggle('active', isTarget);
+    s.classList.toggle('hidden', !isTarget);
+  });
+
+  // 3. Update Sidebar TOC
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + cleanId) || document.getElementById('toc_tab-' + cleanId);
+  if(activeToc) activeToc.classList.add('active');
+
+  // 4. Callbacks
+  if(cleanId === 'learn'){
+    if(typeof updateLab === 'function') setTimeout(updateLab, 40);
+    if(typeof updateMathLab === 'function') setTimeout(updateMathLab, 40);
+  }
+  if(cleanId === 'summary'){
+    if(typeof renderSummary === 'function') renderSummary();
+    if(typeof updateSummary === 'function') updateSummary();
+  }
+
+  // 5. Responsive smooth scroll
+  if(window.innerWidth <= 1024){
+    const mainEl = document.querySelector('.sticky-hero-nav') || document.querySelector('.main') || document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    if(mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 6. Typeset MathJax
+  setTimeout(() => {
+    const targetSection = document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    typeset(targetSection);
+  }, 40);
+}
+
+// Global aliases for compatibility
+window.goTab = goTab;
+window.switchTab = goTab;
+
+// Global Delegated Radio/Checkbox state synchronizer
+document.addEventListener('change', function(e) {
+  if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox') && e.target.name) {
+    var groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(r) {
+      var opt = r.closest('.option, .tf-pill, .tf-choices label, .tf-row label, .opt-item');
+      if (opt) {
+        opt.classList.toggle('selected', r.checked);
+        if (r.value === '1') opt.classList.toggle('tf-true', r.checked);
+        if (r.value === '0') opt.classList.toggle('tf-false', r.checked);
+      }
+    });
+  }
+});
+
+function filterQuiz(part){
+  document.querySelectorAll('.quiz-subnav .btn-compact').forEach(b => {
+    b.classList.remove('active', 'primary');
+    b.classList.add('secondary');
+  });
+  const targetBtn = document.getElementById(part === 'all' ? 'btnQzAll' : (part === 'p1' ? 'btnQzP1' : (part === 'p2' ? 'btnQzP2' : 'btnQzP3')));
+  if(targetBtn){
+    targetBtn.classList.remove('secondary');
+    targetBtn.classList.add('primary', 'active');
+  }
+
+  const p1 = document.getElementById('quizP1Sec') || document.getElementById('quizPart1Wrap') || document.getElementById('quizPart1List') || document.getElementById('quizP1Box');
+  const p2 = document.getElementById('quizP2Sec') || document.getElementById('quizPart2Wrap') || document.getElementById('quizPart2List') || document.getElementById('quizP2Box');
+  const p3 = document.getElementById('quizP3Sec') || document.getElementById('quizPart3Wrap') || document.getElementById('quizPart3List') || document.getElementById('quizP3Box');
+  if(!p1 || !p2 || !p3) return;
+
+  const el1 = p1.closest('#quizP1Sec') || (p1.id === 'quizP1Sec' ? p1 : p1.closest('.card') || p1);
+  const el2 = p2.closest('#quizP2Sec') || (p2.id === 'quizP2Sec' ? p2 : p2.closest('.card') || p2);
+  const el3 = p3.closest('#quizP3Sec') || (p3.id === 'quizP3Sec' ? p3 : p3.closest('.card') || p3);
+
+  if(part === 'all'){
+    el1.style.display = 'block';
+    el2.style.display = 'block';
+    el3.style.display = 'block';
+  } else if(part === 'p1'){
+    el1.style.display = 'block';
+    el2.style.display = 'none';
+    el3.style.display = 'none';
+    el1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p2'){
+    el1.style.display = 'none';
+    el2.style.display = 'block';
+    el3.style.display = 'none';
+    el2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p3'){
+    el1.style.display = 'none';
+    el2.style.display = 'none';
+    el3.style.display = 'block';
+    el3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  typeset(document.getElementById('quiz') || document.getElementById('tab-quiz'));
+}
+
+
+
+const STORAGE = {
+  profile: 'pqc_t10_c8_b02_profile',
+  warmup: 'pqc_t10_c8_b02_warmup',
+  units: 'pqc_t10_c8_b02_units',
+  practice: 'pqc_t10_c8_b02_practice',
+  quiz: 'pqc_t10_c8_b02_quiz'
+};
+
+const WARMUPS = [{"q":"Giá trị của \\(5!\\) (5 giai thừa) bằng:","o":["120","24","720","60"],"a":0,"e":"5! = 5 * 4 * 3 * 2 * 1 = 120."},{"q":"Quy ước toán học đặt giá trị của \\(0!\\) bằng:","o":["1","0","Không xác định","-1"],"a":0,"e":"Quy ước 0! = 1."},{"q":"Có bao nhiêu cách xếp 4 bạn học sinh vào 4 ghế thẳng hàng?","o":["24 cách (\\(P_4 = 4!\\))","16 cách","12 cách","8 cách"],"a":0,"e":"P_4 = 4! = 24."},{"q":"Số cách chọn 3 bạn từ 10 bạn để đi trực nhật (không phân biệt chức vụ) là:","o":["\\(C_{10}^3 = 120\\)","\\(A_{10}^3 = 720\\)","30","1000"],"a":0,"e":"Đi trực nhật không phân biệt thứ tự nên dùng tổ hợp C(10, 3) = 120."},{"q":"Số cách chọn 3 bạn từ 10 bạn làm Lớp trưởng, Lớp phó, Bí thư (phân biệt chức vụ) là:","o":["\\(A_{10}^3 = 720\\)","\\(C_{10}^3 = 120\\)","30","24"],"a":0,"e":"Phân công 3 chức vụ khác nhau (có thứ tự) nên dùng chỉnh hợp A(10, 3) = 720."},{"q":"Giá trị của \\(C_n^0\\) và \\(C_n^n\\) luôn bằng:","o":["1","0","\\(n\\)","\\(n!\\)"],"a":0,"e":"C(n, 0) = C(n, n) = 1."},{"q":"Mối quan hệ giữa Chỉnh hợp và Tổ hợp là:","o":["\\(A_n^k = k! \\times C_n^k\\)","\\(C_n^k = k! \\times A_n^k\\)","\\(A_n^k = C_n^k\\)","\\(A_n^k + C_n^k = n!\\)"],"a":0,"e":"Chỉnh hợp = Tổ hợp * k! (chọn k rồi xếp thứ tự k phần tử)."},{"q":"Theo tính chất đối xứng của tổ hợp, \\(C_{10}^8\\) bằng:","o":["\\(C_{10}^2\\)","\\(C_{10}^6\\)","\\(C_8^2\\)","\\(C_{10}^1\\)"],"a":0,"e":"C(n, k) = C(n, n - k) =\u003e C(10, 8) = C(10, 2) = 45."}];
+const UNITS = [{"title":"Giai Thừa và Các Phép Tính Giai Thừa","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định nghĩa giai thừa:\u003c/b\u003e Với số nguyên dương \\(n\\), tích của \\(n\\) số tự nhiên liên tiếp từ 1 đến \\(n\\) được gọi là \u003cb\u003e\\(n\\) giai thừa\u003c/b\u003e, ký hiệu là \\(n!\\):\u003c/p\u003e\u003cp\u003e\\[ n! = 1 \\times 2 \\times 3 \\times \\dots \\times (n-1) \\times n \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Quy ước:\u003c/b\u003e \\[ 0! = 1 \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Tính chất truy hồi:\u003c/b\u003e \\[ n! = n \\times (n-1)! \\quad \\text{và} \\quad \\frac{n!}{(n-k)!} = n(n-1)\\dots(n-k+1) \\]\u003c/p\u003e","formula":"\\[ n! = n \\cdot (n-1)! \\quad (n \\ge 1), \\quad 0! = 1 \\]","note":"Giai thừa tăng cực kỳ nhanh: 1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120, 6! = 720, 7! = 5040.","ex":[["Ví dụ 1: Tính giá trị biểu thức giai thừa","Tính \\(P = \\frac{7!}{5!}\\). Lời giải: \\(P = \\frac{7 \\times 6 \\times 5!}{5!} = 7 \\times 6 = 42\\)."],["Ví dụ 2: Rút gọn biểu thức chứa giai thừa","Rút gọn \\(Q = \\frac{n! - (n-1)!}{(n-1)!}\\). Lời giải: \\(Q = \\frac{(n-1)!(n - 1)}{(n-1)!} = n - 1\\)."],["Ví dụ 3: Tính giá trị kết hợp","Tính \\(M = \\frac{8!}{6! \\times 2!}\\). Lời giải: \\(M = \\frac{8 \\times 7 \\times 6!}{6! \\times 2} = \\frac{56}{2} = 28\\)."],["Ví dụ 4: Tìm số nguyên dương n","Tìm \\(n\\) biết \\(\\frac{(n+1)!}{(n-1)!} = 30\\). Lời giải: \\((n+1)n = 30 \\Leftrightarrow n^2 + n - 30 = 0 \\Leftrightarrow n = 5\\) (do \\(n \\in \\mathbb{N}^*\\))."]],"checks":[{"q":"Giá trị của \\(6!\\) bằng:","o":["720","120","5040","360"],"a":0,"e":"6! = 720."},{"q":"Rút gọn biểu thức \\(\\frac{9!}{7! \\times 2!}\\) ta được:","o":["36","72","18","9"],"a":0,"e":"(9 * 8) / 2 = 36."},{"q":"Giá trị của \\(\\frac{(n+2)!}{n!}\\) bằng:","o":["\\((n+2)(n+1)\\)","\\(n+2\\)","\\((n+1)!\\)","\\(2n\\)"],"a":0,"e":"(n+2)(n+1)n! / n! = (n+2)(n+1)."},{"q":"Tìm \\(n \\in \\mathbb{N}^*\\) biết \\(\\frac{n!}{(n-2)!} = 56\\):","o":["\\(n = 8\\)","\\(n = 7\\)","\\(n = 9\\)","\\(n = 6\\)"],"a":0,"e":"n(n-1) = 56 = 8 * 7 =\u003e n = 8."},{"q":"Khẳng định nào sau đây là SAI?","o":["\\(0! = 0\\)","\\(0! = 1\\)","\\(1! = 1\\)","\\(4! = 24\\)"],"a":0,"e":"0! = 1 nên 0! = 0 là sai."}]},{"title":"Khái Niệm và Công Thức Hoán Vị","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định nghĩa hoán vị:\u003c/b\u003e Cho tập hợp \\(A\\) gồm \\(n\\) phần tử \\((n \\ge 1)\\). Mỗi kết quả của sự sắp xếp thứ tự \\(n\\) phần tử của tập hợp \\(A\\) được gọi là một \u003cb\u003ehoán vị\u003c/b\u003e của \\(n\\) phần tử đó.\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Số các hoán vị:\u003c/b\u003e Ký hiệu \\(P_n\\) là số các hoán vị của \\(n\\) phần tử:\u003c/p\u003e\u003cp\u003e\\[ P_n = n! = n(n-1)(n-2)\\dots 2 \\cdot 1 \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Bản chất:\u003c/b\u003e Hoán vị là việc sử dụng \u003cb\u003etoàn bộ\u003c/b\u003e \\(n\\) phần tử và phân biệt thứ tự từng vị trí.\u003c/p\u003e","formula":"\\[ P_n = n! \\quad (n \\ge 1) \\]","note":"Hoán vị thay đổi thứ tự của tất cả các phần tử. Số phần tử lấy ra luôn bằng n.","ex":[["Ví dụ 1: Xếp hàng học sinh","Có bao nhiêu cách xếp 5 bạn học sinh ngồi vào một bàn dài gồm 5 ghế? Lời giải: Số cách xếp là số hoán vị của 5 phần tử: \\(P_5 = 5! = 120\\) cách."],["Ví dụ 2: Lập số tự nhiên từ các chữ số","Từ các chữ số 1, 2, 3, 4 có thể lập được bao nhiêu số tự nhiên có 4 chữ số khác nhau? Lời giải: Mỗi số là một hoán vị của 4 chữ số: \\(P_4 = 4! = 24\\) số."],["Ví dụ 3: Xếp sách lên kệ","Có 6 cuốn sách khác nhau xếp lên một kệ sách thẳng. Có bao nhiêu cách xếp? Lời giải: \\(P_6 = 6! = 720\\) cách."],["Ví dụ 4: Hoán vị chữ cái","Có bao nhiêu cách hoán vị các chữ cái trong từ \u0027MATH\u0027? Lời giải: Từ gồm 4 chữ cái phân biệt, số cách là \\(P_4 = 4! = 24\\) cách."]],"checks":[{"q":"Số hoán vị của 7 phần tử bằng:","o":["5040","720","49","128"],"a":0,"e":"P_7 = 7! = 5040."},{"q":"Có bao nhiêu cách xếp 6 người vào một hàng dọc gồm 6 vị trí?","o":["720 cách","120 cách","36 cách","6 cách"],"a":0,"e":"P_6 = 6! = 720 cách."},{"q":"Từ 5 chữ số 1, 3, 5, 7, 9 có thể lập được bao nhiêu số có 5 chữ số đôi một khác nhau?","o":["120 số","625 số","25 số","24 số"],"a":0,"e":"5! = 120 số."},{"q":"Có bao nhiêu cách sắp xếp thứ tự biểu diễn của 8 tiết mục văn nghệ trong một đêm diễn?","o":["40320","5040","64","512"],"a":0,"e":"8! = 40320."},{"q":"Đẳng thức nào sau đây đúng?","o":["\\(P_n = n!\\)","\\(P_n = n(n+1)\\)","\\(P_n = 2^n\\)","\\(P_n = n^2\\)"],"a":0,"e":"P_n = n!."}]},{"title":"Bài Toán Hoán Vị Có Điều Kiện (Phương Pháp Buộc \u0026 Phần Bù)","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Phương pháp buộc phần tử (đứng cạnh nhau):\u003c/b\u003e Nếu \\(k\\) phần tử bắt buộc phải đứng liền kề nhau:\u003c/p\u003e\u003cp\u003e• Gom \\(k\\) phần tử đó thành một khối thống nhất \\(X\\).\u003c/p\u003e\u003cp\u003e• Số cách xếp nội bộ bên trong khối \\(X\\) là \\(k!\\).\u003c/p\u003e\u003cp\u003e• Xếp khối \\(X\\) cùng \\(n-k\\) phần tử còn lại (tổng cộng có \\(n-k+1\\) phần tử) có \\((n-k+1)!\\) cách.\u003c/p\u003e\u003cp\u003e• Tổng số cách xếp: \\(N = k! \\times (n-k+1)!\\).\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Phương pháp phần bù (không đứng cạnh nhau):\u003c/b\u003e Số cách không đứng cạnh = Tổng số cách xếp tùy ý - Số cách đứng cạnh nhau.\u003c/p\u003e","formula":"\\[ N_{\\text{buộc}} = k! \\times (n-k+1)! \\]","note":"Khi bài toán yêu cầu cố định vị trí một phần tử, ta cố định phần tử đó rồi hoán vị các phần tử còn lại.","ex":[["Ví dụ 1: Xếp 2 người ngồi cạnh nhau","Có 4 nam và 2 nữ xếp thành hàng ngang 6 ghế. Có bao nhiêu cách xếp sao cho 2 nữ luôn ngồi cạnh nhau? Lời giải: Buộc 2 nữ thành 1 khối (có \\(2! = 2\\) cách). Xếp khối này cùng 4 nam (5 phần tử) có \\(5! = 120\\) cách. Tổng số cách: \\(2! \\times 5! = 240\\) cách."],["Ví dụ 2: Hai người không ngồi cạnh nhau","Cùng bài toán trên, có bao nhiêu cách xếp sao cho 2 nữ KHÔNG ngồi cạnh nhau? Lời giải: Tổng số cách xếp 6 người tùy ý: \\(6! = 720\\). Số cách 2 nữ ngồi cạnh: 240. Số cách không ngồi cạnh: \\(720 - 240 = 480\\) cách."],["Ví dụ 3: Cố định một vị trí đầu hàng","Có 5 học sinh A, B, C, D, E xếp hàng dọc. Có bao nhiêu cách xếp sao cho A luôn đứng đầu hàng? Lời giải: Vị trí 1 có 1 cách (chọn A). Xếp 4 bạn còn lại vào 4 vị trí có \\(4! = 24\\) cách. Tổng: \\(1 \\times 24 = 24\\) cách."],["Ví dụ 4: Hai đầu là nam","Xếp 3 bạn nam và 3 bạn nữ thành hàng ngang sao cho ở 2 đầu hàng là 2 bạn nam. Lời giải: Chọn 2 nam xếp vào 2 đầu hàng có \\(A_3^2 = 6\\) cách. Xếp 4 bạn còn lại vào 4 vị trí giữa có \\(4! = 24\\) cách. Tổng: \\(6 \\times 24 = 144\\) cách."]],"checks":[{"q":"Có bao nhiêu cách xếp 3 cuốn sách Toán và 2 cuốn sách Văn lên kệ sao cho 3 cuốn Toán đứng liền nhau?","o":["36 cách (\\(3! \\times 3!\\))","12 cách","120 cách","24 cách"],"a":0,"e":"Buộc 3 cuốn Toán có 3! cách. Xếp khối Toán + 2 cuốn Văn có 3! cách =\u003e 3! * 3! = 36."},{"q":"Xếp 5 học sinh A, B, C, D, E vào 5 ghế. Có bao nhiêu cách xếp sao cho A và B không ngồi cạnh nhau?","o":["72 cách (\\(120 - 48\\))","48 cách","24 cách","96 cách"],"a":0,"e":"Tổng: 5! = 120. A, B cạnh nhau: 2! * 4! = 48. Không cạnh nhau: 120 - 48 = 72."},{"q":"Có 4 bạn nam và 4 bạn nữ xếp thành hàng ngang. Có bao nhiêu cách xếp nam nữ đứng xen kẽ?","o":["1152 cách (\\(2 \\times 4! \\times 4!\\))","576 cách","40320 cách","288 cách"],"a":0,"e":"TH1: N-Nu-N-Nu... có 4! * 4! = 576; TH2: Nu-N-Nu-N... có 4! * 4! = 576. Tổng = 1152."},{"q":"Xếp 6 người ngồi quanh một bàn tròn có số cách xếp là:","o":["120 cách (\\((6-1)! = 5!\\))","720 cách","36 cách","60 cách"],"a":0,"e":"Hoán vị vòng quanh n phần tử là (n-1)! = 5! = 120."},{"q":"Từ các chữ số 0, 1, 2, 3, 4 có thể lập được bao nhiêu số có 5 chữ số đôi một khác nhau?","o":["96 số (\\(4 \\times 4!\\))","120 số","24 số","48 số"],"a":0,"e":"Chữ số đầu tiên khác 0 có 4 cách, 4 chữ số còn lại có 4! cách =\u003e 4 * 24 = 96 số."}]},{"title":"Khái Niệm và Công Thức Chỉnh Hợp","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định nghĩa chỉnh hợp:\u003c/b\u003e Cho tập hợp \\(A\\) gồm \\(n\\) phần tử \\((n \\ge 1)\\). Kết quả của việc \u003cb\u003elấy ra \\(k\\) phần tử\u003c/b\u003e \\((1 \\le k \\le n)\\) từ \\(A\\) và \u003cb\u003esắp xếp thứ tự\u003c/b\u003e \\(k\\) phần tử đó được gọi là một \u003cb\u003echỉnh hợp chập \\(k\\) của \\(n\\)\u003c/b\u003e.\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Công thức số chỉnh hợp:\u003c/b\u003e Ký hiệu \\(A_n^k\\):\u003c/p\u003e\u003cp\u003e\\[ A_n^k = \\frac{n!}{(n-k)!} = n(n-1)(n-2)\\dots(n-k+1) \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Các trường hợp đặc biệt:\u003c/b\u003e \\[ A_n^n = P_n = n!, \\quad A_n^1 = n, \\quad A_n^0 = 1 \\]\u003c/p\u003e","formula":"\\[ A_n^k = \\frac{n!}{(n-k)!} = n(n-1)\\dots(n-k+1) \\quad (1 \\le k \\le n) \\]","note":"Chỉnh hợp gồm 2 hành động: Chọn k phần tử từ n, và xếp thứ tự k phần tử đó.","ex":[["Ví dụ 1: Tính số chỉnh hợp","Tính giá trị của \\(A_7^3\\). Lời giải: \\(A_7^3 = 7 \\times 6 \\times 5 = 210\\)."],["Ví dụ 2: Trao giải cuộc thi","Một cuộc thi chạy có 10 vận động viên. Có bao nhiêu khả năng trao 3 giải Nhất, Nhì, Ba? Lời giải: Chọn 3 VĐV từ 10 VĐV và xếp thứ tự 3 giải: \\(A_{10}^3 = 10 \\times 9 \\times 8 = 720\\) cách."],["Ví dụ 3: Lập số tự nhiên","Từ tập \\(S = \\{1, 2, 3, 4, 5, 6, 7\\}\\) lập được bao nhiêu số tự nhiên có 4 chữ số khác nhau? Lời giải: Mỗi số là một chỉnh hợp chập 4 của 7: \\(A_7^4 = 7 \\times 6 \\times 5 \\times 4 = 840\\) số."],["Ví dụ 4: Giải phương trình chứa chỉnh hợp","Tìm \\(n\\) biết \\(A_n^2 = 30\\). Lời giải: \\(n(n-1) = 30 \\Leftrightarrow n^2 - n - 30 = 0 \\Leftrightarrow n = 6\\) (do \\(n \\ge 2\\))."]],"checks":[{"q":"Giá trị của \\(A_6^2\\) bằng:","o":["30","15","12","360"],"a":0,"e":"6 * 5 = 30."},{"q":"Số cách chọn 1 Chủ tịch, 1 Phó chủ tịch và 1 Thư ký từ 12 thành viên là:","o":["\\(A_{12}^3 = 1320\\)","\\(C_{12}^3 = 220\\)","36","1728"],"a":0,"e":"12 * 11 * 10 = 1320."},{"q":"Từ 6 chữ số 1, 2, 3, 4, 5, 6 có thể lập được bao nhiêu số tự nhiên có 3 chữ số đôi một khác nhau?","o":["120 số (\\(A_6^3\\))","20 số","216 số","18 số"],"a":0,"e":"A(6, 3) = 6 * 5 * 4 = 120."},{"q":"Tìm số tự nhiên \\(n\\) thỏa mãn \\(A_n^2 - n = 8\\):","o":["\\(n = 4\\)","\\(n = 3\\)","\\(n = 5\\)","\\(n = 6\\)"],"a":0,"e":"n(n-1) - n = 8 =\u003e n^2 - 2n - 8 = 0 =\u003e n = 4."},{"q":"Công thức tính số chỉnh hợp chập \\(k\\) của \\(n\\) là:","o":["\\(\\frac{n!}{(n-k)!}\\)","\\(\\frac{n!}{k!(n-k)!}\\)","\\(\\frac{n!}{k!}\\)","\\(n! - k!\\)"],"a":0,"e":"A(n, k) = n! / (n - k)!."}]},{"title":"Khái Niệm và Công Thức Tổ Hợp","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định nghĩa tổ hợp:\u003c/b\u003e Cho tập hợp \\(A\\) gồm \\(n\\) phần tử \\((n \\ge 1)\\). Mỗi \u003cb\u003etập hợp con gồm \\(k\\) phần tử\u003c/b\u003e \\((0 \\le k \\le n)\\) của \\(A\\) được gọi là một \u003cb\u003etổ hợp chập \\(k\\) của \\(n\\)\u003c/b\u003e.\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Công thức số tổ hợp:\u003c/b\u003e Ký hiệu \\(C_n^k\\):\u003c/p\u003e\u003cp\u003e\\[ C_n^k = \\frac{n!}{k!(n-k)!} = \\frac{A_n^k}{k!} \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Ý nghĩa thực tiễn:\u003c/b\u003e Tổ hợp biểu thị số cách chọn \\(k\\) đối tượng từ \\(n\\) đối tượng mà \u003cb\u003ekhông quan tâm đến thứ tự\u003c/b\u003e lựa chọn.\u003c/p\u003e","formula":"\\[ C_n^k = \\frac{n!}{k!(n-k)!} = \\frac{A_n^k}{k!} \\quad (0 \\le k \\le n) \\]","note":"C(n, 0) = C(n, n) = 1; C(n, 1) = C(n, n-1) = n.","ex":[["Ví dụ 1: Tính số tổ hợp","Tính giá trị của \\(C_8^3\\). Lời giải: \\(C_8^3 = \\frac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = 56\\)."],["Ví dụ 2: Chọn tổ công tác","Một lớp có 30 học sinh. Có bao nhiêu cách chọn 4 bạn đi dự đại hội Đoàn trường? Lời giải: Chọn 4 bạn không phân biệt thứ tự: \\(C_{30}^4 = \\frac{30 \\times 29 \\times 28 \\times 27}{24} = 27405\\) cách."],["Ví dụ 3: Chọn hoa cắm bình","Có 10 bông hoa hồng khác nhau. Bạn Hoa muốn chọn 3 bông để cắm. Có bao nhiêu cách chọn? Lời giải: \\(C_{10}^3 = 120\\) cách."],["Ví dụ 4: Đếm số đoạn thẳng và tam giác","Cho 10 điểm phân biệt trong mặt phẳng sao cho không có 3 điểm nào thẳng hàng. Có bao nhiêu tam giác tạo thành? Lời giải: Mỗi tam giác tạo bởi 3 điểm tùy ý: \\(C_{10}^3 = 120\\) tam giác."]],"checks":[{"q":"Giá trị của \\(C_7^2\\) bằng:","o":["21","42","14","7"],"a":0,"e":"(7 * 6) / 2 = 21."},{"q":"Một tổ có 9 người, cần chọn ra một nhóm 3 người làm trực nhật. Số cách chọn là:","o":["\\(C_9^3 = 84\\)","\\(A_9^3 = 504\\)","27","729"],"a":0,"e":"C(9, 3) = 84."},{"q":"Cho đa giác lồi 8 đỉnh. Số tam giác có 3 đỉnh là đỉnh của đa giác là:","o":["56 (\\(C_8^3\\))","336","24","16"],"a":0,"e":"C(8, 3) = (8 * 7 * 6) / 6 = 56."},{"q":"Tìm \\(n\\) thỏa mãn \\(C_n^2 = 21\\):","o":["\\(n = 7\\)","\\(n = 6\\)","\\(n = 8\\)","\\(n = 9\\)"],"a":0,"e":"n(n-1) / 2 = 21 =\u003e n(n-1) = 42 =\u003e n = 7."},{"q":"Công thức tính số tổ hợp \\(C_n^k\\) là:","o":["\\(\\frac{n!}{k!(n-k)!}\\)","\\(\\frac{n!}{(n-k)!}\\)","\\(\\frac{n!}{k!}\\)","\\(n! - k!\\)"],"a":0,"e":"C(n, k) = n! / [k! (n - k)!]."}]},{"title":"Hai Tính Chất Cơ Bản Của Tổ Hợp (Đối Xứng \u0026 Hệ Thức Pascal)","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Tính chất đối xứng:\u003c/b\u003e Chọn \\(k\\) phần tử lấy ra tương đương với việc chọn \\(n-k\\) phần tử để lại:\u003c/p\u003e\u003cp\u003e\\[ C_n^k = C_n^{n-k} \\quad (0 \\le k \\le n) \\]\u003c/p\u003e\u003cp\u003e\u003ci\u003eVí dụ:\u003c/i\u003e \\(C_{10}^8 = C_{10}^2 = 45\\); \\(C_{100}^{98} = C_{100}^2 = 4950\\).\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Hệ thức Pascal (Công thức cộng tổ hợp):\u003c/b\u003e\u003c/p\u003e\u003cp\u003e\\[ C_{n-1}^{k-1} + C_{n-1}^k = C_n^k \\quad (1 \\le k \\le n) \\]\u003c/p\u003e\u003cp\u003eHệ thức này chính là quy tắc xây dựng từng hàng của \u003cb\u003eTam giác Pascal\u003c/b\u003e: mỗi số bằng tổng 2 số ở ngay phía trên nó.\u003c/p\u003e","formula":"\\[ C_n^k = C_n^{n-k} \\quad \\text{và} \\quad C_{n-1}^{k-1} + C_{n-1}^k = C_n^k \\]","note":"Tổng tất cả các tổ hợp: C_n^0 + C_n^1 + C_n^2 + ... + C_n^n = 2^n.","ex":[["Ví dụ 1: Rút gọn tính toán bằng tính chất đối xứng","Tính \\(C_{20}^{18}\\). Lời giải: \\(C_{20}^{18} = C_{20}^2 = \\frac{20 \\times 19}{2} = 190\\)."],["Ví dụ 2: Áp dụng hệ thức Pascal","Tính \\(C_7^3 + C_7^4\\). Lời giải: Theo hệ thức Pascal, \\(C_7^3 + C_7^4 = C_8^4 = 70\\)."],["Ví dụ 3: Chứng minh đẳng thức tổ hợp","Chứng minh rằng \\(C_n^k + C_n^{k+1} = C_{n+1}^{k+1}\\). Lời giải: Đặt \\(m = n+1, p = k+1\\), ta có \\(C_{m-1}^{p-1} + C_{m-1}^p = C_m^p\\) chính là hệ thức Pascal."],["Ví dụ 4: Tính tổng chuỗi tổ hợp","Tính \\(S = C_6^0 + C_6^1 + C_6^2 + C_6^3 + C_6^4 + C_6^5 + C_6^6\\). Lời giải: \\(S = 2^6 = 64\\)."]],"checks":[{"q":"Giá trị của \\(C_{12}^{10}\\) bằng giá trị của:","o":["\\(C_{12}^2 = 66\\)","\\(C_{12}^8\\)","\\(C_{10}^2\\)","\\(120\\)"],"a":0,"e":"C(12, 10) = C(12, 2) = (12 * 11) / 2 = 66."},{"q":"Biểu thức \\(C_9^4 + C_9^5\\) bằng:","o":["\\(C_{10}^5\\)","\\(C_{10}^4\\)","\\(C_{18}^9\\)","\\(C_9^9\\)"],"a":0,"e":"Hệ thức Pascal: C(9, 4) + C(9, 5) = C(10, 5)."},{"q":"Tổng \\(C_5^0 + C_5^1 + C_5^2 + C_5^3 + C_5^4 + C_5^5\\) bằng:","o":["32","16","64","10"],"a":0,"e":"2^5 = 32."},{"q":"Nếu \\(C_n^3 = C_n^7\\) thì giá trị của \\(n\\) là:","o":["\\(n = 10\\)","\\(n = 4\\)","\\(n = 21\\)","\\(n = 7\\)"],"a":0,"e":"Do C(n, k) = C(n, n-k) =\u003e n = 3 + 7 = 10."},{"q":"Đẳng thức nào sau đây ĐÚNG?","o":["\\(C_n^k = C_n^{n-k}\\)","\\(C_n^k = A_n^k\\)","\\(C_n^k = C_{n+1}^{k+1}\\)","\\(C_n^0 = 0\\)"],"a":0,"e":"Tính chất đối xứng C(n, k) = C(n, n-k)."}]},{"title":"Phân Biệt Hoán Vị, Chỉnh Hợp, Tổ Hợp \u0026 Chiến Lược Đếm","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Bảng so sánh toàn diện:\u003c/b\u003e\u003c/p\u003e\u003ctable style=\"width:100%;border-collapse:collapse;margin:10px 0;font-size:14px\"\u003e\u003cthead\u003e\u003ctr style=\"background:#1e293b;color:#38bdf8\"\u003e\u003cth style=\"border:1px solid #475569;padding:8px\"\u003eĐại lượng\u003c/th\u003e\u003cth style=\"border:1px solid #475569;padding:8px\"\u003eSố phần tử lấy ra\u003c/th\u003e\u003cth style=\"border:1px solid #475569;padding:8px\"\u003eCó thứ tự không?\u003c/th\u003e\u003cth style=\"border:1px solid #475569;padding:8px\"\u003eCông thức\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003e\u003cb\u003eHoán vị \\(P_n\\)\u003c/b\u003e\u003c/td\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003eLấy đủ cả \\(n\\)\u003c/td\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003eCÓ thứ tự\u003c/td\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003e\\(P_n = n!\\)\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003e\u003cb\u003eChỉnh hợp \\(A_n^k\\)\u003c/b\u003e\u003c/td\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003eLấy \\(k\\) phần tử \\((k \\le n)\\)\u003c/td\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003eCÓ thứ tự\u003c/td\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003e\\(A_n^k = \\frac{n!}{(n-k)!}\\)\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003e\u003cb\u003eTổ hợp \\(C_n^k\\)\u003c/b\u003e\u003c/td\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003eLấy \\(k\\) phần tử \\((k \\le n)\\)\u003c/td\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003eKHÔNG thứ tự\u003c/td\u003e\u003ctd style=\"border:1px solid #475569;padding:8px\"\u003e\\(C_n^k = \\frac{n!}{k!(n-k)!}\\)\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003cp\u003e\u003cb\u003e2. Câu hỏi trắc nghiệm tâm lý:\u003c/b\u003e \u003ci\u003e\"Đổi chỗ hai phần tử trong nhóm được chọn có tạo ra phương án mới không?\"\u003c/i\u003e -\u003e Nếu CÓ: Chỉnh hợp / Hoán vị; nếu KHÔNG: Tổ hợp.\u003c/p\u003e","formula":"\\[ A_n^k = k! \\times C_n^k, \\quad P_n = A_n^n \\]","note":"Khi chọn nhóm đối tượng cùng vai trò: Tổ hợp. Khi phân chia chức vụ/thứ hạng: Chỉnh hợp.","ex":[["Ví dụ 1: Đoạn thẳng vs Vectơ","Cho 10 điểm phân biệt. Số đoạn thẳng nối 2 điểm là \\(C_{10}^2 = 45\\) (không kể thứ tự AB=BA). Số vectơ khác vectơ không nối 2 điểm là \\(A_{10}^2 = 90\\) (có thứ tự hướng \\(\\vec{AB} \\ne \\vec{BA}\\))."],["Ví dụ 2: Chọn đại biểu đi dự hội nghị","Chọn 5 bạn từ 20 bạn: Dùng tổ hợp \\(C_{20}^5 = 15504\\) cách."],["Ví dụ 3: Bầu ban cán sự có chức danh","Chọn 3 bạn từ 20 bạn làm Lớp trưởng, Bí thư, Lớp phó: Dùng chỉnh hợp \\(A_{20}^3 = 6840\\) cách."],["Ví dụ 4: Xếp toàn bộ người vào ghế","Xếp 6 người vào 6 vị trí ghế: Dùng hoán vị \\(P_6 = 6! = 720\\) cách."]],"checks":[{"q":"Chọn 4 học sinh từ 30 học sinh đi trực nhật thì dùng đại lượng nào?","o":["Tổ hợp \\(C_{30}^4\\)","Chỉnh hợp \\(A_{30}^4\\)","Hoán vị \\(P_4\\)","Quy tắc cộng"],"a":0,"e":"Không phân biệt thứ tự/vai trò =\u003e Tổ hợp."},{"q":"Có bao nhiêu vectơ khác vectơ không được lập từ các đỉnh của hình bát giác đều?","o":["\\(A_8^2 = 56\\)","\\(C_8^2 = 28\\)","64","16"],"a":0,"e":"Vectơ có phân biệt điểm đầu - điểm cuối nên dùng Chỉnh hợp: A(8, 2) = 56."},{"q":"Có bao nhiêu đường chéo trong một đa giác lồi 12 đỉnh?","o":["54 (\\(C_{12}^2 - 12\\))","66","132","24"],"a":0,"e":"Số đường chéo = C(12, 2) - 12 = 66 - 12 = 54."},{"q":"Rút ngẫu nhiên 5 lá bài từ bộ bài 52 lá. Số cách rút là:","o":["\\(C_{52}^5 = 2.598.960\\)","\\(A_{52}^5\\)","\\(52^5\\)","\\(5!\\)"],"a":0,"e":"Rút 5 lá cầm trên tay là tập con 5 phần tử =\u003e Tổ hợp C(52, 5)."},{"q":"Mối quan hệ nào sau đây luôn đúng với \\(1 \\le k \\le n\\)?","o":["\\(A_n^k \\ge C_n^k\\)","\\(A_n^k \u003c C_n^k\\)","\\(A_n^k = C_n^k\\)","\\(A_n^k + C_n^k = n!\\)"],"a":0,"e":"A(n, k) = k! * C(n, k) \u003e= C(n, k) do k! \u003e= 1."}]},{"title":"Bài Toán Đếm Hình Học và Ứng Dụng Đại Số Tổ Hợp","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Đếm các đối tượng hình học:\u003c/b\u003e Cho \\(n\\) điểm phân biệt trên mặt phẳng, trong đó không có 3 điểm nào thẳng hàng:\u003c/p\u003e\u003cp\u003e• Số đoạn thẳng tạo thành: \\(N_{\\text{đoạn}} = C_n^2 = \\frac{n(n-1)}{2}\\).\u003c/p\u003e\u003cp\u003e• Số vectơ khác \\(\\vec{0}\\) tạo thành: \\(N_{\\text{vectơ}} = A_n^2 = n(n-1)\\).\u003c/p\u003e\u003cp\u003e• Số tam giác tạo thành: \\(N_{\\text{tam giác}} = C_n^3 = \\frac{n(n-1)(n-2)}{6}\\).\u003c/p\u003e\u003cp\u003e• Số đường chéo của đa giác lồi \\(n\\) cạnh: \\(N_{\\text{chéo}} = C_n^2 - n = \\frac{n(n-3)}{2}\\).\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Đếm số giao điểm của các đường thẳng:\u003c/b\u003e Cho \\(n\\) đường thẳng đôi một cắt nhau và không có 3 đường nào đồng quy, số giao điểm là \\(C_n^2\\).\u003c/p\u003e","formula":"\\[ N_{\\text{chéo}} = C_n^2 - n = \\frac{n(n-3)}{2}, \\quad N_{\\Delta} = C_n^3 \\]","note":"Nếu có k điểm thẳng hàng thì số tam giác bị giảm đi C_k^3 (vì 3 điểm thẳng hàng không tạo thành tam giác).","ex":[["Ví dụ 1: Đếm đường chéo lục giác","Một hình lục giác lồi có bao nhiêu đường chéo? Lời giải: \\(N = C_6^2 - 6 = 15 - 6 = 9\\) đường chéo (hoặc \\(\\frac{6(6-3)}{2} = 9\\))."],["Ví dụ 2: Điểm thẳng hàng tạo tam giác","Cho 12 điểm phân biệt, trong đó có đúng 4 điểm thẳng hàng, ngoài ra không có 3 điểm nào khác thẳng hàng. Có bao nhiêu tam giác? Lời giải: Tổng số tam giác chọn từ 12 điểm: \\(C_{12}^3 = 220\\). Số bộ 3 điểm thẳng hàng không tạo tam giác: \\(C_4^3 = 4\\). Số tam giác thực tế: \\(220 - 4 = 216\\)."],["Ví dụ 3: Đếm hình chữ nhật trên lưới ô vuông","Trên mặt phẳng có 6 đường thẳng song song nằm ngang và 5 đường thẳng song song thẳng đứng cắt nhau. Có bao nhiêu hình chữ nhật được tạo thành? Lời giải: Chọn 2 đường ngang từ 6 đường: \\(C_6^2 = 15\\). Chọn 2 đường dọc từ 5 đường: \\(C_5^2 = 10\\). Số hình chữ nhật: \\(15 \\times 10 = 150\\)."],["Ví dụ 4: Chọn bi đủ màu từ hộp","Một hộp có 5 bi đỏ, 4 bi xanh và 3 bi vàng. Có bao nhiêu cách chọn 3 bi có đủ cả 3 màu? Lời giải: Chọn 1 đỏ, 1 xanh, 1 vàng: \\(C_5^1 \\times C_4^1 \\times C_3^1 = 5 \\times 4 \\times 3 = 60\\) cách."]],"checks":[{"q":"Số đường chéo của đa giác lồi 10 cạnh là:","o":["35","45","90","20"],"a":0,"e":"C(10, 2) - 10 = 45 - 10 = 35."},{"q":"Cho 15 điểm trong đó không có 3 điểm nào thẳng hàng. Số tam giác có 3 đỉnh lấy từ các điểm đó là:","o":["455 (\\(C_{15}^3\\))","2730","105","45"],"a":0,"e":"C(15, 3) = (15 * 14 * 13) / 6 = 455."},{"q":"Có bao nhiêu hình chữ nhật được tạo thành từ 4 đường thẳng song song nằm ngang cắt 6 đường thẳng song song thẳng đứng?","o":["90 (\\(C_4^2 \\times C_6^2\\))","24","60","120"],"a":0,"e":"C(4, 2) * C(6, 2) = 6 * 15 = 90."},{"q":"Một hộp có 6 bi đỏ và 4 bi xanh. Có bao nhiêu cách chọn 4 viên bi trong đó có đúng 2 bi đỏ và 2 bi xanh?","o":["90 (\\(C_6^2 \\times C_4^2\\))","210","15","6"],"a":0,"e":"C(6, 2) * C(4, 2) = 15 * 6 = 90."},{"q":"Đa giác lồi có 20 đường chéo thì số đỉnh của đa giác là:","o":["8 đỉnh","7 đỉnh","9 đỉnh","10 đỉnh"],"a":0,"e":"n(n-3)/2 = 20 =\u003e n(n-3) = 40 =\u003e n = 8."}]}];
+const PRACTICE = [{"q":"Giá trị của biểu thức \\(P = \\frac{7! - 6!}{5!}\\) bằng:","o":["36","42","6","120"],"a":0,"e":"6!(7 - 1) / 5! = 6 * 6 = 36."},{"q":"Số cách chọn và xếp thứ tự 3 vận động viên chạy tiếp sức từ 8 vận động viên là:","o":["\\(A_8^3 = 336\\)","\\(C_8^3 = 56\\)","24","512"],"a":0,"e":"8 * 7 * 6 = 336."},{"q":"Số cách chọn một nhóm gồm 4 bạn từ một lớp có 30 học sinh là:","o":["\\(C_{30}^4 = 27405\\)","\\(A_{30}^4\\)","120","810.000"],"a":0,"e":"C(30, 4) = 27405."},{"q":"Cho 10 điểm trong mặt phẳng không có 3 điểm nào thẳng hàng. Có bao nhiêu tam giác tạo thành?","o":["120 tam giác (\\(C_{10}^3\\))","720 tam giác","30 tam giác","45 tam giác"],"a":0,"e":"C(10, 3) = 120."},{"q":"Có bao nhiêu cách xếp 5 học sinh A, B, C, D, E ngồi vào một hàng 5 ghế sao cho A và B ngồi cạnh nhau?","o":["48 cách (\\(2! \\times 4!\\))","24 cách","120 cách","12 cách"],"a":0,"e":"2! * 4! = 2 * 24 = 48."},{"q":"Một hộp có 5 bi đỏ và 7 bi xanh. Có bao nhiêu cách chọn 4 viên bi gồm 2 bi đỏ và 2 bi xanh?","o":["210 cách (\\(C_5^2 \\times C_7^2\\))","495 cách","35 cách","140 cách"],"a":0,"e":"C(5,2) * C(7,2) = 10 * 21 = 210."},{"q":"Số đường chéo của một đa giác lồi 10 cạnh là:","o":["35 (\\(C_{10}^2 - 10\\))","45","90","20"],"a":0,"e":"C(10, 2) - 10 = 45 - 10 = 35."},{"q":"Tìm \\(n\\) thỏa mãn \\(C_n^2 = 15\\):","o":["\\(n = 6\\)","\\(n = 5\\)","\\(n = 7\\)","\\(n = 8\\)"],"a":0,"e":"n(n - 1) / 2 = 15 \u003c=\u003e n(n - 1) = 30 \u003c=\u003e n = 6."},{"q":"Có bao nhiêu số tự nhiên có 5 chữ số khác nhau lập từ các chữ số {1, 2, 3, 4, 5, 6, 7}?","o":["\\(A_7^5 = 2520\\)","\\(C_7^5 = 21\\)","16807","120"],"a":0,"e":"A(7, 5) = 7 * 6 * 5 * 4 * 3 = 2520."},{"q":"Số tập hợp con gồm 3 phần tử của một tập hợp có 8 phần tử là:","o":["56 (\\(C_8^3\\))","336","24","512"],"a":0,"e":"C(8, 3) = 56."},{"q":"Một hộp có 8 viên bi trắng và 4 viên bi đen. Lấy ngẫu nhiên 3 viên bi. Số cách lấy ít nhất 1 bi đen là:","o":["164 (\\(C_{12}^3 - C_8^3\\))","220","56","120"],"a":0,"e":"C(12, 3) - C(8, 3) = 220 - 56 = 164."},{"q":"Số nghiệm nguyên dương \\(n\\) thỏa mãn \\(A_n^3 = 24 C_n^2\\) là:","o":["\\(n = 14\\)","\\(n = 12\\)","\\(n = 10\\)","\\(n = 8\\)"],"a":0,"e":"n(n-1)(n-2) = 24 * n(n-1)/2 \u003c=\u003e n - 2 = 12 \u003c=\u003e n = 14."}];
+const QUIZ_MC = [{"q":"Giá trị của \\(P_4 = 4!\\) bằng:","o":["24","12","16","8"],"a":0,"e":"4 * 3 * 2 * 1 = 24."},{"q":"Giá trị của \\(A_5^2\\) bằng:","o":["20","10","25","120"],"a":0,"e":"5 * 4 = 20."},{"q":"Giá trị của \\(C_6^3\\) bằng:","o":["20","120","60","18"],"a":0,"e":"(6 * 5 * 4) / 6 = 20."},{"q":"Số cách xếp 5 bạn học sinh thành một hàng dọc là:","o":["120 cách (\\(5!\\))","25 cách","20 cách","60 cách"],"a":0,"e":"5! = 120."},{"q":"Số cách chọn 3 bạn từ 10 bạn đi thi học sinh giỏi là:","o":["\\(C_{10}^3 = 120\\)","\\(A_{10}^3 = 720\\)","30","1000"],"a":0,"e":"C(10, 3) = 120."},{"q":"Số cách phân công 3 bạn vào 3 chức vụ Lớp trưởng, Lớp phó, Thủ quỹ từ 10 bạn là:","o":["\\(A_{10}^3 = 720\\)","\\(C_{10}^3 = 120\\)","30","24"],"a":0,"e":"A(10, 3) = 720."},{"q":"Đẳng thức nào sau đây ĐÚNG?","o":["\\(C_n^k = C_n^{n-k}\\)","\\(A_n^k = C_n^k\\)","\\(P_n = n\\)","\\(0! = 0\\)"],"a":0,"e":"Tính chất đối xứng của tổ hợp."},{"q":"Từ 7 chữ số khác nhau có thể lập được bao nhiêu số tự nhiên có 3 chữ số khác nhau?","o":["\\(A_7^3 = 210\\)","\\(C_7^3 = 35\\)","343","21"],"a":0,"e":"7 * 6 * 5 = 210."},{"q":"Có bao nhiêu đoạn thẳng nối từ 8 điểm phân biệt không thẳng hàng?","o":["28 (\\(C_8^2\\))","56","16","64"],"a":0,"e":"C(8, 2) = 28."},{"q":"Tìm \\(n\\) biết \\(P_n = 120\\):","o":["\\(n = 5\\)","\\(n = 4\\)","\\(n = 6\\)","\\(n = 3\\)"],"a":0,"e":"5! = 120."},{"q":"Số cách chọn 2 quả cầu cùng màu từ 4 quả đỏ và 5 quả xanh là:","o":["16 (\\(C_4^2 + C_5^2 = 6 + 10\\))","20","36","9"],"a":0,"e":"C(4, 2) + C(5, 2) = 6 + 10 = 16."},{"q":"Biểu thức \\(C_{n-1}^{k-1} + C_{n-1}^k\\) bằng:","o":["\\(C_n^k\\)","\\(C_n^{k-1}\\)","\\(A_n^k\\)","\\(C_{n+1}^k\\)"],"a":0,"e":"Công thức tam giác Pascal."}];
+const QUIZ_TF = [{"prompt":"Cho tập hợp \\(S = \\{1, 2, 3, 4, 5, 6\\}\\):","items":[{"text":"a) Số hoán vị của tập \\(S\\) là \\(P_6 = 720\\).","ans":true,"exp":"Đúng: 6! = 720."},{"text":"b) Số cách chọn 3 phần tử tùy ý từ \\(S\\) là \\(C_6^3 = 20\\).","ans":true,"exp":"Đúng: C(6, 3) = 20."},{"text":"c) Số số tự nhiên có 4 chữ số khác nhau lập từ \\(S\\) là \\(A_6^4 = 360\\).","ans":true,"exp":"Đúng: 6 * 5 * 4 * 3 = 360."},{"text":"d) Số tập hợp con của \\(S\\) có đúng 2 phần tử là \\(A_6^2 = 30\\).","ans":false,"exp":"Sai: Tập hợp con không phân biệt thứ tự nên là C(6, 2) = 15."}]},{"prompt":"Xét lớp học có 15 học sinh nam và 10 học sinh nữ:","items":[{"text":"a) Có \\(C_{25}^5\\) cách chọn 5 bạn học sinh bất kỳ tham gia hội thao.","ans":true,"exp":"Đúng: Tổng 25 bạn chọn 5 =\u003e C(25, 5)."},{"text":"b) Có \\(C_{15}^3 \\times C_{10}^2 = 455 \\times 45 = 20.475\\) cách chọn 5 bạn gồm 3 nam và 2 nữ.","ans":true,"exp":"Đúng."},{"text":"c) Số cách chọn 1 Trưởng đoàn, 1 Phó đoàn từ 25 bạn là \\(A_{25}^2 = 600\\) cách.","ans":true,"exp":"Đúng: 25 * 24 = 600."},{"text":"d) Số cách chọn 5 bạn mà không có bạn nữ nào là \\(C_{10}^5\\).","ans":false,"exp":"Sai: Không có nữ tức là chọn 5 bạn toàn nam =\u003e C(15, 5)."}]},{"prompt":"Xét tính đúng sai của các công thức đại số tổ hợp:","items":[{"text":"a) \\(A_n^k = k! \\times C_n^k\\) với \\(1 \\le k \\le n\\).","ans":true,"exp":"Đúng."},{"text":"b) \\(C_n^k = C_n^{n-k}\\) với \\(0 \\le k \\le n\\).","ans":true,"exp":"Đúng."},{"text":"c) \\(C_n^0 + C_n^1 + \\dots + C_n^n = 2^n\\).","ans":true,"exp":"Đúng."},{"text":"d) \\(A_n^k\\) luôn nhỏ hơn \\(C_n^k\\) với mọi \\(1 \\le k \\le n\\).","ans":false,"exp":"Sai: A_n^k = k! * C_n^k \u003e= C_n^k (vì k! \u003e= 1)."}]},{"prompt":"Một hộp có 6 bi đỏ và 4 bi xanh:","items":[{"text":"a) Có \\(C_{10}^3 = 120\\) cách chọn ngẫu nhiên 3 viên bi.","ans":true,"exp":"Đúng: C(10, 3) = 120."},{"text":"b) Có \\(C_4^3 = 4\\) cách chọn 3 viên bi toàn màu xanh.","ans":true,"exp":"Đúng."},{"text":"c) Có \\(120 - 4 = 116\\) cách chọn 3 viên bi có ít nhất 1 viên bi đỏ.","ans":true,"exp":"Đúng theo phương pháp phần bù."},{"text":"d) Số cách chọn 3 viên bi có đủ cả 2 màu là 100 cách.","ans":false,"exp":"Sai: Có đủ 2 màu = Tổng - (3 đỏ hoặc 3 xanh) = 120 - (C(6,3) + C(4,3)) = 120 - (20 + 4) = 96 cách."}]}];
+const QUIZ_SA = [{"q":"Tính giá trị của \\(P_5 = 5!\\).","ans":"120","explain":"5! = 120."},{"q":"Tính giá trị của \\(A_6^3\\).","ans":"120","explain":"6 * 5 * 4 = 120."},{"q":"Tính giá trị của \\(C_7^3\\).","ans":"35","explain":"(7 * 6 * 5) / 6 = 35."},{"q":"Tìm số tự nhiên \\(n\\) thỏa mãn \\(A_n^2 = 30\\).","ans":"6","explain":"n(n - 1) = 30 =\u003e n = 6."},{"q":"Có bao nhiêu đường chéo trong một đa giác lồi 7 đỉnh?","ans":"14","explain":"C(7, 2) - 7 = 21 - 7 = 14."},{"q":"Tính giá trị của \\(C_9^7\\).","ans":"36","explain":"C(9, 7) = C(9, 2) = (9 * 8) / 2 = 36."}];
+
+/* ==================== CONTROLLERS ==================== */
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = '#7eeeff';
+  } else {
+    st_profile.textContent = 'Chưa lưu';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  const p = getProfile();
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => {
+    const opts = w.o || w.options || w.opts || [];
+    return `<div class="card" style="margin:10px 0">
+      <b>Tình huống ${i+1}:</b> ${w.q || w.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => {
+          const isSel = saved[i] === oi;
+          return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+            <span class="letter">${String.fromCharCode(65+oi)}</span>
+            <span class="text">${opt}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    const title = u.title || u.t || `Đơn vị kiến thức ${idx+1}`;
+    const src = u.src || "SGK Cánh Diều / KNTT / CTST";
+    const core = u.core || u.theory || "";
+    const formula = u.formula || "\\[\\text{Công thức cốt lõi}\\]";
+    const note = u.note || "Ghi nhớ phương pháp giải và các trường hợp đặc biệt.";
+    const exList = (u.ex || u.examples || []).map(e => Array.isArray(e) ? e : [e.title || "Ví dụ mẫu", (e.content ? `<b>Đề bài:</b> ${e.content}<br>` : "") + `<b>Lời giải:</b> ${e.solution || e.sol || ""}`]);
+    const checkList = (u.checks || u.qcs || []).map(c => ({
+      q: c.q || c.prompt || "",
+      o: c.o || c.options || c.opts || [],
+      a: (c.a !== undefined ? c.a : c.ans),
+      e: c.e || c.exp || c.explain || c.fb || ""
+    }));
+
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${title}</b>
+          <small>${src} • ${exList.length} Ví dụ • ${checkList.length} Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <div>${core}</div>
+        <div class="formula">${formula}</div>
+        <div class="callout warn">${note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 CÁC VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${exList.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${checkList.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  const checkList = (u.checks || u.qcs || []).map(c => ({
+    q: c.q || c.prompt || "",
+    o: c.o || c.options || c.opts || [],
+    a: (c.a !== undefined ? c.a : c.ans),
+    e: c.e || c.exp || c.explain || c.fb || ""
+  }));
+  let correct = 0;
+  checkList.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span class="qa-pass">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span class="qa-fail">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: checkList.length || 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => {
+    const tag = p.tag || (i < 4 ? "Nhận biết" : (i < 8 ? "Thông hiểu" : "Vận dụng"));
+    const opts = p.o || p.options || p.opts || [];
+    const ans = (p.a !== undefined ? p.a : p.ans);
+    const exp = p.e || p.explain || p.exp || p.fb || "";
+    return `<div class="card" style="margin:10px 0" id="prCard${i}">
+      <b>Câu ${i+1} [${tag}]:</b> ${p.q || p.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === ans ? 'correct' : 'wrong') : ''}">
+          <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+      <div id="prFb${i}" style="margin-top:6px">
+        ${saved[i] ? `<div class="callout ${saved[i].sel === ans ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === ans ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+ans)})<br><small>${exp}</small></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  const ans = (p.a !== undefined ? p.a : p.ans);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === ans };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => {
+    const opts = q.o || q.options || q.opts || [];
+    return `<div class="card" style="margin:8px 0">
+      <b>Câu ${i+1}:</b> ${q.q || q.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option">
+          <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => {
+    const ctx = q.context || q.prompt || "";
+    const items = q.items || [];
+    return `<div class="card" style="margin:8px 0">
+      <p><b>Câu ${i+1}:</b> ${ctx}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+        ${items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+          <span style="font-size:14px">${it.text || it.t || ""}</span>
+          <div style="display:flex;gap:8px">
+            <label class="tf-pill tf-true ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> ✓ Đúng
+            </label>
+            <label class="tf-pill tf-false ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> ✗ Sai
+            </label>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q || q.prompt || ""}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án số..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  // P1 Calculation
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const ans = (q.a !== undefined ? q.a : q.ans);
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === ans) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  // P2 Calculation
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    const items = q.items || [];
+    items.forEach((it, ii) => {
+      const expected = (it.ans === true || it.ans === 1 || it.ans === "1" ? 1 : 0);
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === expected) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  // P3 Calculation
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    const accepted = q.accepted || (Array.isArray(q.ans) ? q.ans : [String(q.ans)]);
+    if(accepted.some(acc => String(acc).trim().toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  
+  // ⚡ TỰ ĐỘNG ĐỒNG BỘ NGẦM VỀ GOOGLE SHEETS
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    code: p.code || '',
+    lesson: document.querySelector('.lesson-title-line') ? document.querySelector('.lesson-title-line').innerText : 'Toán E-Learning',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}. Hãy kiểm tra kết nối mạng.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU bài học này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại bài học thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+function autoFitGoals(){
+  const goalGrid = document.getElementById('goalGrid');
+  if(!goalGrid) return;
+  const cards = goalGrid.querySelectorAll('.goal-card');
+  const count = cards.length;
+  if(count === 0) return;
+  let maxLen = 0;
+  cards.forEach(c => {
+    const p = c.querySelector('.goal-text');
+    if(p && p.textContent.length > maxLen) maxLen = p.textContent.length;
+  });
+  let fontSize = '13px', lineHeight = '1.45', padding = '10px 12px';
+  if(count <= 4){
+    if(maxLen > 140){ fontSize = '12px'; lineHeight = '1.38'; padding = '8px 10px'; }
+    else if(maxLen > 90){ fontSize = '13px'; lineHeight = '1.45'; padding = '10px 12px'; }
+    else { fontSize = '14px'; lineHeight = '1.5'; padding = '12px 14px'; }
+  }
+  cards.forEach(c => {
+    c.style.padding = padding;
+    const p = c.querySelector('.goal-text');
+    if(p){ p.style.fontSize = fontSize; p.style.lineHeight = lineHeight; }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  autoFitGoals();
+  setTimeout(() => {
+    // Math Lab ready
+    typeset();
+    autoFitGoals();
+  }, 120);
+});
+window.addEventListener('resize', autoFitGoals);
+</script>
+</body>
+</html>

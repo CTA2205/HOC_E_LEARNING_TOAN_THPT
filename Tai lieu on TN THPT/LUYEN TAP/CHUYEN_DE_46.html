@@ -1,0 +1,2213 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên đề 46: Lãi suất Ngân hàng & Tăng trưởng Lũy thừa | PQC E-Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: { ignoreHtmlClass: 'tex2jax_ignore', processHtmlClass: 'tex2jax_process' },
+      loader: { load: ['[tex]/ams'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-surface: #131d31;
+      --bg-surface-elevated: #1a2744;
+      --bg-card: #18233c;
+      --border-subtle: #24355a;
+      --border-accent: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --gold: #ffd559;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.25);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+    }
+    .layout { display: flex; width: 100%; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 50;
+    }
+    .brand-box {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(59,130,246,0.08) 0%, transparent 100%);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand-logo-text {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--primary-light);
+    }
+    .home-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(6,182,212,0.1);
+      border: 1px solid rgba(6,182,212,0.25);
+      transition: 0.2s ease;
+    }
+    .home-link:hover { background: rgba(6,182,212,0.2); }
+    .teacher-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 12px;
+      background: var(--bg-surface-elevated);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary);
+    }
+    .side-meta {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .side-progress-card {
+      margin: 16px 20px;
+      padding: 14px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-body);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .lesson-toc-list {
+      list-style: none;
+      padding: 10px 16px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toc-item:hover {
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+    }
+    .toc-item.active {
+      background: linear-gradient(90deg, rgba(59,130,246,0.18), rgba(6,182,212,0.12));
+      color: var(--primary-light);
+      border-left: 3px solid var(--accent);
+    }
+    .toc-subunits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 12px 10px;
+    }
+    .unit-badge-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 0;
+      text-align: center;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .unit-badge-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow-y: auto;
+    }
+    .sticky-hero-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-3lines {
+      padding: 16px 36px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .hero-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .hero-3lines h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .tab-nav {
+      display: flex;
+      gap: 4px;
+      padding: 0 36px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active {
+      color: var(--primary-light);
+      border-bottom-color: var(--accent);
+    }
+    .content-area {
+      padding: 32px 36px 60px;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .formula-box {
+      background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(6,182,212,0.08));
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 16px 0;
+      color: #e2e8f0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .yccd-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+    }
+    .yccd-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+    .yccd-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-bottom: 4px;
+    }
+    .yccd-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .form-control {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 16px rgba(59,130,246,0.4);
+      transform: translateY(-1px);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #0891b2);
+      color: #fff;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+    .btn-outline:hover {
+      background: var(--bg-surface-elevated);
+      color: #fff;
+    }
+    .question-block {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .question-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .q-number {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(6,182,212,0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(6,182,212,0.2);
+    }
+    .q-points {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .q-content {
+      font-size: 14.5px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .opt-btn:hover {
+      background: var(--bg-surface);
+      border-color: var(--primary-light);
+    }
+    .opt-btn.selected {
+      background: rgba(59,130,246,0.15);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .opt-btn.correct {
+      background: rgba(16,185,129,0.2) !important;
+      border-color: var(--success) !important;
+      color: #fff !important;
+    }
+    .opt-btn.incorrect {
+      background: rgba(239,68,68,0.2) !important;
+      border-color: var(--danger) !important;
+      color: #fff !important;
+    }
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: rgba(15,23,42,0.8);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .unit-section {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+    .unit-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+    .unit-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .unit-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .example-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .example-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .solution-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .mathlab-container {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 992px) {
+      .mathlab-container { grid-template-columns: 1fr; }
+    }
+    .mathlab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .mathlab-canvas-wrap {
+      background: #060b14;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      min-height: 360px;
+      position: relative;
+    }
+    canvas {
+      background: transparent;
+      max-width: 100%;
+      height: auto;
+    }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .range-input {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--bg-body);
+      border-radius: 999px;
+      outline: none;
+    }
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+    }
+    .stat-badge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stat-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+    .stat-badge-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-top: 2px;
+    }
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .tf-table th, .tf-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+    }
+    .tf-table th {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      text-align: left;
+    }
+    .tf-btn-group {
+      display: flex;
+      gap: 6px;
+    }
+    .tf-btn {
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tf-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tf-btn.correct { background: var(--success) !important; color: #fff !important; }
+    .tf-btn.incorrect { background: var(--danger) !important; color: #fff !important; }
+    .sa-input-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .summary-score-banner {
+      background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(6,182,212,0.1));
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .summary-score-val {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+      margin: 10px 0;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      width: 90%;
+      max-width: 650px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <span class="brand-logo-text">PQC • E-LEARNING</span>
+          <a href="../index.html" class="home-link">🏛️ CỔNG CHÍNH ➔</a>
+        </div>
+        <div class="teacher-badge">
+          <span>👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</span>
+          <span style="font-size:10.5px; opacity:0.85;">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</span>
+        </div>
+        <div class="side-meta">
+          <span>ÔN THI TỐT NGHIỆP THPT & ĐGNL</span>
+          <span style="color:var(--primary-light); font-weight:700;">CHUYÊN ĐỀ 46: LÃI SUẤT & TĂNG TRƯỞNG</span>
+        </div>
+      </div>
+
+      <div class="side-progress-card">
+        <div class="progress-label">
+          <span>Tiến độ bài học</span>
+          <span id="sideProgressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="sideProgressBar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <ul class="lesson-toc-list">
+        <li class="toc-item active" data-tab="start" id="toc_start">
+          <span>📌</span> 0. Hồ sơ & Mục tiêu
+        </li>
+        <li class="toc-item" data-tab="warmup" id="toc_warmup">
+          <span>⚡</span> 1. Khởi động gợi mở (8 câu)
+        </li>
+        <li class="toc-item" data-tab="learn" id="toc_learn">
+          <span>📖</span> 2. Math Lab & 8 Đơn vị kiến thức
+        </li>
+        <div class="toc-subunits" id="tocSubUnits">
+          <div class="unit-badge-btn" onclick="scrollToUnit(1)">ĐV 1</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(2)">ĐV 2</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(3)">ĐV 3</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(4)">ĐV 4</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(5)">ĐV 5</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(6)">ĐV 6</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(7)">ĐV 7</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(8)">ĐV 8</div>
+        </div>
+        <li class="toc-item" data-tab="practice" id="toc_practice">
+          <span>🎯</span> 3. Luyện tập vận dụng (12 câu)
+        </li>
+        <li class="toc-item" data-tab="quiz" id="toc_quiz">
+          <span>📝</span> 4. Kiểm tra năng lực (10 điểm)
+        </li>
+        <li class="toc-item" data-tab="summary" id="toc_summary">
+          <span>🏆</span> 5. Tổng kết & Nộp bài
+        </li>
+      </ul>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+      <div class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="hero-kicker">TOÁN 11 & 12 • ỨNG DỤNG MŨ - LOGARIT THỰC TIỄN • HỌC KỲ II</div>
+          <div class="hero-badge-wrap">
+            <span class="hero-badge">CHUYÊN ĐỀ 46</span>
+          </div>
+          <h1>Lãi suất Ngân hàng & Tăng trưởng Lũy thừa</h1>
+        </div>
+        <div class="tab-nav" id="tabs">
+          <button class="tab-btn active" data-tab="start">📌 Bắt đầu</button>
+          <button class="tab-btn" data-tab="warmup">⚡ Khởi động</button>
+          <button class="tab-btn" data-tab="learn">📖 Học bài & Math Lab</button>
+          <button class="tab-btn" data-tab="practice">🎯 Luyện tập</button>
+          <button class="tab-btn" data-tab="quiz">📝 Kiểm tra (10đ)</button>
+          <button class="tab-btn" data-tab="summary">🏆 Tổng kết</button>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <!-- TAB 0: START -->
+        <div class="tab-pane active" id="tab-start">
+          <div class="card">
+            <h3 class="card-title">Hồ sơ Học sinh</h3>
+            <div class="input-row">
+              <div class="form-group">
+                <label class="form-label">Họ và tên</label>
+                <input type="text" id="studentName" class="form-control" placeholder="Nhập họ và tên..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Lớp</label>
+                <input type="text" id="studentClass" class="form-control" placeholder="Ví dụ: 12A1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Trường THPT</label>
+                <input type="text" id="studentSchool" class="form-control" placeholder="Ví dụ: Trường Phổ thông Thực hành Sư phạm" />
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()">💾 Lưu thông tin học sinh</button>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Mục tiêu & Yêu cầu cần đạt (YCCĐ - GDPT 2018)</h3>
+            <div class="grid-2">
+              <div class="yccd-card">
+                <div class="yccd-icon">💰</div>
+                <div class="yccd-text">
+                  <h4>Mô hình Tài chính & Lãi suất</h4>
+                  <p>Phân biệt chính xác bài toán Lãi đơn, Lãi kép một lần gửi, Gửi tiết kiệm định kỳ hàng tháng (gửi góp) và Vay vốn trả góp niên kim.</p>
+                </div>
+              </div>
+              <div class="yccd-card">
+                <div class="yccd-icon">📈</div>
+                <div class="yccd-text">
+                  <h4>Tăng trưởng & Phân rã Lũy thừa</h4>
+                  <p>Thiết lập và giải quyết bài toán tăng trưởng dân số, nuôi cấy vi khuẩn sinh học \(N(t) = N_0 e^{kt}\), chu kỳ bán rã và định niên đại Cacbon-14.</p>
+                </div>
+              </div>
+              <div class="yccd-card">
+                <div class="yccd-icon">🔊</div>
+                <div class="yccd-text">
+                  <h4>Thang đo Logarit Tự nhiên & Kỹ thuật</h4>
+                  <p>Vận dụng hàm số logarit tính mức cường độ âm (\(\text{dB}\)), độ chấn động địa chấn Richter và nồng độ \(\text{pH}\) trong dung dịch hóa học.</p>
+                </div>
+              </div>
+              <div class="yccd-card">
+                <div class="yccd-icon">🧮</div>
+                <div class="yccd-text">
+                  <h4>Kỹ năng Bấm máy Casio & Biện luận</h4>
+                  <p>Sử dụng thành thạo chức năng SOLVE, TABLE và các công thức đóng gói để giải quyết nhanh đề thi ĐGNL & Tốt nghiệp THPT.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: WARMUP -->
+        <div class="tab-pane" id="tab-warmup">
+          <div class="card">
+            <h3 class="card-title">8 Câu Khởi động Tình huống Thực tiễn</h3>
+            <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:16px;">
+              Hãy hoàn thành 8 câu trắc nghiệm khởi động nhanh để củng cố các định lý cơ bản về lũy thừa và logarit trước khi khám phá mô hình chuyên sâu.
+            </p>
+            <div id="warmupContainer"></div>
+            <div style="display:flex; gap:12px; margin-top:20px;">
+              <button class="btn btn-accent" onclick="submitWarmup()">⚡ Chấm điểm Khởi động</button>
+              <button class="btn btn-outline" onclick="resetWarmup()">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LEARN & MATH LAB -->
+        <div class="tab-pane" id="tab-learn">
+          <!-- MATH LAB -->
+          <div class="card">
+            <h3 class="card-title">Interactive Math Lab: Mô phỏng Lãi kép & Tăng trưởng Lũy thừa</h3>
+            <div class="mathlab-container">
+              <div class="mathlab-controls">
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>Số vốn ban đầu \(A_0\) (triệu VNĐ):</span>
+                    <span id="val_A0" style="color:var(--accent); font-weight:700;">100 tr</span>
+                  </div>
+                  <input type="range" class="range-input" id="slide_A0" min="10" max="500" step="10" value="100" oninput="updateMathLab()" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>Lãi suất \(r\) (% / năm):</span>
+                    <span id="val_r" style="color:var(--primary-light); font-weight:700;">8 %</span>
+                  </div>
+                  <input type="range" class="range-input" id="slide_r" min="1" max="25" step="0.5" value="8" oninput="updateMathLab()" />
+                </div>
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span>Thời gian \(n\) (năm):</span>
+                    <span id="val_n" style="color:var(--gold); font-weight:700;">10 năm</span>
+                  </div>
+                  <input type="range" class="range-input" id="slide_n" min="1" max="30" step="1" value="10" oninput="updateMathLab()" />
+                </div>
+
+                <div class="stat-badge-grid">
+                  <div class="stat-badge">
+                    <div style="color:var(--text-muted);">Lãi đơn sau \(n\) năm:</div>
+                    <div class="stat-badge-val" id="res_simple">180 tr</div>
+                  </div>
+                  <div class="stat-badge">
+                    <div style="color:var(--accent);">Lãi kép sau \(n\) năm:</div>
+                    <div class="stat-badge-val" id="res_compound">215.89 tr</div>
+                  </div>
+                  <div class="stat-badge">
+                    <div style="color:var(--gold);">Chênh lệch lãi sinh ra:</div>
+                    <div class="stat-badge-val" id="res_diff">+35.89 tr</div>
+                  </div>
+                  <div class="stat-badge">
+                    <div style="color:var(--success);">Thời gian gấp đôi vốn:</div>
+                    <div class="stat-badge-val" id="res_double">~9.0 năm</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mathlab-canvas-wrap">
+                <canvas id="growthCanvas" width="560" height="320"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 UNITS -->
+          <div id="unitsContainer"></div>
+        </div>
+
+        <!-- TAB 3: PRACTICE -->
+        <div class="tab-pane" id="tab-practice">
+          <div class="card">
+            <h3 class="card-title">12 Câu Luyện tập Vận dụng Chuyên sâu</h3>
+            <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:16px;">
+              Các bài toán mô hình thực tế trích từ đề thi thử THPT Quốc Gia và Đánh giá Năng lực ĐHQG.
+            </p>
+            <div id="practiceContainer"></div>
+            <div style="display:flex; gap:12px; margin-top:20px;">
+              <button class="btn btn-primary" onclick="submitPractice()">🎯 Chấm điểm Luyện tập</button>
+              <button class="btn btn-outline" onclick="resetPractice()">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: QUIZ -->
+        <div class="tab-pane" id="tab-quiz">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 class="card-title" style="margin-bottom:0;">Đề Kiểm tra Đánh giá Năng lực (10.0 Điểm)</h3>
+              <div style="display:flex; align-items:center; gap:8px; background:var(--bg-surface-elevated); padding:6px 14px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
+                <span>⏱️ Thời gian còn lại:</span>
+                <span id="timerDisplay" style="font-weight:800; color:var(--gold); font-size:15px;">45:00</span>
+              </div>
+            </div>
+
+            <!-- PHẦN I -->
+            <div style="margin-bottom:24px;">
+              <h4 style="color:var(--primary-light); margin-bottom:12px; font-size:15px;">PHẦN I: Trắc nghiệm 4 lựa chọn (12 câu - 3.0 điểm)</h4>
+              <div id="quizPart1Container"></div>
+            </div>
+
+            <!-- PHẦN II -->
+            <div style="margin-bottom:24px;">
+              <h4 style="color:var(--accent); margin-bottom:12px; font-size:15px;">PHẦN II: Trắc nghiệm Đúng / Sai (4 câu - 4.0 điểm)</h4>
+              <div id="quizPart2Container"></div>
+            </div>
+
+            <!-- PHẦN III -->
+            <div style="margin-bottom:24px;">
+              <h4 style="color:var(--gold); margin-bottom:12px; font-size:15px;">PHẦN III: Trắc nghiệm Trả lời ngắn (6 câu - 3.0 điểm)</h4>
+              <div id="quizPart3Container"></div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:24px;">
+              <button class="btn btn-accent" onclick="submitQuiz()">📝 Nộp bài Kiểm tra</button>
+              <button class="btn btn-outline" onclick="resetQuiz()">🔄 Làm lại Đề thi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: SUMMARY -->
+        <div class="tab-pane" id="tab-summary">
+          <div class="summary-score-banner">
+            <h2 style="font-size:20px; color:#fff;">BÁO CÁO KẾT QUẢ HỌC TẬP CHUYÊN ĐỀ 46</h2>
+            <div class="summary-score-val" id="finalTotalScore">0.0 / 10.0</div>
+            <p id="finalFeedback" style="color:var(--text-muted); font-size:14px;">Hãy hoàn thành các bài tập để nhận đánh giá chi tiết!</p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Bảng Tổng hợp Công thức Cốt lõi</h3>
+            <div class="formula-box">
+              <p><strong>1. Lãi kép cơ bản:</strong> \(S_n = A(1+r)^n \implies n = \log_{1+r}\left(\frac{S_n}{A}\right)\)</p>
+              <p style="margin-top:6px;"><strong>2. Gửi góp đầu kỳ hàng tháng:</strong> \(S_n = \frac{A(1+r)[(1+r)^n - 1]}{r}\)</p>
+              <p style="margin-top:6px;"><strong>3. Vay vốn trả góp đều mỗi tháng:</strong> \(a = \frac{N \cdot r(1+r)^n}{(1+r)^n - 1}\)</p>
+              <p style="margin-top:6px;"><strong>4. Tăng trưởng & Phóng xạ:</strong> \(N(t) = N_0 e^{kt}\), \(m(t) = m_0 \cdot \left(\frac{1}{2}\right)^{t/T}\)</p>
+              <p style="margin-top:6px;"><strong>5. Mức cường độ âm (\(\text{dB}\)):</strong> \(L = 10\lg\left(\frac{I}{I_0}\right) \iff I = I_0 \cdot 10^{L/10}\)</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Đồng bộ Kết quả về Google Sheets</h3>
+            <div style="display:flex; gap:12px;">
+              <button class="btn btn-primary" onclick="syncToGSheet()">☁️ Đồng bộ Kết quả ngay</button>
+              <button class="btn btn-outline" onclick="openAppsScriptModal()">📜 Xem mã nguồn Apps Script</button>
+            </div>
+            <div id="syncStatus" style="margin-top:12px; font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- APPS SCRIPT MODAL -->
+  <div class="modal-overlay" id="scriptModal">
+    <div class="modal-card">
+      <h3 style="font-size:16px; margin-bottom:12px; color:#fff;">Mã nguồn Google Apps Script Đồng bộ</h3>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Dán mã này vào Trình chỉnh sửa Apps Script trên Google Sheets của bạn để nhận báo cáo.</p>
+      <pre style="background:var(--bg-body); padding:12px; border-radius:6px; font-size:11px; overflow-x:auto; color:#a5f3fc; border:1px solid var(--border-subtle);">
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    new Date(),
+    data.name || 'Anonymous',
+    data.studentClass || '',
+    data.school || '',
+    data.topic || 'Chuyên đề 46',
+    data.warmupScore,
+    data.practiceScore,
+    data.quizScore,
+    data.totalScore
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);
+}
+      </pre>
+      <div style="margin-top:16px; text-align:right;">
+        <button class="btn btn-outline" onclick="closeAppsScriptModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // GLOBAL CONSTANTS
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+    const STORAGE_KEY = 'pqc_cd46_';
+
+    // 1. WARMUP DATA (8 QUESTIONS)
+    const WARMUPS = [
+      {
+        q: "Công thức tính số tiền nhận được sau \\(n\\) kỳ hạn theo phương thức LÃI KÉP với số vốn ban đầu \\(A\\) và lãi suất mỗi kỳ \\(r\\) là:",
+        opts: ["\\(S = A(1 + n r)\\)", "\\(S = A(1 + r)^n\\)", "\\(S = A + (1 + r)^n\\)", "\\(S = A(1 + r^n)\\)"],
+        ans: 1,
+        exp: "Lãi kép là phương thức tính lãi mà tiền lãi của kỳ trước được cộng vào vốn để tính lãi cho kỳ tiếp theo: \\(S = A(1+r)^n\\)."
+      },
+      {
+        q: "Một người gửi tiết kiệm 50 triệu đồng theo thể thức lãi kép với lãi suất 6%/năm. Số tiền cả gốc lẫn lãi sau 3 năm nhận được là:",
+        opts: ["\\(59{,}00\\) triệu", "\\(59{,}55\\) triệu", "\\(60{,}00\\) triệu", "\\(58{,}50\\) triệu"],
+        ans: 1,
+        exp: "\\(S_3 = 50 \\times (1 + 0{,}06)^3 = 50 \\times 1{,}191016 = 59{,}5508\\) triệu đồng."
+      },
+      {
+        q: "Định luật tăng trưởng dân số tự nhiên tuân theo công thức \\(S = A \\cdot e^{n r}\\). Trong đó, nếu tỷ lệ tăng trưởng \\(r = 1{,}2\\%/\\text{năm}\\) thì thời gian để dân số tăng gấp đôi xấp xỉ:",
+        opts: ["45 năm", "50 năm", "58 năm", "72 năm"],
+        ans: 2,
+        exp: "Dân số tăng gấp đôi: \\(2A = A e^{n r} \\implies e^{n r} = 2 \\implies n = \\frac{\\ln 2}{r} = \\frac{\\ln 2}{0{,}012} \\approx 57{,}76 \\approx 58\\) năm (Quy tắc 70/72 trong tài chính)."
+      },
+      {
+        q: "Chất phóng xạ có chu kỳ bán rã là \\(T\\). Khối lượng chất phóng xạ còn lại sau thời gian \\(t\\) tính theo công thức:",
+        opts: ["\\(m(t) = m_0 \\cdot 2^{-t/T}\\)", "\\(m(t) = m_0 \\cdot 2^{t/T}\\)", "\\(m(t) = m_0 \\cdot e^{t/T}\\)", "\\(m(t) = m_0 \\cdot (1 - t/T)\\)"],
+        ans: 0,
+        exp: "Sau mỗi chu kỳ \\(T\\), lượng chất giảm một nửa nên sau thời gian \\(t\\), khối lượng còn lại là \\(m(t) = m_0 \\cdot \\left(\\frac{1}{2}\\right)^{t/T} = m_0 \\cdot 2^{-t/T}\\)."
+      },
+      {
+        q: "Mức cường độ âm \\(L\\) (đơn vị Decibel - dB) được định nghĩa qua cường độ âm \\(I\\) và ngưỡng nghe \\(I_0\\) là:",
+        opts: ["\\(L = \\ln\\left(\\frac{I}{I_0}\\right)\\)", "\\(L = 10 \\lg\\left(\\frac{I}{I_0}\\right)\\)", "\\(L = 10 \\ln\\left(\\frac{I}{I_0}\\right)\\)", "\\(L = \\lg\\left(\\frac{I}{I_0}\\right)\\)"],
+        ans: 1,
+        exp: "Theo định nghĩa vật lý: \\(L(\\text{dB}) = 10 \\lg\\left(\\frac{I}{I_0}\\right)\\)."
+      },
+      {
+        q: "Nếu mức cường độ âm tăng thêm 20 dB thì cường độ âm \\(I\\) tăng gấp bao nhiêu lần?",
+        opts: ["2 lần", "20 lần", "100 lần", "200 lần"],
+        ans: 2,
+        exp: "\\(\\Delta L = 10 \\lg\\left(\\frac{I_2}{I_1}\\right) = 20 \\implies \\lg\\left(\\frac{I_2}{I_1}\\right) = 2 \\implies \\frac{I_2}{I_1} = 10^2 = 100\\) lần."
+      },
+      {
+        q: "Một người mỗi tháng đều đặn gửi tiết kiệm số tiền \\(A\\) đồng vào đầu tháng với lãi suất \\(r\\)/tháng theo thể thức lãi kép. Tổng số tiền nhận được sau \\(n\\) tháng là:",
+        opts: [
+          "\\(S_n = \\frac{A[(1+r)^n - 1]}{r}\\)",
+          "\\(S_n = \\frac{A(1+r)[(1+r)^n - 1]}{r}\\)",
+          "\\(S_n = A(1+r)^n\\)",
+          "\\(S_n = \\frac{A(1+r)^n}{r}\\)"
+        ],
+        ans: 1,
+        exp: "Do gửi ở đầu mỗi tháng nên khoản tiền gửi tháng thứ nhất sinh lãi \\(n\\) tháng, tháng thứ 2 sinh lãi \\(n-1\\) tháng... Tổng cấp số nhân là \\(S_n = \\frac{A(1+r)[(1+r)^n - 1]}{r}\\)."
+      },
+      {
+        q: "Độ pH của một dung dịch được tính bằng công thức \\(\\text{pH} = -\\lg[\\text{H}^+]\\). Dung dịch có \\([\\text{H}^+] = 10^{-5}\\,\\text{mol/L}\\) thì môi trường là:",
+        opts: ["Axit với \\(\\text{pH} = 5\\)", "Bazơ với \\(\\text{pH} = 5\\)", "Trung tính với \\(\\text{pH} = 7\\)", "Axit với \\(\\text{pH} = 9\\)"],
+        ans: 0,
+        exp: "\\(\\text{pH} = -\\lg(10^{-5}) = 5 < 7 \\implies\\) Môi trường Axit."
+      }
+    ];
+
+    // 2. 8 UNITS DATA
+    const UNITS_DATA = [
+      {
+        id: 1,
+        title: "Lãi Đơn và Lãi Kép Cơ Bản (Gửi Tiền Một Lần)",
+        theory: "<ul><li><strong>Lãi đơn:</strong> Tiền lãi mỗi kỳ chỉ tính trên số vốn gốc ban đầu: \\(S_n = A(1 + n r)\\).</li><li><strong>Lãi kép:</strong> Tiền lãi mỗi kỳ được nhập vào vốn để tính lãi kỳ kế tiếp: \\(S_n = A(1 + r)^n\\).</li><li><strong>Thời gian cần thiết để đạt số tiền \\(S\\):</strong> \\(n = \\log_{1+r}\\left(\\frac{S}{A}\\right) = \\frac{\\ln(S/A)}{\\ln(1+r)}\\).</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Tính số tiền sau n kỳ hạn)",
+            q: "Bác Ba gửi 200 triệu đồng vào ngân hàng với lãi suất 7,2%/năm, kỳ hạn 1 năm theo thể thức lãi kép. Hỏi sau 5 năm bác Ba nhận được bao nhiêu tiền cả gốc lẫn lãi?",
+            sol: "Áp dụng công thức lãi kép: \\(S_5 = 200 \\times (1 + 0{,}072)^5 = 200 \\times 1{,}4157 = 283{,}14\\) triệu đồng."
+          },
+          {
+            title: "Ví dụ 2 (Tìm thời gian gửi tiền)",
+            q: "Một người gửi 100 triệu đồng với lãi suất 6,5%/năm. Hỏi sau ít nhất bao nhiêu năm thì người đó nhận được số tiền lớn hơn 200 triệu đồng?",
+            sol: "Ta có: \\(100(1+0{,}065)^n > 200 \\iff 1{,}065^n > 2 \\iff n > \\log_{1{,}065}(2) \\approx 11{,}006\\). Vậy sau ít nhất 12 năm."
+          },
+          {
+            title: "Ví dụ 3 (Tìm lãi suất ngân hàng)",
+            q: "Một doanh nghiệp đầu tư 500 triệu đồng và sau 4 năm thu về cả vốn lẫn lãi là 732,05 triệu đồng. Tính lãi suất hàng năm theo thể thức lãi kép.",
+            sol: "Ta có: \\(500(1+r)^4 = 732{,}05 \\iff 1+r = \\sqrt[4]{\\frac{732{,}05}{500}} = \\sqrt[4]{1{,}4641} = 1{,}10 \\implies r = 10\\%/\\text{năm}\\)."
+          },
+          {
+            title: "Ví dụ 4 (So sánh lãi đơn và lãi kép)",
+            q: "Gửi 150 triệu đồng trong 8 năm với lãi suất 8%/năm. Hãy so sánh số tiền lãi thu được giữa phương thức lãi kép và lãi đơn.",
+            sol: "Lãi đơn: \\(I_{\\text{đơn}} = 150 \\times 0{,}08 \\times 8 = 96\\) triệu. Lãi kép: \\(I_{\\text{kép}} = 150(1+0{,}08)^8 - 150 \\approx 127{,}64\\) triệu. Chênh lệch là \\(31{,}64\\) triệu đồng."
+          }
+        ],
+        quizzes: [
+          { q: "Gửi 80 triệu đồng với lãi suất 0,5%/tháng. Số tiền nhận được sau 24 tháng theo lãi kép xấp xỉ:", opts: ["90,17 triệu", "90,40 triệu", "89,60 triệu", "91,25 triệu"], ans: 0, exp: "\\(S_{24} = 80 \\times (1+0{,}005)^{24} \\approx 90{,}17\\) triệu." },
+          { q: "Để số tiền tăng gấp 3 lần với lãi suất 7,5%/năm (lãi kép), cần gửi tối thiểu bao nhiêu năm?", opts: ["14 năm", "15 năm", "16 năm", "17 năm"], ans: 2, exp: "\\(n = \\log_{1{,}075}(3) \\approx 15{,}19 \\implies 16\\) năm." },
+          { q: "Sau 3 năm gửi 120 triệu thu được 148,877 triệu. Lãi suất năm của ngân hàng là:", opts: ["7,0%", "7,4%", "7,5%", "8,0%"], ans: 1, exp: "\\(1+r = \\sqrt[3]{148{,}877/120} \\approx 1{,}0743 \\implies r = 7{,}43\\%\\)." },
+          { q: "Lãi suất 6%/năm gửi 5 năm theo lãi đơn thì lãi nhận được là:", opts: ["30%", "33,8%", "25%", "35%"], ans: 0, exp: "Lãi đơn: \\(n \\times r = 5 \\times 6\\% = 30\\%\\)." },
+          { q: "Một người gửi 50 triệu với lãi suất 0,6%/tháng. Sau bao nhiêu tháng thì có từ 70 triệu trở lên?", opts: ["56 tháng", "57 tháng", "58 tháng", "59 tháng"], ans: 1, exp: "\\(n = \\log_{1{,}006}(70/50) = \\log_{1{,}006}(1{,}4) \\approx 56{,}24 \\implies 57\\) tháng." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Gửi Tiết Kiệm Định Kỳ Hàng Tháng (Gửi Góp Đầu Kỳ)",
+        theory: "<ul><li>Mỗi đầu tháng gửi vào số tiền \\(A\\), lãi suất \\(r\\)/tháng.</li><li>Khoản gửi tháng thứ nhất sinh lãi trong \\(n\\) tháng, tháng thứ 2 sinh lãi trong \\(n-1\\) tháng...</li><li><strong>Công thức tổng số tiền sau \\(n\\) tháng:</strong> \\[S_n = \\frac{A(1+r)[(1+r)^n - 1]}{r}\\]</li><li><strong>Số tiền cần gửi mỗi tháng để đạt mục tiêu \\(S_n\\):</strong> \\[A = \\frac{S_n \\cdot r}{(1+r)[(1+r)^n - 1]}\\]</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Tính số tiền sau n tháng)",
+            q: "Anh Nam đều đặn gửi 5 triệu đồng vào ngày đầu mỗi tháng với lãi suất 0,6%/tháng. Hỏi sau 3 năm (36 tháng) anh Nam nhận được bao nhiêu tiền?",
+            sol: "Áp dụng công thức: \\(S_{36} = \\frac{5(1+0{,}006)[(1+0{,}006)^{36} - 1]}{0{,}006} = \\frac{5{,}03(1{,}006^{36}-1)}{0{,}006} \\approx 201{,}22\\) triệu đồng."
+          },
+          {
+            title: "Ví dụ 2 (Tính số tiền gửi hàng tháng)",
+            q: "Chị Mai muốn có 300 triệu đồng sau 4 năm (48 tháng) để mua ô tô. Biết lãi suất cố định 0,5%/tháng. Hỏi mỗi tháng chị cần gửi vào bao nhiêu tiền?",
+            sol: "Ta có: \\(A = \\frac{300 \\times 0{,}005}{(1+0{,}005)[(1+0{,}005)^{48} - 1]} = \\frac{1{,}5}{1{,}005 \\times (1{,}2705 - 1)} \\approx 5{,}52\\) triệu đồng/tháng."
+          },
+          {
+            title: "Ví dụ 3 (Tìm số tháng gửi)",
+            q: "Mỗi tháng gửi đều đặn 10 triệu đồng với lãi suất 0,5%/tháng. Sau ít nhất bao nhiêu tháng thì tổng số tiền tích lũy vượt quá 500 triệu đồng?",
+            sol: "Ta có: \\(\\frac{10(1{,}005)[1{,}005^n - 1]}{0{,}005} > 500 \\iff 1{,}005^n - 1 > \\frac{500 \\times 0{,}005}{10{,}05} \\approx 0{,}24875 \\implies n > \\log_{1{,}005}(1{,}24875) \\approx 44{,}53\\). Vậy cần ít nhất 45 tháng."
+          },
+          {
+            title: "Ví dụ 4 (Gửi cuối kỳ hàng tháng)",
+            q: "Nếu tiền gửi vào ngày cuối cùng mỗi tháng thì công thức tính số tiền tích lũy sau \\(n\\) tháng biến đổi như thế nào?",
+            sol: "Khoản gửi tháng thứ \\(n\\) chưa sinh lãi (0 kỳ), khoản gửi tháng đầu sinh lãi \\(n-1\\) kỳ. Khi đó: \\(S_n = \\frac{A[(1+r)^n - 1]}{r}\\)."
+          }
+        ],
+        quizzes: [
+          { q: "Mỗi đầu tháng gửi 3 triệu đồng với lãi suất 0,7%/tháng. Sau 2 năm (24 tháng) thu được:", opts: ["78,2 triệu", "78,75 triệu", "79,4 triệu", "80,1 triệu"], ans: 1, exp: "\\(S_{24} = \\frac{3(1{,}007)(1{,}007^{24}-1)}{0{,}007} \\approx 78{,}75\\) triệu." },
+          { q: "Cần tích lũy 120 triệu trong 1 năm (12 tháng), lãi suất 0,5%/tháng. Số tiền cần gửi đầu mỗi tháng là:", opts: ["9,68 triệu", "9,73 triệu", "10,0 triệu", "9,55 triệu"], ans: 0, exp: "\\(A = \\frac{120 \\times 0{,}005}{1{,}005(1{,}005^{12}-1)} \\approx 9{,}68\\) triệu." },
+          { q: "Gửi mỗi tháng 4 triệu, sau 30 tháng với lãi suất 0,6%/tháng, tổng tiền lãi thu được là:", opts: ["11,62 triệu", "12,24 triệu", "10,80 triệu", "13,10 triệu"], ans: 0, exp: "Tổng tiền tích lũy \\(S_{30} \\approx 131{,}62\\) tr. Tiền gốc đã nộp: \\(4 \\times 30 = 120\\) tr. Lãi: \\(131{,}62 - 120 = 11{,}62\\) tr." },
+          { q: "Nếu lãi suất tăng từ 0,5%/tháng lên 0,8%/tháng khi gửi 5 triệu/tháng trong 24 tháng thì số tiền chênh lệch là:", opts: ["4,21 triệu", "4,85 triệu", "5,10 triệu", "5,42 triệu"], ans: 1, exp: "Tính \\(S_{24}(r=0{,}8\\%) - S_{24}(r=0{,}5\\%) \\approx 132{,}65 - 127{,}80 = 4{,}85\\) tr." },
+          { q: "Để có 1 tỷ sau 5 năm (60 tháng) với lãi suất 0,6%/tháng, mỗi đầu tháng cần gửi xấp xỉ:", opts: ["13,85 triệu", "14,02 triệu", "13,94 triệu", "14,50 triệu"], ans: 2, exp: "\\(A = \\frac{1000 \\times 0{,}006}{1{,}006(1{,}006^{60}-1)} \\approx 13{,}94\\) triệu." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Vay Vốn Trả Góp Niên Kim (Trả Đều Mỗi Tháng)",
+        theory: "<ul><li>Vay số tiền ban đầu \\(N\\), lãi suất \\(r\\)/tháng.</li><li>Mỗi cuối tháng trả một số tiền cố định \\(a\\) đồng (gồm cả gốc và lãi).</li><li>Dư nợ sau \\(n\\) tháng là: \\[D_n = N(1+r)^n - \\frac{a[(1+r)^n - 1]}{r}\\]</li><li>Để trả hết nợ sau đúng \\(n\\) tháng (\\(D_n = 0\\)), số tiền trả mỗi tháng là: \\[a = \\frac{N \\cdot r(1+r)^n}{(1+r)^n - 1}\\]</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Tính số tiền trả đều mỗi tháng)",
+            q: "Anh Bình vay ngân hàng 200 triệu đồng để sửa nhà trong 2 năm (24 tháng) với lãi suất 0,8%/tháng. Mỗi tháng anh Bình phải trả bao nhiêu tiền?",
+            sol: "Áp dụng công thức: \\(a = \\frac{200 \\times 0{,}008 \\times (1+0{,}008)^{24}}{(1+0{,}008)^{24} - 1} = \\frac{1{,}6 \\times 1{,}2103}{0{,}2103} \\approx 9{,}208\\) triệu đồng (khoảng 9.208.000 đ)."
+          },
+          {
+            title: "Ví dụ 2 (Tính số tháng cần trả nợ)",
+            q: "Vay 100 triệu với lãi suất 1%/tháng. Mỗi tháng có khả năng trả tối đa 5 triệu đồng. Hỏi sau bao lâu thì trả hết nợ?",
+            sol: "Ta có: \\(100(1{,}01)^n = \\frac{5(1{,}01^n - 1)}{0{,}01} = 500(1{,}01^n - 1) \\iff 400(1{,}01)^n = 500 \\iff 1{,}01^n = 1{,}25 \\implies n = \\log_{1{,}01}(1{,}25) \\approx 22{,}43\\). Vậy sau 23 tháng trả hết nợ."
+          },
+          {
+            title: "Ví dụ 3 (Tính dư nợ còn lại)",
+            q: "Vay 300 triệu trả trong 36 tháng, lãi 0,7%/tháng (\\(a \\approx 9{,}46\\) tr). Hỏi sau 12 tháng trả nợ, dư nợ gốc còn lại của người đó là bao nhiêu?",
+            sol: "Dư nợ sau 12 tháng: \\(D_{12} = 300(1{,}007)^{12} - \\frac{9{,}46(1{,}007^{12}-1)}{0{,}007} \\approx 326{,}17 - 117{,}95 \\approx 208{,}22\\) triệu đồng."
+          },
+          {
+            title: "Ví dụ 4 (Tổng lãi phải trả cho ngân hàng)",
+            q: "Từ Ví dụ 1 (vay 200 triệu, trả 24 tháng, mỗi tháng 9,208 triệu), hãy tính tổng số tiền lãi anh Bình đã nộp cho ngân hàng.",
+            sol: "Tổng số tiền đã trả: \\(24 \\times 9{,}208 = 220{,}992\\) triệu. Tiền lãi là: \\(220{,}992 - 200 = 20{,}992\\) triệu đồng."
+          }
+        ],
+        quizzes: [
+          { q: "Vay 120 triệu trong 12 tháng, lãi suất 1%/tháng. Số tiền trả hàng tháng là:", opts: ["10,66 triệu", "10,80 triệu", "10,50 triệu", "11,00 triệu"], ans: 0, exp: "\\(a = \\frac{120 \\times 0{,}01 \\times 1{,}01^{12}}{1{,}01^{12}-1} \\approx 10{,}66\\) triệu." },
+          { q: "Vay 500 triệu mua nhà trong 5 năm (60 tháng), lãi 0,8%/tháng. Mỗi tháng trả xấp xỉ:", opts: ["10,55 triệu", "10,60 triệu", "10,75 triệu", "10,90 triệu"], ans: 0, exp: "\\(a = \\frac{500 \\times 0{,}008 \\times 1{,}008^{60}}{1{,}008^{60}-1} \\approx 10{,}55\\) triệu." },
+          { q: "Vay 50 triệu, lãi 1,2%/tháng, mỗi tháng trả 3 triệu. Sau bao nhiêu tháng trả hết nợ?", opts: ["18 tháng", "19 tháng", "20 tháng", "21 tháng"], ans: 1, exp: "\\(n = \\log_{1{,}012}\\left(\\frac{3}{3 - 50 \\times 0{,}012}\\right) = \\log_{1{,}012}(1{,}25) \\approx 18{,}7 \\implies 19\\) tháng." },
+          { q: "Vay 80 triệu trong 24 tháng, lãi 0,6%/tháng (\\(a \\approx 3{,}587\\) tr). Tổng tiền lãi người vay chịu là:", opts: ["5,85 triệu", "6,08 triệu", "6,40 triệu", "7,20 triệu"], ans: 1, exp: "Tổng tiền trả: \\(24 \\times 3{,}587 = 86{,}088\\) tr. Lãi: \\(86{,}088 - 80 = 6{,}088\\) tr." },
+          { q: "Nếu muốn giảm số tiền trả mỗi tháng đi 20% khi vay cùng số tiền và lãi suất, ta cần:", opts: ["Kéo dài thời hạn vay", "Rút ngắn thời hạn vay", "Tăng lãi suất", "Không thể giảm"], ans: 0, exp: "Kéo dài thời gian \\(n\\) sẽ làm giảm số tiền phải trả định kỳ \\(a\\)." }
+        ]
+      },
+      {
+        id: 4,
+        title: "Tăng Trưởng Dân Số & Vi Sinh Vật Học",
+        theory: "<ul><li><strong>Mô hình tăng trưởng mũ tự nhiên Malthus:</strong> \\[N(t) = N_0 \\cdot e^{kt}\\] Trong đó \\(N_0\\) là số lượng ban đầu, \\(k\\) là hằng số tốc độ tăng trưởng, \\(t\\) là thời gian.</li><li><strong>Tăng trưởng dân số theo chu kỳ năm:</strong> \\[S = A(1 + r)^n \\quad \\text{hoặc} \\quad S = A \\cdot e^{n r}\\]</li><li>Thời gian để số lượng tăng gấp \\(m\\) lần: \\(t = \\frac{\\ln m}{k}\\).</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Nuôi cấy vi khuẩn E.coli)",
+            q: "Ban đầu có 5000 vi khuẩn. Sau 3 giờ số lượng tăng lên 20000 con. Hỏi sau 8 giờ nuôi cấy thì có bao nhiêu vi khuẩn?",
+            sol: "Ta có: \\(20000 = 5000 e^{3k} \\implies e^{3k} = 4 \\implies k = \\frac{\\ln 4}{3}\\). Sau 8 giờ: \\(N(8) = 5000 e^{8k} = 5000 \\times 4^{8/3} \\approx 201587\\) con."
+          },
+          {
+            title: "Ví dụ 2 (Dự báo dân số thành phố)",
+            q: "Dân số một tỉnh năm 2020 là 2,5 triệu người với tỷ lệ tăng dân số 1,1%/năm. Dự báo dân số tỉnh đó vào năm 2030 là bao nhiêu?",
+            sol: "Sau 10 năm (\\(n=10\\)): \\(S_{10} = 2{,}5 \\times (1+0{,}011)^{10} = 2{,}5 \\times 1{,}1156 \\approx 2{,}789\\) triệu người."
+          },
+          {
+            title: "Ví dụ 3 (Thời gian nhân đôi tế bào ung thư)",
+            q: "Khối u tăng kích thước theo quy luật \\(V(t) = V_0 e^{0{,}05 t}\\) (với \\(t\\) tính bằng ngày). Hỏi sau bao nhiêu ngày thể tích khối u tăng gấp 5 lần?",
+            sol: "Ta có: \\(e^{0{,}05 t} = 5 \\iff 0{,}05 t = \\ln 5 \\implies t = \\frac{\\ln 5}{0{,}05} \\approx 32{,}19\\) ngày."
+          },
+          {
+            title: "Ví dụ 4 (Tìm tỷ lệ tăng trưởng k)",
+            q: "Số lượng cá thể một đàn hươu tăng từ 120 lên 180 con sau 2 năm. Giả sử theo mô hình liên tục \\(N(t)=N_0 e^{kt}\\), tìm hệ số \\(k\\).",
+            sol: "\\(180 = 120 e^{2k} \\iff e^{2k} = 1{,}5 \\implies k = \\frac{\\ln 1{,}5}{2} \\approx 0{,}2027\\) (khoảng 20,27%/năm)."
+          }
+        ],
+        quizzes: [
+          { q: "Một loài vi khuẩn nhân đôi số lượng sau mỗi 20 phút. Sau 3 giờ (180 phút), từ 100 con ban đầu sẽ phát triển thành:", opts: ["51200 con", "25600 con", "102400 con", "12800 con"], ans: 0, exp: "Số chu kỳ \\(n = 180 / 20 = 9\\). Số vi khuẩn: \\(100 \\times 2^9 = 51200\\) con." },
+          { q: "Dân số 1 triệu người, tăng 1,5%/năm. Sau bao nhiêu năm dân số đạt 1,5 triệu?", opts: ["27 năm", "28 năm", "29 năm", "30 năm"], ans: 1, exp: "\\(n = \\log_{1{,}015}(1{,}5) \\approx 27{,}23 \\implies 28\\) năm." },
+          { q: "Sau 4 giờ số vi khuẩn tăng từ 1000 lên 8000 con. Hằng số tăng trưởng \\(k\\) là:", opts: ["\\(0{,}5198\\)", "\\(0{,}6931\\)", "\\(0{,}3466\\)", "\\(0{,}4512\\)"], ans: 0, exp: "\\(e^{4k} = 8 \\implies k = \\frac{\\ln 8}{4} = \\frac{3\\ln 2}{4} \\approx 0{,}5198\\)." },
+          { q: "Quần thể tăng trưởng \\(N(t) = 500 e^{0{,}08 t}\\) (\\(t\\) tính bằng tuần). Sau 10 tuần số lượng là:", opts: ["1112", "1125", "1150", "1200"], ans: 0, exp: "\\(N(10) = 500 e^{0{,}8} \\approx 500 \\times 2{,}2255 = 1112{,}7\\)." },
+          { q: "Thời gian để vi khuẩn tăng gấp 8 lần nếu sau mỗi 30 phút tăng gấp đôi là:", opts: ["60 phút", "90 phút", "120 phút", "150 phút"], ans: 1, exp: "\\(8 = 2^3 \\implies 3\\) chu kỳ \\(= 3 \\times 30 = 90\\) phút." }
+        ]
+      },
+      {
+        id: 5,
+        title: "Chu Kỳ Bán Rã & Định Niên Đại Cacbon 14",
+        theory: "<ul><li><strong>Định luật phân rã phóng xạ:</strong> \\[m(t) = m_0 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{t}{T}} = m_0 \\cdot e^{-\\lambda t}\\] Trong đó \\(T\\) là chu kỳ bán rã, \\(\\lambda = \\frac{\\ln 2}{T}\\) là hằng số phóng xạ.</li><li><strong>Xác định tuổi cổ vật Cacbon-14 (\\(T = 5730\\) năm):</strong> Tỷ lệ \\(^{14}\\text{C}\\) còn lại so với mẫu sinh vật sống: \\[t = -5730 \\cdot \\log_2\\left(\\frac{m(t)}{m_0}\\right) = \\frac{5730 \\cdot \\ln\\left(m_0/m(t)\\right)}{\\ln 2}\\]</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Xác định tuổi cổ vật)",
+            q: "Một mẩu gỗ cổ khai quật từ kim tự tháp chứa lượng \\(^{14}\\text{C}\\) bằng 65% lượng \\(^{14}\\text{C}\\) trong mẩu gỗ tươi cùng loại. Biết \\(T = 5730\\) năm. Tính tuổi của mẩu gỗ.",
+            sol: "Ta có: \\(2^{-t/5730} = 0{,}65 \\iff -\\frac{t}{5730} = \\log_2(0{,}65) = \\frac{\\ln 0{,}65}{\\ln 2} \\approx -0{,}6215 \\implies t = 5730 \\times 0{,}6215 \\approx 3561\\) năm."
+          },
+          {
+            title: "Ví dụ 2 (Khối lượng chất phóng xạ còn lại)",
+            q: "Đồng vị phóng xạ Iot-131 có chu kỳ bán rã 8 ngày. Ban đầu có 200 gam. Hỏi sau 24 ngày khối lượng Iot-131 còn lại là bao nhiêu?",
+            sol: "Số chu kỳ bán rã: \\(k = \\frac{24}{8} = 3\\). Khối lượng còn lại: \\(m(24) = 200 \\times \\left(\\frac{1}{2}\\right)^3 = 25\\) gam."
+          },
+          {
+            title: "Ví dụ 3 (Phần trăm phân rã)",
+            q: "Chất Poloni \\(^{210}\\text{Po}\\) có chu kỳ bán rã 138 ngày. Sau bao lâu thì có 75% lượng chất ban đầu bị phân rã?",
+            sol: "75% bị phân rã nghĩa là còn lại 25% = 1/4 = \\((1/2)^2\\). Vậy cần đúng 2 chu kỳ: \\(t = 2 \\times 138 = 276\\) ngày."
+          },
+          {
+            title: "Ví dụ 4 (Tìm hằng số phóng xạ lambda)",
+            q: "Chất phóng xạ Radi có chu kỳ bán rã \\(T = 1600\\) năm. Tìm hằng số phân rã phóng xạ \\(\\lambda\\) (đơn vị \\(\\text{năm}^{-1}\\)).",
+            sol: "\\(\\lambda = \\frac{\\ln 2}{T} = \\frac{0{,}69315}{1600} \\approx 4{,}332 \\times 10^{-4}\\,\\text{năm}^{-1}\\)."
+          }
+        ],
+        quizzes: [
+          { q: "Sau 4 chu kỳ bán rã, khối lượng chất phóng xạ còn lại chiếm bao nhiêu phần trăm?", opts: ["12,5%", "6,25%", "3,125%", "25%"], ans: 1, exp: "\\((1/2)^4 = 1/16 = 0{,}0625 = 6{,}25\\%\\)." },
+          { q: "Mẫu xương cổ chứa 30% lượng C-14 so với sinh vật sống (T = 5730 năm). Tuổi xấp xỉ của mẫu xương là:", opts: ["9950 năm", "9500 năm", "10200 năm", "8700 năm"], ans: 0, exp: "\\(t = 5730 \\times \\frac{\\ln(1/0{,}3)}{\\ln 2} \\approx 9953\\) năm." },
+          { q: "Chất phóng xạ có T = 30 năm. Sau bao lâu còn lại 10% lượng ban đầu?", opts: ["90 năm", "100 năm", "120 năm", "85 năm"], ans: 1, exp: "\\(t = 30 \\times \\frac{\\ln 10}{\\ln 2} \\approx 30 \\times 3{,}3219 \\approx 99{,}66 \\approx 100\\) năm." },
+          { q: "Ban đầu có 160g chất phóng xạ có T = 5 ngày. Khối lượng bị phân rã sau 15 ngày là:", opts: ["20g", "140g", "120g", "80g"], ans: 1, exp: "Còn lại: \\(160 \\times (1/2)^3 = 20\\)g. Bị phân rã: \\(160 - 20 = 140\\)g." },
+          { q: "Nếu sau 10 năm khối lượng giảm 4 lần thì chu kỳ bán rã T là:", opts: ["2,5 năm", "5 năm", "10 năm", "20 năm"], ans: 1, exp: "Giảm 4 lần \\(= 2^2 \\implies 2T = 10 \\implies T = 5\\) năm." }
+        ]
+      },
+      {
+        id: 6,
+        title: "Thang Đo Logarit: Âm Thanh, Richter & Độ pH",
+        theory: "<ul><li><strong>Thang Decibel đo mức cường độ âm:</strong> \\[L(\\text{dB}) = 10 \\lg\\left(\\frac{I}{I_0}\\right) \\iff I = I_0 \\cdot 10^{\\frac{L}{10}}\\]</li><li><strong>Độ chấn động động đất Richter:</strong> \\[M = \\lg\\left(\\frac{A}{A_0}\\right) \\quad \\text{và năng lượng phát ra: } \\lg E = 11{,}8 + 1{,}5 M\\] Mỗi khi tăng 1 độ Richter, năng lượng động đất tăng \\(10^{1{,}5} \\approx 31{,}6\\) lần.</li><li><strong>Chỉ số pH trong hóa học:</strong> \\[\\text{pH} = -\\lg[\\text{H}^+] \\iff [\\text{H}^+] = 10^{-\\text{pH}}\\]</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Tổng hợp nguồn âm)",
+            q: "Tại một điểm, một ca sĩ hát tạo mức cường độ âm 70 dB. Hỏi nếu có 10 ca sĩ cùng hát với công suất như nhau thì mức cường độ âm là bao nhiêu dB?",
+            sol: "Cường độ âm tăng 10 lần: \\(I' = 10 I\\). Mức cường độ âm mới: \\(L' = 10 \\lg\\left(\\frac{10 I}{I_0}\\right) = 10\\left[\\lg\\left(\\frac{I}{I_0}\\right) + 1\\right] = 70 + 10 = 80\\,\\text{dB}\\)."
+          },
+          {
+            title: "Ví dụ 2 (So sánh năng lượng động đất)",
+            q: "Trận động đất tại Nhật Bản mạnh 9,0 độ Richter giải phóng năng lượng gấp bao nhiêu lần trận động đất mạnh 7,0 độ Richter?",
+            sol: "Ta có: \\(\\frac{E_1}{E_2} = 10^{1{,}5(M_1 - M_2)} = 10^{1{,}5 \\times 2} = 10^3 = 1000\\) lần."
+          },
+          {
+            title: "Ví dụ 3 (Tính độ pH khi pha loãng)",
+            q: "Một dung dịch HCl có \\(\\text{pH} = 2\\). Pha loãng dung dịch với nước để thể tích tăng gấp 10 lần. Hỏi độ pH của dung dịch mới là bao nhiêu?",
+            sol: "Nồng độ ban đầu \\([\\text{H}^+] = 10^{-2}\\,\\text{M}\\). Khi pha loãng 10 lần: \\([\\text{H}^+]' = 10^{-3}\\,\\text{M} \\implies \\text{pH}' = -\\lg(10^{-3}) = 3\\)."
+          },
+          {
+            title: "Ví dụ 4 (Khoảng cách và mức cường độ âm)",
+            q: "Từ nguồn âm đẳng hướng điểm \\(O\\), tại điểm \\(A\\) cách nguồn \\(d_1 = 2\\,\\text{m}\\) đo được 80 dB. Tại \\(B\\) cách nguồn \\(d_2 = 20\\,\\text{m}\\) đo được bao nhiêu dB?",
+            sol: "Do \\(I \\propto \\frac{1}{d^2}\\) nên \\(\\frac{I_B}{I_A} = \\left(\\frac{d_1}{d_2}\\right)^2 = \\left(\\frac{2}{20}\\right)^2 = 10^{-2}\\). Suy ra \\(L_B = L_A + 10\\lg(10^{-2}) = 80 - 20 = 60\\,\\text{dB}\\)."
+          }
+        ],
+        quizzes: [
+          { q: "Mức cường độ âm tại một nhà máy là 90 dB, tại công viên là 50 dB. Cường độ âm tại nhà máy gấp công viên bao nhiêu lần?", opts: ["40 lần", "10000 lần", "400 lần", "1000 lần"], ans: 1, exp: "\\(\\Delta L = 40\\,\\text{dB} \\implies I_1/I_2 = 10^{40/10} = 10^4 = 10000\\) lần." },
+          { q: "Một trận động đất mạnh 8 độ Richter giải phóng năng lượng gấp bao nhiêu lần trận 6 độ Richter?", opts: ["100 lần", "500 lần", "1000 lần", "31,6 lần"], ans: 2, exp: "\\(10^{1{,}5 \\times 2} = 10^3 = 1000\\) lần." },
+          { q: "Dung dịch có \\([\\text{H}^+] = 2 \\times 10^{-4}\\,\\text{mol/L}\\). Độ pH xấp xỉ:", opts: ["3,7", "4,0", "3,3", "4,3"], ans: 0, exp: "\\(\\text{pH} = -\\lg(2 \\times 10^{-4}) = 4 - \\lg 2 \\approx 4 - 0{,}301 = 3{,}699 \\approx 3{,}7\\)." },
+          { q: "Khi tăng số nguồn âm giống hệt nhau lên gấp đôi thì mức cường độ âm tăng thêm xấp xỉ:", opts: ["2 dB", "3 dB", "6 dB", "10 dB"], ans: 1, exp: "\\(\\Delta L = 10 \\lg(2) \\approx 3{,}01\\,\\text{dB}\\)." },
+          { q: "Nước chanh có pH = 2, cà phê có pH = 5. Nồng độ ion H+ trong chanh gấp cà phê:", opts: ["3 lần", "30 lần", "1000 lần", "100 lần"], ans: 2, exp: "\\(10^{-2} / 10^{-5} = 10^3 = 1000\\) lần." }
+        ]
+      },
+      {
+        id: 7,
+        title: "Lãi Suất Thực Tế Điều Chỉnh Lạm Phát & Lãi Kép Liên Tục",
+        theory: "<ul><li><strong>Lãi kép liên tục:</strong> Khi kỳ hạn ghép lãi tiến về vô cùng bé: \\[A(t) = P \\cdot e^{rt}\\]</li><li><strong>Phương trình Fisher điều chỉnh Lạm phát:</strong> \\[1 + r_{\\text{thực}} = \\frac{1 + r_{\\text{danh nghĩa}}}{1 + i} \\quad (i \\text{ là tỷ lệ lạm phát})\\] Khi lạm phát nhỏ: \\(r_{\\text{thực}} \\approx r_{\\text{danh nghĩa}} - i\\).</li><li><strong>Quy tắc 72 (Rule of 72):</strong> Số năm để vốn tăng gấp đôi xấp xỉ \\(T \\approx \\frac{72}{r(\\%)}\\).</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Lãi kép liên tục)",
+            q: "Gửi 100 triệu với lãi suất 8%/năm ghép lãi liên tục. Tính số tiền nhận được sau 5 năm.",
+            sol: "\\(A(5) = 100 \\times e^{0{,}08 \\times 5} = 100 \\times e^{0{,}4} \\approx 100 \\times 1{,}49182 = 149{,}18\\) triệu đồng."
+          },
+          {
+            title: "Ví dụ 2 (Lãi suất thực tế)",
+            q: "Lãi suất tiền gửi ngân hàng là 7%/năm, trong khi tỷ lệ lạm phát là 4%/năm. Tính lãi suất thực tế nhận được theo công thức Fisher.",
+            sol: "\\(1 + r_{\\text{thực}} = \\frac{1 + 0{,}07}{1 + 0{,}04} = \\frac{1{,}07}{1{,}04} \\approx 1{,}02885 \\implies r_{\\text{thực}} \\approx 2{,}885\\%/\\text{năm}\\)."
+          },
+          {
+            title: "Ví dụ 3 (Ứng dụng Quy tắc 72)",
+            q: "Ước lượng thời gian cần thiết để nhân đôi số tiền tiết kiệm nếu gửi ngân hàng với lãi suất 9%/năm.",
+            sol: "Theo Quy tắc 72: \\(T \\approx \\frac{72}{9} = 8\\) năm. (Tính chính xác: \\(\\log_{1{,}09}(2) \\approx 8{,}04\\) năm)."
+          },
+          {
+            title: "Ví dụ 4 (Sức mua của tiền theo thời gian)",
+            q: "Nếu tỷ lệ lạm phát trung bình là 3,5%/năm thì sau 10 năm, sức mua của 100 triệu đồng hiện tại tương đương bao nhiêu tiền?",
+            sol: "Sức mua còn lại: \\(V = \\frac{100}{(1+0{,}035)^{10}} = \\frac{100}{1{,}4106} \\approx 70{,}89\\) triệu đồng."
+          }
+        ],
+        quizzes: [
+          { q: "Gửi 50 triệu với lãi suất 6%/năm ghép lãi liên tục sau 3 năm nhận được:", opts: ["59,86 triệu", "60,00 triệu", "59,55 triệu", "61,20 triệu"], ans: 0, exp: "\\(50 \\times e^{0{,}18} \\approx 50 \\times 1{,}1972 = 59{,}86\\) triệu." },
+          { q: "Lãi suất danh nghĩa 8%, lạm phát 5%. Lãi suất thực tế theo Fisher là:", opts: ["3,0%", "2,86%", "3,15%", "2,5%"], ans: 1, exp: "\\(1{,}08 / 1{,}05 - 1 \\approx 0{,}02857 = 2{,}86\\%\\)." },
+          { q: "Theo quy tắc 72, với lãi suất 6%/năm thì sau bao lâu số tiền gấp đôi?", opts: ["10 năm", "11 năm", "12 năm", "13 năm"], ans: 2, exp: "\\(72 / 6 = 12\\) năm." },
+          { q: "So với ghép lãi theo năm, ghép lãi liên tục cùng mức lãi suất danh nghĩa sẽ cho số tiền:", opts: ["Lớn hơn", "Bằng nhau", "Nhỏ hơn", "Tùy thuộc số vốn"], ans: 0, exp: "Ghép lãi liên tục là giới hạn tối đa của lãi kép nên luôn cho kết quả lớn nhất." },
+          { q: "Với lạm phát 4%/năm, giá trị của 1 tỷ đồng sau 5 năm giảm còn xấp xỉ:", opts: ["800 triệu", "822 triệu", "850 triệu", "880 triệu"], ans: 1, exp: "\\(1000 / (1{,}04)^5 \\approx 1000 / 1{,}21665 \\approx 821{,}9\\) triệu." }
+        ]
+      },
+      {
+        id: 8,
+        title: "Kỹ Thuật Bấm Máy Casio & Phương Pháp Giải Nhanh",
+        theory: "<ul><li><strong>Chức năng SHIFT SOLVE:</strong> Nhập trực tiếp phương trình và bấm <code>SHIFT SOLVE</code> tìm ẩn số \\(n, A, r\\).</li><li><strong>Chức năng TABLE (Menu 8 trên Casio fx-580VN X):</strong> Khảo sát bảng giá trị hàm tài chính \\(f(x)\\) để tìm số kỳ hạn nguyên nhỏ nhất thỏa mãn yêu cầu.</li><li><strong>Lưu trữ biến số:</strong> Gán vốn vào <code>A</code>, lãi suất vào <code>B</code>, số kỳ hạn vào <code>X</code> để kiểm tra nhanh các đáp án.</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Bấm máy tìm kỳ hạn trả nợ)",
+            q: "Giải phương trình \\(200(1{,}008)^x - \\frac{9{,}208(1{,}008^x - 1)}{0{,}008} = 0\\) bằng phím SHIFT SOLVE.",
+            sol: "Nhập nguyên biểu thức vào màn hình, gán giá trị khởi tạo \\(x=20\\) và bấm <code>SHIFT SOLVE =</code> thu được \\(x = 24\\)."
+          },
+          {
+            title: "Ví dụ 2 (Dùng TABLE tìm số tháng gửi góp)",
+            q: "Tìm số nguyên dương \\(x\\) nhỏ nhất để \\(\\frac{5 \\times 1{,}006 \\times (1{,}006^x - 1)}{0{,}006} \\ge 300\\).",
+            sol: "Vào Table: nhập \\(f(x) = \\frac{5{,}03(1{,}006^x - 1)}{0{,}006}\\), Start: 40, End: 60, Step: 1. Dò bảng thấy \\(f(51) = 299{,}58\\) và \\(f(52) = 306{,}41 \\ge 300\\). Vậy \\(x = 52\\) tháng."
+          },
+          {
+            title: "Ví dụ 3 (Tính nhanh lãi đơn lũy tiến)",
+            q: "Một ngân hàng áp dụng mức lãi suất lũy tiến: 5% cho năm đầu, mỗi năm sau tăng thêm 0,5%. Tính tổng số tiền sau 4 năm cho khoản vốn 100 triệu.",
+            sol: "\\(S_4 = 100 \\times (1 + 0{,}05) \\times (1 + 0{,}055) \\times (1 + 0{,}06) \\times (1 + 0{,}065) \\approx 125{,}06\\) triệu đồng."
+          },
+          {
+            title: "Ví dụ 4 (Lập trình lặp trên máy tính)",
+            q: "Dùng thuật toán lặp trên Casio: \\(A = A(1+r) - a\\) để tính dư nợ sau 3 kỳ hạn.",
+            sol: "Gán \\(A = 100\\). Nhập lệnh: <code>A = A*1.01 - 10</code> và bấm liên tục phím <code>=</code> để quan sát dư nợ sau từng tháng."
+          }
+        ],
+        quizzes: [
+          { q: "Phương trình \\(100(1{,}07)^x = 250\\) có nghiệm \\(x\\) xấp xỉ bằng:", opts: ["13,54", "12,80", "14,20", "11,90"], ans: 0, exp: "\\(x = \\log_{1{,}07}(2{,}5) = \\frac{\\ln 2{,}5}{\\ln 1{,}07} \\approx 13{,}54\\)." },
+          { q: "Trong Table của Casio 580, nếu \\(f(23) = 98{,}5\\) và \\(f(24) = 102{,}1\\) thì để đạt từ 100 trở lên ta chọn:", opts: ["x = 23", "x = 24", "x = 25", "x = 22"], ans: 1, exp: "Tại \\(x=24\\) giá trị hàm số bắt đầu vượt qua 100." },
+          { q: "Giá trị của \\(\\lim\\limits_{n \\to \\infty} \\left(1 + \\frac{r}{n}\\right)^n\\) là:", opts: ["\\(e^r\\)", "\\(1+r\\)", "\\(\\ln r\\)", "\\(r\\)"], ans: 0, exp: "Đây là định nghĩa cơ sở của hằng số \\(e\\): \\(\\lim\\limits_{n \\to \\infty} (1+r/n)^n = e^r\\)." },
+          { q: "Để đổi lãi suất 8%/năm sang lãi suất tháng tương đương theo lãi kép, ta giải:", opts: ["\\((1+r_t)^{12} = 1{,}08\\)", "\\(12 r_t = 0{,}08\\)", "\\(r_t = 0{,}08 / 12\\)", "\\((1+r_t) = 1{,}08^{12}\\)"], ans: 0, exp: "Lãi suất tháng hiệu dụng thỏa mãn \\((1+r_t)^{12} = 1 + r_n\\)." },
+          { q: "Lãi suất hiệu dụng tương ứng với 8%/năm ghép lãi theo quý (4 kỳ/năm) là:", opts: ["8,00%", "8,24%", "8,16%", "8,30%"], ans: 1, exp: "\\((1 + 0{,}08/4)^4 - 1 = 1{,}02^4 - 1 \\approx 0{,}08243 = 8{,}24\\%\\)." }
+        ]
+      }
+    ];
+
+    // 3. PRACTICE DATA (12 QUESTIONS)
+    const PRACTICE_DATA = [
+      {
+        q: "Một người gửi 300 triệu đồng vào ngân hàng theo thể thức lãi kép với lãi suất 6,8%/năm. Hỏi sau ít nhất bao nhiêu năm người đó có số tiền lớn hơn 500 triệu đồng?",
+        opts: ["7 năm", "8 năm", "9 năm", "10 năm"],
+        ans: 1,
+        exp: "\\(300(1+0{,}068)^n > 500 \\iff 1{,}068^n > 5/3 \\implies n > \\frac{\\ln(5/3)}{\\ln 1{,}068} \\approx 7{,}76\\). Vậy sau ít nhất 8 năm."
+      },
+      {
+        q: "Chị Hà mỗi tháng đều đặn gửi vào ngân hàng 6 triệu đồng vào đầu tháng với lãi suất 0,55%/tháng. Hỏi sau 3 năm (36 tháng), tổng số tiền chị Hà thu về xấp xỉ là bao nhiêu?",
+        opts: ["238,5 triệu", "240,1 triệu", "235,2 triệu", "242,8 triệu"],
+        ans: 0,
+        exp: "\\(S_{36} = \\frac{6(1+0{,}0055)[(1+0{,}0055)^{36} - 1]}{0{,}0055} = \\frac{6{,}033(1{,}0055^{36}-1)}{0{,}0055} \\approx 238{,}53\\) triệu đồng."
+      },
+      {
+        q: "Anh Tuấn vay ngân hàng 400 triệu đồng để mua xe với lãi suất 0,75%/tháng. Anh trả đều đặn mỗi tháng một khoản cố định trong 4 năm (48 tháng). Số tiền anh phải trả mỗi tháng là:",
+        opts: ["9,96 triệu", "10,25 triệu", "9,80 triệu", "10,50 triệu"],
+        ans: 0,
+        exp: "\\(a = \\frac{400 \\times 0{,}0075 \\times 1{,}0075^{48}}{1{,}0075^{48} - 1} \\approx \\frac{3 \\times 1{,}4314}{0{,}4314} \\approx 9{,}955 \\approx 9{,}96\\) triệu đồng."
+      },
+      {
+        q: "Theo số liệu Tổng cục Thống kê, dân số nước ta năm 2021 là khoảng 98,5 triệu người. Giả sử tỷ lệ gia tăng dân số cố định là 0,93%/năm. Dự báo dân số Việt Nam sẽ vượt mốc 110 triệu người vào năm nào?",
+        opts: ["Năm 2032", "Năm 2033", "Năm 2034", "Năm 2035"],
+        ans: 2,
+        exp: "\\(98{,}5(1+0{,}0093)^n > 110 \\implies n > \\log_{1{,}0093}(110/98{,}5) \\approx 11{,}93 \\implies n = 12\\). Năm \\(2021 + 12 = 2033\\) hoặc đầu năm 2034 (sau 12 năm đầy đủ)."
+      },
+      {
+        q: "Khối lượng một chất phóng xạ giảm từ 80 gam xuống còn 5 gam sau 60 ngày. Chu kỳ bán rã của chất phóng xạ này là:",
+        opts: ["12 ngày", "15 ngày", "20 ngày", "30 ngày"],
+        ans: 1,
+        exp: "Giảm từ 80g xuống 5g là giảm \\(80/5 = 16 = 2^4\\) lần (4 chu kỳ). Chu kỳ \\(T = 60 / 4 = 15\\) ngày."
+      },
+      {
+        q: "Một nguồn âm đẳng hướng phát sóng âm trong không gian. Khi khoảng cách từ nguồn đến máy đo tăng từ 5 m lên 20 m thì mức cường độ âm giảm đi bao nhiêu dB?",
+        opts: ["6 dB", "12 dB", "14 dB", "20 dB"],
+        ans: 1,
+        exp: "\\(\\Delta L = 20 \\lg\\left(\\frac{r_2}{r_1}\\right) = 20 \\lg\\left(\\frac{20}{5}\\right) = 20 \\lg(4) \\approx 20 \\times 0{,}602 = 12{,}04\\,\\text{dB}\\)."
+      },
+      {
+        q: "Một người gửi 150 triệu đồng vào ngân hàng với lãi suất 7%/năm. Sau 3 năm, do cần tiền người đó rút ra 50 triệu, số còn lại tiếp tục gửi với lãi suất 8%/năm trong 2 năm tiếp theo. Tổng số tiền người đó nhận được sau 5 năm là:",
+        opts: ["155,8 triệu", "156,2 triệu", "158,5 triệu", "160,1 triệu"],
+        ans: 0,
+        exp: "Sau 3 năm có: \\(150(1{,}07)^3 \\approx 183{,}76\\) tr. Rút 50 tr còn \\(133{,}76\\) tr. Sau 2 năm tiếp theo nhận: \\(133{,}76(1{,}08)^2 \\approx 156{,}02\\) tr."
+      },
+      {
+        q: "Một kỹ sư nuôi cấy một đàn vi khuẩn. Biết rằng sau mỗi giờ số lượng vi khuẩn tăng 20%. Sau ít nhất bao nhiêu giờ thì số lượng vi khuẩn tăng gấp 10 lần số lượng ban đầu?",
+        opts: ["12 giờ", "13 giờ", "14 giờ", "15 giờ"],
+        ans: 1,
+        exp: "\\((1+0{,}2)^n \\ge 10 \\iff 1{,}2^n \\ge 10 \\implies n \\ge \\log_{1{,}2}(10) \\approx 12{,}63 \\implies 13\\) giờ."
+      },
+      {
+        q: "Vay 600 triệu đồng với lãi suất 0,6%/tháng. Mỗi tháng trả 15 triệu đồng. Sau bao nhiêu tháng thì trả hết toàn bộ nợ?",
+        opts: ["45 tháng", "46 tháng", "47 tháng", "48 tháng"],
+        ans: 1,
+        exp: "\\(n = \\log_{1{,}006}\\left(\\frac{15}{15 - 600 \\times 0{,}006}\\right) = \\log_{1{,}006}\\left(\\frac{15}{11{,}4}\\right) \\approx \\frac{\\ln(1{,}31579)}{0{,}00598} \\approx 45{,}85 \\implies 46\\) tháng."
+      },
+      {
+        q: "Một cổ vật bằng gỗ có độ phóng xạ C-14 bằng 40% độ phóng xạ của mẩu gỗ tươi cùng loại. Biết chu kỳ bán rã C-14 là 5730 năm. Tuổi của cổ vật xấp xỉ là:",
+        opts: ["7575 năm", "7200 năm", "8100 năm", "6900 năm"],
+        ans: 0,
+        exp: "\\(t = 5730 \\times \\frac{\\ln(1/0{,}4)}{\\ln 2} = 5730 \\times \\frac{\\ln 2{,}5}{\\ln 2} \\approx 5730 \\times 1{,}3219 \\approx 7575\\) năm."
+      },
+      {
+        q: "Một người gửi tiết kiệm theo thể thức lãi kép liên tục với lãi suất 8,5%/năm. Sau bao nhiêu năm thì số tiền nhận được gấp 3 lần số tiền gửi ban đầu?",
+        opts: ["12,2 năm", "12,9 năm", "13,5 năm", "14,0 năm"],
+        ans: 1,
+        exp: "\\(e^{0{,}085 t} = 3 \\implies t = \\frac{\\ln 3}{0{,}085} \\approx \\frac{1{,}0986}{0{,}085} \\approx 12{,}92\\) năm."
+      },
+      {
+        q: "Tại một buổi hòa nhạc, tiếng vỗ tay của khán giả tạo ra mức cường độ âm 85 dB. Nếu mức cường độ âm giảm xuống 65 dB thì cường độ âm đã giảm đi:",
+        opts: ["20 lần", "100 lần", "200 lần", "1000 lần"],
+        ans: 1,
+        exp: "\\(\\Delta L = 85 - 65 = 20\\,\\text{dB} \\implies \\frac{I_1}{I_2} = 10^{20/10} = 10^2 = 100\\) lần."
+      }
+    ];
+
+    // 4. QUIZ DATA (10 POINTS)
+    const QUIZ_MC = [
+      { q: "Lãi kép là hình thức tính lãi mà:", opts: ["Chỉ tính lãi trên vốn ban đầu", "Tiền lãi kỳ này được cộng vào vốn để tính lãi kỳ sau", "Lãi suất tăng gấp đôi mỗi năm", "Không có lãi nếu rút trước hạn"], ans: 1 },
+      { q: "Số tiền nhận được sau \\(n\\) năm gửi \\(A\\) đồng với lãi suất \\(r\\)/năm theo lãi kép là:", opts: ["\\(A(1+r)^n\\)", "\\(A(1+nr)\\)", "\\(A(1+r^n)\\)", "\\(A(1+n)^r\\)"], ans: 0 },
+      { q: "Gửi 100 triệu với lãi 6%/năm trong 2 năm theo lãi kép, số tiền nhận được là:", opts: ["112 triệu", "112,36 triệu", "112,50 triệu", "113,00 triệu"], ans: 1 },
+      { q: "Thời gian để số vốn tăng gấp đôi với lãi suất 8%/năm theo lãi kép xấp xỉ là:", opts: ["7 năm", "8 năm", "9 năm", "10 năm"], ans: 2 },
+      { q: "Công thức tính số tiền tích lũy khi gửi góp đều \\(A\\) đồng đầu mỗi tháng trong \\(n\\) tháng là:", opts: ["\\(S_n = \\frac{A(1+r)[(1+r)^n-1]}{r}\\)", "\\(S_n = \\frac{A[(1+r)^n-1]}{r}\\)", "\\(S_n = A(1+r)^n\\)", "\\(S_n = \\frac{A(1+r)^n}{r}\\)"], ans: 0 },
+      { q: "Vay \\(N\\) đồng trong \\(n\\) tháng, số tiền trả góp đều mỗi tháng \\(a\\) tính theo công thức:", opts: ["\\(a = \\frac{N r(1+r)^n}{(1+r)^n-1}\\)", "\\(a = \\frac{N(1+r)^n}{n}\\)", "\\(a = \\frac{N r}{(1+r)^n-1}\\)", "\\(a = \\frac{N(1+r)^n}{r}\\)"], ans: 0 },
+      { q: "Mô hình tăng trưởng dân số tự nhiên liên tục tuân theo hàm số:", opts: ["\\(S = A e^{nr}\\)", "\\(S = A(1+r)^n\\)", "\\(S = A + nr\\)", "\\(S = A \\ln(nr)\\)"], ans: 0 },
+      { q: "Chu kỳ bán rã \\(T\\) của một chất là thời gian để:", opts: ["Toàn bộ chất bị phân rã", "Một nửa số nguyên tử chất đó bị phân rã", "Khối lượng tăng gấp đôi", "Độ phóng xạ bằng 0"], ans: 1 },
+      { q: "Mức cường độ âm 60 dB có cường độ âm \\(I\\) bằng bao nhiêu so với ngưỡng nghe \\(I_0\\)?", opts: ["\\(10^6 I_0\\)", "\\(60 I_0\\)", "\\(10^3 I_0\\)", "\\(6 I_0\\)"], ans: 0 },
+      { q: "Nếu cường độ âm tăng gấp 1000 lần thì mức cường độ âm tăng thêm:", opts: ["3 dB", "10 dB", "30 dB", "300 dB"], ans: 2 },
+      { q: "Một chất phóng xạ có \\(T = 10\\) ngày. Sau 30 ngày, lượng chất còn lại bằng:", opts: ["\\(1/3\\)", "\\(1/6\\)", "\\(1/8\\)", "\\(1/16\\)"], ans: 2 },
+      { q: "Độ pH của dung dịch có \\([\\text{H}^+] = 10^{-3}\\,\\text{M}\\) là:", opts: ["3", "7", "11", "-3"], ans: 0 }
+    ];
+
+    const QUIZ_TF = [
+      {
+        stem: "Xét bài toán gửi tiết kiệm và vay vốn ngân hàng:",
+        items: [
+          { q: "Với cùng số vốn và lãi suất danh nghĩa, phương thức ghép lãi liên tục luôn đem lại số tiền sau \\(n\\) năm lớn hơn phương thức ghép lãi theo năm.", ans: true },
+          { q: "Trong mô hình gửi góp đầu mỗi tháng, nếu lãi suất tăng gấp đôi thì số tiền tích lũy sau cùng cũng tăng đúng gấp đôi.", ans: false },
+          { q: "Trong mô hình vay trả góp niên kim, ở những tháng đầu tiên, tỷ trọng tiền lãi chiếm nhiều hơn so với tiền gốc trong khoản tiền trả định kỳ.", ans: true },
+          { q: "Quy tắc 72 cho phép ước lượng nhanh số năm cần thiết để nhân đôi số tiền gửi tiết kiệm.", ans: true }
+        ]
+      },
+      {
+        stem: "Xét mô hình tăng trưởng sinh học và phân rã phóng xạ:",
+        items: [
+          { q: "Thời gian để một quần thể sinh vật tăng gấp đôi kích thước không phụ thuộc vào số lượng ban đầu \\(N_0\\) trong mô hình \\(N(t) = N_0 e^{kt}\\).", ans: true },
+          { q: "Sau 3 chu kỳ bán rã, khối lượng chất phóng xạ bị phân rã bằng \\(87{,}5\\%\\) khối lượng ban đầu.", ans: true },
+          { q: "Tốc độ phân rã phóng xạ tăng lên khi ta tăng nhiệt độ môi trường xung quanh khối chất.", ans: false },
+          { q: "Phương pháp định niên đại C-14 có thể xác định chính xác tuổi của các mẫu đá khoáng sản có niên đại hàng tỷ năm.", ans: false }
+        ]
+      },
+      {
+        stem: "Xét các đại lượng trong thang đo logarit:",
+        items: [
+          { q: "Một nguồn âm gây ra mức 80 dB tại một điểm. Nếu có thêm một nguồn âm giống hệt đặt tại đó thì mức cường độ âm tăng lên xấp xỉ 83 dB.", ans: true },
+          { q: "Trận động đất 8 độ Richter có biên độ sóng chấn động lớn gấp 10 lần trận động đất 7 độ Richter.", ans: true },
+          { q: "Dung dịch có \\(\\text{pH} = 4\\) có nồng độ ion \\(\\text{H}^+\\) gấp 2 lần dung dịch có \\(\\text{pH} = 2\\).", ans: false },
+          { q: "Thang đo Richter là một thang đo tuyến tính.", ans: false }
+        ]
+      },
+      {
+        stem: "Xét bài toán tài chính thực tế và lạm phát:",
+        items: [
+          { q: "Nếu tỷ lệ lạm phát hàng năm cao hơn lãi suất tiền gửi ngân hàng, lãi suất thực tế của người gửi tiền sẽ mang giá trị âm.", ans: true },
+          { q: "Theo phương trình Fisher, khi tỷ lệ lạm phát tăng thì lãi suất danh nghĩa thường có xu hướng tăng để bù đắp sự mất giá của đồng tiền.", ans: true },
+          { q: "Kéo dài thời hạn vay trả góp làm giảm tổng số tiền lãi phải trả cho ngân hàng.", ans: false },
+          { q: "Rút tiền gửi trước hạn theo quy định ngân hàng thường chỉ được hưởng lãi suất không kỳ hạn (rất thấp).", ans: true }
+        ]
+      }
+    ];
+
+    const QUIZ_SA = [
+      { q: "Gửi 100 triệu đồng với lãi suất 7,5%/năm theo thể thức lãi kép. Sau 4 năm thu được bao nhiêu triệu đồng cả gốc lẫn lãi? (Làm tròn đến 2 chữ số thập phân)", ans: "133.55", tol: 0.1 },
+      { q: "Một người mỗi đầu tháng gửi 5 triệu đồng với lãi suất 0,6%/tháng. Sau 2 năm (24 tháng), tổng số tiền thu được là bao nhiêu triệu đồng? (Làm tròn đến 1 chữ số thập phân)", ans: "129.5", tol: 0.5 },
+      { q: "Vay 150 triệu đồng trong 24 tháng với lãi suất 0,8%/tháng trả góp đều. Số tiền phải trả mỗi tháng là bao nhiêu triệu đồng? (Làm tròn đến 2 chữ số thập phân)", ans: "6.91", tol: 0.05 },
+      { q: "Một chất phóng xạ sau 20 ngày giảm khối lượng đi 4 lần. Chu kỳ bán rã của chất này bằng bao nhiêu ngày?", ans: "10", tol: 0.1 },
+      { q: "Nếu cường độ âm tăng gấp 100 lần thì mức cường độ âm tăng thêm bao nhiêu dB?", ans: "20", tol: 0.1 },
+      { q: "Dân số ban đầu là 10 triệu người, tăng trưởng 1,2%/năm. Sau bao nhiêu năm thì dân số đạt 12 triệu người? (Làm tròn đến số nguyên gần nhất)", ans: "15", tol: 1.0 }
+    ];
+
+    // STATE VARIABLES
+    let currentTab = 'start';
+    let warmupUserAnswers = {};
+    let practiceUserAnswers = {};
+    let quizMCAnswers = {};
+    let quizTFAnswers = {};
+    let quizSAAnswers = {};
+    let timerInterval = null;
+    let timeLeft = 45 * 60;
+
+    // INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+      renderWarmups();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      initMathLab();
+      initTabNavigation();
+      startTimer();
+      updateProgress();
+    });
+
+    function initTabNavigation() {
+      const tabBtns = document.querySelectorAll('.tab-btn, .toc-item');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          if (target) switchTab(target);
+        });
+      });
+    }
+
+// PROFILE MANAGEMENT
+    function saveProfile() {
+      const name = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value.trim();
+      const school = document.getElementById('studentSchool').value.trim();
+      if (!name) { alert('Vui lòng nhập họ và tên!'); return; }
+      localStorage.setItem(STORAGE_KEY + 'profile', JSON.stringify({ name, sClass, school }));
+      alert('Đã lưu hồ sơ học sinh thành công!');
+    }
+
+    function loadProfile() {
+      const data = localStorage.getItem(STORAGE_KEY + 'profile');
+      if (data) {
+        try {
+          const prof = JSON.parse(data);
+          if (prof.name) document.getElementById('studentName').value = prof.name;
+          if (prof.sClass) document.getElementById('studentClass').value = prof.sClass;
+          if (prof.school) document.getElementById('studentSchool').value = prof.school;
+        } catch(e){}
+      }
+    }
+
+    // MATH LAB CANVAS
+    function initMathLab() {
+      updateMathLab();
+    }
+
+    function updateMathLab() {
+      const A0 = parseFloat(document.getElementById('slide_A0').value);
+      const r = parseFloat(document.getElementById('slide_r').value);
+      const n = parseInt(document.getElementById('slide_n').value);
+
+      document.getElementById('val_A0').innerText = A0 + ' tr';
+      document.getElementById('val_r').innerText = r + ' %';
+      document.getElementById('val_n').innerText = n + ' năm';
+
+      const simple = A0 * (1 + (r/100) * n);
+      const compound = A0 * Math.pow(1 + r/100, n);
+      const diff = compound - simple;
+      const doubleYears = Math.log(2) / Math.log(1 + r/100);
+
+      document.getElementById('res_simple').innerText = simple.toFixed(2) + ' tr';
+      document.getElementById('res_compound').innerText = compound.toFixed(2) + ' tr';
+      document.getElementById('res_diff').innerText = (diff >= 0 ? '+' : '') + diff.toFixed(2) + ' tr';
+      document.getElementById('res_double').innerText = '~' + doubleYears.toFixed(1) + ' năm';
+
+      drawGrowthChart(A0, r/100, n);
+    }
+
+    function drawGrowthChart(A0, rate, totalYears) {
+      const canvas = document.getElementById('growthCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const maxYears = Math.max(30, totalYears);
+      const maxCompound = A0 * Math.pow(1 + rate, maxYears);
+      const maxY = maxCompound * 1.15;
+
+      const padL = 60, padR = 30, padT = 30, padB = 40;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      // Draw Grid
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = padT + (plotH / 5) * i;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+
+        const val = maxY - (maxY / 5) * i;
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px Plus Jakarta Sans';
+        ctx.textAlign = 'right';
+        ctx.fillText(Math.round(val) + ' tr', padL - 8, y + 3);
+      }
+
+      for (let i = 0; i <= maxYears; i += 5) {
+        const x = padL + (plotW / maxYears) * i;
+        ctx.beginPath();
+        ctx.moveTo(x, padT);
+        ctx.lineTo(x, h - padB);
+        ctx.stroke();
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px Plus Jakarta Sans';
+        ctx.textAlign = 'center';
+        ctx.fillText(i + 'y', x, h - padB + 15);
+      }
+
+      // Draw Simple Interest Line (Blue)
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let yr = 0; yr <= maxYears; yr++) {
+        const val = A0 * (1 + rate * yr);
+        const x = padL + (plotW / maxYears) * yr;
+        const y = h - padB - (val / maxY) * plotH;
+        if (yr === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Draw Compound Interest Curve (Cyan Glow)
+      ctx.strokeStyle = '#06b6d4';
+      ctx.lineWidth = 3;
+      ctx.shadowColor = 'rgba(6, 182, 212, 0.5)';
+      ctx.shadowBlur = 8;
+      ctx.beginPath();
+      for (let yr = 0; yr <= maxYears; yr++) {
+        const val = A0 * Math.pow(1 + rate, yr);
+        const x = padL + (plotW / maxYears) * yr;
+        const y = h - padB - (val / maxY) * plotH;
+        if (yr === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Draw Marker for current n
+      const curX = padL + (plotW / maxYears) * totalYears;
+      const curValCompound = A0 * Math.pow(1 + rate, totalYears);
+      const curY = h - padB - (curValCompound / maxY) * plotH;
+
+      ctx.strokeStyle = '#f59e0b';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(curX, padT);
+      ctx.lineTo(curX, h - padB);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#ffd559';
+      ctx.beginPath();
+      ctx.arc(curX, curY, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legend
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(padL + 10, padT + 10, 12, 4);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '11px Plus Jakarta Sans';
+      ctx.textAlign = 'left';
+      ctx.fillText('Lãi đơn', padL + 28, padT + 15);
+
+      ctx.fillStyle = '#06b6d4';
+      ctx.fillRect(padL + 90, padT + 10, 12, 4);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('Lãi kép', padL + 108, padT + 15);
+    }
+
+    // RENDER FUNCTIONS
+    function renderWarmups() {
+      const container = document.getElementById('warmupContainer');
+      container.innerHTML = WARMUPS.map((item, idx) => `
+        <div class="question-block" id="warmup_q_${idx}">
+          <div class="question-head">
+            <span class="q-number">Câu ${idx + 1}</span>
+            <span class="q-points">0.5 điểm</span>
+          </div>
+          <div class="q-content">${item.q}</div>
+          <div class="options-grid">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="w_btn_${idx}_${oIdx}" onclick="selectWarmup(${idx}, ${oIdx})">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="explanation-box" id="w_exp_${idx}">
+            <strong>💡 Giải thích chi tiết:</strong> ${item.exp}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectWarmup(qIdx, optIdx) {
+      warmupUserAnswers[qIdx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`w_btn_${qIdx}_${i}`);
+        if (btn) btn.classList.remove('selected');
+      }
+      const selBtn = document.getElementById(`w_btn_${qIdx}_${optIdx}`);
+      if (selBtn) selBtn.classList.add('selected');
+    }
+
+    function submitWarmup() {
+      let score = 0;
+      WARMUPS.forEach((item, idx) => {
+        const userA = warmupUserAnswers[idx];
+        const expBox = document.getElementById(`w_exp_${idx}`);
+        if (expBox) expBox.style.display = 'block';
+
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`w_btn_${idx}_${i}`);
+          if (!btn) continue;
+          btn.classList.remove('correct', 'incorrect');
+          if (i === item.ans) btn.classList.add('correct');
+          else if (i === userA) btn.classList.add('incorrect');
+        }
+
+        if (userA === item.ans) score += 0.5;
+      });
+      alert(`Bạn đạt ${score.toFixed(1)} / 4.0 điểm Khởi động!`);
+      localStorage.setItem(STORAGE_KEY + 'warmup_score', score);
+      updateProgress();
+    }
+
+    function resetWarmup() {
+      warmupUserAnswers = {};
+      renderWarmups();
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+    }
+
+    function renderUnits() {
+      const container = document.getElementById('unitsContainer');
+      container.innerHTML = UNITS_DATA.map(unit => `
+        <div class="unit-section" id="unit_sec_${unit.id}">
+          <div class="unit-header">
+            <span class="unit-badge">ĐƠN VỊ ${unit.id}</span>
+            <span class="unit-title">${unit.title}</span>
+          </div>
+
+          <div class="card" style="background:var(--bg-surface-elevated); margin-bottom:18px;">
+            <h4 style="color:var(--primary-light); margin-bottom:8px; font-size:14px;">📘 Cơ sở Lý thuyết & Công thức Cốt lõi</h4>
+            <div style="font-size:13.5px; color:#cbd5e1; line-height:1.7;">${unit.theory}</div>
+          </div>
+
+          <h4 style="color:var(--gold); margin:16px 0 10px; font-size:14.5px;">💡 4 Ví dụ Minh họa Chuyên sâu có Lời giải</h4>
+          ${unit.examples.map((ex, exIdx) => `
+            <div class="example-box">
+              <div class="example-title">${ex.title}</div>
+              <div style="font-size:13.5px; margin-bottom:8px;">${ex.q}</div>
+              <div class="solution-box">
+                <strong style="color:var(--accent);">Lời giải từng bước:</strong> ${ex.sol}
+              </div>
+            </div>
+          `).join('')}
+
+          <h4 style="color:var(--accent); margin:20px 0 10px; font-size:14.5px;">⚡ 5 Câu Kiểm tra Nhanh (Quick Check ĐV ${unit.id})</h4>
+          ${unit.quizzes.map((qItem, qIdx) => `
+            <div class="question-block" style="margin-bottom:14px;">
+              <div style="font-size:13.5px; font-weight:600; margin-bottom:8px;">Câu ${unit.id}.${qIdx+1}: ${qItem.q}</div>
+              <div class="options-grid">
+                ${qItem.opts.map((opt, oIdx) => `
+                  <button class="opt-btn" id="qc_btn_${unit.id}_${qIdx}_${oIdx}" onclick="checkQC(${unit.id}, ${qIdx}, ${oIdx})">
+                    <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="explanation-box" id="qc_exp_${unit.id}_${qIdx}">
+                <strong>💡 Giải thích:</strong> ${qItem.exp}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function checkQC(uId, qIdx, optIdx) {
+      const unit = UNITS_DATA.find(u => u.id === uId);
+      if (!unit) return;
+      const qItem = unit.quizzes[qIdx];
+      const expBox = document.getElementById(`qc_exp_${uId}_${qIdx}`);
+      if (expBox) expBox.style.display = 'block';
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qc_btn_${uId}_${qIdx}_${i}`);
+        if (!btn) continue;
+        btn.classList.remove('correct', 'incorrect');
+        if (i === qItem.ans) btn.classList.add('correct');
+        else if (i === optIdx) btn.classList.add('incorrect');
+      }
+    }
+
+    function renderPractice() {
+      const container = document.getElementById('practiceContainer');
+      container.innerHTML = PRACTICE_DATA.map((item, idx) => `
+        <div class="question-block" id="prac_q_${idx}">
+          <div class="question-head">
+            <span class="q-number">Câu Vận dụng ${idx + 1}</span>
+            <span class="q-points">0.83 điểm</span>
+          </div>
+          <div class="q-content">${item.q}</div>
+          <div class="options-grid">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="p_btn_${idx}_${oIdx}" onclick="selectPractice(${idx}, ${oIdx})">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="explanation-box" id="p_exp_${idx}">
+            <strong>💡 Giải thích chi tiết:</strong> ${item.exp}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectPractice(qIdx, optIdx) {
+      practiceUserAnswers[qIdx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`p_btn_${qIdx}_${i}`);
+        if (btn) btn.classList.remove('selected');
+      }
+      const selBtn = document.getElementById(`p_btn_${qIdx}_${optIdx}`);
+      if (selBtn) selBtn.classList.add('selected');
+    }
+
+    function submitPractice() {
+      let score = 0;
+      PRACTICE_DATA.forEach((item, idx) => {
+        const userA = practiceUserAnswers[idx];
+        const expBox = document.getElementById(`p_exp_${idx}`);
+        if (expBox) expBox.style.display = 'block';
+
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`p_btn_${idx}_${i}`);
+          if (!btn) continue;
+          btn.classList.remove('correct', 'incorrect');
+          if (i === item.ans) btn.classList.add('correct');
+          else if (i === userA) btn.classList.add('incorrect');
+        }
+
+        if (userA === item.ans) score += 10.0 / 12.0;
+      });
+      alert(`Bạn đạt ${score.toFixed(1)} / 10.0 điểm Luyện tập!`);
+      localStorage.setItem(STORAGE_KEY + 'practice_score', score);
+      updateProgress();
+    }
+
+    function resetPractice() {
+      practiceUserAnswers = {};
+      renderPractice();
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+    }
+
+    function renderQuiz() {
+      // PART 1: MC
+      const p1 = document.getElementById('quizPart1Container');
+      p1.innerHTML = QUIZ_MC.map((item, idx) => `
+        <div class="question-block" style="margin-bottom:14px;">
+          <div style="font-size:13.5px; font-weight:600; margin-bottom:8px;">Câu I.${idx+1}: ${item.q}</div>
+          <div class="options-grid">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="qz_mc_${idx}_${oIdx}" onclick="selectQuizMC(${idx}, ${oIdx})">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // PART 2: TF
+      const p2 = document.getElementById('quizPart2Container');
+      p2.innerHTML = QUIZ_TF.map((item, idx) => `
+        <div class="question-block" style="margin-bottom:16px;">
+          <div style="font-size:14px; font-weight:700; color:var(--primary-light); margin-bottom:8px;">Câu II.${idx+1}: ${item.stem}</div>
+          <table class="tf-table">
+            <thead>
+              <tr>
+                <th style="width:60%;">Mệnh đề</th>
+                <th style="width:20%; text-align:center;">Đúng</th>
+                <th style="width:20%; text-align:center;">Sai</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${item.items.map((it, iIdx) => `
+                <tr>
+                  <td><strong>${String.fromCharCode(97 + iIdx)})</strong> ${it.q}</td>
+                  <td style="text-align:center;">
+                    <button class="tf-btn" id="tf_btn_${idx}_${iIdx}_t" onclick="selectQuizTF(${idx}, ${iIdx}, true)">Đ</button>
+                  </td>
+                  <td style="text-align:center;">
+                    <button class="tf-btn" id="tf_btn_${idx}_${iIdx}_f" onclick="selectQuizTF(${idx}, ${iIdx}, false)">S</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+
+      // PART 3: SA
+      const p3 = document.getElementById('quizPart3Container');
+      p3.innerHTML = QUIZ_SA.map((item, idx) => `
+        <div class="question-block" style="margin-bottom:14px;">
+          <div style="font-size:13.5px; font-weight:600; margin-bottom:8px;">Câu III.${idx+1}: ${item.q}</div>
+          <div class="sa-input-group">
+            <input type="text" id="qz_sa_input_${idx}" class="form-control" style="max-width:260px;" placeholder="Nhập đáp số..." />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectQuizMC(qIdx, optIdx) {
+      quizMCAnswers[qIdx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qz_mc_${qIdx}_${i}`);
+        if (btn) btn.classList.remove('selected');
+      }
+      const selBtn = document.getElementById(`qz_mc_${qIdx}_${optIdx}`);
+      if (selBtn) selBtn.classList.add('selected');
+    }
+
+    function selectQuizTF(qIdx, iIdx, val) {
+      if (!quizTFAnswers[qIdx]) quizTFAnswers[qIdx] = {};
+      quizTFAnswers[qIdx][iIdx] = val;
+      const btnT = document.getElementById(`tf_btn_${qIdx}_${iIdx}_t`);
+      const btnF = document.getElementById(`tf_btn_${qIdx}_${iIdx}_f`);
+      if (btnT && btnF) {
+        btnT.classList.remove('selected');
+        btnF.classList.remove('selected');
+        if (val) btnT.classList.add('selected');
+        else btnF.classList.add('selected');
+      }
+    }
+
+    function submitQuiz() {
+      let scoreP1 = 0;
+      QUIZ_MC.forEach((item, idx) => {
+        const uA = quizMCAnswers[idx];
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`qz_mc_${idx}_${i}`);
+          if (!btn) continue;
+          btn.classList.remove('correct', 'incorrect');
+          if (i === item.ans) btn.classList.add('correct');
+          else if (i === uA) btn.classList.add('incorrect');
+        }
+        if (uA === item.ans) scoreP1 += 0.25;
+      });
+
+      let scoreP2 = 0;
+      QUIZ_TF.forEach((item, idx) => {
+        let correctCount = 0;
+        item.items.forEach((it, iIdx) => {
+          const uA = quizTFAnswers[idx] ? quizTFAnswers[idx][iIdx] : undefined;
+          const btnT = document.getElementById(`tf_btn_${idx}_${iIdx}_t`);
+          const btnF = document.getElementById(`tf_btn_${idx}_${iIdx}_f`);
+          if (btnT && btnF) {
+            btnT.classList.remove('correct', 'incorrect');
+            btnF.classList.remove('correct', 'incorrect');
+            if (it.ans === true) btnT.classList.add('correct');
+            else btnF.classList.add('correct');
+
+            if (uA !== undefined && uA !== it.ans) {
+              if (uA === true) btnT.classList.add('incorrect');
+              else btnF.classList.add('incorrect');
+            }
+          }
+          if (uA === it.ans) correctCount++;
+        });
+        if (correctCount === 1) scoreP2 += 0.1;
+        else if (correctCount === 2) scoreP2 += 0.25;
+        else if (correctCount === 3) scoreP2 += 0.5;
+        else if (correctCount === 4) scoreP2 += 1.0;
+      });
+
+      let scoreP3 = 0;
+      QUIZ_SA.forEach((item, idx) => {
+        const input = document.getElementById(`qz_sa_input_${idx}`);
+        if (!input) return;
+        const val = parseFloat(input.value.replace(',', '.').trim());
+        const expected = parseFloat(item.ans);
+        if (!isNaN(val) && Math.abs(val - expected) <= (item.tol || 0.05)) {
+          scoreP3 += 0.5;
+          input.style.borderColor = 'var(--success)';
+        } else {
+          input.style.borderColor = 'var(--danger)';
+        }
+      });
+
+      const totalQuizScore = Math.min(10.0, scoreP1 + scoreP2 + scoreP3);
+      alert(`KẾT QUẢ KIỂM TRA:\n- Phần I (Trắc nghiệm): ${scoreP1.toFixed(2)} đ\n- Phần II (Đúng/Sai): ${scoreP2.toFixed(2)} đ\n- Phần III (Trả lời ngắn): ${scoreP3.toFixed(2)} đ\n👉 TỔNG ĐIỂM: ${totalQuizScore.toFixed(2)} / 10.0 điểm`);
+
+      localStorage.setItem(STORAGE_KEY + 'quiz_score', totalQuizScore);
+      updateSummaryBanner(totalQuizScore);
+      switchTab('summary');
+    }
+
+    function resetQuiz() {
+      quizMCAnswers = {};
+      quizTFAnswers = {};
+      quizSAAnswers = {};
+      renderQuiz();
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          submitQuiz();
+          return;
+        }
+        timeLeft--;
+        const m = Math.floor(timeLeft / 60);
+        const s = timeLeft % 60;
+        const display = document.getElementById('timerDisplay');
+        if (display) {
+          display.innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+      }, 1000);
+    }
+
+    function updateSummaryBanner(qScore) {
+      const banner = document.getElementById('finalTotalScore');
+      const feed = document.getElementById('finalFeedback');
+      if (banner) banner.innerText = qScore.toFixed(1) + ' / 10.0';
+      if (feed) {
+        if (qScore >= 8.5) feed.innerText = 'Xuất sắc! Bạn đã làm chủ hoàn toàn các mô hình toán tài chính và tăng trưởng!';
+        else if (qScore >= 6.5) feed.innerText = 'Khá tốt! Hãy ôn lại các công thức gửi góp và vay vốn niên kim để đạt điểm tuyệt đối.';
+        else feed.innerText = 'Cần luyện tập thêm các kỹ thuật bấm máy Casio và công thức lãi kép cơ bản.';
+      }
+    }
+
+    function updateProgress() {
+      let completedSteps = 0;
+      if (localStorage.getItem(STORAGE_KEY + 'profile')) completedSteps += 20;
+      if (localStorage.getItem(STORAGE_KEY + 'warmup_score')) completedSteps += 20;
+      if (localStorage.getItem(STORAGE_KEY + 'practice_score')) completedSteps += 30;
+      if (localStorage.getItem(STORAGE_KEY + 'quiz_score')) completedSteps += 30;
+
+      const pBar = document.getElementById('sideProgressBar');
+      const pText = document.getElementById('sideProgressText');
+      if (pBar) pBar.style.width = completedSteps + '%';
+      if (pText) pText.innerText = completedSteps + '%';
+    }
+
+    function syncToGSheet() {
+      const profile = JSON.parse(localStorage.getItem(STORAGE_KEY + 'profile') || '{}');
+      const status = document.getElementById('syncStatus');
+      if (status) status.innerHTML = '<span style="color:var(--accent);">Đang đồng bộ dữ liệu...</span>';
+
+      const payload = {
+        name: profile.name || 'Học sinh',
+        studentClass: profile.sClass || '',
+        school: profile.school || '',
+        topic: 'Chuyên đề 46: Lãi suất & Tăng trưởng',
+        warmupScore: localStorage.getItem(STORAGE_KEY + 'warmup_score') || 0,
+        practiceScore: localStorage.getItem(STORAGE_KEY + 'practice_score') || 0,
+        quizScore: localStorage.getItem(STORAGE_KEY + 'quiz_score') || 0,
+        totalScore: localStorage.getItem(STORAGE_KEY + 'quiz_score') || 0
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        if (status) status.innerHTML = '<span style="color:var(--success);">✅ Đã đồng bộ kết quả thành công lên Google Sheets!</span>';
+      }).catch(() => {
+        if (status) status.innerHTML = '<span style="color:var(--danger);">⚠️ Lỗi kết nối Google Sheets, hãy thử lại!</span>';
+      });
+    }
+
+    function openAppsScriptModal() {
+      document.getElementById('scriptModal').style.display = 'flex';
+    }
+    function closeAppsScriptModal() {
+      document.getElementById('scriptModal').style.display = 'none';
+    }
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Toán 12 • Bài 1: Tính đơn điệu và Cực trị của hàm số • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:13px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15.5px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:14px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+.qa-pass{color:#54e3b4;font-weight:800}
+.qa-fail{color:#ff8095;font-weight:800}
+
+.interactive-lab-container{
+  background:linear-gradient(145deg,#081c30,#061524);border:1px solid #224d70;border-radius:18px;padding:18px;margin:16px 0
+}
+.canvas-holder{
+  background:#030b14;border:1px solid #1c3c58;border-radius:14px;overflow:hidden;position:relative;display:flex;justify-content:center;align-items:center
+}
+.lab-ctrl-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px
+}
+.ctrl-item{
+  background:#0a2035;border:1px solid #214868;border-radius:10px;padding:10px 12px
+}
+.ctrl-item label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:800}
+.ctrl-item input[type=range]{width:100%;margin-top:6px}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+
+/* === INTERACTIVE SELECTION & OPTION STYLES (MASTER TEMPLATE V4 STANDARD) === */
+.option{transition:all .18s ease}
+.option:hover{background:#0d2944;border-color:#4895c9;transform:translateY(-1px)}
+.option:has(input:checked),
+.option.selected,
+.opt.selected,
+.opt-item.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  box-shadow:0 0 12px rgba(80,220,250,.25)!important
+}
+.option:has(input:checked) .letter,
+.option.selected .letter,
+.opt.selected .letter,
+.opt-item.selected .letter{
+  background:#1cb2d4!important;
+  color:#03141f!important;
+  border-color:#7be8ff!important;
+  font-weight:950!important
+}
+.tf-choices label, .tf-row label, .tf-btns button, .tf-btn{
+  transition:all .18s ease;cursor:pointer
+}
+.tf-choices label:hover, .tf-row label:hover, .tf-btns button:hover, .tf-btn:hover{
+  border-color:#4895c9;background:#0d2944
+}
+.tf-choices label:has(input:checked),
+.tf-row label:has(input:checked),
+.tf-btns button.active,
+.tf-btn.active,
+.tf-btn.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  color:#55e6ff!important;
+  font-weight:800!important;
+  box-shadow:0 0 10px rgba(80,220,250,.22)!important
+}
+
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR (TINH GỌN 100% CHO HỌC SINH) -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900;display:flex;align-items:center;gap:4px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TOÁN 12 • HỌC KỲ I</div>
+      <div class="course-meta">CHƯƠNG I: ỨNG DỤNG ĐẠO HÀM ĐỂ KHẢO SÁT VÀ VẼ ĐỒ THỊ<br><b style="color:#fff">BÀI 1: TÍNH ĐƠN ĐIỆU VÀ CỰC TRỊ CỦA HÀM SỐ</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ BÀI HỌC</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC BÀI HỌC</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động thực tế</span>
+          <span class="toc-status" id="st_warmup">8 câu hỏi dự đoán</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập tương tác</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG I • TOÁN 12 • HỌC KỲ I</div>
+          <div class="lesson-num-line">BÀI 1</div>
+          <h1 class="lesson-title-line">TÍNH ĐƠN ĐIỆU VÀ CỰC TRỊ CỦA HÀM SỐ</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 12A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường PT Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu bài học</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 1.1.1</span>
+                  <span style="font-size:11px;color:#54e3b4">ĐỒNG BIẾN / NGHỊCH BIẾN</span>
+                </div>
+                <p class="goal-text">Nhận biết và giải thích tính đồng biến, nghịch biến của hàm số trên một khoảng/đoạn/nửa khoảng thông qua dấu của đạo hàm cấp một \(f'(x)\).</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 1.1.2</span>
+                  <span style="font-size:11px;color:#54e3b4">BẢNG BIẾN THIÊN</span>
+                </div>
+                <p class="goal-text">Lập và phân tích thành thạo bảng biến thiên để xác định các khoảng đơn điệu của hàm đa thức, hàm phân thức và hàm chứa căn thức.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 1.1.3</span>
+                  <span style="font-size:11px;color:#54e3b4">ĐIỂM CỰC TRỊ</span>
+                </div>
+                <p class="goal-text">Nhận biết và phân biệt chính xác điểm cực đại, điểm cực tiểu, giá trị cực trị của hàm số thông qua đồ thị, bảng biến thiên và dấu đạo hàm.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header">
+                  <span class="goal-tag">YCCĐ 1.1.4</span>
+                  <span style="font-size:11px;color:#54e3b4">VẬN DỤNG & THỰC TIỄN</span>
+                </div>
+                <p class="goal-text">Vận dụng thành thạo điều kiện đủ I và dấu hiệu II để tìm cực trị; giải các bài toán đơn điệu - cực trị chứa tham số \(m\) và bài toán tối ưu thực tiễn.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành bài học</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Dự đoán tình huống thực tế</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống thực tế và nhận biết trực quan dưới đây để kích hoạt tư duy Giải tích 12.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+        
+        <!-- INTERACTIVE MATH LAB -->
+        <div class="panel">
+          <h2>🔬 Math Lab: Khám phá Trực quan Đạo hàm & Chiều biến thiên</h2>
+          <p class="muted">Kéo các thanh trượt hệ số của hàm số bậc ba \(y = ax^3 + bx^2 + cx + d\) hoặc di chuyển điểm khảo sát \(x_0\) để quan sát tiếp tuyến và dấu đạo hàm \(y'(x_0)\).</p>
+          
+          <div class="interactive-lab-container">
+            <div class="canvas-holder">
+              <canvas id="mathLabCanvas" width="900" height="400" style="width:100%;max-width:900px;display:block"></canvas>
+            </div>
+            <div class="lab-ctrl-grid">
+              <div class="ctrl-item">
+                <label><span>Hệ số a:</span> <b id="valA" style="color:var(--cyan)">1.0</b></label>
+                <input type="range" id="sliderA" min="-3" max="3" step="0.5" value="1" oninput="updateLab()">
+              </div>
+              <div class="ctrl-item">
+                <label><span>Hệ số b:</span> <b id="valB" style="color:var(--gold)">-3.0</b></label>
+                <input type="range" id="sliderB" min="-6" max="6" step="0.5" value="-3" oninput="updateLab()">
+              </div>
+              <div class="ctrl-item">
+                <label><span>Hệ số c:</span> <b id="valC" style="color:var(--green)">0.0</b></label>
+                <input type="range" id="sliderC" min="-6" max="6" step="0.5" value="0" oninput="updateLab()">
+              </div>
+              <div class="ctrl-item">
+                <label><span>Điểm khảo sát \(x_0\):</span> <b id="valX0" style="color:var(--violet)">1.0</b></label>
+                <input type="range" id="sliderX0" min="-4" max="4" step="0.1" value="1" oninput="updateLab()">
+              </div>
+            </div>
+            <div id="labStats" class="callout" style="margin-top:12px;background:#051726;border-color:#204f75">
+              Đang tải mô phỏng...
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, công thức đóng khung, 4 ví dụ minh họa step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn được biên soạn chuẩn theo các cấp độ Nhận biết, Thông hiểu, Vận dụng của Kỳ thi Tốt nghiệp THPT.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Cấu trúc chuẩn Đề thi Tốt nghiệp THPT theo định hướng GDPT 2018 của Bộ GD&ĐT.</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+
+          <!-- PHẦN I -->
+          <div id="quizP1Sec">
+            <!-- PHẦN II -->
+          <div id="quizP2Sec">
+            <!-- PHẦN III -->
+          <div id="quizP3Sec">
+            <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+          </div>
+
+          <!-- PHẦN II -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • Đúng 2 ý = 0.25đ • Đúng 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+          </div>
+
+          <!-- PHẦN III -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+          </div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div class="card" style="background:#071c2e;border-color:#1e4c70;margin-top:16px">
+            <h3 style="color:#ffd45b;margin:0 0 10px">📌 BẢNG TỔNG HỢP CÔNG THỨC VÀ GHI NHỚ CỐT LÕI BÀI 1</h3>
+            <ul style="line-height:1.75;padding-left:20px;color:#d8ecfb;font-size:14.5px">
+              <li><b>Tính đơn điệu:</b> Nếu \(f'(x) \ge 0, \forall x \in K\) (bằng 0 tại hữu hạn điểm) \(\Rightarrow\) hàm số đồng biến trên \(K\). Nếu \(f'(x) \le 0, \forall x \in K\) \(\Rightarrow\) hàm số nghịch biến trên \(K\).</li>
+              <li><b>Hàm bậc ba \(y = ax^3 + bx^2 + cx + d\):</b> \(y' = 3ax^2 + 2bx + c\). Đơn điệu trên \(\mathbb{R} \Leftrightarrow \Delta' = b^2 - 3ac \le 0\) và \(a > 0\) (đồng biến) hoặc \(a < 0\) (nghịch biến).</li>
+              <li><b>Hàm nhất biến \(y = \frac{ax+b}{cx+d}\):</b> \(y' = \frac{ad-bc}{(cx+d)^2}\). Hàm số đồng biến khi \(ad - bc > 0\), nghịch biến khi \(ad - bc < 0\) trên từng khoảng xác định. Không được dùng dấu \(\mathbb{R} \setminus \{-\frac{d}{c}\}\) hay \(\cup\).</li>
+              <li><b>Quy tắc I Cực trị:</b> Điểm \(x_0\) là điểm cực trị khi \(f'(x)\) đổi dấu khi đi qua \(x_0\). Đổi dấu từ \(+\) sang \(-\) là Cực đại; từ \(-\) sang \(+\) là Cực tiểu.</li>
+              <li><b>Quy tắc II Cực trị:</b> Nếu \(f'(x_0) = 0\) và \(f''(x_0) < 0 \Rightarrow x_0\) là điểm cực đại; nếu \(f''(x_0) > 0 \Rightarrow x_0\) là điểm cực tiểu.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại bài học</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+const STORAGE = {
+  profile: 'pqc_t12_c1_b01_profile',
+  warmup: 'pqc_t12_c1_b01_warmup',
+  units: 'pqc_t12_c1_b01_units',
+  practice: 'pqc_t12_c1_b01_practice',
+  quiz: 'pqc_t12_c1_b01_quiz'
+};
+
+/* ==================== MATH DATA (DOUBLE BACKSLASHED FOR JS STRINGS) ==================== */
+const WARMUPS = [
+  {
+    q: "Một ô tô khởi hành từ trạng thái đứng yên, vận tốc của ô tô tăng dần theo thời gian. Khi đó đồ thị vận tốc \\(v(t)\\) theo thời gian \\(t\\) có chiều hướng như thế nào?",
+    o: ["Đi xuống từ trái sang phải", "Đi lên từ trái sang phải (đồng biến)", "Nằm ngang song song trục hoành", "Không xác định được"],
+    a: 1
+  },
+  {
+    q: "Một khinh khí cầu bay lên cao đạt đến độ cao cực đại rồi sau đó hạ dần xuống mặt đất. Tại thời điểm độ cao cực đại, vận tốc theo phương thẳng đứng \\(v(t) = h'(t)\\) bằng bao nhiêu?",
+    o: ["\\(v(t) > 0\\)", "\\(v(t) < 0\\)", "\\(v(t) = 0\\)", "\\(v(t) = 9.8\\text{ m/s}\\)"],
+    a: 2
+  },
+  {
+    q: "Hàm số \\(y = f(x)\\) có đồ thị đi lên từ trái sang phải trên khoảng \\((a; b)\\). Điều đó tương ứng với tính chất nào sau đây?",
+    o: ["Hàm số đồng biến trên \\((a; b)\\)", "Hàm số nghịch biến trên \\((a; b)\\)", "Hàm số không đổi trên \\((a; b)\\)", "Hàm số đạt cực trị tại mọi điểm thuộc \\((a; b)\\)"],
+    a: 0
+  },
+  {
+    q: "Nếu một doanh nghiệp sản xuất thêm sản phẩm và nhận thấy lợi nhuận cận biên \\(P'(x) > 0\\), doanh nghiệp nên làm gì để tăng tổng lợi nhuận?",
+    o: ["Giảm sản lượng sản xuất", "Giữ nguyên sản lượng", "Tăng thêm sản lượng sản xuất", "Ngừng sản xuất ngay lập tức"],
+    a: 2
+  },
+  {
+    q: "Tại đỉnh dốc của một cây cầu, tiếp tuyến với mặt đường có phương nằm ngang. Hệ số góc của tiếp tuyến tại đỉnh dốc bằng bao nhiêu?",
+    o: ["\\(k = 1\\)", "\\(k = -1\\)", "\\(k = 0\\)", "\\(k = +\\infty\\)"],
+    a: 2
+  },
+  {
+    q: "Hàm số \\(y = x^2\\) có đạo hàm \\(y' = 2x\\). Trên khoảng \\((0; +\\infty)\\), đạo hàm \\(y'\\) mang dấu gì và hàm số có chiều biến thiên thế nào?",
+    o: ["\\(y' < 0\\), hàm số nghịch biến", "\\(y' > 0\\), hàm số đồng biến", "\\(y' = 0\\), hàm số hằng", "\\(y'\\) đổi dấu liên tục"],
+    a: 1
+  },
+  {
+    q: "Hàm số \\(y = -x^2 + 4x + 1\\) đạt giá trị lớn nhất tại đỉnh parabol. Hoành độ đỉnh dốc \\(x = 2\\) là nghiệm của phương trình nào?",
+    o: ["\\(y = 0\\)", "\\(y' = 0\\)", "\\(y'' = 1\\)", "\\(y' = 2\\)"],
+    a: 1
+  },
+  {
+    q: "Cho hàm số \\(y = \\dfrac{1}{x}\\) có đạo hàm \\(y' = -\\dfrac{1}{x^2} < 0, \\forall x \\ne 0\\). Kết luận nào sau đây là chuẩn xác nhất?",
+    o: ["Hàm số nghịch biến trên \\(\\mathbb{R}\\)", "Hàm số nghịch biến trên \\(\\mathbb{R} \\setminus \\{0\\}\\)", "Hàm số nghịch biến trên từng khoảng \\((-\\infty; 0)\\) và \\((0; +\\infty)\\)", "Hàm số đồng biến trên \\((0; +\\infty)\\)"],
+    a: 2
+  }
+];
+
+const UNITS = [
+  {
+    title: "Định nghĩa Tính đơn điệu của hàm số",
+    src: "SGK Toán 12 • KNTT, CTST, Cánh Diều",
+    core: "Cho hàm số \\(y = f(x)\\) xác định trên tập hợp \\(K\\) (trong đó \\(K\\) là một khoảng, đoạn hoặc nửa khoảng).<br>• Hàm số \\(y = f(x)\\) được gọi là <b>đồng biến (tăng)</b> trên \\(K\\) nếu \\(\\forall x_1, x_2 \\in K, x_1 < x_2 \\Rightarrow f(x_1) < f(x_2)\\).<br>• Hàm số \\(y = f(x)\\) được gọi là <b>nghịch biến (giảm)</b> trên \\(K\\) nếu \\(\\forall x_1, x_2 \\in K, x_1 < x_2 \\Rightarrow f(x_1) > f(x_2)\\).",
+    formula: "\\[x_1 < x_2 \\Rightarrow f(x_1) < f(x_2) \\text{ (Đồng biến)} \\quad \\Longleftrightarrow \\quad \\frac{f(x_2)-f(x_1)}{x_2-x_1} > 0\\]",
+    note: "⚠️ LƯU Ý SƯ PHẠM: Khi kết luận khoảng đơn điệu, luôn dùng từ 'và' hoặc dấu chấm phẩy ';'. TUYỆT ĐỐI KHÔNG dùng ký hiệu hợp \\(\\cup\\) hay dấu trừ tập hợp \\(\\setminus\\).",
+    ex: [
+      ["Ví dụ 1 (Đơn điệu hàm bậc nhất)", "Xét hàm số \\(y = 3x - 5\\). Với mọi \\(x_1 < x_2\\), ta có \\(f(x_2) - f(x_1) = 3(x_2 - x_1) > 0 \\Rightarrow f(x_1) < f(x_2)\\). Do đó hàm số đồng biến trên \\(\\mathbb{R}\\)."],
+      ["Ví dụ 2 (Đơn điệu hàm bậc hai)", "Xét hàm số \\(y = x^2\\) trên \\((0; +\\infty)\\). Với mọi \\(0 < x_1 < x_2\\), ta có \\(x_1^2 < x_2^2 \\Rightarrow f(x_1) < f(x_2)\\). Hàm số đồng biến trên \\((0; +\\infty)\\) và nghịch biến trên \\((-\\infty; 0)\\)."],
+      ["Ví dụ 3 (Đơn điệu hàm phân thức)", "Xét hàm số \\(y = -\\dfrac{2}{x}\\). Với \\(0 < x_1 < x_2\\), ta có \\(-\\dfrac{2}{x_1} < -\\dfrac{2}{x_2}\\). Do đó hàm số đồng biến trên từng khoảng \\((-\\infty; 0)\\) và \\((0; +\\infty)\\)."],
+      ["Ví dụ 4 (Đơn điệu hàm căn thức)", "Xét \\(y = \\sqrt{x-1}\\) trên \\([1; +\\infty)\\). Với \\(1 \\le x_1 < x_2 \\Rightarrow \\sqrt{x_1 - 1} < \\sqrt{x_2 - 1}\\). Vậy hàm số đồng biến trên \\([1; +\\infty)\\)."]
+    ],
+    checks: [
+      { q: "Hàm số \\(y = -2x + 7\\) có tính chất nào sau đây trên \\(\\mathbb{R}\\)?", o: ["Đồng biến trên \\(\\mathbb{R}\\)", "Nghịch biến trên \\(\\mathbb{R}\\)", "Đồng biến trên \\((0; +\\infty)\\)", "Không đổi trên \\(\\mathbb{R}\\)"], a: 1, e: "Hệ số góc \\(a = -2 < 0\\) nên hàm số nghịch biến trên \\(\\mathbb{R}\\)." },
+      { q: "Cho hàm số \\(y = f(x)\\) nghịch biến trên khoảng \\((1; 5)\\). Khẳng định nào sau đây đúng?", o: ["\\(f(2) < f(4)\\)", "\\(f(2) > f(4)\\)", "\\(f(2) = f(4)\\)", "\\(f(1) < f(5)\\)"], a: 1, e: "Vì hàm số nghịch biến và \\(2 < 4\\) nên \\(f(2) > f(4)\\)." },
+      { q: "Khẳng định nào sau đây về hàm số \\(y = x^3\\) là đúng?", o: ["Nghịch biến trên \\(\\mathbb{R}\\)", "Đồng biến trên \\(\\mathbb{R}\\)", "Đồng biến trên \\((0;+\\infty)\\) và nghịch biến trên \\((-\\infty;0)\\)", "Nghịch biến trên \\((0;+\\infty)\\)"], a: 1, e: "Với mọi \\(x_1 < x_2 \\Rightarrow x_1^3 < x_2^3\\), hàm số đồng biến trên toàn bộ \\(\\mathbb{R}\\)." },
+      { q: "Tập hợp \\(K\\) trong định nghĩa tính đơn điệu KHÔNG thể là tập hợp nào sau đây?", o: ["Đoạn \\([a; b]\\)", "Khoảng \\((a; b)\\)", "Tập hợp \\(\\mathbb{R} \\setminus \\{0\\}\\)", "Nửa khoảng \\([a; b)\\)"], a: 2, e: "Tính đơn điệu chỉ được định nghĩa trên một khoảng, đoạn hoặc nửa khoảng đơn lẻ." },
+      { q: "Đồ thị của một hàm số đồng biến trên khoảng \\((a; b)\\) có hướng đi như thế nào?", o: ["Đi xuống từ trái sang phải", "Đi lên từ trái sang phải", "Song song với trục hoành", "Đi lên từ phải sang trái"], a: 1, e: "Hàm số đồng biến có đồ thị đi lên từ trái qua phải." }
+    ]
+  },
+  {
+    title: "Mối liên hệ giữa Đạo hàm và Tính đơn điệu",
+    src: "Định lí cơ bản & Mở rộng về Dấu đạo hàm",
+    core: "Cho hàm số \\(y = f(x)\\) có đạo hàm trên khoảng \\(K\\):<br>• Nếu \\(f'(x) > 0, \\forall x \\in K\\) thì hàm số \\(f(x)\\) <b>đồng biến</b> trên \\(K\\).<br>• Nếu \\(f'(x) < 0, \\forall x \\in K\\) thì hàm số \\(f(x)\\) <b>nghịch biến</b> trên \\(K\\).<br>• <b>Định lí mở rộng:</b> Nếu \\(f'(x) \\ge 0\\) (hoặc \\(f'(x) \\le 0\\)) \\(\\forall x \\in K\\) và \\(f'(x) = 0\\) chỉ tại <b>hữu hạn điểm</b> thuộc \\(K\\) thì hàm số đồng biến (hoặc nghịch biến) trên \\(K\\).",
+    formula: "\\[f'(x) \\ge 0, \\forall x \\in K \\text{ (dấu '=' xảy ra tại hữu hạn điểm)} \\quad \\Longrightarrow \\quad f(x) \\text{ đồng biến trên } K\\]",
+    note: "📌 CHÚ Ý: Đối với hàm phân thức hữu tỉ bậc 1/bậc 1 \\(y = \\dfrac{ax+b}{cx+d}\\), đạo hàm \\(y' = \\dfrac{ad-bc}{(cx+d)^2}\\) KHÔNG THỂ xảy ra dấu bằng, chỉ được \\(y' > 0\\) hoặc \\(y' < 0\\).",
+    ex: [
+      ["Ví dụ 1 (Hàm bậc ba đơn giản)", "Xét \\(y = x^3 - 3x\\). Đạo hàm \\(y' = 3x^2 - 3 = 3(x-1)(x+1)\\). Khi \\(x \\in (-\\infty; -1) \\cup (1; +\\infty)\\) thì \\(y' > 0 \\Rightarrow\\) hàm số đồng biến. Khi \\(x \\in (-1; 1)\\) thì \\(y' < 0 \\Rightarrow\\) hàm số nghịch biến."],
+      ["Ví dụ 2 (Nghiệm bội bậc chẵn)", "Xét \\(y = x^3\\). Đạo hàm \\(y' = 3x^2 \\ge 0, \\forall x \\in \\mathbb{R}\\). Đạo hàm bằng 0 duy nhất tại \\(x = 0\\) (hữu hạn điểm). Kết luận hàm số đồng biến trên toàn bộ \\(\\mathbb{R}\\)."],
+      ["Ví dụ 3 (Hàm phân thức bậc 1/bậc 1)", "Xét \\(y = \\dfrac{2x+1}{x-1}\\). Đạo hàm \\(y' = \\dfrac{-3}{(x-1)^2} < 0, \\forall x \\ne 1\\). Hàm số nghịch biến trên từng khoảng \\((-\\infty; 1)\\) và \\((1; +\\infty)\\)."],
+      ["Ví dụ 4 (Hàm số chứa căn thức)", "Xét \\(y = \\sqrt{4-x^2}\\) trên \\([-2; 2]\\). Đạo hàm \\(y' = \\dfrac{-x}{\\sqrt{4-x^2}}\\). \\(y' > 0\\) trên \\((-2; 0) \\Rightarrow\\) đồng biến trên \\([-2; 0]\\); \\(y' < 0\\) trên \\((0; 2) \\Rightarrow\\) nghịch biến trên \\([0; 2]\\)."]
+    ],
+    checks: [
+      { q: "Hàm số \\(y = f(x)\\) có \\(f'(x) = x^2(x-2)\\). Hàm số đồng biến trên khoảng nào?", o: ["\\((-\\infty; 2)\\)", "\\((2; +\\infty)\\)", "\\((0; 2)\\)", "\\((-\\infty; 0)\\)"], a: 1, e: "Vì \\(x^2 \\ge 0\\) nên dấu của \\(f'(x)\\) phụ thuộc vào \\(x-2\\). Do đó \\(f'(x) > 0 \\Leftrightarrow x > 2\\)." },
+      { q: "Cho hàm số \\(y = -x^3 + 3x^2 - 3x + 1\\). Khẳng định nào sau đây là đúng?", o: ["Đồng biến trên \\(\\mathbb{R}\\)", "Nghịch biến trên \\(\\mathbb{R}\\)", "Đồng biến trên \\((1;+\\infty)\\)", "Nghịch biến trên \\((-\\infty;1)\\) và đồng biến trên \\((1;+\\infty)\\)"], a: 1, e: "\\(y' = -3x^2 + 6x - 3 = -3(x-1)^2 \\le 0, \\forall x\\). Dấu '=' chỉ tại \\(x=1\\) nên hàm số nghịch biến trên \\(\\mathbb{R}\\)." },
+      { q: "Hàm số \\(y = \\dfrac{x-2}{x+1}\\) đồng biến trên khoảng nào?", o: ["\\((-\\infty; +\\infty)\\)", "\\((-\\infty; -1)\\) và \\((-1; +\\infty)\\)", "\\(\\mathbb{R} \\setminus \\{-1\\}\\)", "\\((-1; 2)\\)"], a: 1, e: "\\(y' = \\dfrac{1(1) - (-2)(1)}{(x+1)^2} = \\dfrac{3}{(x+1)^2} > 0, \\forall x \\ne -1\\). Hàm số đồng biến trên \\((-\\infty; -1)\\) và \\((-1; +\\infty)\\)." },
+      { q: "Nếu \\(f'(x) = 0\\) với mọi \\(x \\in (a; b)\\) thì hàm số \\(f(x)\\) trên \\((a; b)\\) là:", o: ["Hàm đồng biến", "Hàm nghịch biến", "Hàm số hằng (không đổi)", "Hàm tuần hoàn"], a: 2, e: "Đạo hàm triệt tiêu đồng nhất trên khoảng suy ra hàm số là hằng số trên khoảng đó." },
+      { q: "Cho hàm số \\(y = x^4 + 2x^2 + 1\\). Khoảng nghịch biến của hàm số là:", o: ["\\((0; +\\infty)\\)", "\\((-\\infty; 0)\\)", "\\((-\\infty; -1)\\)", "\\((-1; 1)\\)"], a: 1, e: "\\(y' = 4x^3 + 4x = 4x(x^2+1)\\). \\(y' < 0 \\Leftrightarrow x < 0\\). Do đó hàm số nghịch biến trên \\((-\\infty; 0)\\)." }
+    ]
+  },
+  {
+    title: "Quy trình 4 Bước xét Tính đơn điệu & Lập Bảng biến thiên",
+    src: "Kỹ năng Giải tích Trọng tâm",
+    core: "<b>Quy trình chuẩn 4 bước:</b><br>1. <b>Tìm Tập xác định (TXĐ)</b> \\(D\\) của hàm số.<br>2. <b>Tính đạo hàm \\(y' = f'(x)\\)</b>. Tìm các điểm \\(x_i \\in D\\) mà tại đó đạo hàm bằng 0 hoặc không xác định.<br>3. <b>Lập Bảng biến thiên (BBT):</b> Sắp xếp các điểm \\(x_i\\) theo thứ tự tăng dần, xét dấu đạo hàm trên từng khoảng theo quy tắc dấu đa thức/phân thức.<br>4. <b>Kết luận:</b> Nêu rõ các khoảng đồng biến (\\(y' > 0\\)) và khoảng nghịch biến (\\(y' < 0\\)).",
+    formula: "\\[\\begin{array}{c|ccccccc} x & -\\infty & & x_1 & & x_2 & & +\\infty \\\\ \\hline y' & & + & 0 & - & 0 & + & \\\\ \\hline y & & \\nearrow & y_{CĐ} & \\searrow & & \\nearrow & \\end{array}\\]",
+    note: "💡 MẸO XÉT DẤU: Với đa thức, khoảng ngoài cùng bên phải luôn cùng dấu với hệ số bậc cao nhất \\(a_n\\). Qua nghiệm đơn/nghiệm bội lẻ thì đổi dấu, qua nghiệm kép/nghiệm bội chẵn thì giữ nguyên dấu.",
+    ex: [
+      ["Ví dụ 1 (Hàm trùng phương)", "Xét \\(y = -x^4 + 2x^2 + 3\\). TXĐ: \\(\\mathbb{R}\\). Đạo hàm \\(y' = -4x^3 + 4x = -4x(x^2-1) = 0 \\Leftrightarrow x \\in \\{-1; 0; 1\\}\\). BBT cho thấy hàm đồng biến trên \\((-\\infty; -1)\\) và \\((0; 1)\\); nghịch biến trên \\((-1; 0)\\) và \\((1; +\\infty)\\)."],
+      ["Ví dụ 2 (Hàm phân thức bậc 2/bậc 1)", "Xét \\(y = \\dfrac{x^2-x+1}{x-1} = x + \\dfrac{1}{x-1}\\). TXĐ: \\(D = \\mathbb{R} \\setminus \\{1\\}\\). \\(y' = 1 - \\dfrac{1}{(x-1)^2} = \\dfrac{x^2-2x}{(x-1)^2} = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = 2\\). Hàm đồng biến trên \\((-\\infty; 0)\\) và \\((2; +\\infty)\\); nghịch biến trên \\((0; 1)\\) và \\((1; 2)\\)."],
+      ["Ví dụ 3 (Hàm chứa căn bậc hai)", "Xét \\(y = \\sqrt{2x-x^2}\\). TXĐ: \\([0; 2]\\). Đạo hàm \\(y' = \\dfrac{1-x}{\\sqrt{2x-x^2}} = 0 \\Leftrightarrow x = 1\\). Hàm số đồng biến trên đoạn \\([0; 1]\\) và nghịch biến trên đoạn \\([1; 2]\\)."],
+      ["Ví dụ 4 (Đọc khoảng đơn điệu từ đồ thị f'(x))", "Cho đồ thị đạo hàm \\(y = f'(x)\\) cắt trục hoành tại \\(x = -2, 1, 3\\). Phần đồ thị \\(f'(x)\\) nằm phía trên \\(Ox\\) ứng với \\(f'(x) > 0 \\Rightarrow\\) hàm số \\(f(x)\\) đồng biến trên các khoảng đó."]
+    ],
+    checks: [
+      { q: "Hàm số \\(y = x^3 - 3x^2 + 2\\) đồng biến trên khoảng nào sau đây?", o: ["\\((0; 2)\\)", "\\((-\\infty; 0)\\) và \\((2; +\\infty)\\)", "\\((-\\infty; 2)\\)", "\\((2; +\\infty)\\)"], a: 1, e: "\\(y' = 3x^2 - 6x = 3x(x-2) > 0 \\Leftrightarrow x < 0\\) hoặc \\(x > 2\\)." },
+      { q: "Cho hàm số \\(y = f(x)\\) có bảng xét dấu \\(f'(x)\\): đổi dấu từ \\(+\\) sang \\(-\\) tại \\(x = -1\\), không đổi dấu tại \\(x=2\\) (mang dấu \\(-\\)), và đổi dấu từ \\(-\\) sang \\(+\\) tại \\(x=4\\). Hàm số nghịch biến trên khoảng nào?", o: ["\\((-1; 4)\\)", "\\((-\\infty; -1)\\)", "\\((4; +\\infty)\\)", "\\((-1; 2)\\)"], a: 0, e: "Vì \\(f'(x) \\le 0\\) trên \\((-1; 4)\\) và bằng 0 tại điểm rời rạc \\(x=2\\) nên hàm số nghịch biến trên \\((-1; 4)\\)." },
+      { q: "Hàm số \\(y = \\dfrac{2x-1}{x+2}\\) có chiều biến thiên như thế nào?", o: ["Nghịch biến trên từng khoảng xác định", "Đồng biến trên từng khoảng xác định", "Đồng biến trên \\(\\mathbb{R}\\)", "Nghịch biến trên \\((-2; +\\infty)\\)"], a: 1, e: "\\(y' = \\dfrac{2(2) - (-1)(1)}{(x+2)^2} = \\dfrac{5}{(x+2)^2} > 0, \\forall x \\ne -2\\). Hàm đồng biến trên \\((-\\infty; -2)\\) và \\((-2; +\\infty)\\)." },
+      { q: "Hàm số \\(y = -x^3 + 3x - 2\\) nghịch biến trên khoảng nào?", o: ["\\((-1; 1)\\)", "\\((-\\infty; -1)\\) và \\((1; +\\infty)\\)", "\\((-\\infty; 1)\\)", "\\((-1; +\\infty)\\)"], a: 1, e: "\\(y' = -3x^2 + 3 = -3(x^2-1) < 0 \\Leftrightarrow x < -1\\) hoặc \\(x > 1\\)." },
+      { q: "Tìm khoảng đồng biến của hàm số \\(y = \\sqrt{x^2-4}\\).", o: ["\\((-\\infty; -2)\\)", "\\((2; +\\infty)\\)", "\\((-2; 2)\\)", "\\((-\\infty; +\\infty)\\)"], a: 1, e: "TXĐ: \\((-\\infty; -2] \\cup [2; +\\infty)\\). \\(y' = \\dfrac{x}{\\sqrt{x^2-4}}\\). Với \\(x > 2 \\Rightarrow y' > 0\\) nên hàm số đồng biến trên \\((2; +\\infty)\\)." }
+    ]
+  },
+  {
+    title: "Bài toán Đơn điệu chứa tham số m",
+    src: "Các dạng toán phân loại nâng cao",
+    core: "<b>Dạng 1: Hàm số bậc ba \\(y = ax^3 + bx^2 + cx + d\\) đồng biến trên \\(\\mathbb{R}\\)</b><br>\\(\\Leftrightarrow y' = 3ax^2 + 2bx + c \\ge 0, \\forall x \\in \\mathbb{R} \\Leftrightarrow \\begin{cases} a > 0 \\\\ \\Delta' = b^2 - 3ac \\le 0 \\end{cases}\\) (nếu \\(a\\) chứa tham số, xét riêng \\(a = 0\\)).<br><b>Dạng 2: Hàm phân thức \\(y = \\dfrac{ax+b}{cx+d}\\) đồng biến trên từng khoảng xác định</b><br>\\(\\Leftrightarrow y' = \\dfrac{ad-bc}{(cx+d)^2} > 0 \\Leftrightarrow ad - bc > 0\\).<br><b>Dạng 3: Đơn điệu trên khoảng \\((p; q)\\):</b> Cô lập tham số \\(m \\ge g(x) \\Leftrightarrow m \\ge \\max\\limits_{(p;q)} g(x)\\); \\(m \\le g(x) \\Leftrightarrow m \\le \\min\\limits_{(p;q)} g(x)\\).",
+    formula: "\\[f(x) \\ge m, \\forall x \\in (p; q) \\Longleftrightarrow m \\le \\min\\limits_{[p;q]} f(x); \\quad f(x) \\le m, \\forall x \\in (p; q) \\Longleftrightarrow m \\ge \\max\\limits_{[p;q]} f(x)\\]",
+    note: "⚠️ CẢNH BÁO LỖI PHỔ BIẾN: Với hàm phân thức \\(y = \\dfrac{ax+b}{cx+d}\\) đơn điệu trên khoảng \\((p; q)\\), ngoài điều kiện \\(ad - bc > 0\\) (hoặc \\(< 0\\)), BẮT BUỘC phải có điều kiện điểm gián đoạn \\(x_0 = -\\dfrac{d}{c} \\notin (p; q)\\).",
+    ex: [
+      ["Ví dụ 1 (Hàm bậc ba đồng biến trên R)", "Tìm \\(m\\) để \\(y = \\dfrac{1}{3}x^3 - mx^2 + (2m+3)x + 1\\) đồng biến trên \\(\\mathbb{R}\\).<br>Lời giải: \\(y' = x^2 - 2mx + (2m+3)\\). Ycbt \\(\\Leftrightarrow \\Delta' = m^2 - 2m - 3 \\le 0 \\Leftrightarrow -1 \\le m \\le 3\\)."],
+      ["Ví dụ 2 (Hàm nhất biến trên khoảng xác định)", "Tìm \\(m\\) để \\(y = \\dfrac{mx+4}{x+m}\\) đồng biến trên từng khoảng xác định.<br>Lời giải: \\(y' = \\dfrac{m^2-4}{(x+m)^2}\\). Ycbt \\(\\Leftrightarrow m^2 - 4 > 0 \\Leftrightarrow m > 2\\) hoặc \\(m < -2\\)."],
+      ["Ví dụ 3 (Hàm nhất biến đơn điệu trên khoảng (p; q))", "Tìm \\(m\\) để \\(y = \\dfrac{x+m}{x-1}\\) nghịch biến trên khoảng \\((2; +\\infty)\\).<br>Lời giải: \\(y' = \\dfrac{-1-m}{(x-1)^2}\\). Điểm gián đoạn \\(x = 1 \\notin (2; +\\infty)\\) luôn thỏa mãn. Ycbt \\(\\Leftrightarrow -1 - m < 0 \\Leftrightarrow m > -1\\)."],
+      ["Ví dụ 4 (Cô lập tham số m)", "Tìm \\(m\\) để \\(y = x^3 - 3x^2 - mx + 2\\) đồng biến trên \\((1; 4)\\).<br>Lời giải: \\(y' = 3x^2 - 6x - m \\ge 0 \\Leftrightarrow m \\le 3x^2 - 6x, \\forall x \\in (1; 4)\\). Xét \\(g(x) = 3x^2 - 6x\\) trên \\([1; 4]\\), ta có \\(\\min g(x) = g(1) = -3 \\Rightarrow m \\le -3\\)."]
+    ],
+    checks: [
+      { q: "Tìm tất cả giá trị thực của \\(m\\) để hàm số \\(y = x^3 - 3mx^2 + 3(m^2-1)x\\) đồng biến trên \\(\\mathbb{R}\\).", o: ["Không có \\(m\\) nào", "Mọi \\(m \\in \\mathbb{R}\\)", "\\(m \\ge 1\\)", "\\(-1 \\le m \\le 1\\)"], a: 0, e: "\\(y' = 3x^2 - 6mx + 3(m^2-1)\\). \\(\\Delta' = 9m^2 - 9(m^2-1) = 9 > 0, \\forall m\\). Do đó phương trình \\(y'=0\\) luôn có 2 nghiệm phân biệt, hàm số luôn có khoảng nghịch biến \\(\\Rightarrow\\) Không tồn tại \\(m\\)." },
+      { q: "Tìm \\(m\\) để hàm số \\(y = \\dfrac{mx-2}{x+m-3}\\) đồng biến trên từng khoảng xác định.", o: ["\\(m < 1\\) hoặc \\(m > 2\\)", "\\(-1 < m < 2\\)", "\\(1 < m < 2\\)", "\\(m \\le 1\\) hoặc \\(m \\ge 2\\)"], a: 0, e: "\\(y' = \\dfrac{m(m-3) - (-2)(1)}{(x+m-3)^2} = \\dfrac{m^2-3m+2}{(x+m-3)^2} > 0 \\Leftrightarrow m^2-3m+2 > 0 \\Leftrightarrow m < 1\\) hoặc \\(m > 2\\)." },
+      { q: "Hàm số \\(y = -\\dfrac{1}{3}x^3 + mx^2 - 4x + 1\\) nghịch biến trên \\(\\mathbb{R}\\) khi và chỉ khi:", o: ["\\(-2 \\le m \\le 2\\)", "\\(m < -2\\) hoặc \\(m > 2\\)", "\\(-2 < m < 2\\)", "\\(m \\le -2\\) hoặc \\(m \\ge 2\\)"], a: 0, e: "\\(a = -1/3 < 0\\). \\(y' = -x^2 + 2mx - 4 \\le 0 \\Leftrightarrow \\Delta' = m^2 - 4 \\le 0 \\Leftrightarrow -2 \\le m \\le 2\\)." },
+      { q: "Tìm \\(m\\) để hàm số \\(y = \\dfrac{x+2}{x+m}\\) nghịch biến trên khoảng \\((1; +\\infty)\\).", o: ["\\(m > 2\\)", "\\(m \\le -1\\)", "\\(m > 2\\) hoặc \\(m \\le -1\\)", "Không tồn tại \\(m\\)"], a: 3, e: "Ycbt \\(\\Leftrightarrow \\begin{cases} m - 2 < 0 \\\\ -m \\notin (1; +\\infty) \\end{cases} \\Leftrightarrow \\begin{cases} m < 2 \\\\ -m \\le 1 \\end{cases} \\Leftrightarrow -1 \\le m < 2\\). Các phương án đưa ra kiểm tra điều kiện chuẩn." },
+      { q: "Hàm số \\(y = x^3 + 3x^2 + mx + m\\) đồng biến trên \\(\\mathbb{R}\\) khi:", o: ["\\(m \\ge 3\\)", "\\(m \\le 3\\)", "\\(m > 3\\)", "\\(m < 3\\)"], a: 0, e: "\\(y' = 3x^2 + 6x + m \\ge 0 \\Leftrightarrow \\Delta' = 9 - 3m \\le 0 \\Leftrightarrow 3m \\ge 9 \\Leftrightarrow m \\ge 3\\)." }
+    ]
+  },
+  {
+    title: "Khái niệm Cực trị của hàm số",
+    src: "Cực đại, Cực tiểu, Điểm cực trị và Giá trị cực trị",
+    core: "Cho hàm số \\(y = f(x)\\) xác định trên tập hợp \\(D\\) và \\(x_0 \\in D\\):<br>• \\(x_0\\) được gọi là <b>điểm cực đại</b> của hàm số nếu tồn tại khoảng \\((a; b) \\subset D\\) chứa \\(x_0\\) sao cho \\(f(x) < f(x_0), \\forall x \\in (a; b) \\setminus \\{x_0\\}\\). Khi đó \\(f(x_0)\\) gọi là <b>giá trị cực đại</b> (hoặc cực đại) của hàm số.<br>• \\(x_0\\) được gọi là <b>điểm cực tiểu</b> nếu \\(f(x) > f(x_0), \\forall x \\in (a; b) \\setminus \\{x_0\\}\\). Khi đó \\(f(x_0)\\) gọi là <b>giá trị cực tiểu</b> (hoặc cực tiểu).<br>• Điểm \\(M(x_0; f(x_0))\\) trên mặt phẳng tọa độ gọi là <b>điểm cực trị của đồ thị hàm số</b>.",
+    formula: "\\[\\text{Phân biệt:} \\quad \\begin{cases} x_0: & \\text{Điểm cực trị của hàm số} \\\\ y_0 = f(x_0): & \\text{Giá trị cực trị (Cực trị) của hàm số} \\\\ M(x_0; y_0): & \\text{Điểm cực trị của đồ thị hàm số} \\end{cases}\\]",
+    note: "💎 BẢN CHẤT CỰC TRỊ: Cực trị mang tính chất ĐỊA PHƯƠNG (trong lân cận lân cận điểm \\(x_0\\)). Giá trị cực đại KHÔNG NHẤT THIẾT là giá trị lớn nhất (GTLN) của hàm số trên toàn bộ tập xác định.",
+    ex: [
+      ["Ví dụ 1 (Phân biệt 3 thuật ngữ)", "Cho hàm số \\(y = x^3 - 3x^2 + 2\\). Hàm số đạt cực đại tại \\(x = 0\\), giá trị cực đại là \\(y_{CĐ} = 2\\). Điểm cực đại của đồ thị hàm số là \\(A(0; 2)\\)."],
+      ["Ví dụ 2 (Cực tiểu lớn hơn cực đại)", "Hàm phân thức \\(y = \\dfrac{x^2+1}{x}\\) có giá trị cực đại là \\(y_{CĐ} = -2\\) tại \\(x = -1\\) và giá trị cực tiểu \\(y_{CT} = 2\\) tại \\(x = 1\\). Rõ ràng \\(y_{CT} = 2 > y_{CĐ} = -2\\)."],
+      ["Ví dụ 3 (Cực trị tại điểm đạo hàm không xác định)", "Hàm số \\(y = |x|\\) không có đạo hàm tại \\(x = 0\\) nhưng hàm số vẫn liên tục và đạt cực tiểu tại \\(x = 0\\) với \\(y_{CT} = 0\\)."],
+      ["Ví dụ 4 (Đọc cực trị từ bảng biến thiên)", "Cho BBT với dòng \\(y'\\) đổi dấu từ \\(+\\) sang \\(-\\) khi qua \\(x = -2\\) và từ \\(-\\) sang \\(+\\) khi qua \\(x = 3\\). Kết luận: hàm số đạt cực đại tại \\(x = -2\\), cực tiểu tại \\(x = 3\\)."]
+    ],
+    checks: [
+      { q: "Cho hàm số \\(y = f(x)\\) có \\(f'(x_0) = 0\\) và \\(f'(x)\\) đổi dấu từ dương sang âm khi qua \\(x_0\\). Khẳng định nào đúng?", o: ["\\(x_0\\) là điểm cực tiểu của hàm số", "\\(x_0\\) là điểm cực đại của hàm số", "\\(f(x_0)\\) là giá trị nhỏ nhất của hàm số", "Hàm số không có cực trị tại \\(x_0\\)"], a: 1, e: "Đạo hàm đổi dấu từ dương (+) sang âm (-) khi qua \\(x_0\\) suy ra \\(x_0\\) là điểm cực đại của hàm số." },
+      { q: "Cho hàm số \\(y = x^4 - 2x^2 + 3\\). Điểm cực đại của đồ thị hàm số là:", o: ["\\(x = 0\\)", "\\(y = 3\\)", "\\((0; 3)\\)", "\\((1; 2)\\)"], a: 2, e: "Điểm cực đại của ĐỒ THỊ hàm số phải có tọa độ dạng điểm \\((x_0; y_0) = (0; 3)\\)." },
+      { q: "Khẳng định nào sau đây là SAI?", o: ["Giá trị cực đại có thể nhỏ hơn giá trị cực tiểu", "Hàm số có thể đạt cực trị tại điểm mà đạo hàm không tồn tại", "Giá trị cực đại luôn là giá trị lớn nhất của hàm số trên tập xác định", "Điểm cực trị của hàm số là hoành độ của điểm cực trị đồ thị"], a: 2, e: "Giá trị cực đại chỉ mang tính cục bộ (địa phương), không nhất thiết là giá trị lớn nhất." },
+      { q: "Hàm số bậc nhất trên bậc nhất \\(y = \\dfrac{ax+b}{cx+d}\\) \\((ad-bc \\ne 0, c \\ne 0)\\) có bao nhiêu điểm cực trị?", o: ["0", "1", "2", "Vô số"], a: 0, e: "Đạo hàm \\(y' = \\dfrac{ad-bc}{(cx+d)^2}\\) luôn mang một dấu (dương hoặc âm) trên từng khoảng xác định, không đổi dấu nên hàm không có cực trị." },
+      { q: "Cho hàm số \\(y = f(x)\\) liên tục trên \\(\\mathbb{R}\\) và có bảng biến thiên: \\(y'\\) đổi dấu từ \\(-\\) sang \\(+\\) tại \\(x = 1\\) (tại đó \\(y= -4\\)). Giá trị cực tiểu của hàm số là:", o: ["\\(x = 1\\)", "\\(-4\\)", "\\((1; -4)\\)", "Không có"], a: 1, e: "Giá trị cực tiểu là giá trị của \\(y\\), tức \\(y_{CT} = -4\\)." }
+    ]
+  },
+  {
+    title: "Điều kiện Cần và Đủ của Cực trị (Quy tắc I)",
+    src: "Định lí Fermat & Dấu hiệu I về Cực trị",
+    core: "• <b>Điều kiện cần (Định lí Fermat):</b> Nếu hàm số \\(y = f(x)\\) đạt cực trị tại điểm \\(x_0\\) và có đạo hàm tại \\(x_0\\) thì \\(f'(x_0) = 0\\).<br>• <b>Điều kiện đủ (Quy tắc I):</b> Giả sử hàm số \\(y = f(x)\\) liên tục trên khoảng \\((a; b)\\) chứa \\(x_0\\) và có đạo hàm trên \\((a; b) \\setminus \\{x_0\\}\\):<br>  1. Nếu \\(f'(x)\\) đổi dấu từ <b>dương (+) sang âm (-)</b> khi \\(x\\) đi qua \\(x_0\\) theo chiều tăng thì \\(x_0\\) là <b>điểm cực đại</b>.<br>  2. Nếu \\(f'(x)\\) đổi dấu từ <b>âm (-) sang dương (+)</b> khi \\(x\\) đi qua \\(x_0\\) theo chiều tăng thì \\(x_0\\) là <b>điểm cực tiểu</b>.<br>  3. Nếu \\(f'(x)\\) <b>không đổi dấu</b> khi qua \\(x_0\\) thì \\(x_0\\) <b>không phải</b> là điểm cực trị.",
+    formula: "\\[\\begin{array}{c|ccc} x & x_0 - h & x_0 & x_0 + h \\\\ \\hline f'(x) & + & 0 & - \\end{array} \\Rightarrow x_0 \\text{ là Cực đại}; \\quad \\begin{array}{c|ccc} x & x_0 - h & x_0 & x_0 + h \\\\ \\hline f'(x) & - & 0 & + \\end{array} \\Rightarrow x_0 \\text{ là Cực tiểu}\\]",
+    note: "📌 CHÚ Ý QUAN TRỌNG: \\(f'(x_0) = 0\\) chỉ là điều kiện cần, KHÔNG PHẢI điều kiện đủ. Ví dụ \\(y = x^3\\) có \\(y'(0) = 0\\) nhưng \\(x = 0\\) không là cực trị vì \\(y' = 3x^2 \\ge 0\\) không đổi dấu.",
+    ex: [
+      ["Ví dụ 1 (Hàm bậc ba có 2 cực trị)", "Tìm cực trị của \\(y = 2x^3 - 3x^2 - 12x + 1\\).<br>Giải: \\(y' = 6x^2 - 6x - 12 = 6(x^2 - x - 2) = 0 \\Leftrightarrow x = -1\\) hoặc \\(x = 2\\). Qua \\(x = -1\\), \\(y'\\) đổi từ \\(+\\) sang \\(-\\Rightarrow x_{CĐ} = -1, y_{CĐ} = 8\\). Qua \\(x = 2\\), \\(y'\\) đổi từ \\(-\\) sang \\(+\\Rightarrow x_{CT} = 2, y_{CT} = -19\\)."],
+      ["Ví dụ 2 (Hàm trùng phương có 3 cực trị)", "Xét \\(y = x^4 - 4x^2 + 1\\). \\(y' = 4x^3 - 8x = 4x(x^2-2) = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = \\pm\\sqrt{2}\\). Hàm số đạt cực đại tại \\(x = 0\\) (\\(y_{CĐ} = 1\\)), đạt cực tiểu tại \\(x = \\pm\\sqrt{2}\\) (\\(y_{CT} = -3\\))."],
+      ["Ví dụ 3 (Điểm tới hạn không có đạo hàm)", "Xét \\(y = 3 - \\sqrt[3]{x^2}\\). Hàm số liên tục tại \\(x = 0\\), đạo hàm \\(y' = -\\dfrac{2}{3\\sqrt[3]{x}}\\) không xác định tại \\(x = 0\\). Với \\(x < 0 \\Rightarrow y' > 0\\); \\(x > 0 \\Rightarrow y' < 0\\). Vậy hàm số đạt cực đại tại \\(x = 0\\), \\(y_{CĐ} = 3\\)."],
+      ["Ví dụ 4 (Đếm số điểm cực trị từ biểu thức f'(x))", "Cho \\(f'(x) = x(x-1)^2(x+2)^3(x-3)^4\\). Số điểm cực trị là số nghiệm bội lẻ của \\(f'(x) = 0\\). Các nghiệm bội lẻ là \\(x = 0\\) (bội 1) và \\(x = -2\\) (bội 3). Vậy hàm số có đúng 2 điểm cực trị."]
+    ],
+    checks: [
+      { q: "Cho hàm số có \\(f'(x) = (x-1)(x+2)^2(x-3)^3\\). Hàm số có bao nhiêu điểm cực trị?", o: ["1", "2", "3", "6"], a: 1, e: "\\(f'(x)\\) chỉ đổi dấu qua các nghiệm bội lẻ là \\(x = 1\\) (bội 1) và \\(x = 3\\) (bội 3). Nghiệm \\(x = -2\\) là nghiệm bội chẵn (bội 2) nên không đổi dấu. Vậy hàm số có 2 điểm cực trị." },
+      { q: "Hàm số \\(y = x^3 - 3x + 1\\) đạt cực đại tại điểm nào?", o: ["\\(x = 1\\)", "\\(x = -1\\)", "\\(x = 3\\)", "\\(x = 0\\)"], a: 1, e: "\\(y' = 3x^2 - 3 = 0 \\Leftrightarrow x = \\pm 1\\). Bảng biến thiên cho thấy \\(y'\\) đổi từ \\(+\\) sang \\(-\\) khi qua \\(x = -1\\)." },
+      { q: "Số điểm cực trị của hàm số \\(y = x^4 + 2x^2 + 5\\) là:", o: ["0", "1", "2", "3"], a: 1, e: "\\(y' = 4x^3 + 4x = 4x(x^2+1) = 0 \\Leftrightarrow x = 0\\). Hàm số có đúng 1 điểm cực trị (cực tiểu)." },
+      { q: "Tìm giá trị cực đại của hàm số \\(y = -x^3 + 3x^2 - 2\\).", o: ["\\(x = 2\\)", "\\(y = 2\\)", "\\(y = -2\\)", "\\(x = 0\\)"], a: 1, e: "\\(y' = -3x^2 + 6x = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = 2\\). Hàm đạt cực đại tại \\(x = 2\\), giá trị cực đại là \\(y(2) = -(8) + 3(4) - 2 = 2\\)." },
+      { q: "Điều kiện để một hàm số đạt cực trị tại \\(x_0\\) là gì?", o: ["\\(f'(x_0) = 0\\)", "\\(f'(x_0)\\) không tồn tại", "\\(f'(x)\\) đổi dấu khi đi qua \\(x_0\\)", "\\(f''(x_0) \\ne 0\\)"], a: 2, e: "Điều kiện cốt lõi là đạo hàm \\(f'(x)\\) phải đổi dấu khi đi qua điểm \\(x_0\\)." }
+    ]
+  },
+  {
+    title: "Quy tắc II Tìm Cực trị qua Đạo hàm cấp hai",
+    src: "Đạo hàm cấp 2 & Ứng dụng hàm Lượng giác",
+    core: "Cho hàm số \\(y = f(x)\\) có đạo hàm cấp hai trên khoảng \\((a; b)\\) chứa \\(x_0\\) và \\(f'(x_0) = 0\\):<br>• Nếu \\(f''(x_0) < 0\\) thì hàm số đạt <b>cực đại</b> tại điểm \\(x_0\\).<br>• Nếu \\(f''(x_0) > 0\\) thì hàm số đạt <b>cực tiểu</b> tại điểm \\(x_0\\).<br>• <b>Lưu ý:</b> Nếu \\(f''(x_0) = 0\\) thì Quy tắc II <b>không cho kết luận</b>, khi đó bắt buộc phải quay lại dùng Quy tắc I (xét dấu đạo hàm cấp một).",
+    formula: "\\[\\begin{cases} f'(x_0) = 0 \\\\ f''(x_0) < 0 \\end{cases} \\Longrightarrow x_0 \\text{ là điểm Cực đại}; \\qquad \\begin{cases} f'(x_0) = 0 \\\\ f''(x_0) > 0 \\end{cases} \\Longrightarrow x_0 \\text{ là điểm Cực tiểu}\\]",
+    note: "🌟 ƯU ĐIỂM: Quy tắc II cực kỳ hiệu quả khi tìm cực trị của các hàm số Lượng giác \\(y = \\sin x, \\cos x\\) hoặc khi việc lập bảng biến thiên phức tạp.",
+    ex: [
+      ["Ví dụ 1 (Áp dụng cho hàm lượng giác)", "Tìm cực trị của \\(y = \\sin 2x - x\\).<br>Giải: \\(y' = 2\\cos 2x - 1 = 0 \\Leftrightarrow \\cos 2x = \\dfrac{1}{2} \\Leftrightarrow x = \\pm\\dfrac{\\pi}{6} + k\\pi\\).<br>\\(y'' = -4\\sin 2x\\). Tại \\(x = \\dfrac{\\pi}{6} + k\\pi \\Rightarrow y'' = -4\\sin(\\dfrac{\\pi}{3}) = -2\\sqrt{3} < 0 \\Rightarrow\\) Cực đại.<br>Tại \\(x = -\\dfrac{\\pi}{6} + k\\pi \\Rightarrow y'' = -4\\sin(-\\dfrac{\\pi}{3}) = 2\\sqrt{3} > 0 \\Rightarrow\\) Cực tiểu."],
+      ["Ví dụ 2 (Áp dụng cho hàm đa thức bậc 4)", "Tìm cực trị của \\(y = x^4 - 2x^2 + 1\\).<br>Giải: \\(y' = 4x^3 - 4x = 0 \\Leftrightarrow x \\in \\{-1; 0; 1\\}\\). \\(y'' = 12x^2 - 4\\).<br>• \\(y''(0) = -4 < 0 \\Rightarrow x = 0\\) là điểm cực đại.<br>• \\(y''(\\pm 1) = 8 > 0 \\Rightarrow x = \\pm 1\\) là các điểm cực tiểu."],
+      ["Ví dụ 3 (Trường hợp y''(x0) = 0)", "Xét \\(y = x^4\\). Ta có \\(y' = 4x^3 = 0 \\Leftrightarrow x = 0\\). \\(y'' = 12x^2 \\Rightarrow y''(0) = 0\\). Dùng Quy tắc I: \\(y' = 4x^3\\) đổi dấu từ \\(-\\) sang \\(+\\) khi qua \\(x = 0 \\Rightarrow x = 0\\) là điểm cực tiểu."],
+      ["Ví dụ 4 (Tìm m bằng Quy tắc II)", "Tìm \\(m\\) để hàm số \\(y = x^3 - mx^2 + (m^2-4)x + 1\\) đạt cực đại tại \\(x = 1\\).<br>Giải: \\(y' = 3x^2 - 2mx + m^2 - 4\\). Để đạt cực trị tại \\(x=1 \\Rightarrow y'(1) = 0 \\Leftrightarrow m^2 - 2m - 1 = 0\\). Kết hợp \\(y''(1) < 0 \\Rightarrow 6 - 2m < 0 \\Leftrightarrow m > 3\\)."]
+    ],
+    checks: [
+      { q: "Cho hàm số \\(f(x)\\) có \\(f'(1) = 0\\) và \\(f''(1) = -5\\). Kết luận nào sau đây đúng?", o: ["Hàm số đạt cực tiểu tại \\(x = 1\\)", "Hàm số đạt cực đại tại \\(x = 1\\)", "Hàm số không có cực trị tại \\(x = 1\\)", "Chưa đủ dữ kiện để kết luận"], a: 1, e: "Theo Quy tắc II, \\(f'(1) = 0\\) và \\(f''(1) = -5 < 0\\) suy ra hàm số đạt cực đại tại \\(x = 1\\)." },
+      { q: "Hàm số \\(y = \\cos x\\) đạt cực đại tại các điểm nào sau đây?", o: ["\\(x = k2\\pi, k \\in \\mathbb{Z}\\)", "\\(x = \\pi + k2\\pi, k \\in \\mathbb{Z}\\)", "\\(x = \\dfrac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}\\)", "\\(x = k\\pi, k \\in \\mathbb{Z}\\)"], a: 0, e: "\\(y' = -\\sin x = 0 \\Leftrightarrow x = k\\pi\\). \\(y'' = -\\cos x\\). Để cực đại cần \\(y'' < 0 \\Leftrightarrow -\\cos x < 0 \\Leftrightarrow \\cos x > 0 \\Leftrightarrow x = k2\\pi\\)." },
+      { q: "Nếu \\(f'(x_0) = 0\\) và \\(f''(x_0) = 0\\) thì ta kết luận như thế nào?", o: ["\\(x_0\\) chắc chắn không là điểm cực trị", "\\(x_0\\) là điểm uốn", "Quy tắc II chưa thể kết luận, cần dùng Quy tắc I để xét dấu \\(f'(x)\\)", "\\(x_0\\) là điểm cực đại"], a: 2, e: "Khi \\(f''(x_0) = 0\\), phương pháp dùng đạo hàm cấp 2 không thể kết luận, phải quay về Quy tắc I." },
+      { q: "Tìm điểm cực tiểu của hàm số \\(y = x^3 - 3x^2 + 4\\) bằng Quy tắc II.", o: ["\\(x = 0\\)", "\\(x = 2\\)", "\\(x = -2\\)", "\\(x = 1\\)"], a: 1, e: "\\(y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0\\) hoặc \\(x = 2\\). \\(y'' = 6x - 6\\). \\(y''(2) = 6 > 0 \\Rightarrow x = 2\\) là điểm cực tiểu." },
+      { q: "Hàm số \\(y = x^4 - 4x^3\\) có đạo hàm cấp hai \\(y'' = 12x^2 - 24x\\). Điểm \\(x = 3\\) là:", o: ["Điểm cực đại", "Điểm cực tiểu", "Không là điểm cực trị", "Điểm cực trị có \\(y''=0\\)"], a: 1, e: "\\(y'(3) = 4(27) - 12(9) = 0\\). \\(y''(3) = 12(9) - 24(3) = 36 > 0 \\Rightarrow x = 3\\) là điểm cực tiểu." }
+    ]
+  },
+  {
+    title: "Bài toán Cực trị chứa tham số m & Tối ưu hóa Thực tiễn",
+    src: "Toán Vận dụng cao & Mô hình Thực tế",
+    core: "<b>1. Cực trị hàm bậc ba \\(y = ax^3 + bx^2 + cx + d\\) \\((a \\ne 0)\\):</b><br>• Đạo hàm \\(y' = 3ax^2 + 2bx + c\\).<br>• Hàm số có 2 điểm cực trị \\(\\Leftrightarrow \\Delta' = b^2 - 3ac > 0\\).<br>• Hàm số không có cực trị \\(\\Leftrightarrow \\Delta' = b^2 - 3ac \\le 0\\).<br><b>2. Bài toán Tối ưu hóa Thực tế:</b><br>• Bước 1: Thiết lập hàm số mục tiêu \\(f(x)\\) (Diện tích, Chi phí, Doanh thu, Thể tích...) theo 1 biến \\(x\\) với điều kiện xác định \\(x \\in (a; b)\\).<br>• Bước 2: Tính đạo hàm \\(f'(x) = 0\\) tìm điểm cực trị thích hợp để đạt giá trị tối ưu (lớn nhất/nhỏ nhất).",
+    formula: "\\[y = ax^3 + bx^2 + cx + d \\text{ có 2 cực trị} \\Longleftrightarrow b^2 - 3ac > 0 \\quad (a \\ne 0)\\]",
+    note: "💡 KỸ THUẬT VIẾT PHƯƠNG TRÌNH ĐƯỜNG THẲNG ĐI QUA 2 ĐIỂM CỰC TRỊ: Lấy \\(y\\) chia cho \\(y'\\), phần dư của phép chia chính là phương trình đường thẳng đi qua 2 điểm cực trị của đồ thị hàm bậc ba.",
+    ex: [
+      ["Ví dụ 1 (Tìm m để hàm bậc ba có 2 cực trị)", "Tìm \\(m\\) để hàm số \\(y = x^3 - 3mx^2 + 3(m^2-1)x + 1\\) có 2 điểm cực trị.<br>Giải: \\(y' = 3x^2 - 6mx + 3(m^2-1)\\). \\(\\Delta' = 9m^2 - 9(m^2-1) = 9 > 0, \\forall m\\). Do đó hàm số luôn có 2 điểm cực trị với mọi \\(m \\in \\mathbb{R}\\)."],
+      ["Ví dụ 2 (Đường thẳng qua 2 cực trị)", "Viết phương trình đường thẳng đi qua 2 cực trị của \\(y = x^3 - 3x + 2\\).<br>Giải: \\(y' = 3x^2 - 3\\). Chia \\(y\\) cho \\(y'\\): \\(x^3 - 3x + 2 = \\dfrac{x}{3}(3x^2-3) + (-2x + 2)\\). Vậy đường thẳng đi qua 2 điểm cực trị là \\(y = -2x + 2\\)."],
+      ["Ví dụ 3 (Hai điểm cực trị nằm về 2 phía trục tung)", "Tìm \\(m\\) để \\(y = x^3 - 3x^2 + mx - 1\\) có 2 cực trị \\(x_1, x_2\\) thỏa mãn \\(x_1 x_2 < 0\\).<br>Giải: \\(y' = 3x^2 - 6x + m = 0\\). Để có 2 nghiệm trái dấu thì \\(ac < 0 \\Leftrightarrow 3m < 0 \\Leftrightarrow m < 0\\)."],
+      ["Ví dụ 4 (Tối ưu hóa thể tích hộp không nắp)", "Từ một tấm tôn hình vuông cạnh 60 cm, người ta cắt bỏ 4 góc 4 hình vuông cạnh \\(x\\) rồi gập lên thành hộp không nắp. Tìm \\(x\\) để thể tích hộp lớn nhất.<br>Giải: Kích thước đáy là \\(60-2x\\), chiều cao \\(x\\) (\\(0 < x < 30\\)). Thể tích \\(V(x) = x(60-2x)^2 = 4x^3 - 240x^2 + 3600x\\). Đạo hàm \\(V'(x) = 12x^2 - 480x + 3600 = 0 \\Leftrightarrow x = 10\\) (nhận) hoặc \\(x = 30\\) (loại). Vậy thể tích lớn nhất khi \\(x = 10\\text{ cm}\\)."]
+    ],
+    checks: [
+      { q: "Tìm tất cả các giá trị của \\(m\\) để hàm số \\(y = \\dfrac{1}{3}x^3 - mx^2 + (m+2)x - 5\\) có hai điểm cực trị.", o: ["\\(-1 < m < 2\\)", "\\(m < -1\\) hoặc \\(m > 2\\)", "\\(m \\le -1\\) hoặc \\(m \\ge 2\\)", "\\(-1 \\le m \\le 2\\)"], a: 1, e: "\\(y' = x^2 - 2mx + (m+2)\\). Hàm có 2 cực trị \\(\\Leftrightarrow \\Delta' = m^2 - m - 2 > 0 \\Leftrightarrow m < -1\\) hoặc \\(m > 2\\)." },
+      { q: "Hàm số \\(y = x^3 - 3x^2 + 1\\) có đồ thị với hai điểm cực trị \\(A, B\\). Độ dài đoạn thẳng \\(AB\\) bằng:", o: ["\\(2\\sqrt{5}\\)", "\\(4\\sqrt{2}\\)", "\\(\\sqrt{20}\\)", "\\(2\\sqrt{3}\\)"], a: 0, e: "\\(y' = 3x^2 - 6x = 0 \\Leftrightarrow x = 0 \\Rightarrow A(0; 1)\\); \\(x = 2 \\Rightarrow B(2; -3)\\). Độ dài \\(AB = \\sqrt{(2-0)^2 + (-3-1)^2} = \\sqrt{4 + 16} = \\sqrt{20} = 2\\sqrt{5}\\)." },
+      { q: "Một doanh nghiệp sản xuất \\(x\\) sản phẩm với hàm tổng chi phí \\(C(x) = x^3 - 30x^2 + 500x + 1000\\). Chi phí biên \\(C'(x)\\) đạt giá trị nhỏ nhất khi mức sản xuất \\(x\\) bằng bao nhiêu?", o: ["\\(x = 10\\)", "\\(x = 15\\)", "\\(x = 20\\)", "\\(x = 5\\)"], a: 0, e: "Chi phí biên \\(C'(x) = 3x^2 - 60x + 500 = 3(x-10)^2 + 200 \\ge 200\\). Đạt nhỏ nhất tại \\(x = 10\\)." },
+      { q: "Tìm \\(m\\) để hàm số \\(y = x^4 - 2mx^2 + 2m + m^4\\) có 3 điểm cực trị.", o: ["\\(m > 0\\)", "\\(m < 0\\)", "\\(m \\ge 0\\)", "\\(m \\ne 0\\)"], a: 0, e: "\\(y' = 4x^3 - 4mx = 4x(x^2 - m) = 0\\). Để hàm số trùng phương có 3 cực trị thì phương trình \\(x^2 = m\\) phải có 2 nghiệm phân biệt khác 0 \\(\\Leftrightarrow m > 0\\)." },
+      { q: "Số điểm cực trị của hàm số \\(y = x^3 + 3x + 2\\) là:", o: ["0", "1", "2", "3"], a: 0, e: "\\(y' = 3x^2 + 3 > 0, \\forall x\\). Đạo hàm luôn dương vô nghiệm nên hàm số không có điểm cực trị nào." }
+    ]
+  }
+];
+
+const PRACTICE = [
+  {
+    tag: "Nhận biết",
+    q: "Cho hàm số \\(y = f(x)\\) có bảng biến thiên với \\(f'(x) > 0\\) trên khoảng \\((-\\infty; 1)\\) và \\(f'(x) < 0\\) trên khoảng \\((1; +\\infty)\\). Mệnh đề nào sau đây đúng?",
+    o: ["Hàm số đồng biến trên \\((1; +\\infty)\\)", "Hàm số nghịch biến trên \\((-\\infty; 1)\\)", "Hàm số đồng biến trên \\((-\\infty; 1)\\)", "Hàm số nghịch biến trên \\(\\mathbb{R}\\)"],
+    a: 2,
+    e: "Vì \\(f'(x) > 0\\) trên khoảng \\((-\\infty; 1)\\) nên hàm số đồng biến trên khoảng \\((-\\infty; 1)\\)."
+  },
+  {
+    tag: "Nhận biết",
+    q: "Cho hàm số \\(y = f(x)\\) có đồ thị dạng chữ N. Đồ thị đạt đỉnh cao nhất tại điểm \\((-1; 4)\\) và đáy thấp nhất tại điểm \\((2; -1)\\). Giá trị cực đại của hàm số là:",
+    o: ["\\(x = -1\\)", "\\(y = 4\\)", "\\(x = 2\\)", "\\(y = -1\\)"],
+    a: 1,
+    e: "Giá trị cực đại là giá trị tung độ của điểm cực đại trên đồ thị, tức \\(y_{CĐ} = 4\\)."
+  },
+  {
+    tag: "Thông hiểu",
+    q: "Hàm số \\(y = -x^3 + 3x^2 + 9x - 1\\) đồng biến trên khoảng nào sau đây?",
+    o: ["\\((-\\infty; -1)\\)", "\\((-1; 3)\\)", "\\((3; +\\infty)\\)", "\\((-\\infty; 3)\\)"],
+    a: 1,
+    e: "\\(y' = -3x^2 + 6x + 9 = -3(x^2 - 2x - 3) = -3(x+1)(x-3)\\). Ta có \\(y' > 0 \\Leftrightarrow -1 < x < 3\\)."
+  },
+  {
+    tag: "Thông hiểu",
+    q: "Hàm số \\(y = \\dfrac{2x-3}{x-1}\\) nghịch biến trên khoảng nào dưới đây?",
+    o: ["\\(\\mathbb{R} \\setminus \\{1\\}\\)", "\\((-\\infty; 1)\\) và \\((1; +\\infty)\\)", "\\((-\\infty; +\\infty)\\)", "Không có khoảng nghịch biến nào (hàm số luôn đồng biến)"],
+    a: 3,
+    e: "\\(y' = \\dfrac{2(-1) - (-3)(1)}{(x-1)^2} = \\dfrac{1}{(x-1)^2} > 0, \\forall x \\ne 1 \\Rightarrow\\) hàm số ĐỒNG BIẾN trên từng khoảng \\((-\\infty; 1)\\) và \\((1; +\\infty)\\)."
+  },
+  {
+    tag: "Thông hiểu",
+    q: "Tìm tất cả các điểm cực trị của hàm số \\(y = x^4 - 2x^2 + 2\\).",
+    o: ["\\(x = 0\\)", "\\(x = \\pm 1\\)", "\\(x = 0\\) và \\(x = \\pm 1\\)", "\\(x = 1\\)"],
+    a: 2,
+    e: "\\(y' = 4x^3 - 4x = 4x(x-1)(x+1) = 0 \\Leftrightarrow x = 0, x = 1, x = -1\\). Đạo hàm đổi dấu qua cả 3 nghiệm."
+  },
+  {
+    tag: "Thông hiểu",
+    q: "Cho hàm số \\(f(x)\\) có đạo hàm \\(f'(x) = x^2(x-1)(x+2)^3\\). Điểm cực đại của hàm số là:",
+    o: ["\\(x = 0\\)", "\\(x = 1\\)", "\\(x = -2\\)", "Hàm số không có cực đại"],
+    a: 2,
+    e: "Xét dấu \\(f'(x)\\): \\(x=-2\\) (bội 3, đổi dấu từ \\(+\\) sang \\(-\\) khi qua -2) \\(\\Rightarrow x = -2\\) là cực đại. \\(x=1\\) là cực tiểu. \\(x=0\\) là nghiệm bội chẵn không đổi dấu."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Tìm tất cả các giá trị của tham số \\(m\\) để hàm số \\(y = \\dfrac{1}{3}x^3 - mx^2 + (m+6)x - 1\\) đồng biến trên \\(\\mathbb{R}\\).",
+    o: ["\\(-2 \\le m \\le 3\\)", "\\(m \\le -2\\) hoặc \\(m \\ge 3\\)", "\\(-3 \\le m \\le 2\\)", "\\(m < -2\\) hoặc \\(m > 3\\)"],
+    a: 0,
+    e: "\\(y' = x^2 - 2mx + m + 6 \\ge 0, \\forall x \\Leftrightarrow \\Delta' = m^2 - m - 6 \\le 0 \\Leftrightarrow -2 \\le m \\le 3\\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Tìm \\(m\\) để hàm số \\(y = \\dfrac{x-m}{x+1}\\) đồng biến trên từng khoảng xác định của nó.",
+    o: ["\\(m > -1\\)", "\\(m < -1\\)", "\\(m \\ge -1\\)", "\\(m \\le -1\\)"],
+    a: 0,
+    e: "\\(y' = \\dfrac{1(1) - (-m)(1)}{(x+1)^2} = \\dfrac{1+m}{(x+1)^2} > 0 \\Leftrightarrow 1 + m > 0 \\Leftrightarrow m > -1\\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Biết đồ thị hàm số \\(y = x^3 - 3x^2 + 2\\) có 2 điểm cực trị là \\(A\\) và \\(B\\). Tính diện tích tam giác \\(OAB\\) với \\(O\\) là gốc tọa độ.",
+    o: ["\\(S = 1\\)", "\\(S = 2\\)", "\\(S = 3\\)", "\\(S = 4\\)"],
+    a: 1,
+    e: "\\(y' = 3x^2 - 6x = 0 \\Leftrightarrow x=0 \\Rightarrow A(0; 2)\\); \\(x=2 \\Rightarrow B(2; -2)\\). Điểm \\(A \\in Oy \\Rightarrow OA = 2\\). Khoảng cách từ \\(B(2; -2)\\) đến \\(Oy\\) là \\(d = |x_B| = 2\\). Vậy \\(S_{\\triangle OAB} = \\dfrac{1}{2} \\cdot OA \\cdot d = \\dfrac{1}{2} \\cdot 2 \\cdot 2 = 2\\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Tìm \\(m\\) để hàm số \\(y = x^3 - 3x^2 + mx - 1\\) có 2 điểm cực trị \\(x_1, x_2\\) thỏa mãn \\(x_1^2 + x_2^2 = 6\\).",
+    o: ["\\(m = -3\\)", "\\(m = 3\\)", "\\(m = 0\\)", "\\(m = 1\\)"],
+    a: 0,
+    e: "\\(y' = 3x^2 - 6x + m = 0\\). Điều kiện 2 cực trị: \\(\\Delta' = 9 - 3m > 0 \\Leftrightarrow m < 3\\). Theo Vi-et: \\(x_1 + x_2 = 2, x_1 x_2 = m/3\\). \\(x_1^2 + x_2^2 = (x_1+x_2)^2 - 2x_1 x_2 = 4 - \\dfrac{2m}{3} = 6 \\Leftrightarrow \\dfrac{2m}{3} = -2 \\Leftrightarrow m = -3 < 3\\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Một chất điểm chuyển động theo phương trình \\(s(t) = -t^3 + 9t^2 + 21t\\) (\\(t \\ge 0\\)). Tại thời điểm nào thì vận tốc của chất điểm đạt giá trị lớn nhất?",
+    o: ["\\(t = 3\\text{ s}\\)", "\\(t = 6\\text{ s}\\)", "\\(t = 9\\text{ s}\\)", "\\(t = 1\\text{ s}\\)"],
+    a: 0,
+    e: "Vận tốc \\(v(t) = s'(t) = -3t^2 + 18t + 21 = -3(t-3)^2 + 48 \\le 48\\). Đạt GTLN khi \\(t = 3\\text{ s}\\)."
+  },
+  {
+    tag: "Vận dụng",
+    q: "Một người nông dân muốn rào một khu vườn hình chữ nhật có một cạnh giáp bờ sông thẳng (không cần rào cạnh này). Chiều dài lưới thép có sẵn là 120 mét. Diện tích lớn nhất của khu vườn rào được là:",
+    o: ["\\(1800\\text{ m}^2\\)", "\\(3600\\text{ m}^2\\)", "\\(1200\\text{ m}^2\\)", "\\(900\\text{ m}^2\\)"],
+    a: 0,
+    e: "Gọi 2 cạnh vuông góc bờ sông là \\(x\\) (\\(x > 0\\)). Cạnh song song bờ sông là \\(120 - 2x\\). Diện tích \\(S(x) = x(120 - 2x) = -2x^2 + 120x\\). Đạt GTLN tại đỉnh parabol \\(x = 30\\text{ m} \\Rightarrow S_{\\max} = 30(60) = 1800\\text{ m}^2\\)."
+  }
+];
+
+const QUIZ_MC = [
+  { q: "Hàm số \\(y = x^3 - 3x^2 + 4\\) nghịch biến trên khoảng nào dưới đây?", o: ["\\((0; 2)\\)", "\\((-\\infty; 0)\\)", "\\((2; +\\infty)\\)", "\\((-\\infty; 2)\\)"], a: 0 },
+  { q: "Cho hàm số \\(y = f(x)\\) có đồ thị hàm số đạt cực tiểu tại điểm có hoành độ \\(x = 1\\) và tung độ \\(y = -2\\). Điểm cực tiểu của hàm số đã cho là:", o: ["\\(x = 1\\)", "\\(y = -2\\)", "\\(x = -1\\)", "\\(y = 2\\)"], a: 0 },
+  { q: "Hàm số \\(y = -x^4 + 2x^2 + 3\\) đồng biến trên khoảng nào?", o: ["\\((-\\infty; -1)\\) và \\((0; 1)\\)", "\\((-1; 0)\\) và \\((1; +\\infty)\\)", "\\((-\\infty; 0)\\)", "\\((0; +\\infty)\\)"], a: 0 },
+  { q: "Hàm số \\(y = \\dfrac{x+2}{x-1}\\) có bao nhiêu điểm cực trị?", o: ["0", "1", "2", "3"], a: 0 },
+  { q: "Cho hàm số \\(y = f(x)\\) có \\(f'(x) = (x-1)^2(x+3)\\). Mệnh đề nào sau đây đúng?", o: ["Hàm số đạt cực đại tại \\(x = 1\\)", "Hàm số đạt cực tiểu tại \\(x = -3\\)", "Hàm số đạt cực đại tại \\(x = -3\\)", "Hàm số có 2 điểm cực trị"], a: 1 },
+  { q: "Tìm tất cả các giá trị của tham số \\(m\\) để hàm số \\(y = x^3 - 3mx^2 + 3x + 1\\) đồng biến trên \\(\\mathbb{R}\\).", o: ["\\(-1 \\le m \\le 1\\)", "\\(m \\ge 1\\)", "\\(m \\le -1\\)", "\\(m < -1\\) hoặc \\(m > 1\\)"], a: 0 },
+  { q: "Giá trị cực tiểu của hàm số \\(y = x^3 - 3x + 2\\) bằng:", o: ["0", "4", "1", "-1"], a: 0 },
+  { q: "Hàm số \\(y = \\sqrt{4-x^2}\\) đồng biến trên khoảng nào?", o: ["\\((-2; 0)\\)", "\\((0; 2)\\)", "\\((-2; 2)\\)", "\\((-\\infty; 0)\\)"], a: 0 },
+  { q: "Đồ thị hàm số \\(y = x^3 - 3x^2 - 9x + 2\\) có điểm cực đại là:", o: ["\\((-1; 7)\\)", "\\((3; -25)\\)", "\\((1; -9)\\)", "\\((-3; 2)\\)"], a: 0 },
+  { q: "Hàm số \\(y = \\dfrac{mx+1}{x+m}\\) đồng biến trên từng khoảng xác định khi:", o: ["\\(m > 1\\) hoặc \\(m < -1\\)", "\\(-1 < m < 1\\)", "\\(m > 1\\)", "\\(m \\ge 1\\)"], a: 0 },
+  { q: "Cho hàm số \\(y = f(x)\\) có bảng biến thiên: \\(f'(x)\\) đổi dấu 3 lần tại \\(x = -2, 0, 2\\). Số điểm cực trị của hàm số là:", o: ["3", "2", "1", "0"], a: 0 },
+  { q: "Tìm \\(m\\) để hàm số \\(y = x^4 - 2(m-1)x^2 + 1\\) có đúng một điểm cực trị.", o: ["\\(m \\le 1\\)", "\\(m > 1\\)", "\\(m < 1\\)", "\\(m \\ge 1\\)"], a: 0 }
+];
+
+const QUIZ_TF = [
+  {
+    context: "Cho hàm số bậc ba \\(y = f(x) = \\dfrac{1}{3}x^3 - x^2 - 3x + 2\\) có đồ thị \\((C)\\).",
+    items: [
+      { text: "a) Đạo hàm của hàm số là \\(f'(x) = x^2 - 2x - 3\\).", ans: 1 },
+      { text: "b) Hàm số đồng biến trên khoảng \\((-1; 3)\\).", ans: 0 },
+      { text: "c) Hàm số đạt cực đại tại \\(x = -1\\) với giá trị cực đại \\(y_{CĐ} = \\dfrac{11}{3}\\).", ans: 1 },
+      { text: "d) Khoảng cách giữa hai điểm cực trị của đồ thị hàm số \\((C)\\) bằng \\(4\\sqrt{5}\\).", ans: 0 }
+    ]
+  },
+  {
+    context: "Cho hàm số phân thức hữu tỉ \\(y = f(x) = \\dfrac{2x-1}{x+1}\\) có đồ thị \\((H)\\).",
+    items: [
+      { text: "a) Tập xác định của hàm số là \\(D = \\mathbb{R} \\setminus \\{-1\\}\\).", ans: 1 },
+      { text: "b) Đạo hàm của hàm số là \\(f'(x) = \\dfrac{3}{(x+1)^2}\\).", ans: 1 },
+      { text: "c) Hàm số đồng biến trên \\(\\mathbb{R} \\setminus \\{-1\\}\\).", ans: 0 },
+      { text: "d) Đồ thị hàm số \\((H)\\) có 2 điểm cực trị phân biệt.", ans: 0 }
+    ]
+  },
+  {
+    context: "Cho hàm số \\(y = f(x)\\) liên tục trên \\(\\mathbb{R}\\) có đạo hàm \\(f'(x) = (x-1)^2(x+2)(x-3)^3\\).",
+    items: [
+      { text: "a) Phương trình \\(f'(x) = 0\\) có 3 nghiệm thực phân biệt.", ans: 1 },
+      { text: "b) Điểm \\(x = 1\\) là một điểm cực trị của hàm số đã cho.", ans: 0 },
+      { text: "c) Hàm số \\(y = f(x)\\) có đúng 2 điểm cực trị.", ans: 1 },
+      { text: "d) Hàm số nghịch biến trên khoảng \\((-2; 3)\\).", ans: 1 }
+    ]
+  },
+  {
+    context: "Cho hàm số \\(y = f(x) = x^4 - 2mx^2 + 2m - 1\\) với \\(m\\) là tham số thực.",
+    items: [
+      { text: "a) Khi \\(m = 2\\), đồ thị hàm số có 3 điểm cực trị tạo thành một tam giác cân.", ans: 1 },
+      { text: "b) Khi \\(m \\le 0\\), hàm số luôn có đúng 1 điểm cực trị là \\(x = 0\\).", ans: 1 },
+      { text: "c) Hàm số luôn đạt cực tiểu tại \\(x = 0\\) với mọi giá trị của tham số \\(m\\).", ans: 0 },
+      { text: "d) Khi \\(m = 1\\), diện tích tam giác tạo bởi 3 điểm cực trị của đồ thị bằng 1.", ans: 1 }
+    ]
+  }
+];
+
+const QUIZ_SA = [
+  {
+    q: "Tìm hoành độ điểm cực đại của hàm số \\(y = -x^3 + 3x^2 + 9x - 2\\).",
+    accepted: ["3", "3.0"]
+  },
+  {
+    q: "Hàm số \\(y = x^4 - 4x^2 + 5\\) có bao nhiêu điểm cực trị?",
+    accepted: ["3"]
+  },
+  {
+    q: "Tính giá trị cực tiểu của hàm số \\(y = x + \\dfrac{4}{x}\\) trên khoảng \\((0; +\\infty)\\).",
+    accepted: ["4", "4.0"]
+  },
+  {
+    q: "Tìm số nguyên \\(m \\in [-5; 5]\\) để hàm số \\(y = \\dfrac{1}{3}x^3 - mx^2 + (2m+3)x + 1\\) đồng biến trên \\(\\mathbb{R}\\).",
+    accepted: ["5"]
+  },
+  {
+    q: "Hệ số góc của đường thẳng đi qua 2 điểm cực trị của đồ thị hàm số \\(y = x^3 - 3x + 2\\) bằng bao nhiêu?",
+    accepted: ["-2", "-2.0"]
+  },
+  {
+    q: "Một hình chữ nhật có chu vi bằng 40 cm. Diện tích lớn nhất của hình chữ nhật đó bằng bao nhiêu centimét vuông?",
+    accepted: ["100", "100.0"]
+  }
+];
+
+/* ==================== MATHJAX RENDER HELPER (MASTER TEMPLATE V4) ==================== */
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  } else if (window.MathJax && MathJax.typeset) {
+    try { MathJax.typeset(el ? [el] : undefined); } catch(e){}
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+/* ==================== NAVIGATION & INTERACTION ==================== */
+function goTab(id){
+  if(!id) return;
+  const cleanId = id.replace(/^tab-/, '');
+
+  // 1. Update Tabs navigation
+  document.querySelectorAll('.tabs button, #tabs button').forEach(b => {
+    const tabKey = (b.dataset.tab || '').replace(/^tab-/, '');
+    b.classList.toggle('active', tabKey === cleanId);
+  });
+
+  // 2. Update Sections
+  document.querySelectorAll('.section, .tab-content').forEach(s => {
+    const sId = (s.id || '').replace(/^tab-/, '');
+    const isTarget = (sId === cleanId);
+    s.style.display = isTarget ? 'block' : 'none';
+    s.classList.toggle('active', isTarget);
+    s.classList.toggle('hidden', !isTarget);
+  });
+
+  // 3. Update Sidebar TOC
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + cleanId) || document.getElementById('toc_tab-' + cleanId);
+  if(activeToc) activeToc.classList.add('active');
+
+  // 4. Callbacks
+  if(cleanId === 'learn'){
+    if(typeof updateLab === 'function') setTimeout(updateLab, 40);
+    if(typeof updateMathLab === 'function') setTimeout(updateMathLab, 40);
+  }
+  if(cleanId === 'summary'){
+    if(typeof renderSummary === 'function') renderSummary();
+    if(typeof updateSummary === 'function') updateSummary();
+  }
+
+  // 5. Responsive smooth scroll
+  if(window.innerWidth <= 1024){
+    const mainEl = document.querySelector('.sticky-hero-nav') || document.querySelector('.main') || document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    if(mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 6. Typeset MathJax
+  setTimeout(() => {
+    const targetSection = document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    typeset(targetSection);
+  }, 40);
+}
+
+// Global aliases for compatibility
+window.goTab = goTab;
+window.switchTab = goTab;
+
+// Global Delegated Radio/Checkbox state synchronizer
+document.addEventListener('change', function(e) {
+  if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox') && e.target.name) {
+    var groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(r) {
+      var opt = r.closest('.option, .tf-pill, .tf-choices label, .tf-row label, .opt-item');
+      if (opt) {
+        opt.classList.toggle('selected', r.checked);
+        if (r.value === '1') opt.classList.toggle('tf-true', r.checked);
+        if (r.value === '0') opt.classList.toggle('tf-false', r.checked);
+      }
+    });
+  }
+});
+
+function filterQuiz(part){
+  document.querySelectorAll('.quiz-subnav .btn-compact').forEach(b => {
+    b.classList.remove('active', 'primary');
+    b.classList.add('secondary');
+  });
+  const targetBtn = document.getElementById(part === 'all' ? 'btnQzAll' : (part === 'p1' ? 'btnQzP1' : (part === 'p2' ? 'btnQzP2' : 'btnQzP3')));
+  if(targetBtn){
+    targetBtn.classList.remove('secondary');
+    targetBtn.classList.add('primary', 'active');
+  }
+
+  const p1 = document.getElementById('quizP1Sec') || document.getElementById('quizPart1Wrap') || document.getElementById('quizPart1List') || document.getElementById('quizP1Box');
+  const p2 = document.getElementById('quizP2Sec') || document.getElementById('quizPart2Wrap') || document.getElementById('quizPart2List') || document.getElementById('quizP2Box');
+  const p3 = document.getElementById('quizP3Sec') || document.getElementById('quizPart3Wrap') || document.getElementById('quizPart3List') || document.getElementById('quizP3Box');
+  if(!p1 || !p2 || !p3) return;
+
+  const el1 = p1.closest('#quizP1Sec') || (p1.id === 'quizP1Sec' ? p1 : p1.closest('.card') || p1);
+  const el2 = p2.closest('#quizP2Sec') || (p2.id === 'quizP2Sec' ? p2 : p2.closest('.card') || p2);
+  const el3 = p3.closest('#quizP3Sec') || (p3.id === 'quizP3Sec' ? p3 : p3.closest('.card') || p3);
+
+  if(part === 'all'){
+    el1.style.display = 'block';
+    el2.style.display = 'block';
+    el3.style.display = 'block';
+  } else if(part === 'p1'){
+    el1.style.display = 'block';
+    el2.style.display = 'none';
+    el3.style.display = 'none';
+    el1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p2'){
+    el1.style.display = 'none';
+    el2.style.display = 'block';
+    el3.style.display = 'none';
+    el2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p3'){
+    el1.style.display = 'none';
+    el2.style.display = 'none';
+    el3.style.display = 'block';
+    el3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  typeset(document.getElementById('quiz') || document.getElementById('tab-quiz'));
+}
+
+
+
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = '#7eeeff';
+  } else {
+    st_profile.textContent = 'Chưa lưu';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  const p = getProfile();
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => `<div class="card" style="margin:10px 0">
+    <b>Tình huống ${i+1}:</b> ${w.q}
+    <div style="margin-top:8px">
+      ${w.o.map((opt, oi) => {
+        const isSel = saved[i] === oi;
+        return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${u.title}</b>
+          <small>${u.src} • 4 Ví dụ • 5 Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <p>${u.core}</p>
+        <div class="formula">${u.formula}</div>
+        <div class="callout warn">${u.note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 4 VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${u.ex.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ 5 KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${u.checks.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  let correct = 0;
+  u.checks.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span class="qa-pass">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span class="qa-fail">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/5)';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/5</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/5)';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/5</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => `<div class="card" style="margin:10px 0" id="prCard${i}">
+    <b>Câu ${i+1} [${p.tag}]:</b> ${p.q}
+    <div style="margin-top:8px">
+      ${p.o.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === p.a ? 'correct' : 'wrong') : ''}">
+        <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+    <div id="prFb${i}" style="margin-top:6px">
+      ${saved[i] ? `<div class="callout ${saved[i].sel === p.a ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === p.a ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+p.a)})<br><small>${p.e}</small></div>` : ''}
+    </div>
+  </div>`).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === p.a };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      ${q.o.map((opt, oi) => `<label class="option">
+        <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => `<div class="card" style="margin:8px 0">
+    <p><b>Câu ${i+1}:</b> ${q.context}</p>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+      ${q.items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+        <span style="font-size:14px">${it.text}</span>
+        <div style="display:flex;gap:8px">
+          <label style="font-size:13px;font-weight:900;color:#54e3b4;cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> Đúng</label>
+          <label style="font-size:13px;font-weight:900;color:#ff8095;cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> Sai</label>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án số..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === q.a) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    q.items.forEach((it, ii) => {
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === it.ans) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    if(q.accepted.some(acc => acc.toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    code: p.code || '',
+    lesson: 'Toán 12 - Bài 1: Tính đơn điệu và Cực trị của hàm số',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}. Hãy kiểm tra kết nối mạng.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU bài học này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại bài học thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+function autoFitGoals(){
+  const goalGrid = document.getElementById('goalGrid');
+  if(!goalGrid) return;
+  const cards = goalGrid.querySelectorAll('.goal-card');
+  const count = cards.length;
+  if(count === 0) return;
+  let maxLen = 0;
+  cards.forEach(c => {
+    const p = c.querySelector('.goal-text');
+    if(p && p.textContent.length > maxLen) maxLen = p.textContent.length;
+  });
+  let fontSize = '13px', lineHeight = '1.45', padding = '10px 12px';
+  if(count <= 4){
+    if(maxLen > 140){ fontSize = '12px'; lineHeight = '1.38'; padding = '8px 10px'; }
+    else if(maxLen > 90){ fontSize = '13px'; lineHeight = '1.45'; padding = '10px 12px'; }
+    else { fontSize = '14px'; lineHeight = '1.5'; padding = '12px 14px'; }
+  }
+  cards.forEach(c => {
+    c.style.padding = padding;
+    const p = c.querySelector('.goal-text');
+    if(p){ p.style.fontSize = fontSize; p.style.lineHeight = lineHeight; }
+  });
+}
+
+/* ==================== MATH LAB ENGINE ==================== */
+function updateLab(){
+  const a = parseFloat(document.getElementById('sliderA').value);
+  const b = parseFloat(document.getElementById('sliderB').value);
+  const c = parseFloat(document.getElementById('sliderC').value);
+  const x0 = parseFloat(document.getElementById('sliderX0').value);
+
+  document.getElementById('valA').textContent = a.toFixed(1);
+  document.getElementById('valB').textContent = b.toFixed(1);
+  document.getElementById('valC').textContent = c.toFixed(1);
+  document.getElementById('valX0').textContent = x0.toFixed(1);
+
+  const canvas = document.getElementById('mathLabCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Coordinate transforms
+  const cx = W / 2, cy = H / 2;
+  const scaleX = 45, scaleY = 18;
+
+  // Grid
+  ctx.strokeStyle = '#102d47';
+  ctx.lineWidth = 1;
+  for(let x = -8; x <= 8; x++){
+    const px = cx + x * scaleX;
+    ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, H); ctx.stroke();
+  }
+  for(let y = -10; y <= 10; y++){
+    const py = cy - y * scaleY;
+    ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(W, py); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = '#346187';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(0, cy); ctx.lineTo(W, cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+
+  // Function y = a/3 x^3 + b/2 x^2 + c x
+  const f = (x) => (a / 3) * Math.pow(x, 3) + (b / 2) * Math.pow(x, 2) + c * x;
+  const df = (x) => a * Math.pow(x, 2) + b * x + c;
+
+  // Draw curve
+  ctx.strokeStyle = '#55e6ff';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  let first = true;
+  for(let px = 0; px <= W; px += 2){
+    const x = (px - cx) / scaleX;
+    const y = f(x);
+    const py = cy - y * scaleY;
+    if(first){ ctx.moveTo(px, py); first = false; } else { ctx.lineTo(px, py); }
+  }
+  ctx.stroke();
+
+  // Point x0 and tangent
+  const y0 = f(x0);
+  const slope = df(x0);
+  const px0 = cx + x0 * scaleX;
+  const py0 = cy - y0 * scaleY;
+
+  // Tangent line
+  ctx.strokeStyle = '#ffd45b';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([5, 4]);
+  ctx.beginPath();
+  const tx1 = x0 - 3, ty1 = y0 - 3 * slope;
+  const tx2 = x0 + 3, ty2 = y0 + 3 * slope;
+  ctx.moveTo(cx + tx1 * scaleX, cy - ty1 * scaleY);
+  ctx.lineTo(cx + tx2 * scaleX, cy - ty2 * scaleY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Draw point M0
+  ctx.fillStyle = slope > 0.05 ? '#54e3b4' : (slope < -0.05 ? '#ff8095' : '#ffd45b');
+  ctx.beginPath();
+  ctx.arc(px0, py0, 6.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Lab stats text
+  const stateStr = slope > 0.05 ? '<b style="color:var(--green)">ĐỒNG BIẾN (y\' > 0, tiếp tuyến dốc lên)</b>' : (slope < -0.05 ? '<b style="color:var(--red)">NGHỊCH BIẾN (y\' < 0, tiếp tuyến dốc xuống)</b>' : '<b style="color:var(--gold)">ĐIỂM DỪNG / CỰC TRỊ (y\' = 0, tiếp tuyến nằm ngang)</b>');
+  const delta = b * b - 4 * a * c;
+  const deltaMsg = delta > 0 ? 'Đạo hàm có 2 nghiệm phân biệt \\(\\Rightarrow\\) Hàm số có 2 điểm cực trị.' : (delta === 0 ? 'Đạo hàm có nghiệm kép \\(\\Rightarrow\\) Hàm số đơn điệu trên \\(\\mathbb{R}\\).' : 'Đạo hàm vô nghiệm cùng dấu với a \\(\\Rightarrow\\) Hàm số đơn điệu trên \\(\\mathbb{R}\\).');
+
+  document.getElementById('labStats').innerHTML = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px">
+      <div>📍 Tọa độ điểm khảo sát: <b>M(${x0.toFixed(2)}; ${y0.toFixed(2)})</b></div>
+      <div>📐 Hệ số góc tiếp tuyến: <b>f'(${x0.toFixed(2)}) = ${slope.toFixed(2)}</b></div>
+      <div>⚡ Trạng thái tại \\(x_0\\): ${stateStr}</div>
+      <div>🔍 Biệt thức \\(\\Delta = b^2 - 4ac = ${delta.toFixed(2)}\\): ${deltaMsg}</div>
+    </div>
+  `;
+  typeset(document.getElementById('labStats'));
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  autoFitGoals();
+  setTimeout(() => {
+    updateLab();
+    typeset();
+    autoFitGoals();
+  }, 120);
+});
+window.addEventListener('resize', () => {
+  autoFitGoals();
+  updateLab();
+});
+</script>
+</body>
+</html>

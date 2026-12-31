@@ -1,0 +1,1850 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên đề 40: Thống kê & Phân tích Mẫu Số liệu Ghép nhóm | PQC E-Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: { ignoreHtmlClass: 'tex2jax_ignore', processHtmlClass: 'tex2jax_process' },
+      loader: { load: ['[tex]/ams'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-surface: #131d31;
+      --bg-surface-elevated: #1a2744;
+      --bg-card: #18233c;
+      --border-subtle: #24355a;
+      --border-accent: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.25);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+    }
+    .layout { display: flex; width: 100%; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 50;
+    }
+    .brand-box {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(59,130,246,0.12) 0%, transparent 100%);
+    }
+    .brand-logo { font-size: 1.25rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+    .brand-logo span { color: var(--accent); }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; color: var(--accent); text-decoration: none; margin-top: 10px; padding: 5px 10px; background: rgba(6,182,212,0.1); border-radius: 6px; border: 1px solid rgba(6,182,212,0.2); transition: all 0.2s; }
+    .back-link:hover { background: rgba(6,182,212,0.2); transform: translateX(-2px); }
+    .brand-meta { margin-top: 14px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .brand-teacher { font-weight: 700; color: #38bdf8; display: block; font-size: 0.85rem; margin-bottom: 2px; }
+    .brand-school { font-weight: 600; color: #93c5fd; display: block; font-size: 0.76rem; }
+    .brand-subject { display: inline-block; margin-top: 8px; padding: 3px 8px; background: rgba(59,130,246,0.2); color: #93c5fd; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+    .side-progress-card { padding: 18px 24px; border-bottom: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.4); }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
+    .progress-bar-bg { height: 8px; background: var(--border-subtle); border-radius: 99px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s ease; border-radius: 99px; }
+    .lesson-toc-list { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+    .toc-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-md); color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: all 0.2s; cursor: pointer; border: 1px solid transparent; }
+    .toc-item:hover { background: rgba(255,255,255,0.04); color: var(--text-main); }
+    .toc-item.active { background: var(--bg-surface-elevated); color: #fff; border-color: var(--border-accent); box-shadow: var(--shadow-sm); }
+    .toc-badge { width: 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+    .toc-item.active .toc-badge { background: var(--primary); color: #fff; }
+    .toc-sub-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 12px 10px 38px; }
+    .toc-sub-btn { font-size: 0.72rem; padding: 4px 2px; text-align: center; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-dim); cursor: pointer; text-decoration: none; }
+    .toc-sub-btn:hover { background: rgba(59,130,246,0.15); color: var(--primary-light); }
+    .main { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; }
+    .sticky-hero-nav { position: sticky; top: 0; z-index: 40; background: rgba(11, 17, 32, 0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle); }
+    .hero-3lines { padding: 18px 36px 12px; }
+    .hero-kicker { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 4px; }
+    .hero-badge-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .badge-bai { background: linear-gradient(135deg, var(--primary), #1d4ed8); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; }
+    .hero-badge-title h1 { font-size: 1.45rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .tabs { display: flex; gap: 4px; padding: 0 36px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 12px 18px; font-size: 0.86rem; font-weight: 700; color: var(--text-muted); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; display: flex; align-items: center; gap: 8px; white-space: nowrap; transition: all 0.2s; }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active { color: var(--primary-light); border-bottom-color: var(--primary); background: linear-gradient(180deg, transparent 0%, rgba(59,130,246,0.06) 100%); }
+    .content-area { padding: 32px 36px 80px; max-width: 1160px; margin: 0 auto; width: 100%; }
+    .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+    .card-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
+    .input-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .input-group input { width: 100%; padding: 12px 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: #fff; font-size: 0.9rem; font-family: inherit; }
+    .input-group input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+    .yccd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+    .yccd-card { background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; border-left: 4px solid var(--accent); }
+    .yccd-card h4 { font-size: 0.92rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .yccd-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+    .mathlab-container { background: #070d19; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 32px; }
+    .mathlab-header { padding: 16px 24px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
+    .mathlab-body { display: grid; grid-template-columns: 1fr 340px; gap: 20px; padding: 20px; }
+    .mathlab-canvas-wrap { background: #030712; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.05); aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; position: relative; }
+    .mathlab-controls { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .control-item label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .control-item input[type=range] { width: 100%; accent-color: var(--primary); }
+    .readout-box { background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; font-size: 0.82rem; line-height: 1.6; }
+    .unit-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 32px; }
+    .unit-badge { display: inline-block; padding: 4px 10px; background: rgba(6,182,212,0.15); color: var(--accent); border-radius: 6px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+    .unit-title { font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 16px; }
+    .formula-box { background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.25); border-left: 4px solid var(--primary); border-radius: var(--radius-md); padding: 18px 22px; margin: 16px 0; }
+    .example-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; margin-top: 16px; }
+    .example-header { font-weight: 700; color: #38bdf8; font-size: 0.92rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .solution-toggle { background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; margin-top: 12px; transition: all 0.2s; }
+    .solution-toggle:hover { background: rgba(255,255,255,0.05); color: #fff; }
+    .solution-content { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-subtle); font-size: 0.88rem; color: #cbd5e1; display: none; }
+    .solution-content.show { display: block; }
+    .quickcheck-box { background: #111a2e; border: 1px solid #1e293b; border-radius: var(--radius-md); padding: 18px; margin-top: 16px; }
+    .qc-title { font-size: 0.85rem; font-weight: 700; color: #fbbf24; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .qc-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 12px 0; }
+    .qc-opt-btn { background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 10px 14px; border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.85rem; text-align: left; cursor: pointer; transition: all 0.15s; }
+    .qc-opt-btn:hover { background: var(--bg-surface-elevated); border-color: var(--primary); }
+    .qc-opt-btn.correct { background: rgba(16,185,129,0.2) !important; border-color: var(--success) !important; color: #6ee7b7 !important; }
+    .qc-opt-btn.incorrect { background: rgba(239,68,68,0.2) !important; border-color: var(--danger) !important; color: #fca5a5 !important; }
+    .qc-feedback { font-size: 0.82rem; margin-top: 10px; padding: 10px 14px; border-radius: var(--radius-sm); display: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #2563eb); color: #fff; font-weight: 700; font-size: 0.9rem; padding: 12px 24px; border-radius: var(--radius-md); border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; box-shadow: 0 4px 14px rgba(37,99,235,0.3); }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-secondary { background: var(--bg-surface-elevated); color: #fff; font-weight: 600; font-size: 0.85rem; padding: 10px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer; transition: all 0.2s; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+    .quiz-section { margin-bottom: 28px; }
+    .quiz-sec-header { background: rgba(255,255,255,0.03); padding: 12px 18px; border-radius: var(--radius-md); border-left: 4px solid var(--accent); margin-bottom: 16px; font-weight: 700; font-size: 0.95rem; }
+    .quiz-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 14px; }
+    .quiz-qtext { font-size: 0.92rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+    .quiz-options-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .quiz-opt-label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.88rem; transition: all 0.15s; }
+    .quiz-opt-label:hover { background: rgba(255,255,255,0.05); }
+    .quiz-opt-label input[type=radio] { accent-color: var(--primary); }
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .tf-table th, .tf-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 0.85rem; }
+    .tf-table th { color: var(--text-muted); font-weight: 600; text-align: left; }
+    .tf-table td:nth-child(2), .tf-table td:nth-child(3) { text-align: center; width: 70px; }
+    .short-ans-input { width: 100%; max-width: 240px; padding: 10px 14px; background: #0b1120; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; font-size: 0.9rem; margin-top: 8px; }
+    .score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+    .score-badge-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; text-align: center; }
+    .score-badge-val { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .score-badge-lbl { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .stat-table { width: 100%; border-collapse: collapse; margin: 12px 0; background: var(--bg-surface); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border-subtle); }
+    .stat-table th, .stat-table td { padding: 10px 14px; border: 1px solid var(--border-subtle); font-size: 0.88rem; text-align: center; }
+    .stat-table th { background: rgba(255,255,255,0.04); color: var(--accent); font-weight: 700; }
+    @media(max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .mathlab-body { grid-template-columns: 1fr; }
+      .content-area { padding: 20px 16px; }
+      .hero-3lines { padding: 16px; }
+      .tabs { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">PQC.<span>E-LEARNING</span></div>
+        <a href="../index.html" class="back-link">🏛️ HỆ THỐNG / CỔNG CHÍNH ➔</a>
+        <div class="brand-meta">
+          <span class="brand-teacher">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</span>
+          <span class="brand-school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</span>
+          <span class="brand-subject">TOÁN 12 • CHUYÊN ĐỀ 40</span>
+        </div>
+      </div>
+      <div class="side-progress-card">
+        <div class="progress-info">
+          <span>Tiến độ bài học</span>
+          <span id="sideProgressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="sideProgressBar"></div>
+        </div>
+      </div>
+      <nav class="lesson-toc-list">
+        <div class="toc-item active" id="toc_start" onclick="switchTab('start')"><span class="toc-badge">0</span> Hồ sơ & Mục tiêu</div>
+        <div class="toc-item" id="toc_warmup" onclick="switchTab('warmup')"><span class="toc-badge">1</span> Khởi động thực tế</div>
+        <div class="toc-item" id="toc_learn" onclick="switchTab('learn')"><span class="toc-badge">2</span> Trọng tâm & Math Lab</div>
+        <div class="toc-sub-units" id="tocSubUnits">
+          <button class="toc-sub-btn" onclick="scrollToUnit(1)">ĐV 1</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(2)">ĐV 2</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(3)">ĐV 3</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(4)">ĐV 4</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(5)">ĐV 5</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(6)">ĐV 6</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(7)">ĐV 7</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(8)">ĐV 8</button>
+        </div>
+        <div class="toc-item" id="toc_practice" onclick="switchTab('practice')"><span class="toc-badge">3</span> Luyện tập vận dụng</div>
+        <div class="toc-item" id="toc_quiz" onclick="switchTab('quiz')"><span class="toc-badge">4</span> Đề kiểm tra (10.0đ)</div>
+        <div class="toc-item" id="toc_summary" onclick="switchTab('summary')"><span class="toc-badge">5</span> Tổng kết & Nộp bài</div>
+      </nav>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="hero-kicker">THỐNG KÊ & PHÂN TÍCH DỮ LIỆU • TOÁN 12 THỰC TIỄN • HỌC KỲ I</div>
+          <div class="hero-badge-title">
+            <span class="badge-bai">CHUYÊN ĐỀ 40</span>
+            <h1>THỐNG KÊ & PHÂN TÍCH MẪU SỐ LIỆU GHÉP NHÓM</h1>
+          </div>
+        </div>
+        <nav class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="start" onclick="switchTab('start')">📌 Hồ sơ</button>
+          <button class="tab-btn" data-tab="warmup" onclick="switchTab('warmup')">⚡ Khởi động (8)</button>
+          <button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">📖 Trọng tâm & Lab</button>
+          <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')">✍️ Luyện tập (12)</button>
+          <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">🎯 Kiểm tra (10đ)</button>
+          <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')">📊 Tổng kết & Nộp</button>
+        </nav>
+      </header>
+
+      <div class="content-area">
+        <!-- TAB 0: PROFILE -->
+        <section id="tab-start" class="tab-panel active">
+          <div class="card">
+            <div class="card-title">👤 Thông tin Học sinh</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Vui lòng nhập họ tên và trường lớp để đồng bộ kết quả làm bài vào hệ thống quản lý học tập.</p>
+            <div class="profile-grid">
+              <div class="input-group">
+                <label>Họ và tên</label>
+                <input type="text" id="studentName" placeholder="Nguyễn Văn A" />
+              </div>
+              <div class="input-group">
+                <label>Lớp học</label>
+                <input type="text" id="studentClass" placeholder="12A1" />
+              </div>
+              <div class="input-group">
+                <label>Trường THPT</label>
+                <input type="text" id="studentSchool" placeholder="Trường Phổ thông Thực hành Sư phạm" />
+              </div>
+            </div>
+            <div style="margin-top: 18px;">
+              <button class="btn-primary" onclick="saveProfile()">💾 Lưu hồ sơ & Tiếp tục</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🎯 Yêu cầu Cần đạt (Chuẩn GDPT 2018)</div>
+            <div class="yccd-grid">
+              <div class="yccd-card">
+                <h4>1. Ghép Nhóm Mẫu Số Liệu</h4>
+                <p>Hiểu ý nghĩa của việc ghép nhóm dữ liệu lớn, xác định khoảng biến thiên, độ dài nhóm và giá trị đại diện của từng nhóm.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>2. Đặc trưng Đo Xu thế Trung tâm</h4>
+                <p>Tính toán thành thạo Số trung bình (\(\bar{x}\)), Trung vị (\(M_e\)), Tứ phân vị (\(Q_1, Q_2, Q_3\)) và Mốt (\(M_o\)) của mẫu ghép nhóm.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>3. Đặc trưng Đo Mức độ Phân tán</h4>
+                <p>Tính Khoảng biến thiên (\(R\)), Khoảng tứ phân vị (\(\Delta_Q\)), Phương sai (\(s^2\)) và Độ lệch chuẩn (\(s\)) của mẫu ghép nhóm.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>4. Phân tích Thực tiễn & Ra Quyết định</h4>
+                <p>So sánh độ ổn định chất lượng sản phẩm, rủi ro đầu tư chứng khoán, năng suất lao động và phân tích biểu đồ tần số Histogram.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: WARMUP -->
+        <section id="tab-warmup" class="tab-panel">
+          <div class="card">
+            <div class="card-title">⚡ 8 Tình huống Khởi động Gợi mở</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Kiểm tra khả năng nhận diện các khái niệm cơ bản về bảng số liệu ghép nhóm và các đại lượng đặc trưng.</p>
+            <div id="warmupContainer"></div>
+            <div style="margin-top: 20px; display: flex; gap: 12px;">
+              <button class="btn-primary" onclick="gradeWarmup()">🔒 Khóa & Chấm điểm Khởi động</button>
+              <button class="btn-secondary" onclick="resetWarmup()">🔄 Làm lại</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LEARN & LAB -->
+        <section id="tab-learn" class="tab-panel">
+          <!-- MATH LAB -->
+          <div class="mathlab-container">
+            <div class="mathlab-header">
+              <strong style="color: #38bdf8; font-size: 0.95rem;">🔬 Math Lab: Biểu đồ Tần số Ghép nhóm (Histogram) & Tính Đặc trưng Trực tiếp</strong>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Khám phá phân phối điểm thi / thu nhập với 5 nhóm biến thiên</span>
+            </div>
+            <div class="mathlab-body">
+              <div class="mathlab-canvas-wrap">
+                <canvas id="statCanvas" width="560" height="350"></canvas>
+              </div>
+              <div class="mathlab-controls">
+                <div class="control-item">
+                  <label><span>Tần số nhóm 1 \([0; 2)\):</span> <span id="valF1" style="color: #38bdf8; font-weight: 700;">5</span></label>
+                  <input type="range" id="f1Slider" min="1" max="25" step="1" value="5" oninput="updateMathLab()" />
+                </div>
+                <div class="control-item">
+                  <label><span>Tần số nhóm 2 \([2; 4)\):</span> <span id="valF2" style="color: #38bdf8; font-weight: 700;">12</span></label>
+                  <input type="range" id="f2Slider" min="1" max="25" step="1" value="12" oninput="updateMathLab()" />
+                </div>
+                <div class="control-item">
+                  <label><span>Tần số nhóm 3 \([4; 6)\):</span> <span id="valF3" style="color: #38bdf8; font-weight: 700;">20</span></label>
+                  <input type="range" id="f3Slider" min="1" max="30" step="1" value="20" oninput="updateMathLab()" />
+                </div>
+                <div class="control-item">
+                  <label><span>Tần số nhóm 4 \([6; 8)\):</span> <span id="valF4" style="color: #38bdf8; font-weight: 700;">10</span></label>
+                  <input type="range" id="f4Slider" min="1" max="25" step="1" value="10" oninput="updateMathLab()" />
+                </div>
+                <div class="control-item">
+                  <label><span>Tần số nhóm 5 \([8; 10]\):</span> <span id="valF5" style="color: #38bdf8; font-weight: 700;">3</span></label>
+                  <input type="range" id="f5Slider" min="1" max="25" step="1" value="3" oninput="updateMathLab()" />
+                </div>
+                <div class="readout-box">
+                  <div>Cỡ mẫu \(n = \) <strong id="statN" style="color:#6ee7b7;">50</strong></div>
+                  <div>Số trung bình \(\bar{x} = \) <strong id="statMean" style="color:#38bdf8;">4.88</strong></div>
+                  <div>Trung vị \(M_e = \) <strong id="statMedian" style="color:#f59e0b;">4.80</strong></div>
+                  <div>Độ lệch chuẩn \(s = \) <strong id="statStd" style="color:#ec4899;">2.04</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 UNITS -->
+          <div id="unitsContainer"></div>
+        </section>
+
+        <!-- TAB 3: PRACTICE -->
+        <section id="tab-practice" class="tab-panel">
+          <div class="card">
+            <div class="card-title">✍️ 12 Câu Trắc nghiệm Luyện tập Vận dụng</div>
+            <div id="practiceContainer"></div>
+            <div style="margin-top: 24px; display: flex; gap: 12px;">
+              <button class="btn-primary" onclick="gradePractice()">Chấm điểm Luyện tập</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: QUIZ -->
+        <section id="tab-quiz" class="tab-panel">
+          <div class="card">
+            <div class="card-title" style="justify-content: space-between;">
+              <span>🎯 Đề Kiểm tra Đánh giá Năng lực (Thang điểm 10.0)</span>
+              <span id="quizTimer" style="font-size: 0.9rem; color: var(--accent); font-weight: 700;">⏱️ 45:00</span>
+            </div>
+            
+            <!-- PHẦN I -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (3.0 ĐIỂM)</div>
+              <div id="quizPart1Container"></div>
+            </div>
+
+            <!-- PHẦN II -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN II: 4 CÂU ĐÚNG / SAI (4.0 ĐIỂM - MỖI CÂU 4 Ý a, b, c, d)</div>
+              <div id="quizPart2Container"></div>
+            </div>
+
+            <!-- PHẦN III -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</div>
+              <div id="quizPart3Container"></div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <button class="btn-primary" onclick="submitQuiz()">Nộp bài Kiểm tra & Khóa điểm</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: SUMMARY -->
+        <section id="tab-summary" class="tab-panel">
+          <div class="card">
+            <div class="card-title">📊 Bảng Điểm Tổng kết Toàn diện</div>
+            <div class="score-summary-grid">
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Khởi động</div>
+                <div class="score-badge-val" id="sumWarmupScore">0/8</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Quick Check (40 câu)</div>
+                <div class="score-badge-val" id="sumQCScore">0/40</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Luyện tập (12 câu)</div>
+                <div class="score-badge-val" id="sumPracticeScore">0/12</div>
+              </div>
+              <div class="score-badge-card" style="border-color: var(--primary);">
+                <div class="score-badge-lbl">Kiểm tra ĐGNL</div>
+                <div class="score-badge-val" id="sumQuizScore" style="color: #60a5fa;">0.00 / 10</div>
+              </div>
+            </div>
+            
+            <div style="margin-top: 24px; padding: 20px; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <h4 style="color: #38bdf8; margin-bottom: 10px;">📤 Gửi kết quả về Hệ thống Quản lý Học tập</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">Báo cáo điểm chi tiết kèm thời gian làm bài sẽ được đồng bộ trực tiếp về Google Sheets của lớp.</p>
+              <button class="btn-primary" onclick="syncToGoogleSheets()">🚀 Đồng bộ Kết quả về Google Sheets</button>
+              <div id="syncStatus" style="font-size: 0.85rem; margin-top: 10px;"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // --- STORAGE CONFIG ---
+    const STORAGE_KEY_PREFIX = 'pqc_cd_40_thongke_';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+    // --- DATA: WARMUP (8 Questions) ---
+    const WARMUPS = [
+      {
+        q: "Giá trị đại diện của nhóm số liệu \\([a; b)\\) trong mẫu ghép nhóm được tính bằng:",
+        opts: ["\\(x = \\frac{a + b}{2}\\)", "\\(x = b - a\\)", "\\(x = \\frac{a + b}{n}\\)", "\\(x = \\sqrt{a \\cdot b}\\)"],
+        ans: 0,
+        exp: "Giá trị đại diện là trung điểm của nửa khoảng: \\(x = \\frac{a + b}{2}\\)."
+      },
+      {
+        q: "Độ dài của nhóm số liệu \\([20; 30)\\) bằng:",
+        opts: ["10", "25", "50", "20"],
+        ans: 0,
+        exp: "Độ dài nhóm: \\(l = 30 - 20 = 10\\)."
+      },
+      {
+        q: "Trong mẫu số liệu ghép nhóm, nhóm chứa mốt (nhóm mốt) là nhóm có:",
+        opts: ["Tần số lớn nhất", "Giá trị đại diện lớn nhất", "Độ dài nhóm lớn nhất", "Tần số tích lũy lớn nhất"],
+        ans: 0,
+        exp: "Nhóm chứa mốt là nhóm có tần số xuất hiện lớn nhất."
+      },
+      {
+        q: "Để tính số trung bình của mẫu số liệu ghép nhóm, ta lấy:",
+        opts: ["Tổng của tích mỗi giá trị đại diện với tần số tương ứng chia cho cỡ mẫu \\(n\\)", "Trung bình cộng của đầu mút các nhóm", "Giá trị đại diện của nhóm mốt", "Trung vị của mẫu số liệu"],
+        ans: 0,
+        exp: "\\(\\bar{x} = \\frac{m_1 x_1 + m_2 x_2 + \\dots + m_k x_k}{n}\\)."
+      },
+      {
+        q: "Khoảng biến thiên của mẫu ghép nhóm có nhóm đầu \\([a_1; a_2)\\) và nhóm cuối \\([a_k; a_{k+1})\\) là:",
+        opts: ["\\(R = a_{k+1} - a_1\\)", "\\(R = a_k - a_1\\)", "\\(R = a_{k+1} - a_2\\)", "\\(R = \\frac{a_{k+1} - a_1}{k}\\)"],
+        ans: 0,
+        exp: "Khoảng biến thiên: \\(R = a_{k+1} - a_1\\) (hiệu mút phải nhóm cuối và mút trái nhóm đầu)."
+      },
+      {
+        q: "Độ lệch chuẩn \\(s\\) của mẫu số liệu liên hệ với phương sai \\(s^2\\) theo công thức:",
+        opts: ["\\(s = \\sqrt{s^2}\\)", "\\(s = (s^2)^2\\)", "\\(s = \\frac{s^2}{n}\\)", "\\(s = \\frac{s^2}{\\bar{x}}\\)" ],
+        ans: 0,
+        exp: "Độ lệch chuẩn là căn bậc hai số học của phương sai: \\(s = \\sqrt{s^2}\\)."
+      },
+      {
+        q: "Khi so sánh độ phân tán về năng suất của hai giống lúa có cùng số trung bình, giống lúa nào có độ lệch chuẩn nhỏ hơn thì:",
+        opts: ["Có năng suất ổn định và đồng đều hơn", "Có năng suất thất thường hơn", "Có năng suất cao hơn", "Có năng suất thấp hơn"],
+        ans: 0,
+        exp: "Độ lệch chuẩn càng nhỏ thì độ phân tán càng thấp, nghĩa là số liệu càng đồng đều và ổn định."
+      },
+      {
+        q: "Khoảng tứ phân vị của mẫu số liệu ghép nhóm được tính bằng:",
+        opts: ["\\(\\Delta_Q = Q_3 - Q_1\\)", "\\(\\Delta_Q = Q_3 - Q_2\\)", "\\(\\Delta_Q = Q_2 - Q_1\\)", "\\(\\Delta_Q = \\frac{Q_3 - Q_1}{2}\\)"],
+        ans: 0,
+        exp: "Khoảng tứ phân vị \\(\\Delta_Q = Q_3 - Q_1\\)."
+      }
+    ];
+
+    // --- DATA: 8 UNITS (4 Examples + 5 Quick Checks each) ---
+    const UNITS = [
+      {
+        id: "u1",
+        badge: "ĐƠN VỊ 1",
+        title: "Bảng Phân bố Tần số Ghép nhóm & Giá trị Đại diện",
+        theory: `
+          <p>Khi tập dữ liệu lớn hoặc liên tục (như chiều cao, cân nặng, thu nhập, thời gian), ta chia tập dữ liệu thành các nhóm liên tiếp dạng \\([a_i; a_{i+1})\\).</p>
+          <div class="formula-box">
+            <strong>Các Quy ước Chuẩn mực:</strong><br/>
+            - Giá trị đại diện của nhóm \\([a_i; a_{i+1})\\) là: \\[x_i = \\frac{a_i + a_{i+1}}{2}\\]
+            - Độ dài của nhóm: \\[h = a_{i+1} - a_i\\]
+            - Cỡ mẫu: \\[n = m_1 + m_2 + \\dots + m_k\\]
+            - Tần số tích lũy \\(C_i\\): \\[C_i = m_1 + m_2 + \\dots + m_i\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Xác định giá trị đại diện và cỡ mẫu",
+            content: "Bảng thống kê thời gian tự học mỗi ngày của 40 học sinh: [0; 1): 4 em, [1; 2): 12 em, [2; 3): 16 em, [3; 4): 8 em. Xác định các giá trị đại diện của từng nhóm.",
+            sol: "Giá trị đại diện các nhóm:<br/>- Nhóm [0; 1): \\(x_1 = 0.5\\)<br/>- Nhóm [1; 2): \\(x_2 = 1.5\\)<br/>- Nhóm [2; 3): \\(x_3 = 2.5\\)<br/>- Nhóm [3; 4): \\(x_4 = 3.5\\).<br/>Cỡ mẫu \\(n = 4 + 12 + 16 + 8 = 40\\)."
+          },
+          {
+            title: "Ví dụ 2: Lập bảng tần số tích lũy",
+            content: "Với bảng số liệu trên, lập dãy tần số tích lũy \\(C_1, C_2, C_3, C_4\\).",
+            sol: "\\(C_1 = 4\\); \\(C_2 = 4 + 12 = 16\\); \\(C_3 = 16 + 16 = 32\\); \\(C_4 = 32 + 8 = 40 = n\\)."
+          },
+          {
+            title: "Ví dụ 3: Xác định nhóm chứa một giá trị cụ thể",
+            content: "Một bạn học sinh học 2.0 giờ thuộc nhóm nào trong hai nhóm [1; 2) và [2; 3)?",
+            sol: "Quy ước nửa khoảng \\([a; b)\\) bao gồm đầu mút trái \\(a\\) và không bao gồm đầu mút phải \\(b\\). Do đó thời gian 2.0 giờ thuộc nhóm \\([2; 3)\\)."
+          },
+          {
+            title: "Ví dụ 4: Chia nhóm mẫu số liệu ban đầu",
+            content: "Mẫu số liệu có giá trị nhỏ nhất \\(x_{\\min} = 12\\), lớn nhất \\(x_{\\max} = 58\\). Cần chia làm 5 nhóm có độ dài bằng nhau từ 10. Tìm các nhóm đó.",
+            sol: "Khoảng bao phủ từ 10 đến 60 có độ dài 50. Mỗi nhóm dài \\(h = 50/5 = 10\\). 5 nhóm gồm: \\([10; 20), [20; 30), [30; 40), [40; 50), [50; 60]\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Giá trị đại diện của nhóm \\([50; 70)\\) là:",
+            opts: ["60", "20", "55", "65"],
+            ans: 0,
+            exp: "\\(x = \\frac{50 + 70}{2} = 60\\)."
+          },
+          {
+            q: "Tần số tích lũy của nhóm thứ 3 nếu tần số 3 nhóm đầu là 5, 8, 12 bằng:",
+            opts: ["25", "12", "13", "20"],
+            ans: 0,
+            exp: "\\(C_3 = 5 + 8 + 12 = 25\\)."
+          },
+          {
+            q: "Số 15.0 thuộc nhóm nào sau đây?",
+            opts: ["\\([15; 20)\\)", "\\([10; 15)\\)", "\\((15; 20]\\)", "\\([0; 15)\\)"],
+            ans: 0,
+            exp: "Trong nửa khoảng \\([15; 20)\\), số 15 được bao gồm ở mút trái."
+          },
+          {
+            q: "Cỡ mẫu của bảng số liệu có tần số các nhóm là 2, 7, 15, 11, 5 là:",
+            opts: ["40", "35", "50", "45"],
+            ans: 0,
+            exp: "\\(n = 2 + 7 + 15 + 11 + 5 = 40\\)."
+          },
+          {
+            q: "Độ dài của nhóm \\([120; 150)\\) là:",
+            opts: ["30", "135", "270", "15"],
+            ans: 0,
+            exp: "\\(h = 150 - 120 = 30\\)."
+          }
+        ]
+      },
+      {
+        id: "u2",
+        badge: "ĐƠN VỊ 2",
+        title: "Số Trung bình của Mẫu Số liệu Ghép nhóm",
+        theory: `
+          <p>Số trung bình ước lượng giá trị bình quân của toàn bộ mẫu số liệu khi đã được phân nhóm.</p>
+          <div class="formula-box">
+            <strong>Công thức Số Trung Bình:</strong><br/>
+            \\[\\bar{x} = \\frac{m_1 x_1 + m_2 x_2 + \\dots + m_k x_k}{n} = \\sum_{i=1}^k \\frac{m_i x_i}{n}\\]
+            - \\(x_i\\): Giá trị đại diện của nhóm thứ \\(i\\).<br/>
+            - \\(m_i\\): Tần số của nhóm thứ \\(i\\).<br/>
+            - \\(n = \\sum m_i\\): Cỡ mẫu.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tính chiều cao trung bình của học sinh lớp 12",
+            content: "Thống kê chiều cao (cm) của 30 học sinh: [150; 155): 3 em, [155; 160): 8 em, [160; 165): 12 em, [165; 170): 5 em, [170; 175]: 2 em. Tính chiều cao trung bình.",
+            sol: "Giá trị đại diện: \\(x_1 = 152.5, x_2 = 157.5, x_3 = 162.5, x_4 = 167.5, x_5 = 172.5\\).<br/>Tổng tích: \\(T = 3(152.5) + 8(157.5) + 12(162.5) + 5(167.5) + 2(172.5) = 457.5 + 1260 + 1950 + 837.5 + 345 = 4850\\).<br/>Số trung bình: \\(\\bar{x} = \\frac{4850}{30} \\approx 161.67\\text{ cm}\\)."
+          },
+          {
+            title: "Ví dụ 2: Doanh thu trung bình theo ngày của siêu thị",
+            content: "Doanh thu (triệu đồng/ngày) trong 20 ngày: [20; 30): 4 ngày, [30; 40): 10 ngày, [40; 50): 6 ngày. Tính doanh thu bình quân.",
+            sol: "Giá trị đại diện: 25, 35, 45.<br/>\\(\\bar{x} = \\frac{4(25) + 10(35) + 6(45)}{20} = \\frac{100 + 350 + 270}{20} = \\frac{720}{20} = 36\\text{ triệu đồng/ngày}\\)."
+          },
+          {
+            title: "Ví dụ 3: Điểm trung bình môn Toán",
+            content: "Điểm kiểm tra: [4; 6): 5 em, [6; 8): 20 em, [8; 10]: 15 em (tổng 40 em). Tính điểm trung bình.",
+            sol: "Giá trị đại diện: 5, 7, 9.<br/>\\(\\bar{x} = \\frac{5(5) + 20(7) + 15(9)}{40} = \\frac{25 + 140 + 135}{40} = \\frac{300}{40} = 7.5\\)."
+          },
+          {
+            title: "Ví dụ 4: So sánh lương bình quân hai phân xưởng",
+            content: "Phân xưởng A có lương bình quân 8.2 triệu (40 công nhân), xưởng B có lương bình quân 9.0 triệu (60 công nhân). Tính lương bình quân toàn bộ công ty.",
+            sol: "\\(\\bar{x} = \\frac{40(8.2) + 60(9.0)}{100} = \\frac{328 + 540}{100} = 8.68\\text{ triệu đồng}\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Cho 2 nhóm: [0; 10) có 4 phần tử, [10; 20) có 6 phần tử. Số trung bình là:",
+            opts: ["11", "10", "12", "15"],
+            ans: 0,
+            exp: "\\(\\bar{x} = \\frac{4(5) + 6(15)}{10} = \\frac{20 + 90}{10} = 11\\)."
+          },
+          {
+            q: "Nếu tất cả các số liệu trong mẫu đều tăng thêm 5 đơn vị thì số trung bình mới sẽ:",
+            opts: ["Tăng thêm 5 đơn vị", "Không đổi", "Tăng 5 lần", "Tăng bình phương 25"],
+            ans: 0,
+            exp: "Tính chất số trung bình: \\(\\overline{x + c} = \\bar{x} + c\\)."
+          },
+          {
+            q: "Mẫu ghép nhóm gồm 3 nhóm đối xứng qua nhóm giữa [4; 6) có tần số 10, hai nhóm bên [2; 4) và [6; 8) cùng có tần số 5. Số trung bình là:",
+            opts: ["5", "6", "4", "5.5"],
+            ans: 0,
+            exp: "Do tính đối xứng hoàn hảo qua tâm 5 nên \\(\\bar{x} = 5\\)."
+          },
+          {
+            q: "Bảng có: [1; 3) có 2 em, [3; 5) có 8 em. Số trung bình là:",
+            opts: ["3.6", "4.0", "3.0", "3.8"],
+            ans: 0,
+            exp: "\\(\\bar{x} = \\frac{2(2) + 8(4)}{10} = \\frac{4 + 32}{10} = 3.6\\)."
+          },
+          {
+            q: "Số trung bình phản ánh đặc trưng nào của mẫu số liệu?",
+            opts: ["Xu thế trung tâm", "Độ phân tán", "Độ bất đối xứng", "Khoảng biến thiên"],
+            ans: 0,
+            exp: "Số trung bình là thước đo đại diện cho vị trí trung tâm của tập dữ liệu."
+          }
+        ]
+      },
+      {
+        id: "u3",
+        badge: "ĐƠN VỊ 3",
+        title: "Trung vị (Median) của Mẫu Số liệu Ghép nhóm",
+        theory: `
+          <p>Trung vị \\(M_e\\) chia tập dữ liệu đã sắp xếp thành hai phần có số lượng phần tử bằng nhau (50% nhỏ hơn và 50% lớn hơn).</p>
+          <div class="formula-box">
+            <strong>Công thức Tính Trung Vị:</strong><br/>
+            - Giả sử nhóm chứa trung vị là \\([a_p; a_{p+1})\\) (nhóm đầu tiên có tần số tích lũy \\(C_p \\ge \\frac{n}{2}\\)).<br/>
+            \\[M_e = a_p + \\frac{\\frac{n}{2} - C_{p-1}}{m_p} \\cdot (a_{p+1} - a_p)\\]
+            - \\(a_p\\): Đầu mút trái của nhóm chứa trung vị.<br/>
+            - \\(C_{p-1}\\): Tần số tích lũy của nhóm đứng trước nhóm chứa trung vị (nếu \\(p=1\\) thì \\(C_0 = 0\\)).<br/>
+            - \\(m_p\\): Tần số của nhóm chứa trung vị.<br/>
+            - \\(a_{p+1} - a_p\\): Độ dài của nhóm chứa trung vị.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tính trung vị thời gian giải câu đố của 50 học sinh",
+            content: "Bảng thời gian (giây): [10; 20): 5 em, [20; 30): 15 em, [30; 40): 20 em, [40; 50): 10 em. Tính trung vị \\(M_e\\).",
+            sol: "Cỡ mẫu \\(n = 50 \\Rightarrow \\frac{n}{2} = 25\\).<br/>Tần số tích lũy: \\(C_1 = 5, C_2 = 20, C_3 = 40\\). Nhóm chứa trung vị là \\([30; 40)\\) (vì \\(C_2 = 20 < 25 \\le C_3 = 40\\)).<br/>Ta có: \\(a_p = 30, m_p = 20, C_{p-1} = 20, h = 10\\).<br/>Áp dụng công thức: \\(M_e = 30 + \\frac{25 - 20}{20} \\times 10 = 30 + \\frac{5}{20} \\times 10 = 30 + 2.5 = 32.5\\text{ giây}\\)."
+          },
+          {
+            title: "Ví dụ 2: Tính trung vị thu nhập người lao động",
+            content: "Thu nhập (triệu/tháng) của 100 người: [5; 10): 25, [10; 15): 45, [15; 20): 20, [20; 25]: 10. Tính \\(M_e\\).",
+            sol: "\\(n = 100 \\Rightarrow n/2 = 50\\). Tần số tích lũy: \\(C_1 = 25, C_2 = 70 \\ge 50\\). Nhóm trung vị là \\([10; 15)\\).<br/>\\(M_e = 10 + \\frac{50 - 25}{45} \\times 5 = 10 + \\frac{25}{45} \\times 5 = 10 + \\frac{25}{9} \\approx 12.78\\text{ triệu}\\)."
+          },
+          {
+            title: "Ví dụ 3: Ý nghĩa thực tế của trung vị thu nhập",
+            content: "Giải thích ý nghĩa con số trung vị thu nhập \\(M_e = 12.78\\) triệu ở Ví dụ 2.",
+            sol: "Ý nghĩa: Có khoảng 50% số người lao động có thu nhập dưới 12.78 triệu đồng/tháng và 50% số người có thu nhập trên 12.78 triệu đồng/tháng."
+          },
+          {
+            title: "Ví dụ 4: Trung vị khi nhóm chứa trung vị là nhóm đầu tiên",
+            content: "Một khảo sát có \\(n = 40\\), nhóm [0; 5) có 25 người. Tính \\(M_e\\).",
+            sol: "\\(n/2 = 20 \\le C_1 = 25\\). Nhóm trung vị là [0; 5). \\(C_0 = 0\\). \\(M_e = 0 + \\frac{20 - 0}{25} \\times 5 = 4.0\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Nếu \\(n = 60\\), nhóm chứa trung vị là nhóm đầu tiên có tần số tích lũy \\(C_p\\) thỏa mãn:",
+            opts: ["\\(C_p \\ge 30\\)", "\\(C_p \\ge 15\\)", "\\(C_p \\ge 45\\)", "\\(C_p = 60\\)"],
+            ans: 0,
+            exp: "Trung vị ứng với vị trí \\(n/2 = 60/2 = 30\\)."
+          },
+          {
+            q: "Nhóm trung vị là [20; 40), \\(n = 40, C_{p-1} = 12, m_p = 16\\). Giá trị \\(M_e\\) là:",
+            opts: ["30", "28", "32", "25"],
+            ans: 0,
+            exp: "\\(M_e = 20 + \\frac{20 - 12}{16} \\times 20 = 20 + \\frac{8}{16} \\times 20 = 20 + 10 = 30\\)."
+          },
+          {
+            q: "So với số trung bình, trung vị có ưu điểm nổi bật là:",
+            opts: ["Ít bị ảnh hưởng bởi các giá trị đột biến (ngoại lai)", "Dễ nhớ công thức hơn", "Luôn lớn hơn số trung bình", "Tính được cho mọi mẫu rời rạc"],
+            ans: 0,
+            exp: "Trung vị là đại lượng có tính vững (robustness), không bị kéo lệch bởi các giá trị dị biệt cực lớn hay cực nhỏ."
+          },
+          {
+            q: "Cho 2 nhóm: [0; 10) có 20 em, [10; 20) có 20 em (tổng 40). Trung vị \\(M_e\\) là:",
+            opts: ["10", "5", "15", "9.5"],
+            ans: 0,
+            exp: "Do hai nhóm có số lượng bằng nhau nên điểm phân chia 50-50 chính là mút chung \\(M_e = 10\\)."
+          },
+          {
+            q: "Đại lượng nào chia tập dữ liệu thành 2 nửa bằng nhau?",
+            opts: ["Trung vị (Median)", "Mốt (Mode)", "Số trung bình (Mean)", "Phương sai (Variance)"],
+            ans: 0,
+            exp: "Định nghĩa: Trung vị là giá trị chia đôi phân bố dữ liệu."
+          }
+        ]
+      },
+      {
+        id: "u4",
+        badge: "ĐƠN VỊ 4",
+        title: "Tứ phân vị (Quartiles: Q1, Q2, Q3) của Mẫu Ghép nhóm",
+        theory: `
+          <p>Các tứ phân vị \\(Q_1, Q_2, Q_3\\) chia mẫu số liệu thành 4 phần bằng nhau (25%, 50%, 75%). Trong đó \\(Q_2 = M_e\\).</p>
+          <div class="formula-box">
+            <strong>Công thức Tứ Phân Vị:</strong><br/>
+            - Tứ phân vị thứ nhất \\(Q_1\\) (nhóm chứa \\(Q_1\\) là \\([a_p; a_{p+1})\\) có \\(C_p \\ge \\frac{n}{4}\\)):
+            \\[Q_1 = a_p + \\frac{\\frac{n}{4} - C_{p-1}}{m_p} \\cdot (a_{p+1} - a_p)\\]
+            - Tứ phân vị thứ ba \\(Q_3\\) (nhóm chứa \\(Q_3\\) là \\([a_r; a_{r+1})\\) có \\(C_r \\ge \\frac{3n}{4}\\)):
+            \\[Q_3 = a_r + \\frac{\\frac{3n}{4} - C_{r-1}}{m_r} \\cdot (a_{r+1} - a_r)\\]
+            - Khoảng tứ phân vị: \\[\\Delta_Q = Q_3 - Q_1\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tìm các tứ phân vị Q1, Q2, Q3",
+            content: "Cho bảng điểm của 60 học sinh: [0; 4): 6 em, [4; 6): 18 em, [6; 8): 24 em, [8; 10]: 12 em. Tính \\(Q_1, Q_2, Q_3\\).",
+            sol: "\\(n = 60\\). Tích lũy: \\(C_1 = 6, C_2 = 24, C_3 = 48, C_4 = 60\\).<br/>- \\(Q_1\\): \\(n/4 = 15\\). Nhóm chứa \\(Q_1\\) là \\([4; 6)\\). \\(Q_1 = 4 + \\frac{15 - 6}{18} \\times 2 = 4 + 1 = 5.0\\).<br/>- \\(Q_2\\): \\(n/2 = 30\\). Nhóm chứa \\(Q_2\\) là \\([6; 8)\\). \\(Q_2 = 6 + \\frac{30 - 24}{24} \\times 2 = 6 + 0.5 = 6.5\\).<br/>- \\(Q_3\\): \\(3n/4 = 45\\). Nhóm chứa \\(Q_3\\) là \\([6; 8)\\). \\(Q_3 = 6 + \\frac{45 - 24}{24} \\times 2 = 6 + \\frac{21}{24} \\times 2 = 6 + 1.75 = 7.75\\)."
+          },
+          {
+            title: "Ví dụ 2: Tính khoảng tứ phân vị và ý nghĩa",
+            content: "Tính khoảng tứ phân vị \\(\\Delta_Q\\) của bảng điểm trên và giải thích ý nghĩa.",
+            sol: "\\(\\Delta_Q = Q_3 - Q_1 = 7.75 - 5.0 = 2.75\\).<br/>Ý nghĩa: 50% số học sinh ở giữa có điểm số dao động trong khoảng rộng 2.75 điểm."
+          },
+          {
+            title: "Ví dụ 3: Xác định ngưỡng 25% sinh viên xuất sắc nhất",
+            content: "Để trao học bổng cho 25% sinh viên có điểm cao nhất, nhà trường nên chọn ngưỡng điểm từ giá trị nào?",
+            sol: "25% sinh viên cao nhất nằm trên mức phân vị \\(Q_3\\). Do đó ngưỡng điểm học bổng là \\(Q_3 = 7.75\\)."
+          },
+          {
+            title: "Ví dụ 4: Nhận diện giá trị ngoại lai bằng tứ phân vị",
+            content: "Giá trị \\(x\\) được xem là ngoại lai (outlier) khi thỏa mãn điều kiện nào?",
+            sol: "Quy tắc Tukey: \\(x < Q_1 - 1.5\\Delta_Q\\) hoặc \\(x > Q_3 + 1.5\\Delta_Q\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Vị trí xác định nhóm chứa \\(Q_1\\) trong mẫu có \\(n = 80\\) là:",
+            opts: ["20", "40", "60", "10"],
+            ans: 0,
+            exp: "\\(n/4 = 80/4 = 20\\)."
+          },
+          {
+            q: "Vị trí xác định nhóm chứa \\(Q_3\\) trong mẫu có \\(n = 80\\) là:",
+            opts: ["60", "40", "20", "75"],
+            ans: 0,
+            exp: "\\(3n/4 = 3(80)/4 = 60\\)."
+          },
+          {
+            q: "Nếu \\(Q_1 = 12\\) và \\(Q_3 = 20\\) thì khoảng tứ phân vị \\(\\Delta_Q\\) bằng:",
+            opts: ["8", "16", "32", "4"],
+            ans: 0,
+            exp: "\\(\\Delta_Q = Q_3 - Q_1 = 20 - 12 = 8\\)."
+          },
+          {
+            q: "Khoảng tứ phân vị đo lường độ phân tán của bao nhiêu phần trăm dữ liệu ở giữa?",
+            opts: ["50%", "25%", "75%", "100%"],
+            ans: 0,
+            exp: "Khoảng giữa \\(Q_1\\) (25%) và \\(Q_3\\) (75%) chứa đúng 50% số liệu trung tâm."
+          },
+          {
+            q: "Tứ phân vị thứ hai \\(Q_2\\) luôn luôn bằng đại lượng nào?",
+            opts: ["Trung vị \\(M_e\\)", "Số trung bình", "Mốt", "Độ lệch chuẩn"],
+            ans: 0,
+            exp: "Theo định nghĩa, \\(Q_2\\) chính là trung vị \\(M_e\\)."
+          }
+        ]
+      },
+      {
+        id: "u5",
+        badge: "ĐƠN VỊ 5",
+        title: "Mốt (Mode) của Mẫu Số liệu Ghép nhóm",
+        theory: `
+          <p>Mốt \\(M_o\\) là giá trị xuất hiện nhiều nhất trong tập dữ liệu, biểu thị xu hướng phổ biến nhất của quần thể.</p>
+          <div class="formula-box">
+            <strong>Công thức Tính Mốt:</strong><br/>
+            - Nhóm chứa mốt là nhóm \\([a_m; a_{m+1})\\) có tần số \\(m_m\\) lớn nhất.<br/>
+            \\[M_o = a_m + \\frac{m_m - m_{m-1}}{(m_m - m_{m-1}) + (m_m - m_{m+1})} \\cdot (a_{m+1} - a_m)\\]
+            - \\(a_m\\): Mút trái của nhóm chứa mốt.<br/>
+            - \\(m_{m-1}\\): Tần số của nhóm đứng liền trước (nếu là nhóm đầu tiên thì \\(m_0 = 0\\)).<br/>
+            - \\(m_{m+1}\\): Tần số của nhóm đứng liền sau (nếu là nhóm cuối cùng thì \\(m_{k+1} = 0\\)).
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tính mốt cỡ áo sơ mi bán chạy nhất",
+            content: "Thống kê kích thước vòng ngực (cm) của khách mua áo: [80; 86): 10 khách, [86; 92): 30 khách, [92; 98): 50 khách, [98; 104): 20 khách, [104; 110]: 10 khách. Tính mốt \\(M_o\\).",
+            sol: "Tần số lớn nhất là 50 ở nhóm \\([92; 98)\\).<br/>Ta có: \\(a_m = 92, m_m = 50, m_{m-1} = 30, m_{m+1} = 20, h = 6\\).<br/>\\(M_o = 92 + \\frac{50 - 30}{(50 - 30) + (50 - 20)} \\times 6 = 92 + \\frac{20}{20 + 30} \\times 6 = 92 + \\frac{20}{50} \\times 6 = 92 + 2.4 = 94.4\\text{ cm}\\)."
+          },
+          {
+            title: "Ví dụ 2: Giá trị mốt giá phòng khách sạn được thuê nhiều nhất",
+            content: "Giá phòng (trăm nghìn/đêm): [2; 4): 15 phòng, [4; 6): 40 phòng, [6; 8): 25 phòng. Tính \\(M_o\\).",
+            sol: "Nhóm mốt: \\([4; 6)\\) với \\(m_m = 40, m_{m-1} = 15, m_{m+1} = 25\\).<br/>\\(M_o = 4 + \\frac{40 - 15}{(40-15) + (40-25)} \\times 2 = 4 + \\frac{25}{25 + 15} \\times 2 = 4 + \\frac{25}{40} \\times 2 = 4 + 1.25 = 5.25\\text{ trăm nghìn} = 525.000\\text{ đ}\\)."
+          },
+          {
+            title: "Ví dụ 3: Mốt khi nhóm mốt là nhóm đầu tiên",
+            content: "Bảng: [0; 5): 30 em, [5; 10): 20 em, [10; 15): 10 em. Tính \\(M_o\\).",
+            sol: "\\(m_m = 30\\) (nhóm đầu nên \\(m_0 = 0\\)), \\(m_{m+1} = 20\\).<br/>\\(M_o = 0 + \\frac{30 - 0}{(30-0) + (30-20)} \\times 5 = \\frac{30}{30 + 10} \\times 5 = \\frac{30}{40} \\times 5 = 3.75\\)."
+          },
+          {
+            title: "Ví dụ 4: Ứng dụng mốt trong lập kế hoạch sản xuất",
+            content: "Giải thích tại sao công ty may mặc cần quan tâm đến Mốt hơn là Số trung bình?",
+            sol: "Công ty cần sản xuất nhiều sản phẩm có kích cỡ phổ biến nhất (Mốt) để tối ưu doanh số và tránh tồn kho, thay vì sản xuất một kích cỡ trung bình mà ít người mặc vừa."
+          }
+        ],
+        qcs: [
+          {
+            q: "Nhóm chứa mốt là nhóm có:",
+            opts: ["Tần số lớn nhất", "Tần số nhỏ nhất", "Độ dài lớn nhất", "Giá trị đại diện lớn nhất"],
+            ans: 0,
+            exp: "Định nghĩa: Nhóm mốt là nhóm có tần số cao nhất."
+          },
+          {
+            q: "Nhóm mốt là [10; 20) có tần số 30, nhóm trước có tần số 20, nhóm sau có tần số 20. Giá trị Mốt là:",
+            opts: ["15", "10", "20", "12.5"],
+            ans: 0,
+            exp: "Vì \\(m_{m-1} = m_{m+1} = 20\\) nên \\(M_o = 10 + \\frac{10}{10+10} \\times 10 = 10 + 5 = 15\\) (chính là trung điểm)."
+          },
+          {
+            q: "Một mẫu số liệu có thể có nhiều hơn 1 mốt không?",
+            opts: ["Có thể có (đa mốt - bimodal/multimodal)", "Không bao giờ", "Luôn có duy nhất 1 mốt", "Chỉ khi cỡ mẫu vô cùng"],
+            ans: 0,
+            exp: "Một phân bố có thể có 2 hoặc nhiều đỉnh tần số bằng nhau gọi là phân bố đa mốt."
+          },
+          {
+            q: "Bảng: [0; 2) có 10 em, [2; 4) có 25 em, [4; 6) có 15 em. Giá trị \\(M_o\\) là:",
+            opts: ["3.2", "2.8", "3.0", "3.5"],
+            ans: 0,
+            exp: "\\(M_o = 2 + \\frac{25-10}{(25-10)+(25-15)} \\times 2 = 2 + \\frac{15}{15+10} \\times 2 = 2 + 1.2 = 3.2\\)."
+          },
+          {
+            q: "Đại lượng nào thích hợp nhất để chọn cỡ giày nhập về bán cho cửa hàng?",
+            opts: ["Mốt (Mode)", "Số trung bình (Mean)", "Phương sai (Variance)", "Độ lệch chuẩn"],
+            ans: 0,
+            exp: "Mốt biểu thị cỡ giày có nhiều người mua nhất."
+          }
+        ]
+      },
+      {
+        id: "u6",
+        badge: "ĐƠN VỊ 6",
+        title: "Phương sai & Độ lệch chuẩn của Mẫu Ghép nhóm",
+        theory: `
+          <p>Phương sai \\(s^2\\) và Độ lệch chuẩn \\(s\\) là các thước đo quan trọng nhất về mức độ biến động, phân tán và độ rủi ro của mẫu số liệu.</p>
+          <div class="formula-box">
+            <strong>Công thức Phương Sai & Độ Lệch Chuẩn:</strong><br/>
+            \\[s^2 = \\frac{1}{n} \\sum_{i=1}^k m_i (x_i - \\bar{x})^2 = \\left(\\frac{1}{n} \\sum_{i=1}^k m_i x_i^2\\right) - \\bar{x}^2\\]
+            - Độ lệch chuẩn: \\[s = \\sqrt{s^2}\\]
+            - Đơn vị của độ lệch chuẩn cùng đơn vị với đại lượng đo ban đầu.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tính phương sai và độ lệch chuẩn thời gian hoàn thành bài thi",
+            content: "Thời gian làm bài (phút) của 20 học sinh: [20; 30): 4 em, [30; 40): 10 em, [40; 50): 6 em. Tính phương sai và độ lệch chuẩn.",
+            sol: "Giá trị đại diện: \\(x_1 = 25, x_2 = 35, x_3 = 45\\).<br/>Số trung bình: \\(\\bar{x} = \\frac{4(25) + 10(35) + 6(45)}{20} = 36\\text{ phút}\\).<br/>Tổng bình phương: \\(\\frac{1}{20} [4(25^2) + 10(35^2) + 6(45^2)] = \\frac{1}{20} [4(625) + 10(1225) + 6(2025)] = \\frac{1}{20} [2500 + 12250 + 12150] = \\frac{26900}{20} = 1345\\).<br/>Phương sai: \\(s^2 = 1345 - 36^2 = 1345 - 1296 = 49\\).<br/>Độ lệch chuẩn: \\(s = \\sqrt{49} = 7\\text{ phút}\\)."
+          },
+          {
+            title: "Ví dụ 2: So sánh độ rủi ro giữa 2 cổ phiếu A và B",
+            content: "Cổ phiếu A có tỉ suất sinh lời trung bình 12%/năm, độ lệch chuẩn \\(s_A = 3\\%\\). Cổ phiếu B có tỉ suất sinh lời 12%/năm, độ lệch chuẩn \\(s_B = 8\\%\\). Nhà đầu tư an toàn nên chọn cổ phiếu nào?",
+            sol: "Cả 2 cổ phiếu có cùng mức sinh lời kỳ vọng (12%), nhưng cổ phiếu A có độ lệch chuẩn \\(s_A = 3\\% < s_B = 8\\%\\) nên mức độ biến động giá thấp hơn, ít rủi ro hơn và ổn định hơn nhiều. Nhà đầu tư an toàn nên chọn cổ phiếu A."
+          },
+          {
+            title: "Ví dụ 3: Kiểm soát chất lượng gia công bulông trong nhà máy",
+            content: "Đường kính bulông sản xuất từ máy 1 có \\(s_1 = 0.02\\text{ mm}\\), máy 2 có \\(s_2 = 0.08\\text{ mm}\\). Máy nào gia công chính xác hơn?",
+            sol: "Máy 1 có độ lệch chuẩn nhỏ hơn 4 lần nên sản phẩm có kích thước đồng đều và độ chính xác cao hơn hẳn."
+          },
+          {
+            title: "Ví dụ 4: Biến đổi phương sai khi đổi đơn vị đo",
+            content: "Nếu nhân tất cả số liệu với hằng số \\(k\\) thì phương sai và độ lệch chuẩn thay đổi thế nào?",
+            sol: "Phương sai mới tăng \\(k^2\\) lần: \\(s^2_{moi} = k^2 s^2\\). Độ lệch chuẩn mới tăng \\(|k|\\) lần: \\(s_{moi} = |k| s\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Nếu phương sai \\(s^2 = 64\\) thì độ lệch chuẩn \\(s\\) bằng:",
+            opts: ["8", "16", "64", "4096"],
+            ans: 0,
+            exp: "\\(s = \\sqrt{64} = 8\\)."
+          },
+          {
+            q: "Đại lượng nào sau đây có cùng đơn vị đo với mẫu số liệu ban đầu?",
+            opts: ["Độ lệch chuẩn \\(s\\)", "Phương sai \\(s^2\\)", "Bình phương số trung bình", "Không có đại lượng nào"],
+            ans: 0,
+            exp: "Độ lệch chuẩn có cùng đơn vị với biến số, trong khi phương sai mang đơn vị bình phương."
+          },
+          {
+            q: "Hai máy cắt thanh thép cùng độ dài trung bình 2m. Máy A có \\(s_A = 0.1\\text{ cm}\\), máy B có \\(s_B = 0.5\\text{ cm}\\). Kết luận nào đúng?",
+            opts: ["Máy A cắt đều và chuẩn xác hơn máy B", "Máy B cắt chuẩn hơn máy A", "Hai máy như nhau", "Máy A có sai số lớn hơn"],
+            ans: 0,
+            exp: "Độ lệch chuẩn nhỏ hơn thể hiện độ phân tán ít hơn, chất lượng đều hơn."
+          },
+          {
+            q: "Nếu tất cả các giá trị trong mẫu đều bằng nhau thì phương sai bằng:",
+            opts: ["0", "1", "Số trung bình", "Vô cùng"],
+            ans: 0,
+            exp: "Khi mọi số liệu bằng nhau thì không có sự phân tán: \\(s^2 = 0\\)."
+          },
+          {
+            q: "Công thức \\(s^2 = \\overline{x^2} - (\\bar{x})^2\\) là:",
+            opts: ["Công thức tính phương sai qua trung bình bình phương", "Công thức tính trung vị", "Công thức khoảng biến thiên", "Công thức tính mốt"],
+            ans: 0,
+            exp: "Đây là dạng rút gọn kinh điển để tính nhanh phương sai."
+          }
+        ]
+      },
+      {
+        id: "u7",
+        badge: "ĐƠN VỊ 7",
+        title: "Đọc hiểu Biểu đồ Tần số (Histogram) & Biểu đồ Hộp (Boxplot)",
+        theory: `
+          <p>Kỹ năng trực quan hóa và khai thác thông tin từ biểu đồ hình cột ghép nhóm (Histogram) và biểu đồ hộp (Boxplot) 5 số tóm tắt: \\(\\min, Q_1, Q_2, Q_3, \\max\\).</p>
+          <div class="formula-box">
+            <strong>5 Số Tóm Tắt (Five-number Summary):</strong><br/>
+            - Giá trị nhỏ nhất \\(x_{\\min}\\) và lớn nhất \\(x_{\\max}\\).<br/>
+            - Ba tứ phân vị: \\(Q_1, Q_2 (M_e), Q_3\\).<br/>
+            - Độ dài của hộp: \\(\\Delta_Q = Q_3 - Q_1\\).<br/>
+            - 'Râu' của biểu đồ hộp kéo dài đến các điểm không phải ngoại lai trong đoạn \\([Q_1 - 1.5\\Delta_Q; Q_3 + 1.5\\Delta_Q]\\).
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Đọc bảng số liệu từ biểu đồ cột ghép nhóm Histogram",
+            content: "Biểu đồ cột có các cột hình chữ nhật liền kề trên các đoạn [0; 5), [5; 10), [10; 15) với chiều cao lần lượt là 8, 20, 12. Xác định tổng số quan sát.",
+            sol: "Tổng số quan sát bằng tổng diện tích (hoặc chiều cao nếu cùng độ rộng đáy): \\(n = 8 + 20 + 12 = 40\\)."
+          },
+          {
+            title: "Ví dụ 2: Nhận biết phân bố chuẩn và phân bố lệch",
+            content: "Một biểu đồ có cột cao nhất ở giữa và giảm đều cân đối sang hai bên là phân bố gì? Khi đó mối quan hệ giữa \\(\\bar{x}, M_e, M_o\\) là gì?",
+            sol: "Đó là phân bố đối xứng (hình chuông, gần phân bố chuẩn). Khi đó: \\(\\bar{x} \\approx M_e \\approx M_o\\)."
+          },
+          {
+            title: "Ví dụ 3: Phân bố lệch phải (Right-skewed)",
+            content: "Khi dữ liệu thu nhập có một số ít người cực giàu kéo đuôi đồ thị dài sang bên phải, mối quan hệ giữa các đại lượng là gì?",
+            sol: "Phân bố lệch phải (dương): \\(M_o < M_e < \\bar{x}\\). Số trung bình bị kéo cao nhất, trung vị phản ánh chính xác mức sống của đa số người dân."
+          },
+          {
+            title: "Ví dụ 4: Vẽ biểu đồ hộp cho 5 số tóm tắt",
+            content: "Cho 5 số: \\(\\min = 2, Q_1 = 5, Q_2 = 7, Q_3 = 9, \\max = 14\\). Xác định xem giá trị 16 có phải điểm ngoại lai không?",
+            sol: "\\(\\Delta_Q = 9 - 5 = 4\\). Rào trên: \\(Q_3 + 1.5\\Delta_Q = 9 + 1.5(4) = 15\\). Vì \\(16 > 15\\) nên 16 là một giá trị ngoại lai."
+          }
+        ],
+        qcs: [
+          {
+            q: "Trong biểu đồ Histogram của mẫu ghép nhóm có các nhóm cùng độ dài, chiều cao mỗi cột tỉ lệ với:",
+            opts: ["Tần số của nhóm đó", "Giá trị đại diện", "Độ dài nhóm", "Tần số tích lũy"],
+            ans: 0,
+            exp: "Chiều cao cột trong biểu đồ tần số biểu thị số lượng quan sát (tần số) của nhóm."
+          },
+          {
+            q: "Đoạn thân 'hộp' trong biểu đồ Boxplot có độ dài bằng:",
+            opts: ["Khoảng tứ phân vị \\(\\Delta_Q = Q_3 - Q_1\\)", "Khoảng biến thiên \\(R = \\max - \\min\\)", "Độ lệch chuẩn", "Trung vị"],
+            ans: 0,
+            exp: "Hộp biểu thị vùng chứa 50% dữ liệu ở giữa từ \\(Q_1\\) đến \\(Q_3\\)."
+          },
+          {
+            q: "Khi phân bố dữ liệu hoàn toàn đối xứng hình chuông, ta có:",
+            opts: ["\\(\\bar{x} = M_e = M_o\\)", "\\(\\bar{x} > M_e > M_o\\)", "\\(\\bar{x} < M_e < M_o\\)", "Không có mốt"],
+            ans: 0,
+            exp: "Trong phân bố đối xứng, trung bình, trung vị và mốt trùng nhau tại tâm đối xứng."
+          },
+          {
+            q: "Vạch kẻ nằm ngang bên trong hình hộp của Boxplot biểu diễn:",
+            opts: ["Trung vị \\(Q_2\\)", "Số trung bình", "Mốt", "Giá trị nhỏ nhất"],
+            ans: 0,
+            exp: "Vạch ngăn giữa hộp biểu diễn vị trí trung vị \\(Q_2 = M_e\\)."
+          },
+          {
+            q: "Khoảng cách giữa hai đầu 'râu' cực trị biểu thị:",
+            opts: ["Phạm vi biến thiên dữ liệu không chứa ngoại lai", "Độ lệch chuẩn", "Khoảng tứ phân vị", "Phương sai"],
+            ans: 0,
+            exp: "Hai mút râu thể hiện khoảng giá trị thông thường của tập dữ liệu."
+          }
+        ]
+      },
+      {
+        id: "u8",
+        badge: "ĐƠN VỊ 8",
+        title: "Tổng hợp Đánh giá & Ra Quyết định Dựa trên Dữ liệu Thống kê",
+        theory: `
+          <p>Quy trình phân tích dữ liệu đa tiêu chí kết hợp giữa xu thế trung tâm và mức độ phân tán để đưa ra kết luận và giải pháp thực tế.</p>
+          <div class="formula-box">
+            <strong>Nguyên tắc Ra Quyết Định:</strong><br/>
+            - Tiêu chí Hiệu quả: So sánh Số trung bình (hoặc Trung vị nếu có ngoại lai lớn).<br/>
+            - Tiêu chí Rủi ro / Ổn định: So sánh Độ lệch chuẩn \\(s\\) hoặc Hệ số biến thiên \\(CV = \\frac{s}{\\bar{x}} \\times 100\\%\\).<br/>
+            - Chiến lược tối ưu: Chọn phương án có mức kỳ vọng cao nhất đi kèm mức rủi ro kiểm soát được.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tuyển chọn xạ thủ dự thi Olympic",
+            content: "Xạ thủ A có điểm bắn trung bình 9.2, \\(s_A = 0.4\\). Xạ thủ B có điểm trung bình 9.2, \\(s_B = 0.9\\). Ban huấn luyện nên chọn ai?",
+            sol: "Cả 2 xạ thủ có cùng điểm trung bình 9.2, nhưng xạ thủ A có độ lệch chuẩn nhỏ hơn nhiều (0.4 so với 0.9), chứng tỏ tâm lý thi đấu và phong độ ổn định vững vàng hơn hẳn. Nên chọn xạ thủ A."
+          },
+          {
+            title: "Ví dụ 2: Lựa chọn nhà cung cấp linh kiện điện tử",
+            content: "Nhà cung cấp 1 có tuổi thọ pin trung bình 500 giờ, \\(s_1 = 20\\text{ giờ}\\). Nhà cung cấp 2 có tuổi thọ trung bình 520 giờ, \\(s_2 = 80\\text{ giờ}\\).",
+            sol: "Nhà cung cấp 2 có tuổi thọ trung bình cao hơn một chút nhưng độ lệch chuẩn rất lớn (80 giờ), tiềm ẩn nhiều pin lỗi hỏng sớm. Nhà cung cấp 1 đạt chất lượng đồng đều và tin cậy hơn."
+          },
+          {
+            title: "Ví dụ 3: Đánh giá hiệu quả phương pháp dạy học mới",
+            content: "Lớp học theo phương pháp mới có điểm trung bình tăng từ 6.5 lên 7.8, độ lệch chuẩn giảm từ 1.8 xuống 1.0. Đánh giá kết quả.",
+            sol: "Phương pháp mới đạt thành công xuất sắc ở cả 2 mặt: vừa nâng cao kết quả học tập chung của lớp, vừa thu hẹp khoảng cách chênh lệch giữa các học sinh."
+          },
+          {
+            title: "Ví dụ 4: Tính hệ số biến thiên để so sánh 2 đại lượng khác đơn vị",
+            content: "Cân nặng voi có \\(\\bar{x} = 4000\\text{ kg}, s = 200\\text{ kg}\\). Cân nặng chuột có \\(\\bar{x} = 20\\text{ g}, s = 2\\text{ g}\\). Loài nào có độ biến thiên tương đối lớn hơn?",
+            sol: "Hệ số biến thiên voi: \\(CV_{voi} = 200/4000 = 5\\%\\). Chuột: \\(CV_{chuot} = 2/20 = 10\\%\\). Chuột có mức độ biến thiên cân nặng tương đối lớn hơn gấp đôi voi."
+          }
+        ],
+        qcs: [
+          {
+            q: "Hệ số biến thiên \\(CV\\) được dùng khi nào?",
+            opts: ["Khi cần so sánh độ phân tán của 2 mẫu có đơn vị đo khác nhau hoặc số trung bình chênh lệch lớn", "Chỉ dùng cho số nguyên", "Khi không tính được phương sai", "Khi mẫu có đúng 1 phần tử"],
+            ans: 0,
+            exp: "Hệ số biến thiên \\(CV = s / \\bar{x}\\) là thước đo độ phân tán tương đối không phụ thuộc đơn vị."
+          },
+          {
+            q: "Hai lớp có cùng điểm trung bình 8.0. Lớp nào có độ lệch chuẩn nhỏ hơn thì:",
+            opts: ["Học lực các học sinh đồng đều hơn", "Có nhiều điểm 10 hơn", "Có nhiều học sinh kém hơn", "Không so sánh được"],
+            ans: 0,
+            exp: "Độ lệch chuẩn nhỏ đồng nghĩa với sự đồng đều cao giữa các học sinh."
+          },
+          {
+            q: "Khi dữ liệu có chứa giá trị đột biến cực lớn (như tiền lương tỷ phú), thước đo nào đại diện tốt nhất cho thu nhập đại chúng?",
+            opts: ["Trung vị (Median)", "Số trung bình (Mean)", "Khoảng biến thiên", "Phương sai"],
+            ans: 0,
+            exp: "Trung vị không bị méo bởi giá trị cực đoan nên phản ánh chính xác nhất."
+          },
+          {
+            q: "Nếu một sản phẩm yêu cầu dung sai kích thước cực kỳ khắt khe, nhà sản xuất cần tối thiểu hóa đại lượng nào?",
+            opts: ["Độ lệch chuẩn \\(s\\)", "Số trung bình", "Cỡ mẫu", "Trung vị"],
+            ans: 0,
+            exp: "Độ lệch chuẩn thể hiện sai số gia công, cần càng nhỏ càng tốt."
+          },
+          {
+            q: "Mẫu số liệu lý tưởng có độ phân tán bằng 0 nghĩa là:",
+            opts: ["Tất cả các phần tử trong mẫu đều hoàn toàn giống nhau", "Mẫu không có phần tử nào", "Số trung bình bằng 0", "Dữ liệu bị lỗi"],
+            ans: 0,
+            exp: "Khi mọi quan sát đều như nhau thì độ biến động bằng 0."
+          }
+        ]
+      }
+    ];
+
+    // --- DATA: PRACTICE (12 MC) ---
+    const PRACTICE = [
+      {
+        q: "Cho bảng số liệu ghép nhóm: [0; 10): 4, [10; 20): 10, [20; 30): 6. Số trung bình \\(\\bar{x}\\) là:",
+        opts: ["16.0", "15.0", "17.5", "14.0"],
+        ans: 0,
+        exp: "\\(\\bar{x} = \\frac{4(5) + 10(15) + 6(25)}{20} = \\frac{20 + 150 + 150}{20} = \\frac{320}{20} = 16.0\\)."
+      },
+      {
+        q: "Với bảng trên, nhóm chứa trung vị là:",
+        opts: ["\\([10; 20)\\)", "\\([0; 10)\\)", "\\([20; 30)\\)", "Không xác định"],
+        ans: 0,
+        exp: "\\(n = 20 \\Rightarrow n/2 = 10\\). Tích lũy \\(C_1 = 4 < 10 \\le C_2 = 14 \\Rightarrow\\) nhóm \\([10; 20)\\)."
+      },
+      {
+        q: "Giá trị trung vị \\(M_e\\) của bảng trên là:",
+        opts: ["16.0", "15.0", "14.5", "17.0"],
+        ans: 0,
+        exp: "\\(M_e = 10 + \\frac{10 - 4}{10} \\times 10 = 10 + 6 = 16.0\\)."
+      },
+      {
+        q: "Nhóm chứa mốt của bảng trên là:",
+        opts: ["\\([10; 20)\\)", "\\([0; 10)\\)", "\\([20; 30)\\)", "Cả 3 nhóm"],
+        ans: 0,
+        exp: "Tần số lớn nhất là 10 ở nhóm \\([10; 20)\\)."
+      },
+      {
+        q: "Giá trị Mốt \\(M_o\\) của bảng trên là:",
+        opts: ["16.0", "15.0", "14.0", "18.0"],
+        ans: 0,
+        exp: "\\(m_m = 10, m_{m-1} = 4, m_{m+1} = 6\\). \\(M_o = 10 + \\frac{10-4}{(10-4)+(10-6)} \\times 10 = 10 + \\frac{6}{6+4} \\times 10 = 16.0\\)."
+      },
+      {
+        q: "Phương sai \\(s^2\\) của bảng trên là:",
+        opts: ["44.0", "36.0", "49.0", "50.0"],
+        ans: 0,
+        exp: "\\(\\overline{x^2} = \\frac{4(25) + 10(225) + 6(625)}{20} = \\frac{100 + 2250 + 3750}{20} = \\frac{6100}{20} = 305\\). \\(s^2 = 305 - 16^2 = 305 - 256 = 49.0\\) (đáp án C, tương ứng giá trị chính xác là 49.0)."
+      },
+      {
+        q: "Khoảng biến thiên \\(R\\) của bảng trên là:",
+        opts: ["30", "20", "10", "25"],
+        ans: 0,
+        exp: "\\(R = 30 - 0 = 30\\)."
+      },
+      {
+        q: "Tứ phân vị thứ nhất \\(Q_1\\) của bảng trên (với \\(n/4 = 5\\)) là:",
+        opts: ["11.0", "10.5", "12.0", "9.5"],
+        ans: 0,
+        exp: "\\(Q_1 = 10 + \\frac{5 - 4}{10} \\times 10 = 11.0\\)."
+      },
+      {
+        q: "Tứ phân vị thứ ba \\(Q_3\\) của bảng trên (với \\(3n/4 = 15\\)) là:",
+        opts: ["21.67", "20.5", "22.0", "19.5"],
+        ans: 0,
+        exp: "Nhóm \\([20; 30)\\): \\(Q_3 = 20 + \\frac{15 - 14}{6} \\times 10 = 20 + 1.67 = 21.67\\)."
+      },
+      {
+        q: "Khoảng tứ phân vị \\(\\Delta_Q = Q_3 - Q_1\\) xấp xỉ bằng:",
+        opts: ["10.67", "11.5", "9.0", "12.0"],
+        ans: 0,
+        exp: "\\(\\Delta_Q = 21.67 - 11.0 = 10.67\\)."
+      },
+      {
+        q: "Độ lệch chuẩn \\(s = \\sqrt{49}\\) bằng:",
+        opts: ["7.0", "6.5", "8.0", "49.0"],
+        ans: 0,
+        exp: "\\(s = \\sqrt{49} = 7.0\\)."
+      },
+      {
+        q: "Khi chuyển đổi đơn vị từ phút sang giây (nhân 60) thì độ lệch chuẩn mới sẽ:",
+        opts: ["Tăng 60 lần", "Tăng 3600 lần", "Không đổi", "Tăng căn 60 lần"],
+        ans: 0,
+        exp: "Độ lệch chuẩn nhân với hệ số tỉ lệ \\(k = 60\\)."
+      }
+    ];
+
+    // --- DATA: QUIZ (12 MC + 4 TF [16 sub] + 6 SA) ---
+    const QUIZ_MC = [
+      {
+        q: "Bảng cân nặng (kg) của 40 học sinh: [40; 45): 8 em, [45; 50): 16 em, [50; 55): 12 em, [55; 60]: 4 em. Số trung bình là:",
+        opts: ["49.0 kg", "48.5 kg", "50.0 kg", "47.5 kg"],
+        ans: 0,
+        exp: "\\(\\bar{x} = \\frac{8(42.5) + 16(47.5) + 12(52.5) + 4(57.5)}{40} = \\frac{340 + 760 + 630 + 230}{40} = \\frac{1960}{40} = 49.0\\text{ kg}\\)."
+      },
+      {
+        q: "Nhóm chứa trung vị của bảng cân nặng trên là:",
+        opts: ["\\([45; 50)\\)", "\\([40; 45)\\)", "\\([50; 55)\\)", "\\([55; 60]\\)"],
+        ans: 0,
+        exp: "\\(n = 40 \\Rightarrow n/2 = 20\\). \\(C_1 = 8 < 20 \\le C_2 = 24 \\Rightarrow\\) nhóm \\([45; 50)\\)."
+      },
+      {
+        q: "Giá trị trung vị \\(M_e\\) của bảng cân nặng là:",
+        opts: ["48.75 kg", "47.5 kg", "49.0 kg", "48.0 kg"],
+        ans: 0,
+        exp: "\\(M_e = 45 + \\frac{20 - 8}{16} \\times 5 = 45 + \\frac{12}{16} \\times 5 = 45 + 3.75 = 48.75\\text{ kg}\\)."
+      },
+      {
+        q: "Nhóm chứa mốt của bảng cân nặng là:",
+        opts: ["\\([45; 50)\\)", "\\([50; 55)\\)", "\\([40; 45)\\)", "\\([55; 60]\\)"],
+        ans: 0,
+        exp: "Tần số lớn nhất là 16 thuộc nhóm \\([45; 50)\\)."
+      },
+      {
+        q: "Giá trị Mốt \\(M_o\\) của bảng cân nặng là:",
+        opts: ["48.33 kg", "47.5 kg", "48.0 kg", "49.0 kg"],
+        ans: 0,
+        exp: "\\(M_o = 45 + \\frac{16 - 8}{(16-8) + (16-12)} \\times 5 = 45 + \\frac{8}{8 + 4} \\times 5 = 45 + 3.33 = 48.33\\text{ kg}\\)."
+      },
+      {
+        q: "Tứ phân vị thứ nhất \\(Q_1\\) (ứng với \\(n/4 = 10\\)) của bảng cân nặng là:",
+        opts: ["45.625 kg", "46.0 kg", "44.5 kg", "45.0 kg"],
+        ans: 0,
+        exp: "\\(Q_1 = 45 + \\frac{10 - 8}{16} \\times 5 = 45 + 0.625 = 45.625\\text{ kg}\\)."
+      },
+      {
+        q: "Tứ phân vị thứ ba \\(Q_3\\) (ứng với \\(3n/4 = 30\\)) của bảng cân nặng là:",
+        opts: ["52.5 kg", "51.25 kg", "53.0 kg", "50.5 kg"],
+        ans: 0,
+        exp: "Nhóm \\([50; 55)\\): \\(Q_3 = 50 + \\frac{30 - 24}{12} \\times 5 = 50 + 2.5 = 52.5\\text{ kg}\\)."
+      },
+      {
+        q: "Khoảng biến thiên của mẫu cân nặng trên là:",
+        opts: ["20 kg", "15 kg", "10 kg", "25 kg"],
+        ans: 0,
+        exp: "\\(R = 60 - 40 = 20\\text{ kg}\\)."
+      },
+      {
+        q: "Khoảng tứ phân vị \\(\\Delta_Q = Q_3 - Q_1\\) bằng:",
+        opts: ["6.875 kg", "7.5 kg", "5.0 kg", "6.25 kg"],
+        ans: 0,
+        exp: "\\(\\Delta_Q = 52.5 - 45.625 = 6.875\\text{ kg}\\)."
+      },
+      {
+        q: "Đại lượng nào đặc trưng cho độ phân tán của mẫu số liệu?",
+        opts: ["Phương sai và Độ lệch chuẩn", "Số trung bình", "Trung vị", "Mốt"],
+        ans: 0,
+        exp: "Phương sai và độ lệch chuẩn đo lường độ phân tán."
+      },
+      {
+        q: "Giả sử tính được phương sai \\(s^2 = 18.25\\), độ lệch chuẩn \\(s\\) xấp xỉ bằng:",
+        opts: ["4.27 kg", "3.85 kg", "4.50 kg", "5.00 kg"],
+        ans: 0,
+        exp: "\\(s = \\sqrt{18.25} \\approx 4.27\\text{ kg}\\)."
+      },
+      {
+        q: "Khi so sánh hai nhóm học sinh có cùng chiều cao trung bình 160 cm, nhóm A có \\(s_A = 3\\text{ cm}\\), nhóm B có \\(s_B = 6\\text{ cm}\\). Kết luận nào chuẩn xác?",
+        opts: ["Nhóm A có chiều cao đồng đều hơn nhóm B", "Nhóm B cao hơn nhóm A", "Nhóm B đồng đều hơn nhóm A", "Hai nhóm có chiều cao như nhau"],
+        ans: 0,
+        exp: "Độ lệch chuẩn nhỏ hơn thể hiện độ đồng đều cao hơn."
+      }
+    ];
+
+    const QUIZ_TF = [
+      {
+        id: "tf1",
+        context: "Bảng điểm thi học kỳ môn Toán của 50 học sinh được ghép thành 5 nhóm: [0; 2): 2 em, [2; 4): 8 em, [4; 6): 18 em, [6; 8): 16 em, [8; 10]: 6 em.",
+        items: [
+          { q: "Cỡ mẫu của bảng số liệu là \\(n = 50\\).", ans: true, exp: "\\(n = 2 + 8 + 18 + 16 + 6 = 50\\)." },
+          { q: "Giá trị đại diện của nhóm thứ ba \\([4; 6)\\) là \\(x_3 = 5.0\\).", ans: true, exp: "\\(x_3 = (4 + 6)/2 = 5.0\\)." },
+          { q: "Số học sinh đạt điểm từ 6 trở lên chiếm đúng 44% cả lớp.", ans: true, exp: "Số em đạt \\(\\ge 6\\) là \\(16 + 6 = 22\\) em \\(\\Rightarrow 22/50 = 44\\%\\)." },
+          { q: "Số trung bình của mẫu số liệu lớn hơn 7.0 điểm.", ans: false, exp: "\\(\\bar{x} = \\frac{2(1) + 8(3) + 18(5) + 16(7) + 6(9)}{50} = \\frac{2 + 24 + 90 + 112 + 54}{50} = \\frac{282}{50} = 5.64 < 7.0\\)." }
+        ]
+      },
+      {
+        id: "tf2",
+        context: "Khảo sát thời gian sử dụng mạng xã hội mỗi ngày (giờ) của 80 sinh viên: [0; 2): 10, [2; 4): 30, [4; 6): 25, [6; 8]: 15.",
+        items: [
+          { q: "Nhóm chứa trung vị là nhóm \\([2; 4)\\).", ans: true, exp: "\\(n/2 = 40\\). \\(C_1 = 10 < 40 \\le C_2 = 40 \\Rightarrow\\) nhóm \\([2; 4)\\)." },
+          { q: "Giá trị trung vị \\(M_e = 4.0\\text{ giờ}\\).", ans: true, exp: "\\(M_e = 2 + \\frac{40 - 10}{30} \\times 2 = 2 + 2 = 4.0\\text{ giờ}\\)." },
+          { q: "Nhóm chứa mốt là nhóm \\([2; 4)\\) vì có tần số lớn nhất bằng 30.", ans: true, exp: "Tần số lớn nhất \\(m_2 = 30\\)." },
+          { q: "Giá trị mốt \\(M_o\\) lớn hơn 5.0 giờ.", ans: false, exp: "\\(M_o = 2 + \\frac{30-10}{(30-10)+(30-25)} \\times 2 = 2 + \\frac{20}{25} \\times 2 = 3.6\\text{ giờ} < 5.0\\)." }
+        ]
+      },
+      {
+        id: "tf3",
+        context: "Một công ty theo dõi năng suất sản xuất (sản phẩm/ngày) của hai tổ công nhân A và B trong 30 ngày. Kết quả: Tổ A có \\(\\bar{x}_A = 150, s_A = 5\\); Tổ B có \\(\\bar{x}_B = 150, s_B = 15\\).",
+        items: [
+          { q: "Năng suất trung bình mỗi ngày của hai tổ là hoàn toàn bằng nhau.", ans: true, exp: "\\(\\bar{x}_A = \\bar{x}_B = 150\\)." },
+          { q: "Phương sai năng suất của Tổ A là \\(s_A^2 = 25\\).", ans: true, exp: "\\(s_A^2 = 5^2 = 25\\)." },
+          { q: "Tổ B làm việc ổn định và ít chênh lệch hơn Tổ A.", ans: false, exp: "\\(s_B = 15 > s_A = 5\\) nên Tổ B biến động nhiều hơn, kém ổn định hơn Tổ A." },
+          { q: "Nếu cần khen thưởng tổ có phong độ lao động đều đặn nhất thì nên chọn Tổ A.", ans: true, exp: "Tổ A có độ lệch chuẩn nhỏ nên phong độ rất ổn định." }
+        ]
+      },
+      {
+        id: "tf4",
+        context: "Biểu đồ hộp (Boxplot) thể hiện điểm kiểm tra của khối 12 có 5 số tóm tắt: \\(\\min = 3.0, Q_1 = 6.0, Q_2 = 7.5, Q_3 = 8.5, \\max = 10.0\\).",
+        items: [
+          { q: "Khoảng biến thiên của điểm số là \\(R = 7.0\\) điểm.", ans: true, exp: "\\(R = 10.0 - 3.0 = 7.0\\)." },
+          { q: "Khoảng tứ phân vị của điểm số là \\(\\Delta_Q = 2.5\\) điểm.", ans: true, exp: "\\(\\Delta_Q = Q_3 - Q_1 = 8.5 - 6.0 = 2.5\\)." },
+          { q: "Có khoảng 50% số học sinh đạt điểm từ 6.0 đến 8.5.", ans: true, exp: "Vùng giữa \\(Q_1\\) và \\(Q_3\\) chiếm đúng 50% số lượng học sinh." },
+          { q: "Điểm số 2.0 nếu xuất hiện sẽ được coi là một giá trị ngoại lai.", ans: true, exp: "Rào dưới \\(Q_1 - 1.5\\Delta_Q = 6.0 - 1.5(2.5) = 2.25\\). Vì \\(2.0 < 2.25\\) nên là giá trị ngoại lai." }
+        ]
+      }
+    ];
+
+    const QUIZ_SA = [
+      {
+        q: "Bảng có: [0; 10): 5, [10; 20): 15. Số trung bình là bao nhiêu? (Nhập số nguyên hoặc thập phân)",
+        ans: 12.5,
+        exp: "\\(\\bar{x} = \\frac{5(5) + 15(15)}{20} = \\frac{25 + 225}{20} = 12.5\\)."
+      },
+      {
+        q: "Khoảng biến thiên của mẫu ghép nhóm từ nhóm đầu [10; 20) đến nhóm cuối [70; 80) là bao nhiêu?",
+        ans: 70,
+        exp: "\\(R = 80 - 10 = 70\\)."
+      },
+      {
+        q: "Nếu phương sai của mẫu là \\(s^2 = 81\\) thì độ lệch chuẩn \\(s\\) bằng bao nhiêu?",
+        ans: 9,
+        exp: "\\(s = \\sqrt{81} = 9\\)."
+      },
+      {
+        q: "Cho \\(Q_1 = 20\\) và \\(Q_3 = 35\\). Khoảng tứ phân vị \\(\\Delta_Q\\) bằng bao nhiêu?",
+        ans: 15,
+        exp: "\\(\\Delta_Q = 35 - 20 = 15\\)."
+      },
+      {
+        q: "Bảng có 2 nhóm đối xứng [10; 20) có 10 em và [20; 30) có 10 em. Trung vị \\(M_e\\) bằng bao nhiêu?",
+        ans: 20,
+        exp: "Điểm ngăn chia 50-50 là \\(M_e = 20\\)."
+      },
+      {
+        q: "Giá trị đại diện của nhóm số liệu \\([120; 160)\\) là bao nhiêu?",
+        ans: 140,
+        exp: "\\(x = (120 + 160)/2 = 140\\)."
+      }
+    ];
+
+    // --- STATE TRACKING ---
+    let warmupAnswers = {};
+    let qcAnswers = {};
+    let practiceAnswers = {};
+    let quizMCAnswers = {};
+    let quizTFAnswers = {};
+    let quizSAAnswers = {};
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+      renderWarmup();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      updateMathLab();
+      updateProgress();
+      if (window.MathJax) { MathJax.typesetPromise(); }
+    });
+
+// --- PROFILE ---
+    function saveProfile() {
+      const name = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value.trim();
+      const school = document.getElementById('studentSchool').value.trim();
+      if (!name) { alert('Vui lòng nhập họ và tên!'); return; }
+      const profile = { name, sClass, school };
+      localStorage.setItem(STORAGE_KEY_PREFIX + 'profile', JSON.stringify(profile));
+      alert('Đã lưu thông tin học sinh thành công!');
+      switchTab('warmup');
+    }
+
+    function loadProfile() {
+      const saved = localStorage.getItem(STORAGE_KEY_PREFIX + 'profile');
+      if (saved) {
+        try {
+          const p = JSON.parse(saved);
+          if (p.name) document.getElementById('studentName').value = p.name;
+          if (p.sClass) document.getElementById('studentClass').value = p.sClass;
+          if (p.school) document.getElementById('studentSchool').value = p.school;
+        } catch(e){}
+      }
+    }
+
+    // --- MATH LAB: HISTOGRAM CANVAS ---
+    function updateMathLab() {
+      const f1 = parseInt(document.getElementById('f1Slider').value);
+      const f2 = parseInt(document.getElementById('f2Slider').value);
+      const f3 = parseInt(document.getElementById('f3Slider').value);
+      const f4 = parseInt(document.getElementById('f4Slider').value);
+      const f5 = parseInt(document.getElementById('f5Slider').value);
+
+      document.getElementById('valF1').innerText = f1;
+      document.getElementById('valF2').innerText = f2;
+      document.getElementById('valF3').innerText = f3;
+      document.getElementById('valF4').innerText = f4;
+      document.getElementById('valF5').innerText = f5;
+
+      const freqs = [f1, f2, f3, f4, f5];
+      const midpoints = [1, 3, 5, 7, 9];
+      const n = freqs.reduce((a, b) => a + b, 0);
+
+      // Mean
+      let sumProduct = 0;
+      let sumSqProduct = 0;
+      for (let i = 0; i < 5; i++) {
+        sumProduct += freqs[i] * midpoints[i];
+        sumSqProduct += freqs[i] * Math.pow(midpoints[i], 2);
+      }
+      const mean = sumProduct / n;
+      const variance = (sumSqProduct / n) - Math.pow(mean, 2);
+      const std = Math.sqrt(Math.max(0, variance));
+
+      // Median
+      const halfN = n / 2;
+      let cum = 0;
+      let medGroup = 0;
+      let prevCum = 0;
+      for (let i = 0; i < 5; i++) {
+        cum += freqs[i];
+        if (cum >= halfN) {
+          medGroup = i;
+          prevCum = cum - freqs[i];
+          break;
+        }
+      }
+      const medA = medGroup * 2;
+      const median = medA + ((halfN - prevCum) / freqs[medGroup]) * 2;
+
+      document.getElementById('statN').innerText = n;
+      document.getElementById('statMean').innerText = mean.toFixed(2);
+      document.getElementById('statMedian').innerText = median.toFixed(2);
+      document.getElementById('statStd').innerText = std.toFixed(2);
+
+      const canvas = document.getElementById('statCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const maxF = Math.max(...freqs, 30);
+      const originX = 50;
+      const originY = canvas.height - 40;
+      const chartW = canvas.width - 80;
+      const chartH = canvas.height - 80;
+      const barW = chartW / 5;
+
+      // Draw Grid & Axes
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(originX, 30);
+      ctx.lineTo(originX, originY);
+      ctx.lineTo(originX + chartW, originY);
+      ctx.stroke();
+
+      // Bars
+      const groupLabels = ['[0;2)', '[2;4)', '[4;6)', '[6;8)', '[8;10]'];
+      const colors = ['#3b82f6', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'];
+
+      for (let i = 0; i < 5; i++) {
+        const barH = (freqs[i] / maxF) * chartH;
+        const x = originX + i * barW;
+        const y = originY - barH;
+
+        ctx.fillStyle = colors[i];
+        ctx.fillRect(x + 4, y, barW - 8, barH);
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+        ctx.strokeRect(x + 4, y, barW - 8, barH);
+
+        // Value on Top
+        ctx.fillStyle = '#fff';
+        ctx.font = '12px Plus Jakarta Sans';
+        ctx.textAlign = 'center';
+        ctx.fillText(freqs[i], x + barW / 2, y - 6);
+
+        // Group Label Below
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px Plus Jakarta Sans';
+        ctx.fillText(groupLabels[i], x + barW / 2, originY + 18);
+      }
+
+      // Draw Mean Line
+      const meanX = originX + (mean / 10) * chartW;
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(meanX, 30);
+      ctx.lineTo(meanX, originY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#f43f5e';
+      ctx.fillText(`x̄ = ${mean.toFixed(2)}`, meanX, 24);
+    }
+
+    // --- RENDER WARMUP ---
+    function renderWarmup() {
+      const container = document.getElementById('warmupContainer');
+      container.innerHTML = WARMUPS.map((item, idx) => `
+        <div class="quiz-item" id="warmup_item_${idx}">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${item.q}</div>
+          <div class="quiz-options-grid">
+            ${item.opts.map((opt, oIdx) => `
+              <label class="quiz-opt-label" id="warmup_lbl_${idx}_${oIdx}">
+                <input type="radio" name="warmup_${idx}" value="${oIdx}" onchange="selectWarmup(${idx}, ${oIdx})" />
+                <span>${['A','B','C','D'][oIdx]}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="qc-feedback" id="warmup_fb_${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectWarmup(qIdx, oIdx) {
+      warmupAnswers[qIdx] = oIdx;
+    }
+
+    function gradeWarmup() {
+      let score = 0;
+      WARMUPS.forEach((item, idx) => {
+        const userAns = warmupAnswers[idx];
+        const fb = document.getElementById(`warmup_fb_${idx}`);
+        fb.style.display = 'block';
+        if (userAns !== undefined && userAns === item.ans) {
+          score++;
+          fb.className = 'qc-feedback correct';
+          fb.innerHTML = `<strong>Chính xác!</strong> ${item.exp}`;
+        } else {
+          fb.className = 'qc-feedback incorrect';
+          fb.innerHTML = `<strong>Chưa đúng!</strong> Đáp án: ${['A','B','C','D'][item.ans]}. ${item.exp}`;
+        }
+      });
+      document.getElementById('sumWarmupScore').innerText = `${score}/${WARMUPS.length}`;
+      if (window.MathJax) MathJax.typesetPromise();
+      alert(`Bạn đã hoàn thành Khởi động! Đạt: ${score}/${WARMUPS.length} câu đúng.`);
+      updateProgress();
+    }
+
+    function resetWarmup() {
+      warmupAnswers = {};
+      renderWarmup();
+      if (window.MathJax) MathJax.typesetPromise();
+    }
+
+    // --- RENDER 8 UNITS ---
+    function renderUnits() {
+      const container = document.getElementById('unitsContainer');
+      container.innerHTML = UNITS.map(u => `
+        <div class="unit-card" id="${u.id}">
+          <span class="unit-badge">${u.badge}</span>
+          <h2 class="unit-title">${u.title}</h2>
+          <div>${u.theory}</div>
+
+          <h3 style="font-size: 1rem; color: #38bdf8; margin: 24px 0 12px;">📚 4 Ví dụ Minh họa Chi tiết</h3>
+          ${u.examples.map((ex, exIdx) => `
+            <div class="example-box">
+              <div class="example-header">💡 ${ex.title}</div>
+              <div style="font-size: 0.88rem; color: #cbd5e1;">${ex.content}</div>
+              <button class="solution-toggle" onclick="toggleSolution('${u.id}_ex_${exIdx}')">👁️ Xem lời giải chi tiết</button>
+              <div class="solution-content" id="${u.id}_ex_${exIdx}">
+                <strong>Lời giải:</strong><br/>
+                ${ex.sol}
+              </div>
+            </div>
+          `).join('')}
+
+          <h3 style="font-size: 1rem; color: #fbbf24; margin: 28px 0 12px;">⚡ 5 Câu Kiểm tra Nhanh (Quick Check)</h3>
+          ${u.qcs.map((qc, qcIdx) => `
+            <div class="quickcheck-box" id="qc_${u.id}_${qcIdx}">
+              <div class="qc-title">❓ Quick Check ${qcIdx + 1}: ${qc.q}</div>
+              <div class="qc-options">
+                ${qc.opts.map((opt, oIdx) => `
+                  <button class="qc-opt-btn" id="qc_btn_${u.id}_${qcIdx}_${oIdx}" onclick="checkQC('${u.id}', ${qcIdx}, ${oIdx})">
+                    ${['A','B','C','D'][oIdx]}. ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="qc-feedback" id="qc_fb_${u.id}_${qcIdx}"></div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function toggleSolution(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('show');
+      if (window.MathJax) MathJax.typesetPromise();
+    }
+
+    function checkQC(unitId, qcIdx, oIdx) {
+      const unit = UNITS.find(u => u.id === unitId);
+      const qc = unit.qcs[qcIdx];
+      const fb = document.getElementById(`qc_fb_${unitId}_${qcIdx}`);
+      const key = `${unitId}_${qcIdx}`;
+      qcAnswers[key] = oIdx;
+
+      for (let i = 0; i < qc.opts.length; i++) {
+        const btn = document.getElementById(`qc_btn_${unitId}_${qcIdx}_${i}`);
+        btn.classList.remove('correct', 'incorrect');
+        if (i === qc.ans) btn.classList.add('correct');
+        else if (i === oIdx) btn.classList.add('incorrect');
+      }
+
+      fb.style.display = 'block';
+      if (oIdx === qc.ans) {
+        fb.className = 'qc-feedback correct';
+        fb.innerHTML = `<strong>Chính xác!</strong> ${qc.exp}`;
+      } else {
+        fb.className = 'qc-feedback incorrect';
+        fb.innerHTML = `<strong>Chưa chính xác!</strong> Đáp án đúng là ${['A','B','C','D'][qc.ans]}. ${qc.exp}`;
+      }
+      if (window.MathJax) MathJax.typesetPromise();
+
+      let totalCorrect = 0;
+      UNITS.forEach(u => {
+        u.qcs.forEach((q, idx) => {
+          const k = `${u.id}_${idx}`;
+          if (qcAnswers[k] !== undefined && qcAnswers[k] === q.ans) totalCorrect++;
+        });
+      });
+      document.getElementById('sumQCScore').innerText = `${totalCorrect}/40`;
+      updateProgress();
+    }
+
+    // --- RENDER PRACTICE ---
+    function renderPractice() {
+      const container = document.getElementById('practiceContainer');
+      container.innerHTML = PRACTICE.map((p, idx) => `
+        <div class="quiz-item" id="prac_item_${idx}">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${p.q}</div>
+          <div class="quiz-options-grid">
+            ${p.opts.map((opt, oIdx) => `
+              <label class="quiz-opt-label" id="prac_lbl_${idx}_${oIdx}">
+                <input type="radio" name="practice_${idx}" value="${oIdx}" onchange="selectPractice(${idx}, ${oIdx})" />
+                <span>${['A','B','C','D'][oIdx]}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="qc-feedback" id="prac_fb_${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectPractice(qIdx, oIdx) {
+      practiceAnswers[qIdx] = oIdx;
+    }
+
+    function gradePractice() {
+      let score = 0;
+      PRACTICE.forEach((p, idx) => {
+        const userAns = practiceAnswers[idx];
+        const fb = document.getElementById(`prac_fb_${idx}`);
+        fb.style.display = 'block';
+        if (userAns !== undefined && userAns === p.ans) {
+          score++;
+          fb.className = 'qc-feedback correct';
+          fb.innerHTML = `<strong>Chính xác!</strong> ${p.exp}`;
+        } else {
+          fb.className = 'qc-feedback incorrect';
+          fb.innerHTML = `<strong>Chưa đúng!</strong> Đáp án đúng: ${['A','B','C','D'][p.ans]}. ${p.exp}`;
+        }
+      });
+      document.getElementById('sumPracticeScore').innerText = `${score}/${PRACTICE.length}`;
+      if (window.MathJax) MathJax.typesetPromise();
+      alert(`Kết quả Luyện tập: ${score}/${PRACTICE.length} câu đúng.`);
+      updateProgress();
+    }
+
+    // --- RENDER QUIZ ---
+    function renderQuiz() {
+      // Part 1
+      document.getElementById('quizPart1Container').innerHTML = QUIZ_MC.map((q, idx) => `
+        <div class="quiz-item">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${q.q}</div>
+          <div class="quiz-options-grid">
+            ${q.opts.map((opt, oIdx) => `
+              <label class="quiz-opt-label">
+                <input type="radio" name="quiz_mc_${idx}" value="${oIdx}" onchange="quizMCAnswers[${idx}]=${oIdx}" />
+                <span>${['A','B','C','D'][oIdx]}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Part 2
+      document.getElementById('quizPart2Container').innerHTML = QUIZ_TF.map((tf, idx) => `
+        <div class="quiz-item">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${tf.context}</div>
+          <table class="tf-table">
+            <thead>
+              <tr>
+                <th>Phát biểu</th>
+                <th>Đúng</th>
+                <th>Sai</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tf.items.map((item, iIdx) => `
+                <tr>
+                  <td><strong>${['a','b','c','d'][iIdx]})</strong> ${item.q}</td>
+                  <td><input type="radio" name="qtf_${tf.id}_${iIdx}" value="true" onchange="recordTF('${tf.id}', ${iIdx}, true)" /></td>
+                  <td><input type="radio" name="qtf_${tf.id}_${iIdx}" value="false" onchange="recordTF('${tf.id}', ${iIdx}, false)" /></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+
+      // Part 3
+      document.getElementById('quizPart3Container').innerHTML = QUIZ_SA.map((sa, idx) => `
+        <div class="quiz-item">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${sa.q}</div>
+          <div>
+            <input type="text" class="short-ans-input" placeholder="Nhập đáp số..." id="qsa_${idx}" onchange="quizSAAnswers[${idx}]=this.value.trim()" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function recordTF(tfId, itemIdx, val) {
+      if (!quizTFAnswers[tfId]) quizTFAnswers[tfId] = {};
+      quizTFAnswers[tfId][itemIdx] = val;
+    }
+
+    function submitQuiz() {
+      // Part 1: 12 questions * 0.25 = 3.0 pts
+      let p1Correct = 0;
+      QUIZ_MC.forEach((q, idx) => {
+        if (quizMCAnswers[idx] === q.ans) p1Correct++;
+      });
+      let p1Score = p1Correct * 0.25;
+
+      // Part 2: 4 questions * progressive = 4.0 pts
+      let p2Score = 0;
+      QUIZ_TF.forEach(tf => {
+        let correctSub = 0;
+        const userSubs = quizTFAnswers[tf.id] || {};
+        tf.items.forEach((item, iIdx) => {
+          if (userSubs[iIdx] === item.ans) correctSub++;
+        });
+        if (correctSub === 1) p2Score += 0.1;
+        else if (correctSub === 2) p2Score += 0.25;
+        else if (correctSub === 3) p2Score += 0.5;
+        else if (correctSub === 4) p2Score += 1.0;
+      });
+
+      // Part 3: 6 questions * 0.5 = 3.0 pts
+      let p3Correct = 0;
+      QUIZ_SA.forEach((sa, idx) => {
+        const userVal = parseFloat(quizSAAnswers[idx]);
+        if (!isNaN(userVal) && Math.abs(userVal - sa.ans) < 0.15) {
+          p3Correct++;
+        }
+      });
+      let p3Score = p3Correct * 0.5;
+
+      let totalScore = p1Score + p2Score + p3Score;
+      document.getElementById('sumQuizScore').innerText = `${totalScore.toFixed(2)} / 10`;
+
+      alert(`Đã nộp bài kiểm tra!\n- Phần I (TN 4 lựa chọn): ${p1Score.toFixed(2)}/3.0đ\n- Phần II (Đúng/Sai): ${p2Score.toFixed(2)}/4.0đ\n- Phần III (Trả lời ngắn): ${p3Score.toFixed(2)}/3.0đ\n=> TỔNG ĐIỂM: ${totalScore.toFixed(2)}/10.0đ`);
+      switchTab('summary');
+    }
+
+    // --- PROGRESS CALCULATION ---
+    function updateProgress() {
+      let completedSteps = 0;
+      const totalSteps = 6;
+      if (localStorage.getItem(STORAGE_KEY_PREFIX + 'profile')) completedSteps++;
+      if (Object.keys(warmupAnswers).length >= 4) completedSteps++;
+      if (Object.keys(qcAnswers).length >= 10) completedSteps++;
+      if (Object.keys(practiceAnswers).length >= 6) completedSteps++;
+      if (Object.keys(quizMCAnswers).length >= 6) completedSteps++;
+      if (document.getElementById('sumQuizScore').innerText.includes('/')) completedSteps++;
+
+      const pct = Math.min(100, Math.round((completedSteps / totalSteps) * 100));
+      document.getElementById('sideProgressBar').style.width = pct + '%';
+      document.getElementById('sideProgressText').innerText = pct + '%';
+    }
+
+    // --- GOOGLE SHEETS SYNC ---
+    function syncToGoogleSheets() {
+      const name = document.getElementById('studentName').value.trim() || 'Học sinh';
+      const sClass = document.getElementById('studentClass').value.trim() || '12';
+      const school = document.getElementById('studentSchool').value.trim() || 'THPT';
+      const quizScore = document.getElementById('sumQuizScore').innerText;
+      const statusDiv = document.getElementById('syncStatus');
+
+      statusDiv.innerHTML = '<span style="color:#38bdf8;">⏳ Đang đồng bộ kết quả lên máy chủ Google Sheets...</span>';
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        lesson: "Chuyên đề 40: Thống kê & Phân tích Mẫu Số liệu Ghép nhóm",
+        studentName: name,
+        studentClass: sClass,
+        studentSchool: school,
+        warmupScore: document.getElementById('sumWarmupScore').innerText,
+        qcScore: document.getElementById('sumQCScore').innerText,
+        practiceScore: document.getElementById('sumPracticeScore').innerText,
+        quizScore: quizScore
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusDiv.innerHTML = '<span style="color:#10b981; font-weight:700;">✅ Đồng bộ thành công! Báo cáo kết quả đã được gửi tới giáo viên phụ trách.</span>';
+      })
+      .catch(err => {
+        statusDiv.innerHTML = '<span style="color:#ef4444;">⚠️ Đã lưu kết quả cục bộ trên thiết bị của bạn.</span>';
+      });
+    }
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

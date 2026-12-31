@@ -1,0 +1,1391 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CHỦ ĐỀ 5: HÀM SỐ LƯỢNG GIÁC & PHƯƠNG TRÌNH LƯỢNG GIÁC • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15.5px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,19px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:12.5px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:13.5px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+/* MATH LAB INTERACTIVE CANVAS */
+.math-lab-box{
+  background:#040d18;border:1px solid #1f4769;border-radius:16px;padding:16px;margin:14px 0
+}
+.lab-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.lab-select{background:#092138;color:#fff;border:1px solid #295579;padding:6px 12px;border-radius:8px}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TỔNG ÔN TỐT NGHIỆP THPT MÔN TOÁN</div>
+      <div class="course-meta">CHỦ ĐỀ LỚN 5: HÀM SỐ & PHƯƠNG TRÌNH LƯỢNG GIÁC<br><b style="color:#fff">8 ĐƠN VỊ KIẾN THỨC CỐT LÕI</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ CHỦ ĐỀ</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC CHỦ ĐỀ</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động gợi mở</span>
+          <span class="toc-status" id="st_warmup">8 tình huống</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập vận dụng</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">TỔNG ÔN TỐT NGHIỆP THPT • TOÁN 11 & 12</div>
+          <div class="lesson-num-line">CHỦ ĐỀ LỚN 05</div>
+          <h1 class="lesson-title-line">HÀM SỐ & PHƯƠNG TRÌNH LƯỢNG GIÁC</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 12A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu chủ đề</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 1</span></div>
+                <p class="goal-text">Sử dụng thành thạo các công thức biến đổi lượng giác: cộng, nhân đôi, biến đổi tổng thành tích và tích thành tổng.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 2</span></div>
+                <p class="goal-text">Khảo sát đầy đủ tính tuần hoàn, chu kỳ, tập xác định, GTLN-GTNN và đồ thị của 4 hàm số lượng giác cơ bản.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 3</span></div>
+                <p class="goal-text">Giải thành thạo các phương trình lượng giác cơ bản và phương trình quy về bậc hai đối với sin, cos, tan.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 4</span></div>
+                <p class="goal-text">Mô hình hóa các bài toán dao động điều hòa, độ cao đu quay, hiện tượng thủy triều và cường độ ánh sáng bằng hàm số lượng giác.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành chủ đề</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Kích hoạt tư duy</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi nhận biết nhanh dưới đây để chuẩn bị kiến thức cốt lõi trước khi vào bài học chuyên sâu.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+        <!-- MATH LAB INTERACTIVE -->
+        <div class="panel math-lab-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2 style="margin:0;font-size:18px;color:var(--cyan)">🔬 MATH LAB: ĐƯỜNG TRÒN LƯỢNG GIÁC & HÌNH CHIẾU SIN - COS</h2>
+              <p class="muted" style="font-size:13px;margin:2px 0 0">Kéo thanh trượt góc α (từ 0° đến 360°) để quan sát tọa độ điểm biểu diễn M(cos α; sin α) và dấu của các giá trị lượng giác.</p>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 280px;gap:14px;margin-top:12px;align-items:center">
+            <canvas id="graphCanvas" width="600" height="320" style="background:#030b14;border:1px solid #1a3c5a;border-radius:12px;width:100%;max-width:100%;height:auto"></canvas>
+            <div style="background:#071a2d;border:1px solid #1f4261;border-radius:12px;padding:12px;font-size:13px">
+              <div style="margin-bottom:8px"><b>Góc α (độ):</b> <input type="range" id="paramAngle" min="0" max="360" step="5" value="60" style="width:100%" oninput="drawTrig()"> <span id="valAngle" style="color:var(--gold);font-weight:bold">60° (π/3 rad)</span></div>
+              <div id="graphInfo" style="color:var(--gold);font-weight:800;margin-top:8px;line-height:1.6">cos(60°) = 0.50<br>sin(60°) = 0.87<br>tan(60°) = 1.73</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị chuyên sâu</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết đóng khung, 4 ví dụ minh họa step-by-step và 5 câu kiểm tra nhanh. Đạt ≥ 4/5 câu để mở khóa.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập vận dụng (12 Câu trắc nghiệm)</h2>
+          <p class="muted">Hệ thống 12 câu hỏi trắc nghiệm 4 lựa chọn được phân bổ theo 3 mức độ Nhận biết, Thông hiểu và Vận dụng.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Chuẩn cấu trúc Đề thi Tốt nghiệp THPT mới của Bộ GD&ĐT (Phần I: 3.0đ • Phần II: 4.0đ • Phần III: 3.0đ).</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- PHẦN I -->
+          <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+
+          <!-- PHẦN II -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • 2 ý = 0.25đ • 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+
+          <!-- PHẦN III -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div class="callout ok" style="margin-top:16px">
+            <b>🔑 BẢNG CÔNG THỨC VÀNG CẦN NHỚ:</b><br>
+            • Công thức cộng: \(\cos(a \mp b) = \cos a \cos b \pm \sin a \sin b\); \(\sin(a \pm b) = \sin a \cos b \pm \cos a \sin b\).<br>
+            • Công thức nhân đôi: \(\sin 2a = 2\sin a \cos a\); \(\cos 2a = \cos^2 a - \sin^2 a = 2\cos^2 a - 1 = 1 - 2\sin^2 a\).<br>
+            • Nghiệm phương trình cơ bản: \(\sin x = \sin \alpha \iff x = \alpha + k2\pi\) hoặc \(x = \pi - \alpha + k2\pi\).<br>
+            • Chu kỳ: \(y = \sin(\omega x + \varphi)\) và \(y = \cos(\omega x + \varphi)\) có chu kỳ \(T = \frac{2\pi}{|\omega|}\); \(y = \tan(\omega x)\) có chu kỳ \(T = \frac{\pi}{|\omega|}\).
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại chủ đề</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== DATA DEFINITIONS ==================== */
+const STORAGE = {
+  profile: 'pqc_t11_cd5_profile',
+  warmup: 'pqc_t11_cd5_warmup',
+  units: 'pqc_t11_cd5_units',
+  practice: 'pqc_t11_cd5_practice',
+  quiz: 'pqc_t11_cd5_quiz'
+};
+
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+const WARMUPS = [
+  { q: "Giá trị của \\(\\sin\\left(\\frac{\\pi}{6}\\right)\\) bằng:", o: ["\\(\\frac{1}{2}\\)", "\\(\\frac{\\sqrt{3}}{2}\\)", "\\(\\frac{\\sqrt{2}}{2}\\)", "1"], a: 0 },
+  { q: "Tập xác định của hàm số \\(y = \\tan x\\) là:", o: ["\\(\\mathbb{R} \\setminus \\{\\frac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}\\}\\)", "\\(\\mathbb{R} \\setminus \\{k\\pi, k \\in \\mathbb{Z}\\}\\)", "\\(\\mathbb{R}\\)", "\\([-1; 1]\\)"], a: 0 },
+  { q: "Công thức nhân đôi nào sau đây đúng?", o: ["\\(\\sin 2x = 2\\sin x \\cos x\\)", "\\(\\sin 2x = \\sin x \\cos x\\)", "\\(\\cos 2x = 2\\cos x\\)", "\\(\\cos 2x = \\cos^2 x + \\sin^2 x\\)"], a: 0 },
+  { q: "Chu kỳ tuần hoàn của hàm số \\(y = \\sin x\\) là:", o: ["\\(2\\pi\\)", "\\(\\pi\\)", "\\(\\frac{\\pi}{2}\\)", "\\(4\\pi\\)"], a: 0 },
+  { q: "Phương trình \\(\\sin x = 0\\) có nghiệm là:", o: ["\\(x = k\\pi, k \\in \\mathbb{Z}\\)", "\\(x = \\frac{\\pi}{2} + k\\pi\\)", "\\(x = k2\\pi\\)", "\\(x = \\frac{\\pi}{2} + k2\\pi\\)"], a: 0 },
+  { q: "Giá trị lớn nhất của hàm số \\(y = 3\\cos x - 2\\) là:", o: ["1", "5", "3", "-2"], a: 0 },
+  { q: "Nghiệm của phương trình \\(\\tan x = 1\\) là:", o: ["\\(x = \\frac{\\pi}{4} + k\\pi, k \\in \\mathbb{Z}\\)", "\\(x = \\frac{\\pi}{4} + k2\\pi\\)", "\\(x = \\frac{\\pi}{2} + k\\pi\\)", "\\(x = \\pm \\frac{\\pi}{4} + k\\pi\\)"], a: 0 },
+  { q: "Mực nước biển tại một cảng dao động theo hàm số \\(h(t) = 4\\cos\\left(\\frac{\\pi t}{6}\\right) + 8\\) (m). Mực nước cao nhất đạt được là:", o: ["12 m", "8 m", "4 m", "16 m"], a: 0 }
+];
+
+const UNITS = [
+  {
+    title: "Cung & Giá trị lượng giác góc đặc biệt",
+    src: "SGK Toán 11 • Chương I",
+    core: "<p><b>1. Đơn vị đo góc:</b> \\(180^\\circ = \\pi\\text{ rad} \\implies 1\\text{ rad} = \\left(\\frac{180}{\\pi}\\right)^\\circ\\). Độ dài cung tròn bán kính \\(R\\) có số đo \\(\\alpha\\) rad là: \\(l = R \\alpha\\).</p><p><b>2. Bảng giá trị đặc biệt:</b></p><ul><li>\\(\\sin 0 = 0, \\sin \\frac{\\pi}{6} = \\frac{1}{2}, \\sin \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}, \\sin \\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}, \\sin \\frac{\\pi}{2} = 1\\).</li><li>\\(\\cos 0 = 1, \\cos \\frac{\\pi}{6} = \\frac{\\sqrt{3}}{2}, \\cos \\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2}, \\cos \\frac{\\pi}{3} = \\frac{1}{2}, \\cos \\frac{\\pi}{2} = 0\\).</li></ul>",
+    formula: "\\[l = R \\alpha; \\quad \\sin^2 \\alpha + \\cos^2 \\alpha = 1; \\quad 1 + \\tan^2 \\alpha = \\frac{1}{\\cos^2 \\alpha}\\]",
+    note: "Dấu của giá trị lượng giác phụ thuộc vào góc phần tư: I (+, +), II (-, +), III (-, -), IV (+, -).",
+    ex: [
+      ["Ví dụ 1: Đổi đơn vị đo góc", "<b>Đề bài:</b> Đổi góc \\(75^\\circ\\) sang radian và \\(\\frac{3\\pi}{4}\\) rad sang độ.<br><b>Lời giải:</b> \\(75^\\circ = 75 \\times \\frac{\\pi}{180} = \\frac{5\\pi}{12}\\text{ rad}\\). \\(\\frac{3\\pi}{4}\\text{ rad} = \\frac{3 \\times 180^\\circ}{4} = 135^\\circ\\)."],
+      ["Ví dụ 2: Tính độ dài cung tròn", "<b>Đề bài:</b> Một đường tròn bán kính \\(R = 20\\) cm. Tính độ dài cung tròn có số đo \\(\\frac{\\pi}{5}\\) rad.<br><b>Lời giải:</b> \\(l = R \\alpha = 20 \\times \\frac{\\pi}{5} = 4\\pi \\approx 12.57\\) cm."],
+      ["Ví dụ 3: Tính giá trị lượng giác khi biết một giá trị", "<b>Đề bài:</b> Cho \\(\\cos \\alpha = -\\frac{3}{5}\\) với \\(\\frac{\\pi}{2} < \\alpha < \\pi\\). Tính \\(\\sin \\alpha, \\tan \\alpha\\).<br><b>Lời giải:</b> Vì \\(\\alpha\\) thuộc góc phần tư thứ II nên \\(\\sin \\alpha > 0\\). \\(\\sin \\alpha = \\sqrt{1 - \\cos^2 \\alpha} = \\sqrt{1 - \\frac{9}{25}} = \\frac{4}{5}\\). \\(\\tan \\alpha = \\frac{\\sin \\alpha}{\\cos \\alpha} = -\\frac{4}{3}\\)."],
+      ["Ví dụ 4: Rút gọn biểu thức lượng giác", "<b>Đề bài:</b> Rút gọn biểu thức \\(A = \\frac{1 - \\cos^2 x}{\\sin x \\cos x}\\).<br><b>Lời giải:</b> \\(A = \\frac{\\sin^2 x}{\\sin x \\cos x} = \\frac{\\sin x}{\\cos x} = \\tan x\\)."]
+    ],
+    checks: [
+      { q: "Góc \\(120^\\circ\\) đổi sang radian bằng:", o: ["\\(\\frac{2\\pi}{3}\\)", "\\(\\frac{3\\pi}{4}\\)", "\\(\\frac{5\\pi}{6}\\)", "\\(\\frac{\\pi}{3}\\)"], a: 0, e: "120 * π / 180 = 2π/3." },
+      { q: "Cho \\(\\sin \\alpha = \\frac{1}{2}\\) và \\(0 < \\alpha < \\frac{\\pi}{2}\\). Giá trị \\(\\cos \\alpha\\) bằng:", o: ["\\(\\frac{\\sqrt{3}}{2}\\)", "\\(-\\frac{\\sqrt{3}}{2}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{\\sqrt{2}}{2}\\)"], a: 0, e: "cos = √(1 - 1/4) = √3/2." },
+      { q: "Độ dài cung tròn có bán kính R = 10 cm, góc ở tâm 2 rad là:", o: ["20 cm", "5 cm", "10π cm", "20π cm"], a: 0, e: "l = R * α = 10 * 2 = 20 cm." },
+      { q: "Giá trị của biểu thức \\(\\sin^2 15^\\circ + \\sin^2 75^\\circ\\) bằng:", o: ["1", "0", "1/2", "2"], a: 0, e: "sin 75° = cos 15° => sin² 15° + cos² 15° = 1." },
+      { q: "Nếu \\(\\tan \\alpha = 2\\) thì \\(\\cot \\alpha\\) bằng:", o: ["1/2", "-2", "2", "-1/2"], a: 0, e: "cot = 1/tan = 1/2." }
+    ]
+  },
+  {
+    title: "Công thức cộng & Công thức nhân đôi",
+    src: "SGK Toán 11 • Chương I",
+    core: "<p><b>1. Công thức cộng:</b></p><ul><li>\\(\\cos(a - b) = \\cos a \\cos b + \\sin a \\sin b\\); \\(\\cos(a + b) = \\cos a \\cos b - \\sin a \\sin b\\).</li><li>\\(\\sin(a + b) = \\sin a \\cos b + \\cos a \\sin b\\); \\(\\sin(a - b) = \\sin a \\cos b - \\cos a \\sin b\\).</li><li>\\(\\tan(a + b) = \\frac{\\tan a + \\tan b}{1 - \\tan a \\tan b}\\); \\(\\tan(a - b) = \\frac{\\tan a - \\tan b}{1 + \\tan a \\tan b}\\).</li></ul><p><b>2. Công thức nhân đôi & hạ bậc:</b> \\[\\sin 2a = 2\\sin a \\cos a; \\quad \\cos 2a = \\cos^2 a - \\sin^2 a = 2\\cos^2 a - 1 = 1 - 2\\sin^2 a\\] \\[\\cos^2 a = \\frac{1 + \\cos 2a}{2}; \\quad \\sin^2 a = \\frac{1 - \\cos 2a}{2}\\]</p>",
+    formula: "\\[\\sin 2a = 2\\sin a \\cos a; \\quad \\cos 2a = 2\\cos^2 a - 1; \\quad \\cos^2 a = \\frac{1+\\cos 2a}{2}\\]",
+    note: "Ghi nhớ thần chú: 'Cos thì cos cos sin sin (trái dấu); Sin thì sin cos cos sin (cùng dấu)'.",
+    ex: [
+      ["Ví dụ 1: Tính chính xác giá trị góc không đặc biệt", "<b>Đề bài:</b> Tính \\(\\cos 75^\\circ = \\cos(45^\\circ + 30^\\circ)\\).<br><b>Lời giải:</b> \\(\\cos 75^\\circ = \\cos 45^\\circ \\cos 30^\\circ - \\sin 45^\\circ \\sin 30^\\circ = \\frac{\\sqrt{2}}{2} \\cdot \\frac{\\sqrt{3}}{2} - \\frac{\\sqrt{2}}{2} \\cdot \\frac{1}{2} = \\frac{\\sqrt{6} - \\sqrt{2}}{4}\\)."],
+      ["Ví dụ 2: Ứng dụng công thức nhân đôi", "<b>Đề bài:</b> Cho \\(\\sin x = \\frac{3}{5}\\) với \\(0 < x < \\frac{\\pi}{2}\\). Tính \\(\\sin 2x\\) và \\(\\cos 2x\\).<br><b>Lời giải:</b> \\(\\cos x = \\frac{4}{5}\\). \\(\\sin 2x = 2\\sin x \\cos x = 2 \\cdot \\frac{3}{5} \\cdot \\frac{4}{5} = \\frac{24}{25}\\). \\(\\cos 2x = 1 - 2\\sin^2 x = 1 - 2\\cdot \\frac{9}{25} = \\frac{7}{25}\\)."],
+      ["Ví dụ 3: Hạ bậc thu gọn biểu thức", "<b>Đề bài:</b> Rút gọn biểu thức \\(P = \\sin^4 x + \\cos^4 x\\).<br><b>Lời giải:</b> \\(P = (\\sin^2 x + \\cos^2 x)^2 - 2\\sin^2 x \\cos^2 x = 1 - 2(\\frac{\\sin 2x}{2})^2 = 1 - \\frac{1}{2}\\sin^2 2x\\)."],
+      ["Ví dụ 4: Công thức cộng tan", "<b>Đề bài:</b> Cho \\(\\tan a = 2, \\tan b = 3\\). Tính \\(\\tan(a + b)\\).<br><b>Lời giải:</b> \\(\\tan(a + b) = \\frac{2 + 3}{1 - 2(3)} = \\frac{5}{-5} = -1 \\implies a + b = \\frac{3\\pi}{4} + k\\pi\\)."]
+    ],
+    checks: [
+      { q: "Biểu thức \\(\\sin a \\cos b + \\cos a \\sin b\\) bằng:", o: ["\\(\\sin(a + b)\\)", "\\(\\sin(a - b)\\)", "\\(\\cos(a + b)\\)", "\\(\\cos(a - b)\\)"], a: 0, e: "Công thức cộng sin." },
+      { q: "Nếu \\(\\sin x = \\frac{1}{3}\\) thì \\(\\cos 2x\\) bằng:", o: ["7/9", "8/9", "1/9", "2/3"], a: 0, e: "cos 2x = 1 - 2 sin²x = 1 - 2(1/9) = 7/9." },
+      { q: "Giá trị của \\(\\sin 15^\\circ \\cos 15^\\circ\\) bằng:", o: ["1/4", "1/2", "√3/4", "1"], a: 0, e: "1/2 sin 30° = 1/4." },
+      { q: "Biểu thức \\(\\frac{1 - \\cos 2x}{2}\\) bằng:", o: ["\\(\\sin^2 x\\)", "\\(\\cos^2 x\\)", "\\(\\tan^2 x\\)", "\\(\\sin 2x\\)"], a: 0, e: "Công thức hạ bậc sin²x." },
+      { q: "Cho \\(\\tan x = 1/2\\). Giá trị \\(\\tan 2x\\) bằng:", o: ["4/3", "3/4", "1", "2/3"], a: 0, e: "tan 2x = 2(1/2) / (1 - 1/4) = 1 / (3/4) = 4/3." }
+    ]
+  },
+  {
+    title: "Công thức biến đổi tích - tổng & tổng - tích",
+    src: "SGK Toán 11 • Chương I",
+    core: "<p><b>1. Biến đổi tích thành tổng:</b></p><ul><li>\\(\\cos a \\cos b = \\frac{1}{2} [\\cos(a - b) + \\cos(a + b)]\\)</li><li>\\(\\sin a \\sin b = \\frac{1}{2} [\\cos(a - b) - \\cos(a + b)]\\)</li><li>\\(\\sin a \\cos b = \\frac{1}{2} [\\sin(a + b) + \\sin(a - b)]\\)</li></ul><p><b>2. Biến đổi tổng thành tích:</b> \\[\\cos u + \\cos v = 2\\cos\\frac{u+v}{2} \\cos\\frac{u-v}{2}; \\quad \\sin u + \\sin v = 2\\sin\\frac{u+v}{2} \\cos\\frac{u-v}{2}\\]</p>",
+    formula: "\\[\\cos a \\cos b = \\frac{1}{2}[\\cos(a-b)+\\cos(a+b)]; \\quad \\cos u + \\cos v = 2\\cos\\frac{u+v}{2}\\cos\\frac{u-v}{2}\\]",
+    note: "Ghi nhớ: 'Cos cộng cos bằng 2 cos cos; Cos trừ cos bằng trừ 2 sin sin; Sin cộng sin bằng 2 sin cos; Sin trừ sin bằng 2 cos sin'.",
+    ex: [
+      ["Ví dụ 1: Tích thành tổng tính giá trị", "<b>Đề bài:</b> Tính \\(A = \\cos 75^\\circ \\cos 15^\\circ\\).<br><b>Lời giải:</b> \\(A = \\frac{1}{2}[\\cos(75^\\circ - 15^\\circ) + \\cos(75^\\circ + 15^\\circ)] = \\frac{1}{2}[\\cos 60^\\circ + \\cos 90^\\circ] = \\frac{1}{2}(\\frac{1}{2} + 0) = \\frac{1}{4}\\)."],
+      ["Ví dụ 2: Tổng thành tích giải phương trình", "<b>Đề bài:</b> Giải phương trình \\(\\sin 3x + \\sin x = 0\\).<br><b>Lời giải:</b> \\(\\iff 2\\sin 2x \\cos x = 0 \\iff \\sin 2x = 0\\) hoặc \\(\\cos x = 0\\). Nghiệm gộp lại là \\(x = k\\frac{\\pi}{2} (k \\in \\mathbb{Z})\\)."],
+      ["Ví dụ 3: Rút gọn biểu thức tổng lượng giác", "<b>Đề bài:</b> Rút gọn \\(B = \\frac{\\sin x + \\sin 3x}{\\cos x + \\cos 3x}\\).<br><b>Lời giải:</b> \\(B = \\frac{2\\sin 2x \\cos x}{2\\cos 2x \\cos x} = \\frac{\\sin 2x}{\\cos 2x} = \\tan 2x\\)."],
+      ["Ví dụ 4: Tính tích các cosin góc nhân đôi", "<b>Đề bài:</b> Tính \\(C = \\cos \\frac{\\pi}{7} \\cos \\frac{2\\pi}{7} \\cos \\frac{4\\pi}{7}\\).<br><b>Lời giải:</b> Nhân hai vế với \\(8\\sin\\frac{\\pi}{7}\\) ta rút gọn được \\(C = -\\frac{1}{8}\\)."]
+    ],
+    checks: [
+      { q: "Biểu thức \\(\\cos 5x + \\cos 3x\\) bằng:", o: ["\\(2\\cos 4x \\cos x\\)", "\\(2\\sin 4x \\sin x\\)", "\\(\\cos 8x\\)", "\\(2\\cos 8x\\)"], a: 0, e: "2 cos((5x+3x)/2) cos((5x-3x)/2) = 2 cos 4x cos x." },
+      { q: "Biểu thức \\(\\sin 4x - \\sin 2x\\) bằng:", o: ["\\(2\\cos 3x \\sin x\\)", "\\(2\\sin 3x \\cos x\\)", "\\(\\sin 2x\\)", "\\(-2\\cos 3x \\sin x\\)"], a: 0, e: "2 cos 3x sin x." },
+      { q: "Giá trị của \\(\\sin 75^\\circ \\sin 15^\\circ\\) bằng:", o: ["1/4", "1/2", "√3/4", "1/8"], a: 0, e: "1/2 [cos 60° - cos 90°] = 1/2(1/2) = 1/4." },
+      { q: "Rút gọn \\(\\frac{\\sin 5x - \\sin 3x}{\\cos 5x + \\cos 3x}\\) thu được:", o: ["\\(\\tan x\\)", "\\(\\tan 4x\\)", "\\(\\cot x\\)", "\\(\\cot 4x\\)"], a: 0, e: "(2 cos 4x sin x) / (2 cos 4x cos x) = tan x." },
+      { q: "Biến đổi \\(\\sin x \\cos 3x\\) thành tổng ta được:", o: ["\\(\\frac{1}{2}(\\sin 4x - \\sin 2x)\\)", "\\(\\frac{1}{2}(\\sin 4x + \\sin 2x)\\)", "\\(\\frac{1}{2}(\\cos 4x - \\cos 2x)\\)", "\\(\\sin 4x - \\sin 2x\\)"], a: 0, e: "1/2 [sin 4x + sin(-2x)] = 1/2 [sin 4x - sin 2x]." }
+    ]
+  },
+  {
+    title: "Hàm số lượng giác y = sin x & y = cos x",
+    src: "SGK Toán 11 • Chương I",
+    core: "<p><b>1. Hàm số \\(y = \\sin x\\):</b></p><ul><li>Tập xác định \\(D = \\mathbb{R}\\); Tập giá trị \\([-1; 1]\\).</li><li>Hàm số <b>lẻ</b>: \\(\\sin(-x) = -\\sin x\\) (đồ thị nhận gốc \\(O\\) làm tâm đối xứng).</li><li>Tuần hoàn với chu kỳ \\(T = 2\\pi\\). Đồng biến trên \\((-\\frac{\\pi}{2} + k2\\pi; \\frac{\\pi}{2} + k2\\pi)\\).</li></ul><p><b>2. Hàm số \\(y = \\cos x\\):</b></p><ul><li>Tập xác định \\(D = \\mathbb{R}\\); Tập giá trị \\([-1; 1]\\).</li><li>Hàm số <b>chẵn</b>: \\(\\cos(-x) = \\cos x\\) (đồ thị nhận trục tung \\(Oy\\) làm trục đối xứng).</li><li>Tuần hoàn với chu kỳ \\(T = 2\\pi\\). Nghịch biến trên \\((k2\\pi; \\pi + k2\\pi)\\).</li></ul>",
+    formula: "\\[-1 \\le \\sin x \\le 1; \\quad -1 \\le \\cos x \\le 1; \\quad T_{\\sin(\\omega x)} = T_{\\cos(\\omega x)} = \\frac{2\\pi}{|\\omega|}\\]",
+    note: "Đồ thị hàm số sin x và cos x là các đường hình sin (sinusoid) lượn sóng liên tục.",
+    ex: [
+      ["Ví dụ 1: Tìm tập giá trị của hàm số lượng giác", "<b>Đề bài:</b> Tìm GTLN, GTNN của \\(y = 2\\sin 3x + 1\\).<br><b>Lời giải:</b> Vì \\(-1 \\le \\sin 3x \\le 1 \\implies -2 \\le 2\\sin 3x \\le 2 \\implies -1 \\le 2\\sin 3x + 1 \\le 3\\). Vậy \\(\\max y = 3, \\min y = -1\\)."],
+      ["Ví dụ 2: Tìm chu kỳ tuần hoàn", "<b>Đề bài:</b> Tìm chu kỳ tuần hoàn của \\(y = \\cos 4x\\).<br><b>Lời giải:</b> \\(T = \\frac{2\\pi}{|\\omega|} = \\frac{2\\pi}{4} = \\frac{\\pi}{2}\\)."],
+      ["Ví dụ 3: Xét tính chẵn lẻ", "<b>Đề bài:</b> Xét tính chẵn lẻ của \\(f(x) = x \\sin x\\).<br><b>Lời giải:</b> \\(f(-x) = (-x)\\sin(-x) = (-x)(-\\sin x) = x \\sin x = f(x)\\). Vậy hàm số là hàm số chẵn."],
+      ["Ví dụ 4: Tìm khoảng đồng biến", "<b>Đề bài:</b> Hàm số \\(y = \\sin x\\) đồng biến trên khoảng nào trong các khoảng: \\((0; \\pi)\\), \\((-\\frac{\\pi}{2}; \\frac{\\pi}{2})\\)?<br><b>Lời giải:</b> Hàm số \\(y = \\sin x\\) đồng biến trên khoảng \\((-\\frac{\\pi}{2}; \\frac{\\pi}{2})\\)."]
+    ],
+    checks: [
+      { q: "Tập giá trị của hàm số \\(y = 3\\sin x - 1\\) là:", o: ["[-4; 2]", "[-1; 1]", "[-3; 3]", "[-2; 4]"], a: 0, e: "-3 - 1 ≤ y ≤ 3 - 1 => [-4; 2]." },
+      { q: "Hàm số nào sau đây là hàm số chẵn?", o: ["\\(y = \\cos x\\)", "\\(y = \\sin x\\)", "\\(y = \\tan x\\)", "\\(y = \\cot x\\)"], a: 0, e: "cos(-x) = cos x nên là hàm chẵn." },
+      { q: "Chu kỳ của hàm số \\(y = \\sin 2x\\) là:", o: ["\\(\\pi\\)", "\\(2\\pi\\)", "\\(\\frac{\\pi}{2}\\)", "\\(4\\pi\\)"], a: 0, e: "T = 2π / 2 = π." },
+      { q: "Đồ thị hàm số \\(y = \\sin x\\) đi qua điểm nào sau đây?", o: ["(0; 0)", "(0; 1)", "(π/2; 0)", "(π; 1)"], a: 0, e: "sin(0) = 0 => (0; 0)." },
+      { q: "Hàm số \\(y = \\cos x\\) nghịch biến trên khoảng nào?", o: ["(0; π)", "(-π/2; π/2)", "(π; 2π)", "(-π; 0)"], a: 0, e: "cos x giảm từ 1 về -1 trên (0; π)." }
+    ]
+  },
+  {
+    title: "Hàm số lượng giác y = tan x & y = cot x",
+    src: "SGK Toán 11 • Chương I",
+    core: "<p><b>1. Hàm số \\(y = \\tan x = \\frac{\\sin x}{\\cos x}\\):</b></p><ul><li>Tập xác định \\(D = \\mathbb{R} \\setminus \\{\\frac{\\pi}{2} + k\\pi, k \\in \\mathbb{Z}\\}\\); Tập giá trị \\(\\mathbb{R}\\).</li><li>Hàm số <b>lẻ</b>, tuần hoàn với chu kỳ \\(T = \\pi\\). Luôn <b>đồng biến</b> trên từng khoảng xác định \\((-\\frac{\\pi}{2} + k\\pi; \\frac{\\pi}{2} + k\\pi)\\).</li></ul><p><b>2. Hàm số \\(y = \\cot x = \\frac{\\cos x}{\\sin x}\\):</b></p><ul><li>Tập xác định \\(D = \\mathbb{R} \\setminus \\{k\\pi, k \\in \\mathbb{Z}\\}\\); Tập giá trị \\(\\mathbb{R}\\).</li><li>Hàm số <b>lẻ</b>, tuần hoàn với chu kỳ \\(T = \\pi\\). Luôn <b>nghịch biến</b> trên từng khoảng xác định \\((k\\pi; \\pi + k\\pi)\\).</li></ul>",
+    formula: "\\[D_{\\tan} = \\mathbb{R}\\setminus\\left\\{\\frac{\\pi}{2}+k\\pi\\right\\}; \\quad D_{\\cot} = \\mathbb{R}\\setminus\\{k\\pi\\}; \\quad T_{\\tan(\\omega x)} = \\frac{\\pi}{|\\omega|}\\]",
+    note: "Hàm tan x và cot x không bị chặn (tập giá trị là ℝ), không có GTLN và GTNN trên tập xác định.",
+    ex: [
+      ["Ví dụ 1: Tìm tập xác định của hàm số tan", "<b>Đề bài:</b> Tìm tập xác định của \\(y = \\tan(2x - \\frac{\\pi}{4})\\).<br><b>Lời giải:</b> Điều kiện: \\(2x - \\frac{\\pi}{4} \\ne \\frac{\\pi}{2} + k\\pi \\iff 2x \\ne \\frac{3\\pi}{4} + k\\pi \\iff x \\ne \\frac{3\\pi}{8} + k\\frac{\\pi}{2} (k \\in \\mathbb{Z})\\)."],
+      ["Ví dụ 2: Tìm chu kỳ của hàm số tan", "<b>Đề bài:</b> Tìm chu kỳ của \\(y = \\tan 3x\\).<br><b>Lời giải:</b> \\(T = \\frac{\\pi}{|\\omega|} = \\frac{\\pi}{3}\\)."],
+      ["Ví dụ 3: Tính đơn điệu", "<b>Đề bài:</b> Khẳng định: 'Hàm số \\(y = \\tan x\\) đồng biến trên \\(\\mathbb{R}\\)' đúng hay sai?<br><b>Lời giải:</b> Sai! Hàm số chỉ đồng biến trên <b>từng khoảng xác định</b> \\((-\\frac{\\pi}{2} + k\\pi; \\frac{\\pi}{2} + k\\pi)\\), không đồng biến trên \\(\\mathbb{R}\\)."],
+      ["Ví dụ 4: Tìm tập xác định hàm số cot", "<b>Đề bài:</b> Tìm tập xác định của \\(y = \\cot(x + \\frac{\\pi}{3})\\).<br><b>Lời giải:</b> \\(x + \\frac{\\pi}{3} \\ne k\\pi \\iff x \\ne -\\frac{\\pi}{3} + k\\pi (k \\in \\mathbb{Z})\\)."]
+    ],
+    checks: [
+      { q: "Tập xác định của hàm số \\(y = \\cot x\\) là:", o: ["\\(\\mathbb{R} \\setminus \\{k\\pi, k \\in \\mathbb{Z}\\}\\)", "\\(\\mathbb{R} \\setminus \\{\\frac{\\pi}{2} + k\\pi\\}\\)", "\\(\\mathbb{R}\\)", "\\([-1; 1]\\)"], a: 0, e: "sin x ≠ 0 ⇔ x ≠ kπ." },
+      { q: "Chu kỳ tuần hoàn của hàm số \\(y = \\tan 2x\\) là:", o: ["\\(\\frac{\\pi}{2}\\)", "\\(\\pi\\)", "\\(2\\pi\\)", "\\(\\frac{\\pi}{4}\\)"], a: 0, e: "T = π/2." },
+      { q: "Hàm số \\(y = \\tan x\\) có tính chất nào sau đây?", o: ["Đồng biến trên từng khoảng xác định", "Nghịch biến trên ℝ", "Là hàm số chẵn", "Có tập giá trị [-1; 1]"], a: 0, e: "tan x luôn đồng biến trên từng khoảng xác định." },
+      { q: "Hàm số nào sau đây có tập giá trị là \\(\\mathbb{R}\\)?", o: ["\\(y = \\tan x\\)", "\\(y = \\sin x\\)", "\\(y = \\cos x\\)", "\\(y = \\sin^2 x\\)"], a: 0, e: "Tập giá trị của tan x là ℝ." },
+      { q: "Đồ thị hàm số \\(y = \\tan x\\) nhận các đường thẳng nào làm tiệm cận đứng?", o: ["\\(x = \\frac{\\pi}{2} + k\\pi\\)", "\\(x = k\\pi\\)", "\\(y = 1\\)", "\\(y = \\frac{\\pi}{2}\\)"], a: 0, e: "Tiệm cận đứng tại x = π/2 + kπ." }
+    ]
+  },
+  {
+    title: "Phương trình lượng giác cơ bản & Công thức nghiệm",
+    src: "SGK Toán 11 • Chương I",
+    core: "<p><b>1. Phương trình \\(\\sin x = m\\):</b> Có nghiệm khi \\(|m| \\le 1\\). Đưa về \\(\\sin x = \\sin \\alpha\\): \\[x = \\alpha + k2\\pi \\quad \\text{hoặc} \\quad x = \\pi - \\alpha + k2\\pi \\quad (k \\in \\mathbb{Z})\\]</p><p><b>2. Phương trình \\(\\cos x = m\\):</b> Có nghiệm khi \\(|m| \\le 1\\). Đưa về \\(\\cos x = \\cos \\alpha\\): \\[x = \\alpha + k2\\pi \\quad \\text{hoặc} \\quad x = -\\alpha + k2\\pi \\quad (k \\in \\mathbb{Z})\\]</p><p><b>3. Phương trình \\(\\tan x = m\\) và \\(\\cot x = m\\):</b> Luôn có nghiệm với mọi \\(m\\): \\[\\tan x = \\tan \\alpha \\iff x = \\alpha + k\\pi; \\quad \\cot x = \\cot \\alpha \\iff x = \\alpha + k\\pi\\]</p>",
+    formula: "\\[\\sin x = \\sin\\alpha \\iff \\begin{cases}x = \\alpha+k2\\pi \\\\ x = \\pi-\\alpha+k2\\pi\\end{cases}; \\quad \\cos x = \\cos\\alpha \\iff x = \\pm\\alpha+k2\\pi\\]",
+    note: "Trường hợp đặc biệt sin x = 0, ±1 và cos x = 0, ±1 chỉ có 1 họ nghiệm gộp.",
+    ex: [
+      ["Ví dụ 1: Giải phương trình sin cơ bản", "<b>Đề bài:</b> Giải phương trình \\(\\sin x = \\frac{1}{2}\\).<br><b>Lời giải:</b> \\(\\sin x = \\sin \\frac{\\pi}{6} \\iff x = \\frac{\\pi}{6} + k2\\pi\\) hoặc \\(x = \\pi - \\frac{\\pi}{6} + k2\\pi = \\frac{5\\pi}{6} + k2\\pi (k \\in \\mathbb{Z})\\)."],
+      ["Ví dụ 2: Giải phương trình cos cơ bản", "<b>Đề bài:</b> Giải phương trình \\(\\cos 2x = -\\frac{\\sqrt{2}}{2}\\).<br><b>Lời giải:</b> \\(\\cos 2x = \\cos \\frac{3\\pi}{4} \\iff 2x = \\pm \\frac{3\\pi}{4} + k2\\pi \\iff x = \\pm \\frac{3\\pi}{8} + k\\pi (k \\in \\mathbb{Z})\\)."],
+      ["Ví dụ 3: Tìm số nghiệm thuộc đoạn", "<b>Đề bài:</b> Tìm số nghiệm của \\(\\sin x = 0\\) trên đoạn \\([0; 3\\pi]\\).<br><b>Lời giải:</b> \\(x = k\\pi\\). Vì \\(0 \\le k\\pi \\le 3\\pi \\implies k \\in \\{0, 1, 2, 3\\}\\). Có 4 nghiệm: \\(0, \\pi, 2\\pi, 3\\pi\\)."],
+      ["Ví dụ 4: Phương trình tan cơ bản", "<b>Đề bài:</b> Giải phương trình \\(\\sqrt{3}\\tan x - 1 = 0\\).<br><b>Lời giải:</b> \\(\\tan x = \\frac{1}{\\sqrt{3}} = \\tan \\frac{\\pi}{6} \\iff x = \\frac{\\pi}{6} + k\\pi (k \\in \\mathbb{Z})\\)."]
+    ],
+    checks: [
+      { q: "Nghiệm của phương trình \\(\\cos x = 0\\) là:", o: ["\\(x = \\frac{\\pi}{2} + k\\pi\\)", "\\(x = k\\pi\\)", "\\(x = \\frac{\\pi}{2} + k2\\pi\\)", "\\(x = k2\\pi\\)"], a: 0, e: "cos x = 0 ⇔ x = π/2 + kπ." },
+      { q: "Phương trình \\(\\sin x = 2\\) có bao nhiêu nghiệm?", o: ["Vô nghiệm", "1", "2", "Vô số"], a: 0, e: "Vì 2 > 1 nên phương trình vô nghiệm." },
+      { q: "Nghiệm của phương trình \\(\\cos x = 1\\) là:", o: ["\\(x = k2\\pi\\)", "\\(x = k\\pi\\)", "\\(x = \\pi + k2\\pi\\)", "\\(x = \\frac{\\pi}{2} + k2\\pi\\)"], a: 0, e: "cos x = 1 ⇔ x = k2π." },
+      { q: "Số nghiệm của phương trình \\(\\sin 2x = 1\\) trên khoảng \\((0; 2\\pi)\\) là:", o: ["2", "1", "4", "3"], a: 0, e: "2x = π/2 + k2π ⇔ x = π/4 + kπ. Với x ∈ (0; 2π) có x = π/4, 5π/4 (2 nghiệm)." },
+      { q: "Nghiệm của phương trình \\(\\tan(x - 1) = 0\\) là:", o: ["\\(x = 1 + k\\pi\\)", "\\(x = k\\pi\\)", "\\(x = 1 + k2\\pi\\)", "\\(x = \\frac{\\pi}{4} + k\\pi\\)"], a: 0, e: "x - 1 = kπ ⇔ x = 1 + kπ." }
+    ]
+  },
+  {
+    title: "Phương trình quy về bậc nhất & bậc hai, Ứng dụng thực tế",
+    src: "SGK Toán 11 • Chương I",
+    core: "<p><b>1. Phương trình bậc hai:</b> Dạng \\(a \\sin^2 x + b \\sin x + c = 0\\) (đặt \\(t = \\sin x, |t| \\le 1\\)) hoặc theo \\(\\cos x\\).</p><p><b>2. Phương trình bậc nhất đối với sin và cos:</b> \\[a \\sin x + b \\cos x = c\\] Điều kiện có nghiệm: \\(a^2 + b^2 \\ge c^2\\). Chia hai vế cho \\(\\sqrt{a^2+b^2}\\) để đưa về dạng \\(\\sin(x + \\alpha) = \\frac{c}{\\sqrt{a^2+b^2}}\\).</p>",
+    formula: "\\[a\\sin x + b\\cos x = c \\iff \\sin(x+\\alpha) = \\frac{c}{\\sqrt{a^2+b^2}}; \\quad \\text{ĐK có nghiệm: } a^2+b^2 \\ge c^2\\]",
+    note: "Mô hình thực tế lượng giác: y = A cos(ωt + φ) + B biểu diễn hiện tượng lặp lại có chu kỳ.",
+    ex: [
+      ["Ví dụ 1: Giải phương trình bậc hai", "<b>Đề bài:</b> Giải phương trình \\(2\\cos^2 x - 3\\cos x + 1 = 0\\).<br><b>Lời giải:</b> Đặt \\(t = \\cos x (|t| \\le 1)\\). Phương trình: \\(2t^2 - 3t + 1 = 0 \\iff t = 1\\) hoặc \\(t = 1/2\\). Với \\(\\cos x = 1 \\iff x = k2\\pi\\); Với \\(\\cos x = 1/2 \\iff x = \\pm \\frac{\\pi}{3} + k2\\pi (k \\in \\mathbb{Z})\\)."],
+      ["Ví dụ 2: Phương trình a sin x + b cos x = c", "<b>Đề bài:</b> Giải phương trình \\(\\sin x + \\sqrt{3}\\cos x = 1\\).<br><b>Lời giải:</b> Chia 2 vế cho \\(\\sqrt{1+3} = 2\\): \\(\\frac{1}{2}\\sin x + \\frac{\\sqrt{3}}{2}\\cos x = \\frac{1}{2} \\iff \\sin(x + \\frac{\\pi}{3}) = \\sin \\frac{\\pi}{6} \\iff x = -\\frac{\\pi}{6} + k2\\pi\\) hoặc \\(x = \\frac{\\pi}{2} + k2\\pi\\)."],
+      ["Ví dụ 3: Mô hình bánh xe đu quay", "<b>Đề bài:</b> Chiều cao cabin đu quay là \\(h(t) = 30 - 25\\cos(\\frac{\\pi t}{15})\\) (m) với \\(t\\) tính bằng phút. Tìm chiều cao cao nhất và chu kỳ quay.<br><b>Lời giải:</b> Chiều cao lớn nhất \\(h_{\\max} = 30 - 25(-1) = 55\\) m. Chu kỳ quay \\(T = \\frac{2\\pi}{\\pi/15} = 30\\) phút."],
+      ["Ví dụ 4: Điều kiện có nghiệm chứa tham số", "<b>Đề bài:</b> Tìm \\(m\\) để phương trình \\(3\\sin x + 4\\cos x = m\\) có nghiệm.<br><b>Lời giải:</b> Điều kiện có nghiệm: \\(a^2 + b^2 \\ge c^2 \\iff 3^2 + 4^2 \\ge m^2 \\iff m^2 \\le 25 \\iff -5 \\le m \\le 5\\)."]
+    ],
+    checks: [
+      { q: "Phương trình \\(2\\sin^2 x - \\sin x - 1 = 0\\) có nghiệm là:", o: ["\\(x = \\frac{\\pi}{2} + k2\\pi, x = -\\frac{\\pi}{6} + k2\\pi, x = \\frac{7\\pi}{6} + k2\\pi\\)", "\\(x = k2\\pi\\)", "\\(x = \\pm \\frac{\\pi}{3} + k2\\pi\\)", "\\(x = \\frac{\\pi}{4} + k\\pi\\)"], a: 0, e: "sin x = 1 hoặc sin x = -1/2." },
+      { q: "Tìm m để phương trình \\(\\sin x + \\cos x = m\\) có nghiệm.", o: ["\\(-\\sqrt{2} \\le m \\le \\sqrt{2}\\)", "\\(-2 \\le m \\le 2\\)", "\\(-1 \\le m \\le 1\\)", "\\(m \\ge 2\\)"], a: 0, e: "1² + 1² ≥ m² ⇔ m² ≤ 2 ⇔ -√2 ≤ m ≤ √2." },
+      { q: "Phương trình \\(\\sqrt{3}\\sin x - \\cos x = 2\\) tương đương với:", o: ["\\(\\sin(x - \\frac{\\pi}{6}) = 1\\)", "\\(\\sin(x + \\frac{\\pi}{6}) = 1\\)", "\\(\\cos(x - \\frac{\\pi}{3}) = 1\\)", "\\(\\sin(x - \\frac{\\pi}{3}) = 1\\)"], a: 0, e: "Chia 2 vế cho 2: √3/2 sin x - 1/2 cos x = 1 ⇔ sin(x - π/6) = 1." },
+      { q: "Số giờ có ánh sáng của một thành phố biểu diễn bởi \\(L(t) = 3\\sin(\\frac{\\pi(t-80)}{182}) + 12\\). Ngày có nhiều giờ ánh sáng nhất có bao nhiêu giờ?", o: ["15 giờ", "12 giờ", "18 giờ", "24 giờ"], a: 0, e: "L_max = 3(1) + 12 = 15 giờ." },
+      { q: "Nhiệt độ trung bình trong ngày là \\(T(t) = 25 + 5\\sin(\\frac{\\pi t}{12})\\) (°C). Nhiệt độ thấp nhất trong ngày là:", o: ["20°C", "25°C", "30°C", "15°C"], a: 0, e: "T_min = 25 - 5 = 20°C." }
+    ]
+  }
+];
+
+const PRACTICE = [
+  { q: "Tập xác định của hàm số \\(y = \\frac{1}{\\sin x}\\) là:", o: ["\\(\\mathbb{R} \\setminus \\{k\\pi, k \\in \\mathbb{Z}\\}\\)", "\\(\\mathbb{R} \\setminus \\{\\frac{\\pi}{2} + k\\pi\\}\\)", "\\([-1; 1]\\)", "\\(\\mathbb{R}\\)"], a: 0, e: "sin x ≠ 0 ⇔ x ≠ kπ." },
+  { q: "Giá trị lớn nhất của hàm số \\(y = 2\\cos(x - \\frac{\\pi}{3}) + 3\\) là:", o: ["5", "3", "1", "2"], a: 0, e: "2(1) + 3 = 5." },
+  { q: "Nghiệm của phương trình \\(2\\cos x - \\sqrt{3} = 0\\) là:", o: ["\\(x = \\pm \\frac{\\pi}{6} + k2\\pi\\)", "\\(x = \\pm \\frac{\\pi}{3} + k2\\pi\\)", "\\(x = \\frac{\\pi}{6} + k2\\pi\\)", "\\(x = \\pm \\frac{\\pi}{6} + k\\pi\\)"], a: 0, e: "cos x = √3/2 ⇔ x = ±π/6 + k2π." },
+  { q: "Rút gọn biểu thức \\(A = \\cos(x + \\frac{\\pi}{4}) - \\cos(x - \\frac{\\pi}{4})\\) ta được:", o: ["\\(-\\sqrt{2}\\sin x\\)", "\\(\\sqrt{2}\\sin x\\)", "\\(-\\sqrt{2}\\cos x\\)", "\\(\\sqrt{2}\\cos x\\)"], a: 0, e: "-2 sin x sin(π/4) = -√2 sin x." },
+  { q: "Chu kỳ của hàm số \\(y = 3\\tan(2x + 1)\\) là:", o: ["\\(\\frac{\\pi}{2}\\)", "\\(\\pi\\)", "\\(2\\pi\\)", "\\(\\frac{\\pi}{4}\\)"], a: 0, e: "T = π/2." },
+  { q: "Số nghiệm của phương trình \\(\\sin x = \\frac{1}{2}\\) trên đoạn \\([0; 2\\pi]\\) là:", o: ["2", "1", "3", "4"], a: 0, e: "x = π/6 và x = 5π/6 (2 nghiệm)." },
+  { q: "Tìm \\(m\\) để phương trình \\(3\\sin x - 4\\cos x = 2m + 1\\) có nghiệm.", o: ["\\(-3 \\le m \\le 2\\)", "\\(-5 \\le m \\le 5\\)", "\\(-2 \\le m \\le 3\\)", "\\(m \\le 2\\)"], a: 0, e: "(2m+1)² ≤ 3² + 4² = 25 ⇔ -5 ≤ 2m+1 ≤ 5 ⇔ -6 ≤ 2m ≤ 4 ⇔ -3 ≤ m ≤ 2." },
+  { q: "Hàm số nào sau đây đồng biến trên khoảng \\((0; \\frac{\\pi}{2})\\)?", o: ["\\(y = \\sin x\\)", "\\(y = \\cos x\\)", "\\(y = \\cot x\\)", "\\(y = \\cos 2x\\)"], a: 0, e: "sin x tăng từ 0 lên 1 trên (0; π/2)." },
+  { q: "Phương trình \\(\\sin^2 x - 3\\sin x + 2 = 0\\) có nghiệm là:", o: ["\\(x = \\frac{\\pi}{2} + k2\\pi\\)", "\\(x = k2\\pi\\)", "\\(x = \\frac{\\pi}{2} + k\\pi\\)", "\\(x = \\pm \\frac{\\pi}{2} + k2\\pi\\)"], a: 0, e: "sin x = 1 (nhận) hoặc sin x = 2 (loại) => x = π/2 + k2π." },
+  { q: "Một con lắc lò xo dao động với phương trình li độ \\(x(t) = 4\\cos(10\\pi t - \\frac{\\pi}{3})\\) (cm). Biên độ dao động của con lắc là:", o: ["4 cm", "10 cm", "8 cm", "2 cm"], a: 0, e: "Biên độ A = 4 cm." },
+  { q: "Giá trị của biểu thức \\(P = \\sin 20^\\circ \\sin 40^\\circ \\sin 80^\\circ\\) bằng:", o: ["\\(\\frac{\\sqrt{3}}{8}\\)", "\\(\\frac{1}{8}\\)", "\\(\\frac{\\sqrt{3}}{4}\\)", "\\(\\frac{1}{4}\\)"], a: 0, e: "Công thức nhân ba: 1/4 sin 60° = √3/8." },
+  { q: "Số điểm biểu diễn nghiệm của phương trình \\(\\cos 4x = 0\\) trên đường tròn lượng giác là:", o: ["8", "4", "2", "6"], a: 0, e: "4x = π/2 + kπ ⇔ x = π/8 + kπ/4. Có 8 điểm trên đường tròn." }
+];
+
+const QUIZ_MC = [
+  { q: "Giá trị \\(\\cos(\\frac{\\pi}{3})\\) bằng:", o: ["1/2", "√3/2", "√2/2", "0"], a: 0, e: "cos 60° = 1/2." },
+  { q: "Hàm số \\(y = \\sin x\\) là hàm số:", o: ["Lẻ", "Chẵn", "Không chẵn không lẻ", "Vừa chẵn vừa lẻ"], a: 0, e: "sin(-x) = -sin x." },
+  { q: "Tập giá trị của hàm số \\(y = 2\\cos x + 1\\) là:", o: ["[-1; 3]", "[-2; 2]", "[-1; 1]", "[0; 3]"], a: 0, e: "2(-1)+1 = -1, 2(1)+1 = 3." },
+  { q: "Nghiệm của phương trình \\(\\sin x = 1\\) là:", o: ["\\(x = \\frac{\\pi}{2} + k2\\pi\\)", "\\(x = k2\\pi\\)", "\\(x = \\frac{\\pi}{2} + k\\pi\\)", "\\(x = \\pi + k2\\pi\\)"], a: 0, e: "x = π/2 + k2π." },
+  { q: "Chu kỳ của hàm số \\(y = \\cos(3x)\\) là:", o: ["\\(\\frac{2\\pi}{3}\\)", "\\(2\\pi\\)", "\\(\\frac{\\pi}{3}\\)", "\\(6\\pi\\)"], a: 0, e: "T = 2π/3." },
+  { q: "Biểu thức \\(\\cos^2 x - \\sin^2 x\\) bằng:", o: ["\\(\\cos 2x\\)", "\\(\\sin 2x\\)", "1", "-1"], a: 0, e: "Công thức nhân đôi cos 2x." },
+  { q: "Tập xác định của hàm số \\(y = \\tan x\\) là:", o: ["\\(\\mathbb{R} \\setminus \\{\\frac{\\pi}{2} + k\\pi\\}\\)", "\\(\\mathbb{R} \\setminus \\{k\\pi\\}\\)", "\\(\\mathbb{R}\\)", "[-1; 1]"], a: 0, e: "x ≠ π/2 + kπ." },
+  { q: "Nghiệm của phương trình \\(\\tan x = 0\\) là:", o: ["\\(x = k\\pi\\)", "\\(x = \\frac{\\pi}{2} + k\\pi\\)", "\\(x = k2\\pi\\)", "\\(x = 1 + k\\pi\\)"], a: 0, e: "tan x = 0 ⇔ x = kπ." },
+  { q: "Phương trình \\(\\cos x = -2\\) có bao nhiêu nghiệm?", o: ["0", "1", "2", "Vô số"], a: 0, e: "-2 < -1 => Vô nghiệm." },
+  { q: "Giá trị của \\(\\sin 75^\\circ\\) bằng:", o: ["\\(\\frac{\\sqrt{6} + \\sqrt{2}}{4}\\)", "\\(\\frac{\\sqrt{6} - \\sqrt{2}}{4}\\)", "\\(\\frac{\\sqrt{3}}{2}\\)", "\\(\\frac{1}{2}\\)"], a: 0, e: "sin(45°+30°) = (√6+√2)/4." },
+  { q: "Phương trình \\(\\sqrt{3}\\sin x + \\cos x = 2\\) có nghiệm là:", o: ["\\(x = \\frac{\\pi}{3} + k2\\pi\\)", "\\(x = \\frac{\\pi}{6} + k2\\pi\\)", "\\(x = k2\\pi\\)", "\\(x = \\frac{\\pi}{2} + k2\\pi\\)"], a: 0, e: "sin(x + π/6) = 1 ⇔ x + π/6 = π/2 + k2π ⇔ x = π/3 + k2π." },
+  { q: "Cho phương trình \\(\\cos 2x = 1/2\\). Nghiệm dương nhỏ nhất là:", o: ["\\(\\frac{\\pi}{6}\\)", "\\(\\frac{\\pi}{3}\\)", "\\(\\frac{\\pi}{12}\\)", "\\(\\frac{\\pi}{4}\\)"], a: 0, e: "2x = π/3 => x = π/6." }
+];
+
+const QUIZ_TF = [
+  {
+    context: "Cho hàm số \\(y = f(x) = 2\\sin(2x - \\frac{\\pi}{3}) + 1\\).",
+    items: [
+      { text: "a) Tập xác định của hàm số là \\(D = \\mathbb{R}\\).", ans: 1 },
+      { text: "b) Chu kỳ tuần hoàn của hàm số là \\(T = \\pi\\).", ans: 1 },
+      { text: "c) Giá trị lớn nhất của hàm số bằng 3 và giá trị nhỏ nhất bằng -1.", ans: 1 },
+      { text: "d) Hàm số đạt giá trị lớn nhất tại \\(x = \\frac{5\\pi}{12} + k\\pi (k \\in \\mathbb{Z})\\).", ans: 1 }
+    ]
+  },
+  {
+    context: "Cho phương trình lượng giác \\(2\\cos^2 x - \\cos x - 1 = 0\\).",
+    items: [
+      { text: "a) Phương trình có các nghiệm thỏa mãn \\(\\cos x = 1\\) hoặc \\(\\cos x = -\\frac{1}{2}\\).", ans: 1 },
+      { text: "b) Nghiệm của phương trình là \\(x = k2\\pi\\) hoặc \\(x = \\pm \\frac{2\\pi}{3} + k2\\pi (k \\in \\mathbb{Z})\\).", ans: 1 },
+      { text: "c) Trên khoảng \\((0; 2\\pi)\\), phương trình có đúng 2 nghiệm phân biệt.", ans: 0 },
+      { text: "d) Tổng tất cả các nghiệm của phương trình thuộc đoạn \\([0; 2\\pi]\\) bằng \\(4\\pi\\).", ans: 1 }
+    ]
+  },
+  {
+    context: "Cho biểu thức lượng giác \\(P(x) = \\frac{\\sin 3x - \\sin x}{\\cos 3x + \\cos x}\\).",
+    items: [
+      { text: "a) Biểu thức tử số rút gọn thành \\(2\\cos 2x \\sin x\\).", ans: 1 },
+      { text: "b) Biểu thức mẫu số rút gọn thành \\(2\\cos 2x \\cos x\\).", ans: 1 },
+      { text: "c) Rút gọn ta được \\(P(x) = \\tan x\\) với mọi \\(x\\) làm biểu thức có nghĩa.", ans: 1 },
+      { text: "d) Giá trị của \\(P(\\frac{\\pi}{6}) = \\sqrt{3}\\).", ans: 0 }
+    ]
+  },
+  {
+    context: "Mực nước tại một cảng biển (tính bằng mét) vào thời điểm \\(t\\) giờ sau nửa đêm được mô hình hóa bởi hàm số \\(h(t) = 3\\cos(\\frac{\\pi t}{6}) + 7\\) với \\(0 \\le t \\le 24\\).",
+    items: [
+      { text: "a) Chu kỳ dao động của mực nước biển là 12 giờ.", ans: 1 },
+      { text: "b) Mực nước biển cao nhất là 10 mét, xuất hiện lần đầu vào lúc nửa đêm (t = 0).", ans: 1 },
+      { text: "c) Mực nước biển thấp nhất là 4 mét vào lúc 6 giờ sáng (t = 6).", ans: 1 },
+      { text: "d) Trong 24 giờ, có đúng 4 lần mực nước đạt mức 7 mét.", ans: 1 }
+    ]
+  }
+];
+
+const QUIZ_SA = [
+  { q: "Giá trị lớn nhất của hàm số \\(y = 4\\sin 2x - 1\\) bằng bao nhiêu?", ans: ["3", "3.0"] },
+  { q: "Chu kỳ tuần hoàn \\(T\\) của hàm số \\(y = \\cos(4x)\\) bằng bao nhiêu (viết dạng phân số tối giản a/b dưới dạng số thập phân hoặc π/2)?", ans: ["π/2", "1.57"] },
+  { q: "Số nghiệm của phương trình \\(\\sin x = 0\\) trên đoạn \\([0; 4\\pi]\\) là bao nhiêu?", ans: ["5"] },
+  { q: "Tính giá trị của biểu thức \\(P = \\tan 20^\\circ \\tan 70^\\circ\\).", ans: ["1"] },
+  { q: "Cho phương trình \\(3\\sin x + 4\\cos x = m\\). Có bao nhiêu giá trị nguyên của \\(m\\) để phương trình có nghiệm?", ans: ["11"] },
+  { q: "Một bánh xe đu quay có bán kính 20 m quay với chu kỳ 10 phút. Tốc độ góc của cabin là bao nhiêu rad/phút (viết dưới dạng phân số tối giản π/k, nhập giá trị k)?", ans: ["5"] }
+];
+
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+function typeset(target){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise(target ? [target] : undefined).then(() => setTimeout(fitMath, 20)).catch(err => console.warn(err));
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+function goTab(id){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.section').forEach(s => {
+    s.style.display = (s.id === id) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + id);
+  if(activeToc) activeToc.classList.add('active');
+
+  if(id === 'summary') renderSummary();
+  if(id === 'learn') drawTrig();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  setTimeout(() => typeset(document.getElementById(id)), 40);
+}
+
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = '#7eeeff';
+  } else {
+    st_profile.textContent = 'Chưa lưu';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => `<div class="card" style="margin:10px 0">
+    <b>Tình huống ${i+1}:</b> ${w.q}
+    <div style="margin-top:8px">
+      ${w.o.map((opt, oi) => {
+        const isSel = saved[i] === oi;
+        return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${u.title}</b>
+          <small>${u.src} • 4 Ví dụ • 5 Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <div>${u.core}</div>
+        <div class="formula">${u.formula}</div>
+        <div class="callout warn">${u.note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 CÁC VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${u.ex.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${u.checks.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  let correct = 0;
+  u.checks.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span style="color:#54e3b4;font-weight:bold">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span style="color:#ff8095;font-weight:bold">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/5)';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/5</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/5)';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/5</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => `<div class="card" style="margin:10px 0" id="prCard${i}">
+    <b>Câu ${i+1}:</b> ${p.q}
+    <div style="margin-top:8px">
+      ${p.o.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === p.a ? 'correct' : 'wrong') : ''}">
+        <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+    <div id="prFb${i}" style="margin-top:6px">
+      ${saved[i] ? `<div class="callout ${saved[i].sel === p.a ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === p.a ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+p.a)})<br><small>${p.e}</small></div>` : ''}
+    </div>
+  </div>`).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === p.a };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      ${q.o.map((opt, oi) => `<label class="option">
+        <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => `<div class="card" style="margin:8px 0">
+    <p><b>Câu ${i+1}:</b> ${q.context}</p>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+      ${q.items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+        <span style="font-size:14px">${it.text}</span>
+        <div style="display:flex;gap:8px">
+          <label style="font-size:13px;font-weight:900;color:#54e3b4;cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> Đúng</label>
+          <label style="font-size:13px;font-weight:900;color:#ff8095;cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> Sai</label>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === q.a) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    q.items.forEach((it, ii) => {
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === it.ans) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    if(q.ans.some(acc => String(acc).trim().toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    code: p.code || '',
+    lesson: 'CHỦ ĐỀ 5: HÀM SỐ & PHƯƠNG TRÌNH LƯỢNG GIÁC',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU chủ đề này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại dữ liệu thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+/* ==================== MATH LAB TRIG CIRCLE CANVAS ==================== */
+function drawTrig(){
+  const canvas = document.getElementById('graphCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const deg = +document.getElementById('paramAngle').value;
+  const rad = (deg * Math.PI) / 180;
+
+  document.getElementById('valAngle').textContent = `${deg}° (${(rad/Math.PI).toFixed(2)}π rad)`;
+
+  const originX = w / 2, originY = h / 2;
+  const R = 110;
+
+  // Grid / Axes
+  ctx.strokeStyle = '#23496d'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(originX - R - 30, originY); ctx.lineTo(originX + R + 30, originY); ctx.stroke(); // Cos axis (Ox)
+  ctx.beginPath(); ctx.moveTo(originX, originY - R - 30); ctx.lineTo(originX, originY + R + 30); ctx.stroke(); // Sin axis (Oy)
+
+  ctx.fillStyle = '#55e6ff'; ctx.font = 'bold 12px Inter, sans-serif';
+  ctx.fillText('Trục Cos', originX + R + 5, originY - 8);
+  ctx.fillText('Trục Sin', originX + 8, originY - R - 12);
+
+  // Unit Circle
+  ctx.strokeStyle = '#396d96'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(originX, originY, R, 0, Math.PI*2); ctx.stroke();
+
+  // Angle Point M(cos, sin)
+  const cosV = Math.cos(rad);
+  const sinV = Math.sin(rad);
+  const tanV = Math.abs(cosV) > 0.001 ? Math.tan(rad).toFixed(2) : 'Vô cùng';
+
+  const px = originX + cosV * R;
+  const py = originY - sinV * R;
+
+  // Projections
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = '#ffd45b'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, originY); ctx.stroke(); // Cos projection
+  ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(originX, py); ctx.stroke(); // Sin projection
+  ctx.setLineDash([]);
+
+  // Radius OM
+  ctx.strokeStyle = '#54e3b4'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(originX, originY); ctx.lineTo(px, py); ctx.stroke();
+
+  // Angle arc
+  ctx.strokeStyle = '#ffd45b'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(originX, originY, 28, 0, -rad, true); ctx.stroke();
+
+  // Point M
+  ctx.fillStyle = '#ff8095';
+  ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI*2); ctx.fill();
+  ctx.fillText(`M(${cosV.toFixed(2)}; ${sinV.toFixed(2)})`, px + 8, py - 6);
+
+  document.getElementById('graphInfo').innerHTML = `Góc \\(\\alpha = ${deg}^\\circ\\)<br>• \\(\\cos(${deg}^\\circ) = ${cosV.toFixed(3)}\\)<br>• \\(\\sin(${deg}^\\circ) = ${sinV.toFixed(3)}\\)<br>• \\(\\tan(${deg}^\\circ) = ${tanV}\\)`;
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  setTimeout(() => {
+    drawTrig();
+    typeset();
+  }, 120);
+});
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

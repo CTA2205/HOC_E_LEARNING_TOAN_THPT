@@ -1,0 +1,1282 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuyên đề 25: Giới Hạn & Hàm Số Liên Tục | E-Learning Thầy Cường</title>
+  
+  <!-- Fonts Luxury & Modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- MathJax Configuration with SVG -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' },
+      startup: {
+        pageReady: () => {
+          return MathJax.startup.defaultPageReady().then(() => {
+            if (window.fitMath) window.fitMath();
+          });
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --bg-body: #060913;
+      --bg-sidebar: #0a0f1d;
+      --bg-surface: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --bg-card-hover: rgba(30, 41, 59, 0.95);
+      --bg-input: #131d35;
+      
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa820a;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+      
+      --cyan-accent: #00f2fe;
+      --cyan-glow: rgba(0, 242, 254, 0.2);
+      --blue-royal: #3b82f6;
+      --emerald-accent: #10b981;
+      --rose-accent: #f43f5e;
+      --purple-accent: #a855f7;
+
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --text-gold: #f59e0b;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --border-focus: #38bdf8;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
+      --shadow-gold: 0 8px 32px rgba(212, 175, 55, 0.15);
+
+      --sidebar-width: 320px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.04) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-body); }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: var(--radius-full); border: 2px solid var(--bg-body); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-primary); }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, transparent 100%);
+    }
+    .brand-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+    .back-home-btn:hover { background: var(--gold-primary); color: #000; border-color: var(--gold-primary); }
+
+    .instructor-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .instructor-name { font-size: 0.85rem; font-weight: 700; color: #fff; }
+    .instructor-school { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .lesson-meta-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: var(--radius-sm);
+      color: #60a5fa;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    .side-progress-card {
+      margin: 16px 20px;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.6));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+    }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .progress-title { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .progress-score { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--gold-light); }
+    .progress-bar-container { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: var(--radius-full); overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--gold-gradient); border-radius: var(--radius-full); transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .progress-rank { margin-top: 10px; font-size: 0.75rem; font-weight: 600; color: var(--cyan-accent); }
+
+    .nav-list { list-style: none; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+    .nav-item.active { color: #000; background: var(--gold-gradient); font-weight: 700; box-shadow: var(--shadow-gold); }
+    .nav-badge { margin-left: auto; font-size: 0.7rem; padding: 2px 7px; border-radius: var(--radius-full); background: rgba(0, 0, 0, 0.2); }
+
+    .unit-jump-box { padding: 10px 20px 20px; border-top: 1px solid var(--border-subtle); }
+    .unit-jump-title { font-size: 0.7rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px; }
+    .unit-jump-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .unit-jump-btn {
+      padding: 6px 0; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); color: var(--text-muted); font-size: 0.72rem; font-weight: 700; text-align: center; cursor: pointer;
+    }
+    .unit-jump-btn:hover { background: rgba(212, 175, 55, 0.15); border-color: var(--gold-primary); color: #fff; }
+
+    .main { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; }
+    .hero-header { padding: 36px 40px 24px; background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, transparent 100%); border-bottom: 1px solid var(--border-subtle); }
+    .hero-kicker { font-size: 0.8rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-primary); margin-bottom: 8px; }
+    .hero-badge { display: inline-block; padding: 4px 10px; background: rgba(212, 175, 55, 0.15); border: 1px solid var(--border-gold); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 800; color: var(--gold-light); margin-bottom: 12px; }
+    .hero-title { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; line-height: 1.25; color: #fff; margin-bottom: 10px; }
+    .hero-desc { color: var(--text-muted); font-size: 0.95rem; max-width: 860px; }
+
+    .tab-bar-container { position: sticky; top: 0; z-index: 90; background: rgba(6, 9, 19, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle); padding: 0 40px; }
+    .tab-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 16px 18px; background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); font-family: var(--font-main); font-size: 0.9rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { color: var(--gold-primary); border-bottom-color: var(--gold-primary); }
+
+    .tab-content-area { padding: 36px 40px 80px; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .tab-panel { display: none; animation: fadeIn 0.4s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .royal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 28px; box-shadow: var(--shadow-sm); }
+    .card-header-luxury { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+    .card-title-luxury { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; }
+    .card-title-luxury .icon-badge { width: 36px; height: 36px; border-radius: var(--radius-md); background: rgba(212, 175, 55, 0.12); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; color: var(--gold-light); }
+
+    .formula-box { background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(15, 23, 42, 0.8) 100%); border: 1px solid var(--border-gold); border-radius: var(--radius-md); padding: 20px; margin: 18px 0; }
+    .formula-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--gold-primary); margin-bottom: 8px; }
+    .formula-content { font-size: 1.05rem; color: #fff; overflow-x: auto; }
+
+    .math-lab-box { background: linear-gradient(135deg, #0b1329 0%, #060913 100%); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 32px; }
+    .lab-controls { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; padding: 16px; background: rgba(0, 0, 0, 0.3); border-radius: var(--radius-md); }
+    .control-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+    .control-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .slider-input { -webkit-appearance: none; width: 100%; height: 6px; background: #1e293b; border-radius: var(--radius-full); outline: none; }
+    .slider-input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--cyan-accent); cursor: pointer; }
+
+    .example-card { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px; }
+    .example-title { font-weight: 700; color: var(--gold-light); font-size: 0.95rem; margin-bottom: 8px; }
+    .btn-toggle-solution { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(212, 175, 55, 0.1); border: 1px solid var(--border-gold); border-radius: var(--radius-sm); color: var(--gold-light); font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .solution-body { display: none; margin-top: 14px; padding: 16px; background: rgba(0, 0, 0, 0.3); border-left: 3px solid var(--gold-primary); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.9rem; color: #e2e8f0; }
+
+    .qc-block { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: var(--radius-md); padding: 20px; margin-top: 20px; }
+    .qc-badge { display: inline-block; padding: 3px 8px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: var(--radius-sm); color: #60a5fa; font-size: 0.72rem; font-weight: 800; margin-bottom: 10px; }
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+    .opt-btn { padding: 12px 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-main); font-size: 0.88rem; text-align: left; cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; gap: 10px; }
+    .opt-btn:hover { background: rgba(255, 255, 255, 0.07); }
+    .opt-btn.selected { border-color: var(--border-focus); background: rgba(56, 189, 248, 0.1); }
+    .opt-btn.correct { border-color: var(--emerald-accent) !important; background: rgba(16, 185, 129, 0.15) !important; color: #34d399 !important; }
+    .opt-btn.wrong { border-color: var(--rose-accent) !important; background: rgba(244, 63, 94, 0.15) !important; color: #fb7185 !important; }
+
+    .feedback-box { margin-top: 12px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.85rem; display: none; }
+    .feedback-box.correct { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; display: block; }
+    .feedback-box.wrong { background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); color: #fb7185; display: block; }
+
+    .lux-input { width: 100%; padding: 12px 16px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: #fff; font-size: 0.9rem; }
+    .lux-input:focus { outline: none; border-color: var(--gold-primary); box-shadow: 0 0 12px var(--gold-glow); }
+
+    .lux-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: var(--transition-smooth); border: none; text-decoration: none; }
+    .lux-btn-gold { background: var(--gold-gradient); color: #000; box-shadow: var(--shadow-gold); }
+    .lux-btn-gold:hover { transform: translateY(-2px); }
+    .lux-btn-outline { background: transparent; border: 1px solid var(--border-gold); color: var(--gold-light); }
+
+    @media (max-width: 1024px) {
+      .sidebar { display: none; }
+      .tab-bar-container { padding: 0 20px; }
+      .tab-content-area { padding: 24px 20px 60px; }
+      .hero-header { padding: 28px 20px; }
+      .hero-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-header">
+        <div class="brand-logo">💎 PQC.E-LEARNING</div>
+        <a href="../index.html" class="back-home-btn">🏛️ CỔNG CHÍNH ➔</a>
+      </div>
+      <div class="instructor-box">
+        <div class="instructor-name">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div class="instructor-school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="lesson-meta-badge">TOÁN 11-12 • GIỚI HẠN & LIÊN TỤC</div>
+    </div>
+
+    <div class="side-progress-card">
+      <div class="progress-top">
+        <span class="progress-title">Tiến độ bài học</span>
+        <span class="progress-score" id="sideProgressText">0%</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="sideProgressBar"></div>
+      </div>
+      <div class="progress-rank" id="sideProgressRank">
+        <span>🌱 Tập Sự</span>
+      </div>
+    </div>
+
+    <ul class="nav-list">
+      <li class="nav-item active" onclick="switchTab('start')">
+        <span>🎯 0. Hồ Sơ & Mục Tiêu</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('warmup')">
+        <span>⚡ 1. Khởi Động (8 Câu)</span>
+        <span class="nav-badge" id="badgeWarmup">0/8</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('learn')">
+        <span>📚 2. Bài Học & Math Lab</span>
+        <span class="nav-badge" id="badgeLearn">0/8 ĐV</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('practice')">
+        <span>✍️ 3. Luyện Tập Vận Dụng</span>
+        <span class="nav-badge" id="badgePractice">0/12</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('quiz')">
+        <span>🏆 4. Đề Kiểm Tra (10.0đ)</span>
+        <span class="nav-badge" id="badgeQuiz">10.0đ</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('summary')">
+        <span>📜 5. Tổng Kết & Nộp Bài</span>
+      </li>
+    </ul>
+
+    <div class="unit-jump-box">
+      <div class="unit-jump-title">Nhảy nhanh đơn vị bài học</div>
+      <div class="unit-jump-grid">
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(1);">ĐV 1</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(2);">ĐV 2</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(3);">ĐV 3</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(4);">ĐV 4</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(5);">ĐV 5</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(6);">ĐV 6</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(7);">ĐV 7</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(8);">ĐV 8</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="hero-header">
+      <div class="hero-kicker">CHƯƠNG III: GIỚI HẠN VÀ HÀM SỐ LIÊN TỤC • TOÁN 11 GDPT 2018</div>
+      <div class="hero-badge">CHUYÊN ĐỀ 25</div>
+      <h1 class="hero-title">Giới Hạn Dãy Số, Hàm Số & Hàm Số Liên Tục</h1>
+      <p class="hero-desc">Làm chủ các kỹ thuật khử dạng vô định \(\frac{0}{0}, \frac{\infty}{\infty}, \infty - \infty\), giới hạn một bên, khảo sát tính liên tục tại một điểm và ứng dụng định lý Bolzano chứng minh nghiệm phương trình.</p>
+    </header>
+
+    <div class="tab-bar-container">
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tabBtn-start" onclick="switchTab('start')">🎯 Mục tiêu & Hồ sơ</button>
+        <button class="tab-btn" id="tabBtn-warmup" onclick="switchTab('warmup')">⚡ Khởi động</button>
+        <button class="tab-btn" id="tabBtn-learn" onclick="switchTab('learn')">📚 Bài học & Math Lab</button>
+        <button class="tab-btn" id="tabBtn-practice" onclick="switchTab('practice')">✍️ Luyện tập</button>
+        <button class="tab-btn" id="tabBtn-quiz" onclick="switchTab('quiz')">🏆 Kiểm tra năng lực</button>
+        <button class="tab-btn" id="tabBtn-summary" onclick="switchTab('summary')">📜 Tổng kết & Báo cáo</button>
+      </div>
+    </div>
+
+    <div class="tab-content-area">
+      
+      <!-- TAB 0 -->
+      <section id="tab-start" class="tab-panel active">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">👤</span> Hồ Sơ Học Viên & Thiết Lập Phòng Học</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 20px;">
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Họ và tên học sinh:</label>
+              <input type="text" id="studentName" class="lux-input" value="Học viên Royal">
+            </div>
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Lớp / Trường:</label>
+              <input type="text" id="studentClass" class="lux-input" value="12 Toán - Trường Thực Hành Sư Phạm">
+            </div>
+          </div>
+          <button class="lux-btn lux-btn-gold" onclick="saveProfile();">💾 Lưu Thông Tin & Bắt Đầu Học</button>
+        </div>
+
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">🎯</span> Yêu Cầu Cần Đạt Chuẩn GDPT 2018</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 1: Giới Hạn Dãy Số</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Tính chính xác giới hạn hữu hạn và vô cực của dãy đa thức, phân thức hữu tỉ và cấp số nhân lùi vô hạn khi \(n \to +\infty\).</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 2: Khử Dạng Vô Định</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Sử dụng linh hoạt kỹ thuật phân tích nhân tử chung và nhân lượng liên hợp bậc 2, bậc 3 để khử dạng \(\frac{0}{0}, \infty - \infty\).</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 3: Hàm Số Liên Tục</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Xét tính liên tục tại một điểm \(\lim\limits_{x \to x_0} f(x) = f(x_0)\), tìm tham số \(m\) để hàm số liên tục trên tập xác định.</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 4: Định Lý Trung Gian</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Vận dụng định lý \(f(a) \cdot f(b) < 0\) để chứng minh phương trình đại số có ít nhất một nghiệm trên khoảng \((a; b)\).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1 -->
+      <section id="tab-warmup" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">⚡</span> Khởi Động Nhanh: 8 Tình Huống Giới Hạn Cơ Bản</h2>
+            <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700;">8 Câu Nhận Biết</span>
+          </div>
+          <div id="warmupContainer"></div>
+          <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+            <button class="lux-btn lux-btn-gold" onclick="submitWarmup();">🔒 Khóa & Chấm Điểm Khởi Động</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2 -->
+      <section id="tab-learn" class="tab-panel">
+        
+        <!-- Interactive Math Lab -->
+        <div class="math-lab-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h3 style="color: var(--cyan-accent); font-family: var(--font-display); font-size: 1.2rem;">
+              🔬 Math Lab: Khảo Sát Giới Hạn Khử Dạng \(\frac{0}{0}\) & Điểm Gián Đoạn / Liên Tục
+            </h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">Limit & Continuity Visualizer</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Khảo sát hàm phân nhánh \(f(x) = \frac{x^2 - a^2}{x - a}\) khi \(x \ne a\) và \(f(a) = m\). Điều chỉnh tham số \(m\) để "lấp đầy lỗ thủng" làm hàm số liên tục.</p>
+          
+          <div style="display: flex; justify-content: center; margin: 16px 0;">
+            <canvas id="limitCanvas" width="640" height="260" style="background: #020617; border-radius: var(--radius-md); border: 1px solid rgba(0, 242, 254, 0.2); max-width: 100%;"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <span class="control-label">Điểm tới hạn \(a\): <strong id="lblLimitA" style="color: var(--gold-light);">2.0</strong></span>
+              <input type="range" id="slLimitA" class="slider-input" min="1.0" max="4.0" step="0.5" value="2.0" oninput="updateLimitLab()">
+            </div>
+            <div class="control-group">
+              <span class="control-label">Giá trị gán \(f(a) = m\): <strong id="lblLimitM" style="color: var(--cyan-accent);">4.0</strong></span>
+              <input type="range" id="slLimitM" class="slider-input" min="0.0" max="8.0" step="0.2" value="4.0" oninput="updateLimitLab()">
+            </div>
+          </div>
+          <div id="labLimitStats" style="margin-top: 12px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--gold-light); background: rgba(0,0,0,0.4); padding: 10px 16px; border-radius: var(--radius-sm);"></div>
+        </div>
+
+        <!-- 8 UNITS -->
+        <div id="unitsContainer"></div>
+      </section>
+
+      <!-- TAB 3 -->
+      <section id="tab-practice" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">✍️</span> 12 Câu Luyện Tập Vận Dụng Giới Hạn & Liên Tục</h2>
+            <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700;">12 Câu Trắc Nghiệm 4 Phương Án</span>
+          </div>
+          <div id="practiceContainer"></div>
+          <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+            <button class="lux-btn lux-btn-gold" onclick="submitPractice();">Chấm Điểm Luyện Tập</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4 -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <div>
+              <h2 class="card-title-luxury"><span class="icon-badge">🏆</span> Đề Kiểm Tra Đánh Giá Năng Lực Chuẩn Bộ GD&ĐT</h2>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">Thời gian làm bài: 45 phút • Tổng điểm: 10.0 điểm</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span id="quizTimer" style="font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; color: var(--rose-accent);">45:00</span>
+              <button class="lux-btn lux-btn-outline" style="padding: 6px 14px; font-size: 0.8rem;" onclick="startQuizTimer()">▶️ Bắt Đầu Tính Giờ</button>
+            </div>
+          </div>
+
+          <!-- PHẦN I -->
+          <div style="margin-bottom: 30px;">
+            <div style="background: rgba(212, 175, 55, 0.1); border-left: 4px solid var(--gold-primary); padding: 10px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 16px;">
+              <strong style="color: var(--gold-light);">PHẦN I: TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</strong> (12 câu × 0.25đ = 3.0 điểm)
+            </div>
+            <div id="quizMCContainer"></div>
+          </div>
+
+          <!-- PHẦN II -->
+          <div style="margin-bottom: 30px;">
+            <div style="background: rgba(59, 130, 246, 0.1); border-left: 4px solid var(--blue-royal); padding: 10px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 16px;">
+              <strong style="color: #93c5fd;">PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI</strong> (4 câu × 1.0đ = 4.0 điểm • Chấm lũy tiến: 1 ý = 0.1đ, 2 ý = 0.25đ, 3 ý = 0.5đ, 4 ý = 1.0đ)
+            </div>
+            <div id="quizTFContainer"></div>
+          </div>
+
+          <!-- PHẦN III -->
+          <div style="margin-bottom: 30px;">
+            <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--emerald-accent); padding: 10px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 16px;">
+              <strong style="color: #6ee7b7;">PHẦN III: TRẮC NGHIỆM TRẢ LỜI NGẮN</strong> (6 câu × 0.5đ = 3.0 điểm)
+            </div>
+            <div id="quizSAContainer"></div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 14px; margin-top: 20px;">
+            <button class="lux-btn lux-btn-gold" onclick="submitQuizFinal()">🔒 Nộp Bài & Khóa Kết Quả Đề Kiểm Tra</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5 -->
+      <section id="tab-summary" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">📜</span> Bảng Tổng Kết Kết Quả Học Tập & Nộp Báo Cáo</h2>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">1. Khởi Động</div>
+              <div id="sumWarmup" style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--cyan-accent); margin-top: 4px;">0/8</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">2. Quick Check Bài Học</div>
+              <div id="sumLearn" style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--gold-light); margin-top: 4px;">0/40</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">3. Luyện Tập</div>
+              <div id="sumPractice" style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--purple-accent); margin-top: 4px;">0/12</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">4. Điểm Đề Kiểm Tra</div>
+              <div id="sumQuiz" style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--emerald-accent); margin-top: 4px;">0.00 / 10.0</div>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-title">BẢNG VÀNG QUY TẮC TÍNH GIỚI HẠN & HÀM SỐ LIÊN TỤC</div>
+            <div class="formula-content" style="font-size: 0.95rem; line-height: 1.8;">
+              • <strong>Giới hạn hàm số tại \(x_0\):</strong> Tồn tại \(\lim\limits_{x \to x_0} f(x) = L \Leftrightarrow \lim\limits_{x \to x_0^+} f(x) = \lim\limits_{x \to x_0^-} f(x) = L\).<br>
+              • <strong>Khử dạng \(\frac{0}{0}\):</strong> Phân tích nhân tử \(\frac{(x-x_0)A(x)}{(x-x_0)B(x)}\) hoặc nhân liên hợp \(\sqrt{A} - \sqrt{B} = \frac{A - B}{\sqrt{A} + \sqrt{B}}\).<br>
+              • <strong>Khử dạng \(\frac{\infty}{\infty}\):</strong> Chia cả tử và mẫu cho lũy thừa bậc cao nhất của \(x\) (hoặc \(n\)).<br>
+              • <strong>Hàm số liên tục tại \(x_0\):</strong> \(\lim\limits_{x \to x_0} f(x) = f(x_0)\).<br>
+              • <strong>Định lý Bolzano (Nghiệm phương trình):</strong> \(f(x)\) liên tục trên \([a; b]\) và \(f(a) \cdot f(b) < 0 \Rightarrow \exists c \in (a; b): f(c) = 0\).
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px;">
+            <button class="lux-btn lux-btn-gold" onclick="syncToGoogleSheets()">📤 Nộp Kết Quả Lên Máy Chủ Giáo Viên</button>
+            <button class="lux-btn lux-btn-outline" onclick="resetAllProgress()">🔄 Đặt Lại Toàn Bộ Tiến Độ</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    /* ==================== GLOBAL CONFIG & DATA ==================== */
+    const STORAGE_KEY = 'pqc_cd_25_gioi_han_lien_tuc';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+    let state = {
+      profile: { name: 'Học viên Royal', class: '12 Toán' },
+      warmupAnswers: {},
+      learnChecks: {},
+      practiceAnswers: {},
+      quizMC: {},
+      quizTF: {},
+      quizSA: {},
+      quizTimeLeft: 45 * 60,
+      quizTimerId: null
+    };
+
+    /* 8 WARMUP QUESTIONS */
+    const WARMUPS = [
+      { q: "Giới hạn \\(\\lim\\limits_{n \\to \\infty} \\frac{1}{n}\\) bằng:", opts: ["0", "1", "+\\infty", "Không tồn tại"], ans: 0, exp: "Khi mẫu số tiến đến vô cực thì phân số tiến về 0." },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to 2} (3x - 1)\\) bằng:", opts: ["5", "6", "4", "7"], ans: 0, exp: "\\(3(2) - 1 = 5\\)." },
+      { q: "Giới hạn \\(\\lim\\limits_{n \\to \\infty} \\frac{2n + 1}{n - 3}\\) bằng:", opts: ["2", "1", "-1/3", "+\\infty"], ans: 0, exp: "Chia cả tử và mẫu cho n được giới hạn 2." },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to 1} \\frac{x^2 - 1}{x - 1}\\) bằng:", opts: ["2", "0", "1", "+\\infty"], ans: 0, exp: "\\(\\lim\\limits_{x \\to 1} (x+1) = 2\\)." },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} x^3\\) bằng:", opts: ["+\\infty", "-\\infty", "0", "3"], ans: 0, exp: "Lũy thừa bậc 3 tiến đến dương vô cực." },
+      { q: "Cho \\(\\lim\\limits_{x \\to 2^+} f(x) = 3\\) và \\(\\lim\\limits_{x \\to 2^-} f(x) = 3\\). Khi đó \\(\\lim\\limits_{x \\to 2} f(x)\\) bằng:", opts: ["3", "6", "0", "Không tồn tại"], ans: 0, exp: "Hai giới hạn một bên bằng nhau nên giới hạn tại điểm bằng 3." },
+      { q: "Hàm số \\(f(x)\\) liên tục tại điểm \\(x_0\\) khi và chỉ khi:", opts: ["\\(\\lim\\limits_{x \\to x_0} f(x) = f(x_0)\\)", "\\(f(x_0) = 0\\)", "\\(\\lim\\limits_{x \\to x_0} f(x) = 0\\)", "\\(f(x)\\) có đạo hàm tại \\(x_0\\)"], ans: 0, exp: "Định nghĩa chuẩn của hàm số liên tục tại 1 điểm." },
+      { q: "Nếu hàm số \\(f(x)\\) liên tục trên \\([a; b]\\) và \\(f(a) \\cdot f(b) < 0\\) thì phương trình \\(f(x) = 0\\):", opts: ["Có ít nhất 1 nghiệm thuộc \\((a; b)\\)", "Vô nghiệm", "Có đúng 1 nghiệm", "Có vô số nghiệm"], ans: 0, exp: "Định lý giá trị trung gian (Bolzano)." }
+    ];
+
+    /* 8 UNITS */
+    const UNITS = [
+      {
+        id: 1,
+        title: "Đơn Vị 1: Giới Hạn Của Dãy Số",
+        theory: "Ta nói dãy \\((u_n)\\) có giới hạn \\(L\\) khi \\(n \\to \\infty\\) nếu \\(|u_n - L|\\) có thể nhỏ hơn một số dương bé tùy ý khi \\(n\\) đủ lớn. Các giới hạn cơ bản: \\(\\lim \\frac{1}{n^k} = 0\\) (với \\(k > 0\\)); \\(\\lim q^n = 0\\) (với \\(|q| < 1\\)).",
+        formula: "\\[\\lim\\limits_{n \\to \\infty} \\frac{1}{n^k} = 0 \\quad (k > 0) \\qquad \\lim\\limits_{n \\to \\infty} q^n = 0 \\quad (|q| < 1) \\qquad \\lim\\limits_{n \\to \\infty} c = c\\]",
+        examples: [
+          { q: "Tính giới hạn \\(L = \\lim \\frac{3n^2 - 2n + 1}{2n^2 + 5}\\).", a: "Chia cả tử và mẫu cho \\(n^2\\): \\(L = \\lim \\frac{3 - \\frac{2}{n} + \\frac{1}{n^2}}{2 + \\frac{5}{n^2}} = \\frac{3 - 0 + 0}{2 + 0} = \\frac{3}{2}\\)." },
+          { q: "Tính giới hạn \\(L = \\lim \\frac{2^n + 4 \\cdot 3^n}{3 \\cdot 2^n + 3^n}\\).", a: "Chia cả tử và mẫu cho \\(3^n\\): \\(L = \\lim \\frac{(\\frac{2}{3})^n + 4}{3(\\frac{2}{3})^n + 1} = \\frac{0 + 4}{0 + 1} = 4\\)." },
+          { q: "Tính giới hạn \\(L = \\lim (\\sqrt{n^2 + 2n} - n)\\).", a: "Nhân lượng liên hợp: \\(L = \\lim \\frac{(n^2+2n) - n^2}{\\sqrt{n^2+2n} + n} = \\lim \\frac{2n}{n\\sqrt{1 + \\frac{2}{n}} + n} = \\lim \\frac{2}{\\sqrt{1 + \\frac{2}{n}} + 1} = \\frac{2}{1+1} = 1\\)." },
+          { q: "Tính giới hạn \\(L = \\lim \\frac{1 + 2 + \\dots + n}{n^2 + 1}\\).", a: "Ta có \\(1 + 2 + \\dots + n = \\frac{n(n+1)}{2}\\). \\(L = \\lim \\frac{n^2 + n}{2(n^2 + 1)} = \\frac{1}{2}\\)." }
+        ],
+        checks: [
+          { q: "Giới hạn \\(\\lim \\frac{4n - 1}{2n + 3}\\) bằng:", opts: ["2", "4", "-1/3", "0"], ans: 0, exp: "\\(\\frac{4}{2} = 2\\)." },
+          { q: "Giới hạn \\(\\lim \\frac{n^2 + 1}{n^3 + 2}\\) bằng:", opts: ["0", "1", "+\\infty", "1/2"], ans: 0, exp: "Bậc tử nhỏ hơn bậc mẫu nên giới hạn bằng 0." },
+          { q: "Giới hạn \\(\\lim \\frac{3^n - 5^n}{2^n + 5^{n+1}}\\) bằng:", opts: ["\\(-\\frac{1}{5}\\)", "-1", "1/5", "0"], ans: 0, exp: "\\(\\lim \\frac{(3/5)^n - 1}{(2/5)^n + 5} = \\frac{-1}{5}\\)." },
+          { q: "Giới hạn \\(\\lim (2n^3 - 5n + 1)\\) bằng:", opts: ["+\\infty", "-\\infty", "2", "0"], ans: 0, exp: "Hệ số bậc cao nhất là 2 > 0 nên tiến đến +\\infty." },
+          { q: "Giới hạn \\(\\lim \\frac{\\sqrt{4n^2 + 1}}{n + 2}\\) bằng:", opts: ["2", "4", "1", "0"], ans: 0, exp: "\\(\\frac{\\sqrt{4}}{1} = 2\\)." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Đơn Vị 2: Giới Hạn Hàm Số Tại Một Điểm & Tại Vô Cực",
+        theory: "• Giới hạn tại điểm: \\(\\lim\\limits_{x \\to x_0} f(x) = L\\). Nếu \\(f(x)\\) xác định tại \\(x_0\\) và không ở dạng vô định thì \\(\\lim\\limits_{x \\to x_0} f(x) = f(x_0)\\). • Giới hạn tại vô cực: \\(\\lim\\limits_{x \\to +\\infty} f(x)\\) hoặc \\(\\lim\\limits_{x \\to -\\infty} f(x)\\).",
+        formula: "\\[\\lim\\limits_{x \\to x_0} c = c \\qquad \\lim\\limits_{x \\to x_0} x = x_0 \\qquad \\lim\\limits_{x \\to \\pm\\infty} \\frac{1}{x^k} = 0 \\quad (k > 0)\\]",
+        examples: [
+          { q: "Tính \\(\\lim\\limits_{x \\to 3} \\frac{x^2 - 2x + 1}{x + 1}\\).", a: "Thay trực tiếp \\(x = 3\\): \\(\\frac{3^2 - 2(3) + 1}{3 + 1} = \\frac{9 - 6 + 1}{4} = \\frac{4}{4} = 1\\)." },
+          { q: "Tính \\(\\lim\\limits_{x \\to +\\infty} \\frac{2x - 3}{\\sqrt{x^2 + 1}}\\).", a: "Chia cả tử và mẫu cho \\(x > 0\\): \\(\\lim\\limits_{x \\to +\\infty} \\frac{2 - \\frac{3}{x}}{\\sqrt{1 + \\frac{1}{x^2}}} = \\frac{2}{1} = 2\\)." },
+          { q: "Tính \\(\\lim\\limits_{x \\to -\\infty} \\frac{2x - 3}{\\sqrt{x^2 + 1}}\\).", a: "Vì \\(x < 0\\) nên \\(\\sqrt{x^2} = |x| = -x\\). Chia tử và mẫu cho \\(x\\): \\(\\lim\\limits_{x \\to -\\infty} \\frac{2 - \\frac{3}{x}}{-\\sqrt{1 + \\frac{1}{x^2}}} = \\frac{2}{-1} = -2\\)." },
+          { q: "Tính \\(\\lim\\limits_{x \\to 2} \\sqrt{2x^2 + 1}\\).", a: "\\(\\sqrt{2(2^2) + 1} = \\sqrt{9} = 3\\)." }
+        ],
+        checks: [
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 1} (2x^2 - 3x + 5)\\) bằng:", opts: ["4", "0", "5", "2"], ans: 0, exp: "\\(2(1) - 3(1) + 5 = 4\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} \\frac{3x^2 - 1}{x^2 + 2x}\\) bằng:", opts: ["3", "0", "+\\infty", "-1/2"], ans: 0, exp: "\\(\\frac{3}{1} = 3\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to -\\infty} \\frac{x}{\\sqrt{4x^2 + 1}}\\) bằng:", opts: ["\\(-\\frac{1}{2}\\)", "\\(\\frac{1}{2}\\)", "0", "-2"], ans: 0, exp: "Vì \\(x < 0\\) nên mẫu thành \\(-2x\\), tỉ số là \\(-1/2\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 0} \\frac{e^x + 1}{x + 2}\\) bằng:", opts: ["1", "0", "1/2", "2"], ans: 0, exp: "\\(\\frac{1 + 1}{0 + 2} = 1\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} (-2x^3 + 5x)\Insert\\) bằng:", opts: ["-\\infty", "+\\infty", "-2", "0"], ans: 0, exp: "Tiến đến âm vô cực do hệ số bậc 3 âm." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Đơn Vị 3: Giới Hạn Một Bên (Trái & Phải)",
+        theory: "• Giới hạn bên phải: \\(\\lim\\limits_{x \\to x_0^+} f(x)\\) (với \\(x > x_0\\)). • Giới hạn bên trái: \\(\\lim\\limits_{x \\to x_0^-} f(x)\\) (với \\(x < x_0\\)). • Giới hạn \\(\\lim\\limits_{x \\to x_0} f(x) = L \\Leftrightarrow \\lim\\limits_{x \\to x_0^+} f(x) = \\lim\\limits_{x \\to x_0^-} f(x) = L\\).",
+        formula: "\\[\\lim\\limits_{x \\to x_0} f(x) = L \\Leftrightarrow \\lim\\limits_{x \\to x_0^+} f(x) = \\lim\\limits_{x \\to x_0^-} f(x) = L\\]",
+        examples: [
+          { q: "Cho hàm số \\(f(x) = \\begin{cases} 2x + 1 & (x \\ge 1) \\\\ x^2 + 2 & (x < 1) \\end{cases}\\). Tìm \\(\\lim\\limits_{x \\to 1} f(x)\\).", a: "• \\(\\lim\\limits_{x \\to 1^+} f(x) = \\lim\\limits_{x \\to 1^+}(2x+1) = 3\\). • \\(\\lim\\limits_{x \\to 1^-} f(x) = \\lim\\limits_{x \\to 1^-}(x^2+2) = 3\\). Vì hai giới hạn một bên bằng nhau (= 3) nên \\(\\lim\\limits_{x \\to 1} f(x) = 3\\)." },
+          { q: "Tính \\(\\lim\\limits_{x \\to 1^+} \\frac{2x - 1}{x - 1}\\) và \\(\\lim\\limits_{x \\to 1^-} \\frac{2x - 1}{x - 1}\\).", a: "Tử số tiến về \\(1 > 0\\). • Khi \\(x \\to 1^+\\): \\(x - 1 > 0 \\Rightarrow \\lim = +\\infty\\). • Khi \\(x \\to 1^-\\): \\(x - 1 < 0 \\Rightarrow \\lim = -\\infty\\)." },
+          { q: "Cho \\(f(x) = \\frac{|x|}{x}\\). Tìm giới hạn tại 0.", a: "• \\(\\lim\\limits_{x \\to 0^+} \\frac{x}{x} = 1\\). • \\(\\lim\\limits_{x \\to 0^-} \\frac{-x}{x} = -1\\). Vì \\(1 \\ne -1\\) nên không tồn tại giới hạn tại 0." },
+          { q: "Tính \\(\\lim\\limits_{x \\to 3^+} \\frac{x + 2}{x - 3}\\).", a: "Tử số tiến về 5, mẫu số tiến về \\(0^+\\) (dương) nên giới hạn bằng \\(+\\infty\\)." }
+        ],
+        checks: [
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 2^+} \\frac{1}{x - 2}\\) bằng:", opts: ["+\\infty", "-\\infty", "0", "1"], ans: 0, exp: "Mẫu số tiến về \\(0^+\\) nên phân số tiến về \\(+\\infty\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 2^-} \\frac{1}{x - 2}\\) bằng:", opts: ["-\\infty", "+\\infty", "0", "-1"], ans: 0, exp: "Mẫu số tiến về \\(0^-\\) nên phân số tiến về \\(-\\infty\\)." },
+          { q: "Cho \\(\\lim\\limits_{x \\to 1^+} f(x) = 4\\) và \\(\\lim\\limits_{x \\to 1^-} f(x) = 5\\). Khi đó \\(\\lim\\limits_{x \\to 1} f(x)\\) là:", opts: ["Không tồn tại", "4.5", "4", "5"], ans: 0, exp: "Hai giới hạn một bên khác nhau." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 0^+} \\sqrt{x}\\) bằng:", opts: ["0", "+\\infty", "Không tồn tại", "1"], ans: 0, exp: "\\(\\sqrt{0} = 0\\)." },
+          { q: "Tính \\(\\lim\\limits_{x \\to 3^-} \\frac{2x}{3 - x}\\):", opts: ["+\\infty", "-\\infty", "-2", "0"], ans: 0, exp: "Tử = 6, mẫu = \\(3 - x > 0\\) khi \\(x < 3\\), kết quả \\(+\\infty\\)." }
+        ]
+      },
+      {
+        id: 4,
+        title: "Đơn Vị 4: Khử Dạng Vô Định 0/0 (Nhân Tử Chung & Lượng Liên Hợp)",
+        theory: "Khi \\(x \\to x_0\\) mà cả tử và mẫu đều tiến về 0, ta có dạng vô định \\(\\frac{0}{0}\\). • Với đa thức: Phân tích thành \\((x - x_0)P(x)\\) rồi triệt tiêu \\(x - x_0\\). • Với căn thức: Nhân cả tử và mẫu với lượng liên hợp: \\(\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}}\\).",
+        formula: "\\[\\sqrt{A} - B = \\frac{A - B^2}{\\sqrt{A} + B} \\qquad \\sqrt[3]{A} - B = \\frac{A - B^3}{\\sqrt[3]{A^2} + B\\sqrt[3]{A} + B^2}\\]",
+        examples: [
+          { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 2} \\frac{x^2 - 5x + 6}{x - 2}\\).", a: "Phân tích tử số: \\(x^2 - 5x + 6 = (x-2)(x-3)\\). \\(L = \\lim\\limits_{x \\to 2} \\frac{(x-2)(x-3)}{x-2} = \\lim\\limits_{x \\to 2} (x-3) = 2 - 3 = -1\\)." },
+          { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 0} \\frac{\\sqrt{x + 4} - 2}{x}\\).", a: "Nhân lượng liên hợp: \\(L = \\lim\\limits_{x \\to 0} \\frac{(x+4) - 4}{x(\\sqrt{x+4} + 2)} = \\lim\\limits_{x \\to 0} \\frac{x}{x(\\sqrt{x+4} + 2)} = \\lim\\limits_{x \\to 0} \\frac{1}{\\sqrt{x+4} + 2} = \\frac{1}{2+2} = \\frac{1}{4}\\)." },
+          { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 1} \\frac{\\sqrt{2x + 2} - 2}{x - 1}\\).", a: "\\(L = \\lim\\limits_{x \\to 1} \\frac{2x + 2 - 4}{(x-1)(\\sqrt{2x+2} + 2)} = \\lim\\limits_{x \\to 1} \\frac{2(x-1)}{(x-1)(\\sqrt{2x+2} + 2)} = \\frac{2}{2+2} = \\frac{1}{2}\\)." },
+          { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 3} \\frac{x^3 - 27}{x - 3}\\).", a: "\\(L = \\lim\\limits_{x \\to 3} \\frac{(x-3)(x^2 + 3x + 9)}{x-3} = 3^2 + 3(3) + 9 = 27\\)." }
+        ],
+        checks: [
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 3} \\frac{x^2 - 9}{x - 3}\\) bằng:", opts: ["6", "3", "0", "9"], ans: 0, exp: "\\(x + 3 = 6\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 1} \\frac{x^2 - 3x + 2}{x - 1}\\) bằng:", opts: ["-1", "1", "0", "-2"], ans: 0, exp: "\\(x - 2 = 1 - 2 = -1\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 0} \\frac{\\sqrt{2x+1} - 1}{x}\\) bằng:", opts: ["1", "2", "1/2", "0"], ans: 0, exp: "\\(\\frac{2x}{x(\\sqrt{2x+1}+1)} = \\frac{2}{2} = 1\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 4} \\frac{\\sqrt{x} - 2}{x - 4}\\) bằng:", opts: ["1/4", "1/2", "1", "4"], ans: 0, exp: "\\(\\frac{1}{\\sqrt{x}+2} = \\frac{1}{4}\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to 2} \\frac{x^3 - 8}{x - 2}\\) bằng:", opts: ["12", "4", "8", "6"], ans: 0, exp: "\\(x^2 + 2x + 4 = 4 + 4 + 4 = 12\\)." }
+        ]
+      },
+      {
+        id: 5,
+        title: "Đơn Vị 5: Khử Dạng Vô Định Vô Cực / Vô Cực & Vô Cực - Vô Cực",
+        theory: "• Dạng \\(\\frac{\\infty}{\\infty}\\): Đặt lũy thừa bậc cao nhất của tử và mẫu ra ngoài rồi rút gọn. • Dạng \\(\\infty - \\infty\\): Nhân lượng liên hợp để chuyển về dạng phân thức \\(\\frac{\\infty}{\\infty}\\) hoặc rút gọn.",
+        formula: "\\[\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}}\\]",
+        examples: [
+          { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to +\\infty} (\\sqrt{x^2 + 4x} - x)\\).", a: "Nhân lượng liên hợp: \\(L = \\lim\\limits_{x \\to +\\infty} \\frac{(x^2+4x) - x^2}{\\sqrt{x^2+4x} + x} = \\lim\\limits_{x \\to +\\infty} \\frac{4x}{x(\\sqrt{1 + \\frac{4}{x}} + 1)} = \\frac{4}{1 + 1} = 2\\)." },
+          { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to -\\infty} (\\sqrt{x^2 - 2x} + x)\\).", a: "Vì \\(x \\to -\\infty\\) nên \\(\\sqrt{x^2} = -x\\). \\(L = \\lim\\limits_{x \\to -\\infty} \\frac{x^2 - 2x - x^2}{\\sqrt{x^2-2x} - x} = \\lim\\limits_{x \\to -\\infty} \\frac{-2x}{-x\\sqrt{1 - \\frac{2}{x}} - x} = \\frac{-2}{-1 - 1} = 1\\)." },
+          { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to +\\infty} \\frac{2x^3 - 5x + 1}{x^3 + 3x^2}\\).", a: "Chia cả tử và mẫu cho \\(x^3\\): \\(L = \\frac{2}{1} = 2\\)." },
+          { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to +\\infty} (\\sqrt{4x^2 + x} - 2x)\\).", a: "\\(L = \\lim\\limits_{x \\to +\\infty} \\frac{4x^2 + x - 4x^2}{\\sqrt{4x^2+x} + 2x} = \\lim \\frac{x}{x(\\sqrt{4+1/x} + 2)} = \\frac{1}{2+2} = \\frac{1}{4}\\)." }
+        ],
+        checks: [
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} (\\sqrt{x^2 + 2x} - x)\\) bằng:", opts: ["1", "2", "0", "+\\infty"], ans: 0, exp: "\\(\\frac{2x}{2x} = 1\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} (\\sqrt{x^2 + 6x} - x)\\) bằng:", opts: ["3", "6", "1", "0"], ans: 0, exp: "\\(\\frac{6x}{2x} = 3\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} \\frac{5x^2 + 3}{2x^2 - 1}\\) bằng:", opts: ["5/2", "5", "0", "+\\infty"], ans: 0, exp: "\\(\\frac{5}{2}\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} (\\sqrt{x^2 + 1} - x)\\) bằng:", opts: ["0", "1", "+\\infty", "-1"], ans: 0, exp: "\\(\\frac{1}{\\sqrt{x^2+1}+x} \\to 0\\)." },
+          { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} (\\sqrt{9x^2 + 6x} - 3x)\\) bằng:", opts: ["1", "2", "3", "0"], ans: 0, exp: "\\(\\frac{6x}{3x+3x} = 1\\)." }
+        ]
+      },
+      {
+        id: 6,
+        title: "Đơn Vị 6: Hàm Số Liên Tục Tại Một Điểm & Trên Một Khoảng",
+        theory: "Hàm số \\(y = f(x)\\) xác định trên khoảng \\(K\\) chứa \\(x_0\\). • \\(f(x)\\) liên tục tại \\(x_0 \\Leftrightarrow \\lim\\limits_{x \\to x_0} f(x) = f(x_0)\\). • Các hàm đa thức, phân thức hữu tỉ, lượng giác, mũ, logarit liên tục trên từng khoảng xác định của chúng.",
+        formula: "\\[f(x) \\text{ liên tục tại } x_0 \\Leftrightarrow \\lim\\limits_{x \\to x_0^+} f(x) = \\lim\\limits_{x \\to x_0^-} f(x) = f(x_0)\\]",
+        examples: [
+          { q: "Xét tính liên tục của hàm số \\(f(x) = \\begin{cases} \\frac{x^2 - 4}{x - 2} & (x \\ne 2) \\\\ 4 & (x = 2) \\end{cases}\\) tại điểm \\(x = 2\\).", a: "Ta có \\(f(2) = 4\\). Giới hạn \\(\\lim\\limits_{x \\to 2} f(x) = \\lim\\limits_{x \\to 2} \\frac{(x-2)(x+2)}{x-2} = \\lim\\limits_{x \\to 2}(x+2) = 4\\). Vì \\(\\lim\\limits_{x \\to 2} f(x) = f(2) = 4\\) nên hàm số liên tục tại \\(x = 2\\)." },
+          { q: "Hàm số \\(y = \\frac{1}{x - 3}\\) liên tục trên những khoảng nào?", a: "Tập xác định \\(D = \\mathbb{R} \\setminus \\{3\\}\\). Hàm số liên tục trên các khoảng \\((-\\infty; 3)\\) và \\((3; +\\infty)\\)." },
+          { q: "Xét tính liên tục của hàm số \\(f(x) = |x|\\) tại \\(x = 0\\).", a: "\\(f(0) = 0\\). \\(\\lim\\limits_{x \\to 0} |x| = 0\\). Do đó hàm số liên tục tại 0." },
+          { q: "Hàm số \\(y = \\sin x + x^2\\) có liên tục trên \\(\\mathbb{R}\\) không?", a: "Có, vì là tổng của hai hàm số liên tục trên \\(\\mathbb{R}\\)." }
+        ],
+        checks: [
+          { q: "Hàm số \\(y = x^3 - 2x + 1\\) liên tục trên:", opts: ["\\(\\mathbb{R}\\)", "\\((0; +\\infty)\\)", "\\([-1; 1]\\)", "Chỉ tại x = 0"], ans: 0, exp: "Hàm đa thức luôn liên tục trên toàn bộ R." },
+          { q: "Hàm số \\(y = \\frac{x+1}{x-2}\\) gián đoạn tại điểm:", opts: ["\\(x = 2\\)", "\\(x = -1\\)", "\\(x = 0\\)", "\\(x = 1\\)"], ans: 0, exp: "Mẫu bằng 0 tại x = 2." },
+          { q: "Cho \\(f(x) = \\begin{cases} 3x+1 & (x \\ge 0) \\\\ 1 & (x < 0) \\end{cases}\\). Khẳng định nào đúng?", opts: ["f(x) liên tục tại x = 0", "f(x) gián đoạn tại x = 0", "Không tồn tại f(0)", "f(x) không xác định"], ans: 0, exp: "\\(\\lim\\limits_{x \\to 0^+} = 1, \\lim\\limits_{x \\to 0^-} = 1, f(0) = 1\\)." },
+          { q: "Hàm số \\(y = \\sqrt{x - 2}\\) liên tục trên nửa khoảng:", opts: ["\\([2; +\\infty)\\)", "\\((2; +\\infty)\\)", "\\((-\\infty; 2]\\)", "\\(\\mathbb{R}\\)"], ans: 0, exp: "Tập xác định là \\([2; +\\infty)\\)." },
+          { q: "Nếu \\(f(x)\\) và \\(g(x)\\) liên tục tại \\(x_0\\) thì hàm số nào sau đây cũng liên tục tại \\(x_0\\)?", opts: ["\\(f(x) + g(x)\\)", "\\(\\frac{f(x)}{g(x)}\\) (khi g(x0)=0)", "\\(\\sqrt{f(x)}\\) (khi f(x0)<0)", "Chỉ f(x)"], ans: 0, exp: "Tổng hai hàm liên tục là hàm liên tục." }
+        ]
+      },
+      {
+        id: 7,
+        title: "Đơn Vị 7: Tìm Tham Số Để Hàm Số Liên Tục",
+        theory: "Để hàm số phân nhánh liên tục tại điểm ranh giới \\(x_0\\), ta giải phương trình: \\(\\lim\\limits_{x \\to x_0^+} f(x) = \\lim\\limits_{x \\to x_0^-} f(x) = f(x_0)\\) để tìm giá trị tham số \\(m\\).",
+        formula: "\\[\\lim\\limits_{x \\to x_0} f(x) = f(x_0) \\Rightarrow \\text{Phương trình chứa } m\\]",
+        examples: [
+          { q: "Tìm \\(m\\) để hàm số \\(f(x) = \\begin{cases} \\frac{x^2 - 1}{x - 1} & (x \\ne 1) \\\\ m + 2 & (x = 1) \\end{cases}\\) liên tục tại \\(x = 1\\).", a: "Ta có \\(\\lim\\limits_{x \\to 1} f(x) = \\lim\\limits_{x \\to 1} (x+1) = 2\\). Để hàm số liên tục tại \\(x = 1\\): \\(f(1) = \\lim\\limits_{x \\to 1} f(x) \\Leftrightarrow m + 2 = 2 \\Leftrightarrow m = 0\\)." },
+          { q: "Tìm \\(a\\) để hàm số \\(f(x) = \\begin{cases} 2x + a & (x \\ge 2) \\\\ x^2 - 1 & (x < 2) \\end{cases}\\) liên tục tại \\(x = 2\\).", a: "• \\(\\lim\\limits_{x \\to 2^+} f(x) = 2(2) + a = 4 + a\\). • \\(\\lim\\limits_{x \\to 2^-} f(x) = 2^2 - 1 = 3\\). Để liên tục: \\(4 + a = 3 \\Leftrightarrow a = -1\\)." },
+          { q: "Tìm \\(m\\) để hàm số \\(f(x) = \\begin{cases} \\frac{\\sqrt{x+3} - 2}{x - 1} & (x > 1) \\\\ m x + 1 & (x \\le 1) \\end{cases}\\) liên tục tại \\(x = 1\\).", a: "• \\(\\lim\\limits_{x \\to 1^+} f(x) = \\lim\\limits_{x \\to 1^+} \\frac{x-1}{(x-1)(\\sqrt{x+3}+2)} = \\frac{1}{4}\\). • \\(f(1) = m(1) + 1 = m + 1\\). Để liên tục: \\(m + 1 = \\frac{1}{4} \\Leftrightarrow m = -\\frac{3}{4}\\)." },
+          { q: "Tìm \\(m\\) để \\(f(x) = \\begin{cases} x^2 + m & (x \\ge 3) \\\\ 2x + 1 & (x < 3) \\end{cases}\\) liên tục tại \\(x = 3\\).", a: "\\(3^2 + m = 2(3) + 1 \\Leftrightarrow 9 + m = 7 \\Leftrightarrow m = -2\\)." }
+        ],
+        checks: [
+          { q: "Tìm \\(m\\) để \\(f(x) = \\begin{cases} 2x+m & (x \\ge 1) \\\\ 5 & (x < 1) \\end{cases}\\) liên tục tại \\(x = 1\\).", opts: ["\\(m = 3\\)", "\\(m = 5\\)", "\\(m = 2\\)", "\\(m = -3\\)"], ans: 0, exp: "\\(2(1) + m = 5 \\Rightarrow m = 3\\)." },
+          { q: "Tìm \\(m\\) để \\(f(x) = \\begin{cases} \\frac{x^2-4}{x-2} & (x \\ne 2) \\\\ m & (x = 2) \\end{cases}\\) liên tục tại \\(x = 2\\).", opts: ["\\(m = 4\\)", "\\(m = 2\\)", "\\(m = 0\\)", "\\(m = -4\\)"], ans: 0, exp: "\\(\\lim\\limits_{x \\to 2} (x+2) = 4 \\Rightarrow m = 4\\)." },
+          { q: "Cho \\(f(x) = \\begin{cases} x^2+1 & (x \\ge 0) \\\\ 2x+m & (x < 0) \\end{cases}\\). Hàm số liên tục tại 0 khi:", opts: ["\\(m = 1\\)", "\\(m = 0\\)", "\\(m = 2\\)", "\\(m = -1\\)"], ans: 0, exp: "\\(0^2 + 1 = 2(0) + m \\Rightarrow m = 1\\)." },
+          { q: "Tìm \\(k\\) để \\(f(x) = \\begin{cases} 3x+k & (x > 2) \\\\ 2x+1 & (x \\le 2) \\end{cases}\\) liên tục tại 2.", opts: ["\\(k = -1\\)", "\\(k = 5\\)", "\\(k = 1\\)", "\\(k = 0\\)"], ans: 0, exp: "\\(3(2) + k = 2(2) + 1 \\Rightarrow 6 + k = 5 \\Rightarrow k = -1\\)." },
+          { q: "Để hàm số liên tục trên \\(\\mathbb{R}\\) thì hàm số phải liên tục tại:", opts: ["Mọi điểm thuộc R", "Chỉ các điểm nguyên", "Chỉ điểm x = 0", "Tại ít nhất 1 điểm"], ans: 0, exp: "Định nghĩa liên tục trên toàn tập số thực." }
+        ]
+      },
+      {
+        id: 8,
+        title: "Đơn Vị 8: Định Lý Giá Trị Trung Gian & Ứng Dụng Chứng Minh Nghiệm",
+        theory: "Định lý Bolzano: Nếu hàm số \\(y = f(x)\\) liên tục trên đoạn \\([a; b]\\) và \\(f(a) \\cdot f(b) < 0\\) thì tồn tại ít nhất một điểm \\(c \\in (a; b)\\) sao cho \\(f(c) = 0\\) (tức là phương trình \\(f(x) = 0\\) có ít nhất 1 nghiệm trong khoảng \\((a; b)\\)).",
+        formula: "\\[f(x) \\text{ liên tục trên } [a; b] \\text{ và } f(a) \\cdot f(b) < 0 \\Rightarrow \\exists c \\in (a; b): f(c) = 0\\]",
+        examples: [
+          { q: "Chứng minh rằng phương trình \\(x^3 - 3x + 1 = 0\\) có ít nhất một nghiệm trong khoảng \\((1; 2)\\).", a: "Xét \\(f(x) = x^3 - 3x + 1\\) là hàm đa thức nên liên tục trên \\([1; 2]\\). Ta có \\(f(1) = 1 - 3 + 1 = -1 < 0\\); \\(f(2) = 8 - 6 + 1 = 3 > 0\\). Vì \\(f(1) \\cdot f(2) = -3 < 0\\) nên phương trình có ít nhất 1 nghiệm \\(c \\in (1; 2)\\)." },
+          { q: "Chứng minh phương trình \\(x^5 - 5x - 1 = 0\\) có ít nhất 3 nghiệm thực.", a: "Xét \\(f(x) = x^5 - 5x - 1\\) liên tục trên \\(\\mathbb{R}\\). • \\(f(-2) = -23 < 0, f(-1) = 3 > 0 \\Rightarrow\\) có nghiệm trong \\((-2; -1)\\). • \\(f(0) = -1 < 0 \\Rightarrow\\) có nghiệm trong \\((-1; 0)\\). • \\(f(2) = 21 > 0 \\Rightarrow\\) có nghiệm trong \\((0; 2)\\). Vậy PT có ít nhất 3 nghiệm thực." },
+          { q: "Chứng minh phương trình \\(x \\cdot 2^x = 1\\) có nghiệm trong khoảng \\((0; 1)\\).", a: "Xét \\(f(x) = x \\cdot 2^x - 1\\) liên tục trên \\([0; 1]\\). \\(f(0) = -1 < 0\\); \\(f(1) = 2 - 1 = 1 > 0\\). Tích \\(f(0)f(1) = -1 < 0\\) nên có nghiệm trong \\((0; 1)\\)." },
+          { q: "Định lý giá trị trung gian có áp dụng được cho hàm gián đoạn không?", a: "Không, bắt buộc hàm số phải liên tục trên toàn bộ đoạn \\([a; b]\\)." }
+        ],
+        checks: [
+          { q: "Phương trình \\(x^3 + x - 1 = 0\\) có nghiệm trong khoảng nào sau đây?", opts: ["\\((0; 1)\\)", "\\((1; 2)\\)", "\\((-1; 0)\\)", "\\((2; 3)\\)"], ans: 0, exp: "\\(f(0) = -1 < 0, f(1) = 1 > 0 \\Rightarrow f(0)f(1) < 0\\)." },
+          { q: "Điều kiện đủ để phương trình \\(f(x) = 0\\) có nghiệm trong \\((a; b)\\) là:", opts: ["\\(f(x)\\) liên tục trên \\([a; b]\\) và \\(f(a)f(b) < 0\\)", "\\(f(a)f(b) < 0\\)", "\\(f(x)\\) có đạo hàm", "\\(f(a) = f(b)\\)"], ans: 0, exp: "Cần cả tính liên tục và trái dấu ở hai đầu mút." },
+          { q: "Phương trình \\(x^4 - 3x^2 - 1 = 0\\) có ít nhất bao nhiêu nghiệm thực?", opts: ["2", "1", "3", "0"], ans: 0, exp: "\\(f(-2) = 3 > 0, f(0) = -1 < 0, f(2) = 3 > 0 \\Rightarrow\\) có ít nhất 2 nghiệm." },
+          { q: "Cho \\(f(x)\\) liên tục trên \\([1; 5]\\) với \\(f(1) = 2, f(5) = 10\\). Phương trình \\(f(x) = 7\\):", opts: ["Có ít nhất 1 nghiệm thuộc (1; 5)", "Vô nghiệm", "Có đúng 1 nghiệm", "Không kết luận được"], ans: 0, exp: "Số 7 nằm giữa 2 và 10 nên theo định lý giá trị trung gian có nghiệm." },
+          { q: "Phương trình \\(\\cos x = x\\) có nghiệm trong khoảng:", opts: ["\\((0; \\pi/2)\\)", "\\((\\pi/2; \\pi)\\)", "\\((\\pi; 2\\pi)\\)", "Vô nghiệm"], ans: 0, exp: "\\(f(x) = \\cos x - x; f(0) = 1 > 0, f(\\pi/2) = -\\pi/2 < 0\\)." }
+        ]
+      }
+    ];
+
+    /* 12 PRACTICE QUESTIONS */
+    const PRACTICE = [
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{n \\to \\infty} \\frac{3n^2 - 5n + 2}{2n^2 + 7}\\).", opts: ["3/2", "0", "+\\infty", "2/7"], ans: 0, exp: "Tỉ số hai hệ số bậc cao nhất là 3/2." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 1} \\frac{x^2 + 2x - 3}{x - 1}\\).", opts: ["4", "2", "3", "0"], ans: 0, exp: "\\(\\lim\\limits_{x \\to 1} (x+3) = 4\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 2} \\frac{\\sqrt{x + 2} - 2}{x - 2}\\).", opts: ["1/4", "1/2", "1", "4"], ans: 0, exp: "\\(\\lim\\limits_{x \\to 2} \\frac{1}{\\sqrt{x+2} + 2} = \\frac{1}{4}\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to +\\infty} (\\sqrt{x^2 + 4x} - x)\\).", opts: ["2", "4", "0", "1"], ans: 0, exp: "\\(\\lim \\frac{4x}{2x} = 2\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 2^+} \\frac{3x - 1}{x - 2}\\).", opts: ["+\\infty", "-\\infty", "5", "0"], ans: 0, exp: "Tử = 5 > 0, mẫu tiến về \\(0^+\\) nên giới hạn là \\(+\\infty\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to -\\infty} \\frac{\\sqrt{9x^2 + 1}}{2x - 1}\\).", opts: ["-3/2", "3/2", "3", "0"], ans: 0, exp: "Vì \\(x < 0\\) nên \\(\\sqrt{9x^2} = -3x \\Rightarrow \\frac{-3}{2}\\)." },
+      { q: "Tìm \\(m\\) để hàm số \\(f(x) = \\begin{cases} \\frac{x^2 - 9}{x - 3} & (x \\ne 3) \\\\ 2m + 2 & (x = 3) \\end{cases}\\) liên tục tại \\(x = 3\\).", opts: ["\\(m = 2\\)", "\\(m = 3\\)", "\\(m = 4\\)", "\\(m = 1\\)"], ans: 0, exp: "\\(\\lim\\limits_{x \\to 3}(x+3) = 6 \\Rightarrow 2m + 2 = 6 \\Rightarrow m = 2\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 0} \\frac{\\sqrt{1 + 3x} - 1}{x}\\).", opts: ["3/2", "3", "1", "1/2"], ans: 0, exp: "\\(\\frac{3x}{x(\\sqrt{1+3x}+1)} = \\frac{3}{2}\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{n \\to \\infty} \\frac{4 \\cdot 3^n + 2^n}{3^n + 5 \\cdot 2^n}\\).", opts: ["4", "1/5", "0", "+\\infty"], ans: 0, exp: "Chia cho \\(3^n\\) được kết quả 4." },
+      { q: "Cho hàm số \\(f(x) = \\begin{cases} 2x+1 & (x \\ge 2) \\\\ x^2+a & (x < 2) \\end{cases}\\). Tìm \\(a\\) để hàm số liên tục tại 2.", opts: ["\\(a = 1\\)", "\\(a = 5\\)", "\\(a = -1\\)", "\\(a = 0\\)"], ans: 0, exp: "\\(2(2) + 1 = 4 + a \\Rightarrow 5 = 4 + a \\Rightarrow a = 1\\)." },
+      { q: "Phương trình \\(2x^3 - 6x + 1 = 0\\) có bao nhiêu nghiệm thực trên khoảng \\((-2; 2)\\)?", opts: ["3", "1", "2", "0"], ans: 0, exp: "Xét dấu tại -2, -1, 1, 2 ta thấy đổi dấu 3 lần nên có 3 nghiệm." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 1} \\frac{x^3 - 1}{x^2 - 1}\\).", opts: ["3/2", "1", "3", "2/3"], ans: 0, exp: "\\(\\lim\\limits_{x \\to 1} \\frac{x^2+x+1}{x+1} = \\frac{3}{2}\\)." }
+    ];
+
+    /* QUIZ SECTION DATA (10.0 POINTS) */
+    const QUIZ_MC = [
+      { q: "Giới hạn \\(\\lim\\limits_{n \\to \\infty} \\frac{5n + 2}{2n - 3}\\) bằng:", opts: ["5/2", "2/5", "-2/3", "0"], ans: 0 },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to 2} (x^2 - 3x + 4)\\) bằng:", opts: ["2", "4", "6", "0"], ans: 0 },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to 3} \\frac{x^2 - 9}{x - 3}\\) bằng:", opts: ["6", "3", "0", "+\\infty"], ans: 0 },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} \\frac{4x^2 + 1}{x^2 - 3}\\) bằng:", opts: ["4", "0", "+\\infty", "-1/3"], ans: 0 },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to 1^+} \\frac{2}{x - 1}\\) bằng:", opts: ["+\\infty", "-\\infty", "0", "2"], ans: 0 },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to 0} \\frac{\\sqrt{4x + 1} - 1}{x}\\) bằng:", opts: ["2", "4", "1", "1/2"], ans: 0 },
+      { q: "Hàm số nào sau đây gián đoạn tại \\(x = 1\\)?", opts: ["\\(y = \\frac{x}{x-1}\\)", "\\(y = x^2 + 1\\)", "\\(y = \\sqrt{x+2}\\)", "\\(y = \\sin x\\)"], ans: 0 },
+      { q: "Tìm \\(m\\) để hàm số \\(f(x) = \\begin{cases} 3x+m & (x \\ge 1) \\\\ 4 & (x < 1) \\end{cases}\\) liên tục tại 1.", opts: ["\\(m = 1\\)", "\\(m = 4\\)", "\\(m = -1\\)", "\\(m = 0\\)"], ans: 0 },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to +\\infty} (\\sqrt{x^2 + 2x} - x)\\) bằng:", opts: ["1", "2", "0", "+\\infty"], ans: 0 },
+      { q: "Giới hạn \\(\\lim\\limits_{x \\to 2} \\frac{x^3 - 8}{x - 2}\\) bằng:", opts: ["12", "8", "4", "6"], ans: 0 },
+      { q: "Giới hạn \\(\\lim\\limits_{n \\to \\infty} \\left(\\frac{2}{3}\\right)^n\\) bằng:", opts: ["0", "1", "+\\infty", "2/3"], ans: 0 },
+      { q: "Phương trình \\(x^5 - 3x - 1 = 0\\) có nghiệm trong khoảng:", opts: ["\\((1; 2)\\)", "\\((2; 3)\\)", "\\((-2; -1)\\)", "\\((3; 4)\\)"], ans: 0 }
+    ];
+
+    const QUIZ_TF = [
+      {
+        text: "Cho hàm số \\(f(x) = \\begin{cases} \\frac{x^2 - 3x + 2}{x - 2} & (x > 2) \\\\ m x + 1 & (x \\le 2) \\end{cases}\\) (với \\(m\\) là tham số thực). Xét tính đúng sai:",
+        items: [
+          { label: "a) Giới hạn bên phải \\(\\lim\\limits_{x \\to 2^+} f(x) = 1\\).", ans: true, exp: "\\(\\lim\\limits_{x \\to 2^+}(x-1) = 1\\)." },
+          { label: "b) Giá trị của hàm số tại \\(x = 2\\) là \\(f(2) = 2m + 1\\).", ans: true, exp: "Thay \\(x = 2\\) vào nhánh dưới." },
+          { label: "c) Để hàm số liên tục tại \\(x = 2\\) thì \\(m = 0\\).", ans: true, exp: "\\(2m + 1 = 1 \\Leftrightarrow m = 0\\)." },
+          { label: "d) Khi \\(m = 1\\), giới hạn \\(\\lim\\limits_{x \\to 2} f(x)\\) tồn tại và bằng 3.", ans: false, exp: "Khi \\(m = 1\\), giới hạn trái bằng 3 trong khi giới hạn phải bằng 1 nên không tồn tại giới hạn." }
+        ]
+      },
+      {
+        text: "Cho giới hạn dãy số: \\(L = \\lim\\limits_{n \\to \\infty} (\\sqrt{4n^2 + 8n + 1} - 2n)\\). Xét các khẳng định sau:",
+        items: [
+          { label: "a) Đây là dạng vô định \\(\\infty - \\infty\\).", ans: true, exp: "Cả hai số hạng đều tiến về \\(+\\infty\\)." },
+          { label: "b) Nhân lượng liên hợp ta được biểu thức \\(\\frac{8n + 1}{\\sqrt{4n^2 + 8n + 1} + 2n}\\).", ans: true, exp: "\\((4n^2+8n+1) - 4n^2 = 8n + 1\\)." },
+          { label: "c) Chia cả tử và mẫu cho \\(n\\) ta tìm được giới hạn \\(L = 2\\).", ans: true, exp: "\\(L = \\frac{8}{\\sqrt{4} + 2} = \\frac{8}{4} = 2\\)." },
+          { label: "d) Giới hạn \\(\\lim\\limits_{n \\to \\infty} (\\sqrt{4n^2 + 8n + 1} - 3n) = -\\infty\\).", ans: true, exp: "Bậc cao nhất là \\(2n - 3n = -n \\to -\\infty\\)." }
+        ]
+      },
+      {
+        text: "Cho hàm số \\(f(x) = x^3 - 3x + 1\\). Xét các mệnh đề sau:",
+        items: [
+          { label: "a) Hàm số \\(f(x)\\) liên tục trên toàn bộ tập số thực \\(\\mathbb{R}\\).", ans: true, exp: "Hàm đa thức liên tục trên R." },
+          { label: "b) Ta có \\(f(0) = 1 > 0\\) và \\(f(1) = -1 < 0\\).", ans: true, exp: "\\(f(0)=1, f(1)=1-3+1=-1\\)." },
+          { label: "c) Phương trình \\(f(x) = 0\\) có ít nhất 1 nghiệm thuộc khoảng \\((0; 1)\\).", ans: true, exp: "\\(f(0)f(1) = -1 < 0\\)." },
+          { label: "d) Phương trình \\(f(x) = 0\\) vô nghiệm trên khoảng \\((1; 2)\\).", ans: false, exp: "\\(f(1) = -1 < 0, f(2) = 3 > 0 \\Rightarrow\\) có nghiệm trong \\((1; 2)\\)." }
+        ]
+      },
+      {
+        text: "Cho giới hạn \\(I = \\lim\\limits_{x \\to 0} \\frac{\\sqrt{1 + 4x} - \\sqrt[3]{1 + 6x}}{x^2}\\). Xét các khẳng định:",
+        items: [
+          { label: "a) Giới hạn \\(I\\) ở dạng vô định \\(\\frac{0}{0}\\).", ans: true, exp: "Tử = 0, mẫu = 0 tại x = 0." },
+          { label: "b) Bằng phương pháp tách số hạng vắng: \\(\\frac{(\\sqrt{1+4x}-1) - (\\sqrt[3]{1+6x}-1)}{x^2}\\).", ans: true, exp: "Thêm bớt 1 ở tử." },
+          { label: "c) Giới hạn \\(\\lim\\limits_{x \\to 0} \\frac{\\sqrt{1+4x}-1}{x} = 2\\).", ans: true, exp: "\\(\\frac{4x}{x(\\sqrt{1+4x}+1)} = 2\\)." },
+          { label: "d) Giới hạn \\(I = -1\\).", ans: true, exp: "Khai triển Taylor hoặc liên hợp bậc 2, bậc 3: \\(I = -1\\)." }
+        ]
+      }
+    ];
+
+    const QUIZ_SA = [
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 2} \\frac{x^2 - 4}{x - 2}\\).", ans: 4, exp: "\\(x + 2 = 4\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 0} \\frac{\\sqrt{4x + 9} - 3}{x}\\).", ans: 0.67, exp: "\\(\\frac{4}{3+3} = \\frac{4}{6} \\approx 0.67\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{n \\to \\infty} \\frac{6n^2 - 1}{2n^2 + 5n}\\).", ans: 3, exp: "\\(\\frac{6}{2} = 3\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to +\\infty} (\\sqrt{x^2 + 6x} - x)\\).", ans: 3, exp: "\\(\\frac{6x}{2x} = 3\\)." },
+      { q: "Tìm \\(m\\) để \\(f(x) = \\begin{cases} 2x+m & (x \\ge 2) \\\\ x^2+1 & (x < 2) \\end{cases}\\) liên tục tại 2.", ans: 1, exp: "\\(2(2) + m = 2^2 + 1 \\Rightarrow 4 + m = 5 \\Rightarrow m = 1\\)." },
+      { q: "Tính giới hạn \\(L = \\lim\\limits_{x \\to 1} \\frac{x^3 - 1}{x - 1}\\).", ans: 3, exp: "\\(1^2 + 1 + 1 = 3\\)." }
+    ];
+
+    /* ==================== MATH LAB ENGINE ==================== */
+    function updateLimitLab() {
+      const a = parseFloat(document.getElementById('slLimitA').value);
+      const m = parseFloat(document.getElementById('slLimitM').value);
+
+      document.getElementById('lblLimitA').innerText = a.toFixed(1);
+      document.getElementById('lblLimitM').innerText = m.toFixed(1);
+
+      const canvas = document.getElementById('limitCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cw = canvas.width, ch = canvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+
+      const ox = 60, oy = ch - 40;
+      const scaleX = 60, scaleY = 20;
+
+      // Trục tọa độ
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ox, 10); ctx.lineTo(ox, oy + 20);
+      ctx.moveTo(20, oy); ctx.lineTo(cw - 20, oy);
+      ctx.stroke();
+
+      // Vẽ hàm số y = x + a (dạng rút gọn của (x^2 - a^2)/(x - a))
+      ctx.strokeStyle = '#00f2fe';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+
+      const startX = 0, endX = 8;
+      const py1 = oy - (startX + a) * scaleY;
+      const py2 = oy - (endX + a) * scaleY;
+      ctx.moveTo(ox + startX * scaleX, py1);
+      ctx.lineTo(ox + endX * scaleX, py2);
+      ctx.stroke();
+
+      // Giới hạn thực sự L = 2a
+      const L = 2 * a;
+      const pxA = ox + a * scaleX;
+      const pyL = oy - L * scaleY;
+      const pyM = oy - m * scaleY;
+
+      // Vẽ đường dóng
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.4)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pxA, oy); ctx.lineTo(pxA, pyL);
+      ctx.moveTo(ox, pyL); ctx.lineTo(pxA, pyL);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Điểm lỗ thủng giới hạn
+      ctx.fillStyle = '#060913';
+      ctx.strokeStyle = '#00f2fe';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(pxA, pyL, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Điểm gán giá trị f(a) = m
+      const isContinuous = Math.abs(m - L) < 0.05;
+      ctx.fillStyle = isContinuous ? '#10b981' : '#f43f5e';
+      ctx.beginPath(); ctx.arc(pxA, pyM, 6, 0, Math.PI * 2); ctx.fill();
+
+      // Text labels
+      ctx.fillStyle = '#ffd559';
+      ctx.font = '11px JetBrains Mono';
+      ctx.fillText(`a = ${a.toFixed(1)}`, pxA - 15, oy + 18);
+      ctx.fillText(`L = 2a = ${L.toFixed(1)}`, ox - 55, pyL + 4);
+
+      let infoText = '';
+      if (isContinuous) {
+        infoText = `🎉 <strong>HÀM SỐ LIÊN TỤC TẠI x = ${a.toFixed(1)}</strong>: Giới hạn \\(\\lim\\limits_{x \\to ${a}} f(x) = ${L.toFixed(1)}\\) trùng khớp với \\(f(${a}) = m = ${m.toFixed(1)}\\)`;
+      } else {
+        infoText = `⚠️ <strong>HÀM SỐ GIÁN ĐOẠN TẠI x = ${a.toFixed(1)}</strong>: Giới hạn \\(L = ${L.toFixed(1)}\\) khác giá trị gán \\(f(${a}) = m = ${m.toFixed(1)}\\) (Cần chọn m = ${L.toFixed(1)})`;
+      }
+
+      document.getElementById('labLimitStats').innerHTML = infoText;
+      if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+    }
+
+    /* ==================== INTERACTION LOGIC ==================== */
+function toggleSolution(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function selectWarmup(idx, optIdx) {
+      state.warmupAnswers[idx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`warmup_opt_${idx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === optIdx);
+      }
+      saveState(); updateProgress();
+    }
+
+    function submitWarmup() {
+      let correctCount = 0;
+      WARMUPS.forEach((w, idx) => {
+        const userAns = state.warmupAnswers[idx];
+        const fb = document.getElementById(`warmup_fb_${idx}`);
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`warmup_opt_${idx}_${i}`);
+          if (btn) {
+            btn.classList.remove('correct', 'wrong');
+            if (i === w.ans) btn.classList.add('correct');
+            else if (i === userAns) btn.classList.add('wrong');
+          }
+        }
+        if (userAns === w.ans) {
+          correctCount++;
+          if (fb) { fb.className = 'feedback-box correct'; fb.innerHTML = `<strong>Chính xác!</strong> ${w.exp}`; }
+        } else {
+          if (fb) { fb.className = 'feedback-box wrong'; fb.innerHTML = `<strong>Chưa đúng!</strong> ${w.exp}`; }
+        }
+      });
+      document.getElementById('badgeWarmup').innerText = `${correctCount}/8`;
+      document.getElementById('sumWarmup').innerText = `${correctCount}/8`;
+      confettiCelebration(); saveState(); updateProgress();
+      if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+    }
+
+    function selectQC(uId, ckIdx, optIdx) {
+      const key = `${uId}_${ckIdx}`;
+      state.learnChecks[key] = optIdx;
+      const ck = UNITS[uId - 1].checks[ckIdx];
+      const fb = document.getElementById(`qc_fb_${uId}_${ckIdx}`);
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qc_opt_${uId}_${ckIdx}_${i}`);
+        if (btn) {
+          btn.classList.remove('correct', 'wrong', 'selected');
+          if (i === ck.ans) btn.classList.add('correct');
+          else if (i === optIdx) btn.classList.add('wrong');
+        }
+      }
+
+      if (optIdx === ck.ans) {
+        if (fb) { fb.className = 'feedback-box correct'; fb.innerHTML = `<strong>Chính xác!</strong> ${ck.exp}`; }
+      } else {
+        if (fb) { fb.className = 'feedback-box wrong'; fb.innerHTML = `<strong>Chưa đúng!</strong> ${ck.exp}`; }
+      }
+      saveState(); updateProgress();
+      if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+    }
+
+    function selectPractice(idx, optIdx) {
+      state.practiceAnswers[idx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`prac_opt_${idx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === optIdx);
+      }
+      saveState(); updateProgress();
+    }
+
+    function submitPractice() {
+      let correct = 0;
+      PRACTICE.forEach((p, idx) => {
+        const userAns = state.practiceAnswers[idx];
+        const fb = document.getElementById(`prac_fb_${idx}`);
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`prac_opt_${idx}_${i}`);
+          if (btn) {
+            btn.classList.remove('correct', 'wrong');
+            if (i === p.ans) btn.classList.add('correct');
+            else if (i === userAns) btn.classList.add('wrong');
+          }
+        }
+        if (userAns === p.ans) {
+          correct++;
+          if (fb) { fb.className = 'feedback-box correct'; fb.innerHTML = `<strong>Chính xác!</strong> ${p.exp}`; }
+        } else {
+          if (fb) { fb.className = 'feedback-box wrong'; fb.innerHTML = `<strong>Chưa chính xác!</strong> ${p.exp}`; }
+        }
+      });
+      document.getElementById('badgePractice').innerText = `${correct}/12`;
+      document.getElementById('sumPractice').innerText = `${correct}/12`;
+      confettiCelebration(); saveState(); updateProgress();
+      if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+    }
+
+    function selectQuizMC(idx, optIdx) {
+      state.quizMC[idx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qz_mc_${idx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === optIdx);
+      }
+      saveState();
+    }
+
+    function selectQuizTF(qIdx, itIdx, val) {
+      if (!state.quizTF[qIdx]) state.quizTF[qIdx] = {};
+      state.quizTF[qIdx][itIdx] = val;
+      const btnT = document.getElementById(`qz_tf_${qIdx}_${itIdx}_T`);
+      const btnF = document.getElementById(`qz_tf_${qIdx}_${itIdx}_F`);
+      if (btnT && btnF) {
+        btnT.classList.toggle('selected', val === true);
+        btnF.classList.toggle('selected', val === false);
+      }
+      saveState();
+    }
+
+    function saveQuizSA(idx, val) {
+      state.quizSA[idx] = val.trim();
+      saveState();
+    }
+
+    function submitQuizFinal() {
+      let p1 = 0;
+      QUIZ_MC.forEach((q, i) => { if (state.quizMC[i] === q.ans) p1 += 0.25; });
+
+      let p2 = 0;
+      QUIZ_TF.forEach((tf, i) => {
+        let match = 0;
+        tf.items.forEach((it, j) => {
+          if (state.quizTF[i] && state.quizTF[i][j] === it.ans) match++;
+        });
+        if (match === 1) p2 += 0.1;
+        else if (match === 2) p2 += 0.25;
+        else if (match === 3) p2 += 0.5;
+        else if (match === 4) p2 += 1.0;
+      });
+
+      let p3 = 0;
+      QUIZ_SA.forEach((sa, i) => {
+        const uVal = parseFloat(state.quizSA[i]);
+        if (!isNaN(uVal) && Math.abs(uVal - sa.ans) < 0.1) p3 += 0.5;
+      });
+
+      const total = Math.min(10.0, Math.round((p1 + p2 + p3) * 100) / 100);
+      document.getElementById('badgeQuiz').innerText = `${total.toFixed(2)}đ`;
+      document.getElementById('sumQuiz').innerText = `${total.toFixed(2)} / 10.0`;
+
+      alert(`Chúc mừng bạn đã hoàn thành bài kiểm tra Chuyên đề 25! Điểm số: ${total.toFixed(2)} / 10.0`);
+      confettiCelebration();
+      switchTab('summary');
+      saveState();
+      updateProgress();
+    }
+
+    function startQuizTimer() {
+      if (state.quizTimerId) return;
+      state.quizTimerId = setInterval(() => {
+        if (state.quizTimeLeft > 0) {
+          state.quizTimeLeft--;
+          const m = Math.floor(state.quizTimeLeft / 60);
+          const s = state.quizTimeLeft % 60;
+          document.getElementById('quizTimer').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        } else {
+          clearInterval(state.quizTimerId);
+          submitQuizFinal();
+        }
+      }, 1000);
+    }
+
+    function confettiCelebration() {
+      if (window.confetti) confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    }
+
+    function saveProfile() {
+      state.profile.name = document.getElementById('studentName').value;
+      state.profile.class = document.getElementById('studentClass').value;
+      saveState(); alert('Đã lưu thông tin học viên thành công!');
+    }
+
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+          if (state.profile) {
+            document.getElementById('studentName').value = state.profile.name || '';
+            document.getElementById('studentClass').value = state.profile.class || '';
+          }
+        } catch (e) { console.error(e); }
+      }
+    }
+
+    function updateProgress() {
+      const warmupDone = Object.keys(state.warmupAnswers).length;
+      const qcDone = Object.keys(state.learnChecks).length;
+      const pracDone = Object.keys(state.practiceAnswers).length;
+
+      const totalItems = 8 + 40 + 12;
+      const current = warmupDone + qcDone + pracDone;
+      const pct = Math.min(100, Math.round((current / totalItems) * 100));
+
+      document.getElementById('sideProgressBar').style.width = `${pct}%`;
+      document.getElementById('sideProgressText').innerText = `${pct}%`;
+      document.getElementById('badgeLearn').innerText = `${Math.floor(qcDone / 5)}/8 ĐV`;
+
+      let rank = '🌱 Tập Sự';
+      if (pct >= 90) rank = '👑 Thủ Khoa Giới Hạn';
+      else if (pct >= 70) rank = '💎 Cao Thủ Giới Hạn';
+      else if (pct >= 40) rank = '⚡ Tinh Anh Giới Hạn';
+      document.getElementById('sideProgressRank').innerHTML = `<span>${rank}</span>`;
+    }
+
+    function resetAllProgress() {
+      if (confirm('Bạn có chắc chắn muốn đặt lại toàn bộ tiến độ của Chuyên đề 25?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    function syncToGoogleSheets() {
+      const payload = {
+        studentName: state.profile.name,
+        studentClass: state.profile.class,
+        lesson: "Chuyên đề 25: Giới hạn dãy số, hàm số & Hàm số liên tục",
+        warmup: document.getElementById('sumWarmup').innerText,
+        qc: document.getElementById('sumLearn').innerText,
+        practice: document.getElementById('sumPractice').innerText,
+        quizScore: document.getElementById('sumQuiz').innerText,
+        timestamp: new Date().toLocaleString('vi-VN')
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        alert('Đã gửi dữ liệu kết quả học tập thành công lên hệ thống Giáo viên!');
+      }).catch(err => {
+        alert('Lỗi kết nối. Vui lòng thử lại sau!');
+      });
+    }
+
+    window.fitMath = function() {
+      document.querySelectorAll('mjx-container').forEach(el => {
+        if (el.scrollWidth > el.clientWidth) {
+          el.style.overflowX = 'auto';
+          el.style.display = 'block';
+        }
+      });
+    };
+
+    // INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWarmup();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      loadState();
+      updateProgress();
+      updateLimitLab();
+    });
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

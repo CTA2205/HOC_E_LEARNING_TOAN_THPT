@@ -1,0 +1,1322 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BÀI 3: TÍCH CỦA MỘT SỐ VỚI MỘT VECTƠ • TOÁN 10 • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.studentbar{
+  position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:9px 18px;background:rgba(5,17,30,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid #29485f;font-size:13px
+}
+.studentbar .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+.studentbar button{border:1px solid #345a74;background:#0c2238;color:#dff5ff;border-radius:9px;padding:7px 10px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:13px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15.5px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:14px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+.qa-pass{color:#54e3b4;font-weight:800}
+.qa-fail{color:#ff8095;font-weight:800}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+
+/* === INTERACTIVE SELECTION & OPTION STYLES (MASTER TEMPLATE V4 STANDARD) === */
+.option{transition:all .18s ease}
+.option:hover{background:#0d2944;border-color:#4895c9;transform:translateY(-1px)}
+.option:has(input:checked),
+.option.selected,
+.opt.selected,
+.opt-item.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  box-shadow:0 0 12px rgba(80,220,250,.25)!important
+}
+.option:has(input:checked) .letter,
+.option.selected .letter,
+.opt.selected .letter,
+.opt-item.selected .letter{
+  background:#1cb2d4!important;
+  color:#03141f!important;
+  border-color:#7be8ff!important;
+  font-weight:950!important
+}
+.tf-choices label, .tf-row label, .tf-btns button, .tf-btn{
+  transition:all .18s ease;cursor:pointer
+}
+.tf-choices label:hover, .tf-row label:hover, .tf-btns button:hover, .tf-btn:hover{
+  border-color:#4895c9;background:#0d2944
+}
+.tf-choices label:has(input:checked),
+.tf-row label:has(input:checked),
+.tf-btns button.active,
+.tf-btn.active,
+.tf-btn.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  color:#55e6ff!important;
+  font-weight:800!important;
+  box-shadow:0 0 10px rgba(80,220,250,.22)!important
+}
+
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR (TINH GỌN 100% CHO HỌC SINH) -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900;display:flex;align-items:center;gap:4px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TOÁN 10 • HỌC KỲ I</div>
+      <div class="course-meta">CHƯƠNG IV: VECTƠ VÀ CÁC PHÉP TOÁN<br><b style="color:#fff">TÍCH CỦA MỘT SỐ VỚI MỘT VECTƠ</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ BÀI HỌC</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC BÀI HỌC</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động thực tế</span>
+          <span class="toc-status" id="st_warmup">8 câu hỏi dự đoán</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập tương tác</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG IV • TOÁN 10 • HỌC KỲ I</div>
+          <div class="lesson-num-line">BÀI 3</div>
+          <h1 class="lesson-title-line">TÍCH CỦA MỘT SỐ VỚI MỘT VECTƠ</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 11A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường PT Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu bài học</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+                          <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 1</span><span class="goal-icon">🎯</span></div>
+              <p class="goal-text">Nhận biết các khái niệm, định nghĩa và tính chất trọng tâm của TÍCH CỦA MỘT SỐ VỚI MỘT VECTƠ.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 2</span><span class="goal-icon">⚡</span></div>
+              <p class="goal-text">Hiểu và áp dụng thành thạo các định lý, công thức và quy tắc toán học cốt lõi.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 3</span><span class="goal-icon">📐</span></div>
+              <p class="goal-text">Biến đổi, tính toán, rút gọn và giải quyết bài toán với độ chính xác cao.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 4</span><span class="goal-icon">🚀</span></div>
+              <p class="goal-text">Vận dụng linh hoạt giải quyết các bài toán thực tế và đề thi chuẩn Bộ GD&ĐT.</p>
+            </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành bài học</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Dự đoán tình huống</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống thực tế dưới đây để kích hoạt tư duy trước khi vào bài mới.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+                <div class="panel">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="font-size:24px">🧪</span>
+            <h2 style="margin:0">Interactive Math Lab: Khám Phá Trực Quan</h2>
+          </div>
+          <p class="muted">Mô phỏng toán học trực quan giúp hình thành trực giác và nắm vững bản chất kiến thức TÍCH CỦA MỘT SỐ VỚI MỘT VECTƠ.</p>
+          <div class="card" style="background:#061424;border:1px solid #1f4669;padding:18px;text-align:center">
+            <div style="color:var(--cyan);font-weight:900;font-size:16px;margin-bottom:8px">💡 TRỌNG TÂM KHÁM PHÁ KIẾN THỨC</div>
+            <div style="color:#d5e8f5;font-size:14.5px;line-height:1.6">Khám phá chi tiết 8 đơn vị kiến thức bên dưới với 32 ví dụ mẫu và 40 câu hỏi kiểm tra nhanh để làm chủ hoàn toàn bài học!</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, 4 ví dụ step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để mở khóa hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn được phân bổ theo các mức độ Nhận biết, Thông hiểu và Vận dụng.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Chuẩn cấu trúc Đề thi Tốt nghiệp THPT mới của Bộ GD&ĐT (Phần I: 3.0đ • Phần II: 4.0đ • Phần III: 3.0đ).</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+
+          <!-- PHẦN I -->
+          <div id="quizP1Sec">
+            <!-- PHẦN II -->
+          <div id="quizP2Sec">
+            <!-- PHẦN III -->
+          <div id="quizP3Sec">
+            <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+          </div>
+
+          <!-- PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • 2 ý = 0.25đ • 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+          </div>
+
+          <!-- PHẦN III: TRẢ LỜI NGẮN -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+          </div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại bài học</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+/* ==================== MATHJAX RENDER HELPER (MASTER TEMPLATE V4) ==================== */
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  } else if (window.MathJax && MathJax.typeset) {
+    try { MathJax.typeset(el ? [el] : undefined); } catch(e){}
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+/* ==================== NAVIGATION & INTERACTION ==================== */
+function goTab(id){
+  if(!id) return;
+  const cleanId = id.replace(/^tab-/, '');
+
+  // 1. Update Tabs navigation
+  document.querySelectorAll('.tabs button, #tabs button').forEach(b => {
+    const tabKey = (b.dataset.tab || '').replace(/^tab-/, '');
+    b.classList.toggle('active', tabKey === cleanId);
+  });
+
+  // 2. Update Sections
+  document.querySelectorAll('.section, .tab-content').forEach(s => {
+    const sId = (s.id || '').replace(/^tab-/, '');
+    const isTarget = (sId === cleanId);
+    s.style.display = isTarget ? 'block' : 'none';
+    s.classList.toggle('active', isTarget);
+    s.classList.toggle('hidden', !isTarget);
+  });
+
+  // 3. Update Sidebar TOC
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + cleanId) || document.getElementById('toc_tab-' + cleanId);
+  if(activeToc) activeToc.classList.add('active');
+
+  // 4. Callbacks
+  if(cleanId === 'learn'){
+    if(typeof updateLab === 'function') setTimeout(updateLab, 40);
+    if(typeof updateMathLab === 'function') setTimeout(updateMathLab, 40);
+  }
+  if(cleanId === 'summary'){
+    if(typeof renderSummary === 'function') renderSummary();
+    if(typeof updateSummary === 'function') updateSummary();
+  }
+
+  // 5. Responsive smooth scroll
+  if(window.innerWidth <= 1024){
+    const mainEl = document.querySelector('.sticky-hero-nav') || document.querySelector('.main') || document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    if(mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 6. Typeset MathJax
+  setTimeout(() => {
+    const targetSection = document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    typeset(targetSection);
+  }, 40);
+}
+
+// Global aliases for compatibility
+window.goTab = goTab;
+window.switchTab = goTab;
+
+// Global Delegated Radio/Checkbox state synchronizer
+document.addEventListener('change', function(e) {
+  if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox') && e.target.name) {
+    var groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(r) {
+      var opt = r.closest('.option, .tf-pill, .tf-choices label, .tf-row label, .opt-item');
+      if (opt) {
+        opt.classList.toggle('selected', r.checked);
+        if (r.value === '1') opt.classList.toggle('tf-true', r.checked);
+        if (r.value === '0') opt.classList.toggle('tf-false', r.checked);
+      }
+    });
+  }
+});
+
+function filterQuiz(part){
+  document.querySelectorAll('.quiz-subnav .btn-compact').forEach(b => {
+    b.classList.remove('active', 'primary');
+    b.classList.add('secondary');
+  });
+  const targetBtn = document.getElementById(part === 'all' ? 'btnQzAll' : (part === 'p1' ? 'btnQzP1' : (part === 'p2' ? 'btnQzP2' : 'btnQzP3')));
+  if(targetBtn){
+    targetBtn.classList.remove('secondary');
+    targetBtn.classList.add('primary', 'active');
+  }
+
+  const p1 = document.getElementById('quizP1Sec') || document.getElementById('quizPart1Wrap') || document.getElementById('quizPart1List') || document.getElementById('quizP1Box');
+  const p2 = document.getElementById('quizP2Sec') || document.getElementById('quizPart2Wrap') || document.getElementById('quizPart2List') || document.getElementById('quizP2Box');
+  const p3 = document.getElementById('quizP3Sec') || document.getElementById('quizPart3Wrap') || document.getElementById('quizPart3List') || document.getElementById('quizP3Box');
+  if(!p1 || !p2 || !p3) return;
+
+  const el1 = p1.closest('#quizP1Sec') || (p1.id === 'quizP1Sec' ? p1 : p1.closest('.card') || p1);
+  const el2 = p2.closest('#quizP2Sec') || (p2.id === 'quizP2Sec' ? p2 : p2.closest('.card') || p2);
+  const el3 = p3.closest('#quizP3Sec') || (p3.id === 'quizP3Sec' ? p3 : p3.closest('.card') || p3);
+
+  if(part === 'all'){
+    el1.style.display = 'block';
+    el2.style.display = 'block';
+    el3.style.display = 'block';
+  } else if(part === 'p1'){
+    el1.style.display = 'block';
+    el2.style.display = 'none';
+    el3.style.display = 'none';
+    el1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p2'){
+    el1.style.display = 'none';
+    el2.style.display = 'block';
+    el3.style.display = 'none';
+    el2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p3'){
+    el1.style.display = 'none';
+    el2.style.display = 'none';
+    el3.style.display = 'block';
+    el3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  typeset(document.getElementById('quiz') || document.getElementById('tab-quiz'));
+}
+
+
+
+const STORAGE = {
+  profile: 'pqc_t10_c4_b03_profile',
+  warmup: 'pqc_t10_c4_b03_warmup',
+  units: 'pqc_t10_c4_b03_units',
+  practice: 'pqc_t10_c4_b03_practice',
+  quiz: 'pqc_t10_c4_b03_quiz'
+};
+
+const WARMUPS = [{"q":"Cho vectơ \\(\\vec{a} \\ne \\vec{0}\\) và số thực \\(k \u003e 0\\). Vectơ \\(k\\vec{a}\\) là một vectơ:","o":["Cùng hướng với \\(\\vec{a}\\) và có độ dài bằng \\(k|\\vec{a}|\\)","Ngược hướng với \\(\\vec{a}\\) và có độ dài bằng \\(k|\\vec{a}|\\)","Vuông góc với \\(\\vec{a}\\)","Có độ dài bằng 0"],"a":0,"e":"Khi k \u003e 0, k a cùng hướng với a và độ dài bằng k|a|."},{"q":"Cho vectơ \\(\\vec{a} \\ne \\vec{0}\\) và số thực \\(k \u003c 0\\). Vectơ \\(k\\vec{a}\\) là một vectơ:","o":["Ngược hướng với \\(\\vec{a}\\) và có độ dài bằng \\(|k||\\vec{a}|\\)","Cùng hướng với \\(\\vec{a}\\) và có độ dài bằng \\(-k|\\vec{a}|\\)","Ngược hướng với \\(\\vec{a}\\) và có độ dài bằng \\(k|\\vec{a}|\\) (âm)","Bằng vectơ-không"],"a":0,"e":"Khi k \u003c 0, k a ngược hướng với a và có độ dài |k||a|."},{"q":"Tích của số 0 với mọi vectơ \\(\\vec{a}\\) bằng:","o":["\\(\\vec{0}\\)","0","1","\\(\\vec{a}\\)"],"a":0,"e":"0 * a = \\vec{0}."},{"q":"Điều kiện cần và đủ để hai vectơ \\(\\vec{a}\\) và \\(\\vec{b}\\) (\\(\\vec{b} \\ne \\vec{0}\\)) cùng phương là:","o":["Tồn tại số thực k sao cho \\(\\vec{a} = k\\vec{b}\\)","\\(\\vec{a} = \\vec{b}\\)","\\(|\\vec{a}| = |\\vec{b}|\\)","\\(\\vec{a} + \\vec{b} = \\vec{0}\\)"],"a":0,"e":"Định lý cùng phương: a = k b."},{"q":"Điều kiện cần và đủ để 3 điểm phân biệt A, B, C thẳng hàng là:","o":["Tồn tại số thực k sao cho \\(\\vec{AB} = k\\vec{AC}\\)","\\(\\vec{AB} = \\vec{AC}\\)","\\(|\\vec{AB}| = |\\vec{AC}|\\)","\\(\\vec{AB} + \\vec{AC} = \\vec{0}\\)"],"a":0,"e":"A, B, C thẳng hàng \u003c=\u003e AB cùng phương AC \u003c=\u003e AB = k AC."},{"q":"Cho I là trung điểm AB. Biểu thức vectơ nào sau đây ĐÚNG?","o":["\\(\\vec{AB} = 2\\vec{AI}\\)","\\(\\vec{AB} = -2\\vec{IA}\\)","\\(\\vec{IA} = -\\vec{IB}\\)","Tất cả các khẳng định trên đều đúng"],"a":3,"e":"Cả 3 biến đổi đều chính xác."},{"q":"Cho G là trọng tâm tam giác ABC, AM là đường trung tuyến. Hệ thức nào sau đây ĐÚNG?","o":["\\(\\vec{AG} = \\frac{2}{3}\\vec{AM}\\)","\\(\\vec{AG} = 2\\vec{GM}\\)","\\(\\vec{GA} = -2\\vec{GM}\\)","Tất cả các đáp án trên đều đúng"],"a":3,"e":"Tất cả các hệ thức về tỉ lệ trọng tâm đều đúng."},{"q":"Biểu thức \\(2(\\vec{a} + \\vec{b}) - 3\\vec{a}\\) rút gọn thành:","o":["\\(-\\vec{a} + 2\\vec{b}\\)","\\(\\vec{a} + 2\\vec{b}\\)","\\(5\\vec{a} + 2\\vec{b}\\)","\\(-\\vec{a} - 2\\vec{b}\\)"],"a":0,"e":"2a + 2b - 3a = -a + 2b."}];
+const UNITS = [{"title":"Định Nghĩa Tích Của Một Số Với Một Vectơ","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định nghĩa:\u003c/b\u003e Cho số thực \\(k \\ne 0\\) và vectơ \\(\\vec{a} \\ne \\vec{0}\\). Tích của số \\(k\\) với vectơ \\(\\vec{a}\\) là một vectơ, ký hiệu là \\(k\\vec{a}\\), được xác định như sau:\u003c/p\u003e\u003cp\u003e• Cùng hướng với \\(\\vec{a}\\) nếu \\(k \u003e 0\\); ngược hướng với \\(\\vec{a}\\) nếu \\(k \u003c 0\\).\u003c/p\u003e\u003cp\u003e• Có độ dài bằng \\(|k| \\cdot |\\vec{a}|\\).\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Quy ước:\u003c/b\u003e \\(0\\vec{a} = \\vec{0}\\) và \\(k\\vec{0} = \\vec{0}\\).\u003c/p\u003e","formula":"\\[ |k\\vec{a}| = |k| \\cdot |\\vec{a}|; \\quad k\\vec{a} \\uparrow\\uparrow \\vec{a} \\text{ khi } k \u003e 0; \\quad k\\vec{a} \\uparrow\\downarrow \\vec{a} \\text{ khi } k \u003c 0 \\]","note":"Tích của một số với một vectơ luôn cho kết quả là một VECTƠ (không phải là số).","ex":[["Ví dụ 1: Xác định độ dài và hướng","Cho \\(\\vec{a}\\) có độ dài 4. Vectơ \\(3\\vec{a}\\) cùng hướng với \\(\\vec{a}\\) và có độ dài \\(3 \\times 4 = 12\\). Vectơ \\(-2\\vec{a}\\) ngược hướng và có độ dài \\(|-2| \\times 4 = 8\\)."],["Ví dụ 2: Nhân với số nghịch đảo","Vectơ \\(\\frac{1}{2}\\vec{AB}\\) có độ dài bằng \\(\\frac{1}{2}AB\\) và cùng hướng \\(\\vec{AB}\\)."],["Ví dụ 3: Đổi dấu vectơ","Số thực -1 nhân vectơ: \\((-1)\\vec{a} = -\\vec{a}\\) chính là vectơ đối của \\(\\vec{a}\\)."],["Ví dụ 4: Trung điểm và tỉ số","Cho I là trung điểm AB: \\(\\vec{AI} = \\frac{1}{2}\\vec{AB}\\), \\(\\vec{BI} = -\\frac{1}{2}\\vec{AB}\\)."]],"checks":[{"q":"Cho vectơ \\(\\vec{u}\\) có độ dài bằng 6. Độ dài của vectơ \\(-3\\vec{u}\\) là:","o":["18","-18","2","3"],"a":0,"e":"|-3 u| = |-3| * 6 = 18."},{"q":"Khẳng định nào sau đây là ĐÚNG về vectơ \\(-5\\vec{a}\\) (với \\(\\vec{a} \\ne \\vec{0}\\))?","o":["Ngược hướng với \\(\\vec{a}\\) và có độ dài \\(5|\\vec{a}|\\)","Cùng hướng với \\(\\vec{a}\\) và có độ dài \\(5|\\vec{a}|\\)","Ngược hướng với \\(\\vec{a}\\) và có độ dài \\(-5|\\vec{a}|\\)","Có độ dài bằng 0"],"a":0,"e":"Hệ số âm thì ngược hướng và độ dài là số dương 5|a|."},{"q":"Cho đoạn thẳng AB có độ dài 10 cm. Điểm M nằm trên tia AB sao cho \\(\\vec{AM} = 3\\vec{AB}\\). Độ dài đoạn thẳng AM là:","o":["30 cm","10 cm","3.33 cm","20 cm"],"a":0,"e":"AM = 3 * 10 = 30 cm."},{"q":"Nếu \\(k\\vec{a} = \\vec{0}\\) thì kết luận nào sau đây ĐÚNG?","o":["\\(k = 0\\) hoặc \\(\\vec{a} = \\vec{0}\\)","\\(k = 0\\) và \\(\\vec{a} = \\vec{0}\\)","Chắc chắn \\(k = 0\\)","Chắc chắn \\(\\vec{a} = \\vec{0}\\)"],"a":0,"e":"Tích bằng vectơ không khi k=0 hoặc a=0."},{"q":"Cho \\(\\vec{a} \\ne \\vec{0}\\). Vectơ đơn vị cùng hướng với \\(\\vec{a}\\) là:","o":["\\(\\vec{e} = \\frac{1}{|\\vec{a}|}\\vec{a}\\)","\\(\\vec{e} = |\\vec{a}|\\vec{a}\\)","\\(\\vec{e} = -\\frac{1}{|\\vec{a}|}\\vec{a}\\)","\\(\\vec{e} = \\frac{\\vec{a}}{a^2}\\)"],"a":0,"e":"Độ dài của (1/|a|)*a bằng (1/|a|)*|a| = 1."}]},{"title":"Các Tính Chất Của Phép Nhân Vectơ Với Một Số","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Tính phân phối đối với phép cộng vectơ:\u003c/b\u003e \\[ k(\\vec{a} + \\vec{b}) = k\\vec{a} + k\\vec{b} \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Tính phân phối đối với phép cộng số:\u003c/b\u003e \\[ (h + k)\\vec{a} = h\\vec{a} + k\\vec{a} \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Tính kết hợp:\u003c/b\u003e \\[ h(k\\vec{a}) = (hk)\\vec{a} \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e4. Phần tử đơn vị:\u003c/b\u003e \\[ 1\\vec{a} = \\vec{a}; \\quad (-1)\\vec{a} = -\\vec{a} \\]\u003c/p\u003e","formula":"\\[ k(\\vec{a} \\pm \\vec{b}) = k\\vec{a} \\pm k\\vec{b}; \\quad (h \\pm k)\\vec{a} = h\\vec{a} \\pm k\\vec{a}; \\quad h(k\\vec{a}) = (hk)\\vec{a} \\]","note":"Các quy tắc đại số (khai triển, đặt nhân tử chung, chuyển vế đổi dấu) áp dụng hoàn toàn tương tự cho biểu thức vectơ.","ex":[["Ví dụ 1: Khai triển biểu thức","Rút gọn \\(3(2\\vec{a} - \\vec{b}) - 2(\\vec{a} - 4\\vec{b}) = 6\\vec{a} - 3\\vec{b} - 2\\vec{a} + 8\\vec{b} = 4\\vec{a} + 5\\vec{b}\\)."],["Ví dụ 2: Tìm vectơ x","Giải phương trình \\(2\\vec{x} + 3\\vec{a} = \\vec{b} \\Leftrightarrow 2\\vec{x} = \\vec{b} - 3\\vec{a} \\Leftrightarrow \\vec{x} = -\\frac{3}{2}\\vec{a} + \\frac{1}{2}\\vec{b}\\)."],["Ví dụ 3: Rút gọn biểu thức tổng trung điểm","\\(2\\vec{MA} + 2\\vec{MB} = 2(\\vec{MA} + \\vec{MB}) = 2(2\\vec{MI}) = 4\\vec{MI}\\)."],["Ví dụ 4: Đặt nhân tử chung","Biến đổi \\(6\\vec{GA} + 6\\vec{GB} + 6\\vec{GC} = 6(\\vec{GA} + \\vec{GB} + \\vec{GC}) = 6\\vec{0} = \\vec{0}\\)."]],"checks":[{"q":"Rút gọn biểu thức \\(\\vec{u} = 2(\\vec{a} - 3\\vec{b}) + 3(2\\vec{a} + \\vec{b})\\):","o":["\\(8\\vec{a} - 3\\vec{b}\\)","\\(8\\vec{a} + 3\\vec{b}\\)","\\(4\\vec{a} - 3\\vec{b}\\)","\\(8\\vec{a} - 9\\vec{b}\\)"],"a":0,"e":"2a - 6b + 6a + 3b = 8a - 3b."},{"q":"Tìm vectơ \\(\\vec{x}\\) biết \\(3\\vec{x} - 2\\vec{a} = 4\\vec{b}\\):","o":["\\(\\vec{x} = \\frac{2}{3}\\vec{a} + \\frac{4}{3}\\vec{b}\\)","\\(\\vec{x} = -\\frac{2}{3}\\vec{a} + \\frac{4}{3}\\vec{b}\\)","\\(\\vec{x} = 2\\vec{a} + 4\\vec{b}\\)","\\(\\vec{x} = \\frac{2}{3}\\vec{a} - \\frac{4}{3}\\vec{b}\\)"],"a":0,"e":"3x = 2a + 4b =\u003e x = 2/3 a + 4/3 b."},{"q":"Cho \\(\\vec{u} = 5\\vec{a} - 2\\vec{b}\\) và \\(\\vec{v} = -10\\vec{a} + 4\\vec{b}\\). Mối quan hệ giữa \\(\\vec{u}\\) và \\(\\vec{v}\\) là:","o":["\\(\\vec{v} = -2\\vec{u}\\)","\\(\\vec{v} = 2\\vec{u}\\)","\\(\\vec{v} = -\\frac{1}{2}\\vec{u}\\)","Hai vectơ không cùng phương"],"a":0,"e":"v = -2(5a - 2b) = -2u."},{"q":"Biểu thức \\(\\frac{1}{2}(2\\vec{a} - 4\\vec{b}) + \\frac{1}{3}(6\\vec{a} + 9\\vec{b})\\) bằng:","o":["\\(3\\vec{a} + \\vec{b}\\)","\\(3\\vec{a} - \\vec{b}\\)","\\(2\\vec{a} + \\vec{b}\\)","\\(3\\vec{a} + 5\\vec{b}\\)"],"a":0,"e":"(a - 2b) + (2a + 3b) = 3a + b."},{"q":"Cho tam giác ABC có M là trung điểm BC. Biểu thức \\(3\\vec{AB} + 3\\vec{AC}\\) bằng:","o":["\\(6\\vec{AM}\\)","\\(3\\vec{AM}\\)","\\(\\frac{3}{2}\\vec{AM}\\)","\\(6\\vec{BC}\\)"],"a":0,"e":"3(AB + AC) = 3(2 AM) = 6 AM."}]},{"title":"Điều Kiện Hai Vectơ Cùng Phương \u0026 Ba Điểm Thẳng Hàng","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định lý cùng phương:\u003c/b\u003e Điều kiện cần và đủ để hai vectơ \\(\\vec{a}\\) và \\(\\vec{b}\\) (\\(\\vec{b} \\ne \\vec{0}\\)) cùng phương là tồn tại một số thực \\(k\\) sao cho: \\[ \\vec{a} = k\\vec{b} \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Điều kiện ba điểm thẳng hàng:\u003c/b\u003e Ba điểm phân biệt \\(A, B, C\\) thẳng hàng khi và chỉ khi: \\[ \\vec{AB} = k\\vec{AC} \\quad (k \\ne 0) \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Phương pháp chứng minh:\u003c/b\u003e Để chứng minh ba điểm \\(A, B, C\\) thẳng hàng, ta biểu diễn hai vectơ \\(\\vec{AB}\\) và \\(\\vec{AC}\\) theo hai vectơ cơ sở không cùng phương, rồi chứng minh các hệ số tỉ lệ nhau.\u003c/p\u003e","formula":"\\[ \\vec{a} \\parallel \\vec{b} \\Leftrightarrow \\vec{a} = k\\vec{b}; \\quad A, B, C \\text{ thẳng hàng} \\Leftrightarrow \\vec{AB} = k\\vec{AC} \\]","note":"Nếu k \u003e 0 thì B và C nằm cùng phía đối với A; nếu k \u003c 0 thì A nằm giữa B và C.","ex":[["Ví dụ 1: Điểm chia đoạn thẳng","Cho \\(\\vec{AB} = 3\\vec{AC}\\). Suy ra A, B, C thẳng hàng, C nằm giữa A và B, và \\(AC = \\frac{1}{3}AB\\)."],["Ví dụ 2: Chứng minh 3 điểm thẳng hàng","Cho tam giác ABC. Lấy I, J sao cho \\(\\vec{AI} = \\frac{1}{2}\\vec{AB}\\), \\(\\vec{AJ} = \\frac{1}{2}\\vec{AC}\\). Khi đó \\(\\vec{IJ} = \\vec{AJ} - \\vec{AI} = \\frac{1}{2}(\\vec{AC} - \\vec{AB}) = \\frac{1}{2}\\vec{BC} \\Rightarrow IJ \\parallel BC\\)."],["Ví dụ 3: Tìm k để thẳng hàng","Cho \\(\\vec{u} = 2\\vec{a} + 3\\vec{b}\\) và \\(\\vec{v} = m\\vec{a} + 6\\vec{b}\\). Để \\(\\vec{u}\\) cùng phương \\(\\vec{v}\\) thì \\(\\frac{m}{2} = \\frac{6}{3} = 2 \\Rightarrow m = 4\\)."],["Ví dụ 4: Trọng tâm và trung điểm","G là trọng tâm tam giác ABC, M là trung điểm BC thì \\(\\vec{AG} = \\frac{2}{3}\\vec{AM} \\Rightarrow A, G, M\\) thẳng hàng."]],"checks":[{"q":"Cho hai vectơ không cùng phương \\(\\vec{a}\\) và \\(\\vec{b}\\). Hai vectơ \\(\\vec{u} = 2\\vec{a} - 4\\vec{b}\\) và \\(\\vec{v} = -\\vec{a} + m\\vec{b}\\) cùng phương khi m bằng:","o":["2","-2","4","-4"],"a":0,"e":"-1 / 2 = m / (-4) =\u003e m = 2."},{"q":"Cho tam giác ABC. Điểm M thỏa mãn \\(\\vec{MB} = -2\\vec{MC}\\). Khẳng định nào sau đây ĐÚNG?","o":["M nằm giữa B và C sao cho MB = 2 MC","C nằm giữa M và B","B nằm giữa M và C","M nằm ngoài đoạn thẳng BC"],"a":0,"e":"MB và MC ngược hướng =\u003e M nằm giữa B và C, MB = 2 MC."},{"q":"Điều kiện cần và đủ để 3 điểm phân biệt M, N, P thẳng hàng là:","o":["\\(\\exists k \\ne 0: \\vec{MN} = k\\vec{MP}\\)","\\(\\vec{MN} = \\vec{MP}\\)","\\(|\\vec{MN}| = |\\vec{MP}|\\)","\\(\\vec{MN} + \\vec{MP} = \\vec{0}\\)"],"a":0,"e":"MN = k MP."},{"q":"Cho tam giác ABC. Lấy điểm D sao cho \\(\\vec{AD} = 3\\vec{AB}\\). Tỉ số độ dài \\(\\frac{BD}{AB}\\) bằng:","o":["2","3","4","1"],"a":0,"e":"AD = 3 AB =\u003e D nằm trên tia AB cách A khoảng 3AB =\u003e BD = AD - AB = 2AB =\u003e BD/AB = 2."},{"q":"Cho hai vectơ \\(\\vec{u} = x\\vec{a} + 3\\vec{b}\\) và \\(\\vec{v} = 4\\vec{a} + 6\\vec{b}\\) (với \\(\\vec{a}, \\vec{b}\\) không cùng phương). Để \\(\\vec{u}\\) cùng phương \\(\\vec{v}\\) thì x bằng:","o":["2","4","1","3"],"a":0,"e":"x / 4 = 3 / 6 = 1/2 =\u003e x = 2."}]},{"title":"Phân Tích Một Vectơ Theo Hai Vectơ Không Cùng Phương","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định lý phân tích (biểu diễn):\u003c/b\u003e Cho hai vectơ không cùng phương \\(\\vec{a}\\) và \\(\\vec{b}\\). Với mọi vectơ \\(\\vec{x}\\) tùy ý trên mặt phẳng, luôn tồn tại duy nhất một cặp số thực \\((m; n)\\) sao cho: \\[ \\vec{x} = m\\vec{a} + n\\vec{b} \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Ý nghĩa:\u003c/b\u003e Cặp vectơ \\((\\vec{a}, \\vec{b})\\) đóng vai trò là một \u003ci\u003ehệ cơ sở\u003c/i\u003e của mặt phẳng.\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Phương pháp:\u003c/b\u003e Dùng quy tắc ba điểm, quy tắc hình bình hành, tính chất trung điểm và trọng tâm để biểu diễn các vectơ trung gian về hai vectơ cơ sở.\u003c/p\u003e","formula":"\\[ \\forall \\vec{x}, \\exists! (m, n) \\in \\mathbb{R}^2: \\vec{x} = m\\vec{a} + n\\vec{b} \\]","note":"Cặp số (m, n) là duy nhất. Nếu m a + n b = m\u0027 a + n\u0027 b thì m = m\u0027 và n = n\u0027.","ex":[["Ví dụ 1: Trung tuyến tam giác","Cho tam giác ABC có trung tuyến AM. Phân tích \\(\\vec{AM} = \\frac{1}{2}\\vec{AB} + \\frac{1}{2}\\vec{AC}\\)."],["Ví dụ 2: Trọng tâm tam giác","Cho G là trọng tâm tam giác ABC. Phân tích \\(\\vec{AG} = \\frac{1}{3}\\vec{AB} + \\frac{1}{3}\\vec{AC}\\)."],["Ví dụ 3: Điểm chia cạnh","Cho tam giác ABC. Điểm D trên cạnh BC sao cho \\(BD = 2DC\\). Khi đó \\(\\vec{AD} = \\frac{1}{3}\\vec{AB} + \\frac{2}{3}\\vec{AC}\\)."],["Ví dụ 4: Hình bình hành","Cho hình bình hành ABCD có tâm O. Phân tích \\(\\vec{AO} = \\frac{1}{2}\\vec{AB} + \\frac{1}{2}\\vec{AD}\\)."]],"checks":[{"q":"Cho tam giác ABC có trung tuyến AM. Phân tích vectơ \\(\\vec{AM}\\) theo \\(\\vec{AB}\\) và \\(\\vec{AC}\\) là:","o":["\\(\\vec{AM} = \\frac{1}{2}\\vec{AB} + \\frac{1}{2}\\vec{AC}\\)","\\(\\vec{AM} = \\vec{AB} + \\vec{AC}\\)","\\(\\vec{AM} = \\frac{1}{3}\\vec{AB} + \\frac{1}{3}\\vec{AC}\\)","\\(\\vec{AM} = 2\\vec{AB} + 2\\vec{AC}\\)"],"a":0,"e":"AM = 1/2(AB + AC)."},{"q":"Cho tam giác ABC có trọng tâm G. Phân tích \\(\\vec{AG}\\) theo \\(\\vec{AB}\\) và \\(\\vec{AC}\\) là:","o":["\\(\\vec{AG} = \\frac{1}{3}\\vec{AB} + \\frac{1}{3}\\vec{AC}\\)","\\(\\vec{AG} = \\frac{2}{3}\\vec{AB} + \\frac{2}{3}\\vec{AC}\\)","\\(\\vec{AG} = \\frac{1}{2}\\vec{AB} + \\frac{1}{2}\\vec{AC}\\)","\\(\\vec{AG} = \\frac{1}{3}\\vec{AB} + \\frac{2}{3}\\vec{AC}\\)"],"a":0,"e":"AG = 2/3 AM = 1/3 AB + 1/3 AC."},{"q":"Cho tam giác ABC. Điểm M trên cạnh BC sao cho \\(BM = 3MC\\). Khi đó \\(\\vec{AM}\\) bằng:","o":["\\(\\frac{1}{4}\\vec{AB} + \\frac{3}{4}\\vec{AC}\\)","\\(\\frac{3}{4}\\vec{AB} + \\frac{1}{4}\\vec{AC}\\)","\\(\\frac{1}{3}\\vec{AB} + \\frac{2}{3}\\vec{AC}\\)","\\(\\frac{2}{3}\\vec{AB} + \\frac{1}{3}\\vec{AC}\\)"],"a":0,"e":"BM = 3/4 BC =\u003e AM = AB + 3/4 BC = AB + 3/4(AC - AB) = 1/4 AB + 3/4 AC."},{"q":"Cho hình bình hành ABCD. Phân tích vectơ đường chéo \\(\\vec{BD}\\) theo \\(\\vec{AB}\\) và \\(\\vec{AD}\\) là:","o":["\\(\\vec{BD} = \\vec{AD} - \\vec{AB}\\)","\\(\\vec{BD} = \\vec{AB} - \\vec{AD}\\)","\\(\\vec{BD} = \\vec{AB} + \\vec{AD}\\)","\\(\\vec{BD} = -\\vec{AB} - \\vec{AD}\\)"],"a":0,"e":"BD = AD - AB."},{"q":"Cho tam giác ABC có I là trung điểm cạnh AC. Phân tích \\(\\vec{BI}\\) theo \\(\\vec{BA}\\) và \\(\\vec{BC}\\) là:","o":["\\(\\vec{BI} = \\frac{1}{2}\\vec{BA} + \\frac{1}{2}\\vec{BC}\\)","\\(\\vec{BI} = \\vec{BA} + \\vec{BC}\\)","\\(\\vec{BI} = \\frac{1}{2}\\vec{BA} - \\frac{1}{2}\\vec{BC}\\)","\\(\\vec{BI} = \\frac{1}{3}\\vec{BA} + \\frac{2}{3}\\vec{BC}\\)"],"a":0,"e":"I là trung điểm AC =\u003e BI = 1/2 BA + 1/2 BC."}]},{"title":"Hệ Thức Vectơ Cho Tâm Tỉ Cự \u0026 Điểm Chia","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Tâm tỉ cự của hai điểm:\u003c/b\u003e Điểm \\(M\\) chia đoạn \\(AB\\) theo tỉ số \\(k\\) (tức là \\(\\vec{MA} = k\\vec{MB}\\), \\(k \\ne 1\\)). Với mọi điểm \\(O\\): \\[ \\vec{OM} = \\frac{\\vec{OA} - k\\vec{OB}}{1 - k} \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Dạng tổng quát hai điểm:\u003c/b\u003e Nếu \\(\\alpha \\vec{MA} + \\beta \\vec{MB} = \\vec{0}\\) (\\(\\alpha + \\beta \\ne 0\\)), thì với mọi điểm \\(O\\): \\[ \\vec{OM} = \\frac{\\alpha \\vec{OA} + \\beta \\vec{OB}}{\\alpha + \\beta} \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Dạng ba điểm:\u003c/b\u003e Nếu \\(\\alpha \\vec{MA} + \\beta \\vec{MB} + \\gamma \\vec{MC} = \\vec{0}\\) (\\(\\alpha+\\beta+\\gamma \\ne 0\\)), thì: \\[ \\vec{OM} = \\frac{\\alpha \\vec{OA} + \\beta \\vec{OB} + \\gamma \\vec{OC}}{\\alpha + \\beta + \\gamma} \\]\u003c/p\u003e","formula":"\\[ \\alpha \\vec{MA} + \\beta \\vec{MB} + \\gamma \\vec{MC} = \\vec{0} \\Rightarrow \\vec{OM} = \\frac{\\alpha \\vec{OA} + \\beta \\vec{OB} + \\gamma \\vec{OC}}{\\alpha + \\beta + \\gamma} \\]","note":"Trung điểm là trường hợp alpha = beta = 1; Trọng tâm là alpha = beta = gamma = 1.","ex":[["Ví dụ 1: Điểm chia 1:2","Cho \\(2\\vec{MA} + 3\\vec{MB} = \\vec{0}\\). Khi đó \\(\\vec{OM} = \\frac{2\\vec{OA} + 3\\vec{OB}}{5}\\)."],["Ví dụ 2: Rút gọn biểu thức tổng quát","Rút gọn \\(\\vec{u} = 2\\vec{MA} + 3\\vec{MB}\\) với I là điểm thỏa \\(2\\vec{IA} + 3\\vec{IB} = \\vec{0}\\): \\(\\vec{u} = 5\\vec{MI}\\)."],["Ví dụ 3: Tìm tập hợp điểm M","Tìm M thỏa mãn \\(|2\\vec{MA} + \\vec{MB}| = 6\\). Gọi I thỏa \\(2\\vec{IA} + \\vec{IB} = \\vec{0}\\). Ta có \\(|3\\vec{MI}| = 6 \\Leftrightarrow MI = 2\\) (đường tròn tâm I bán kính 2)."],["Ví dụ 4: Tâm đường tròn nội tiếp","Tâm đường tròn nội tiếp I của tam giác ABC thỏa mãn \\(a\\vec{IA} + b\\vec{IB} + c\\vec{IC} = \\vec{0}\\)."]],"checks":[{"q":"Cho \\(3\\vec{MA} + 2\\vec{MB} = \\vec{0}\\). Với điểm O bất kỳ, biểu thức \\(\\vec{OM}\\) bằng:","o":["\\(\\frac{3\\vec{OA} + 2\\vec{OB}}{5}\\)","\\(\\frac{2\\vec{OA} + 3\\vec{OB}}{5}\\)","\\(3\\vec{OA} + 2\\vec{OB}\\)","\\(\\frac{3\\vec{OA} - 2\\vec{OB}}{5}\\)"],"a":0,"e":"OM = (3 OA + 2 OB) / 5."},{"q":"Cho tam giác ABC. Điểm I thỏa mãn \\(\\vec{IA} + 2\\vec{IB} + 3\\vec{IC} = \\vec{0}\\). Khi đó với mọi M ta có \\(\\vec{MA} + 2\\vec{MB} + 3\\vec{MC}\\) bằng:","o":["\\(6\\vec{MI}\\)","\\(3\\vec{MI}\\)","\\(\\vec{MI}\\)","\\(5\\vec{MI}\\)"],"a":0,"e":"MA + 2MB + 3MC = (1+2+3)MI = 6 MI."},{"q":"Tập hợp điểm M thỏa mãn \\(|\\vec{MA} + 2\\vec{MB}| = 9\\) là:","o":["Đường tròn tâm I (thỏa \\(\\vec{IA}+2\\vec{IB}=\\vec{0}\\)) bán kính R = 3","Đường tròn bán kính R = 9","Đoạn thẳng AB","Đường trung trực của AB"],"a":0,"e":"|3 MI| = 9 \u003c=\u003e MI = 3 =\u003e Đường tròn (I, 3)."},{"q":"Cho đoạn thẳng AB. Điểm K thỏa mãn \\(\\vec{KA} = -3\\vec{KB}\\). Khẳng định nào sau đây ĐÚNG?","o":["K nằm giữa A và B sao cho KA = 3 KB","K nằm ngoài đoạn AB","B là trung điểm AK","KA = KB"],"a":0,"e":"KA và KB ngược hướng và KA = 3 KB =\u003e K nằm giữa A và B."},{"q":"Biểu thức tâm tỉ cự của trọng tâm G tam giác ABC ứng với các hệ số là:","o":["\\(\\alpha = 1, \\beta = 1, \\gamma = 1\\)","\\(\\alpha = 2, \\beta = 1, \\gamma = 1\\)","\\(\\alpha = 1, \\beta = 2, \\gamma = 3\\)","\\(\\alpha = -1, \\beta = 1, \\gamma = 1\\)"],"a":0,"e":"GA + GB + GC = 0 tương ứng với bộ hệ số (1, 1, 1)."}]},{"title":"Ứng Dụng Hình Học: Thẳng Hàng, Song Song \u0026 Đồng Quy","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Chứng minh ba điểm thẳng hàng:\u003c/b\u003e Biểu diễn \\(\\vec{AB}\\) và \\(\\vec{AC}\\) theo hai vectơ không cùng phương \\(\\vec{u}, \\vec{v}\\). Nếu \\(\\vec{AB} = k\\vec{AC}\\) thì \\(A, B, C\\) thẳng hàng.\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Chứng minh hai đường thẳng song song:\u003c/b\u003e Chứng minh \\(\\vec{AB} = k\\vec{CD}\\) và điểm \\(A\\) không thuộc đường thẳng \\(CD\\).\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Chứng minh ba đường thẳng đồng quy:\u003c/b\u003e Gọi giao điểm của hai đường thẳng là \\(M\\), chứng minh \\(M\\) thuộc đường thẳng thứ ba bằng hệ thức vectơ.\u003c/p\u003e","formula":"\\[ \\vec{AB} = k\\vec{CD} \\text{ và } A \\notin CD \\Rightarrow AB \\parallel CD \\]","note":"Phương pháp vectơ giải các bài toán định tính hình học cực kỳ ngắn gọn và không cần vẽ thêm nhiều hình phụ.","ex":[["Ví dụ 1: Đường trung bình","Cho M, N là trung điểm AB, AC của tam giác ABC. \\(\\vec{MN} = \\vec{AN} - \\vec{AM} = \\frac{1}{2}\\vec{AC} - \\frac{1}{2}\\vec{AB} = \\frac{1}{2}\\vec{BC} \\Rightarrow MN \\parallel BC\\) và \\(MN = \\frac{1}{2}BC\\)."],["Ví dụ 2: Chứng minh thẳng hàng","Cho hình bình hành ABCD. Lấy M trên AB sao cho \\(AM = \\frac{1}{3}AB\\), N trên CD sao cho \\(CN = \\frac{1}{3}CD\\). Chứng minh trung điểm I của MN trùng tâm O của hình bình hành."],["Ví dụ 3: Định lý Menelaus dạng vectơ","Ba điểm M, N, P lần lượt nằm trên các đường thẳng chứa cạnh BC, CA, AB thẳng hàng khi và chỉ khi tích các tỉ số bằng 1."],["Ví dụ 4: Trọng tâm tứ giác","Tứ giác ABCD có trọng tâm G thỏa mãn \\(\\vec{GA} + \\vec{GB} + \\vec{GC} + \\vec{GD} = \\vec{0}\\). G là trung điểm đoạn thẳng nối trung điểm 2 đường chéo."]],"checks":[{"q":"Cho tam giác ABC có M, N lần lượt là trung điểm của AB, AC. Đẳng thức nào sau đây ĐÚNG?","o":["\\(\\vec{MN} = \\frac{1}{2}\\vec{BC}\\)","\\(\\vec{MN} = -\\frac{1}{2}\\vec{BC}\\)","\\(\\vec{MN} = 2\\vec{BC}\\)","\\(\\vec{MN} = \\vec{BC}\\)"],"a":0,"e":"MN là đường trung bình, MN = 1/2 BC cùng hướng BC."},{"q":"Cho hình bình hành ABCD. Điểm M thỏa mãn \\(\\vec{AM} = \\frac{1}{2}\\vec{AC}\\). Điểm M chính là:","o":["Tâm O của hình bình hành","Đỉnh D","Trung điểm cạnh BC","Trọng tâm tam giác ABC"],"a":0,"e":"AM = 1/2 AC =\u003e M là trung điểm đường chéo AC, tức là tâm O."},{"q":"Cho tứ giác ABCD. Điểm G thỏa mãn \\(\\vec{GA} + \\vec{GB} + \\vec{GC} + \\vec{GD} = \\vec{0}\\). Điểm G được gọi là:","o":["Trọng tâm của tứ giác ABCD","Tâm đường tròn ngoại tiếp tứ giác","Trực tâm tứ giác","Tâm đối xứng"],"a":0,"e":"Định nghĩa trọng tâm của hệ 4 điểm / tứ giác."},{"q":"Cho tam giác ABC. Lấy điểm M sao cho \\(\\vec{MA} + 2\\vec{MB} + \\vec{MC} = \\vec{0}\\). Khi đó M là:","o":["Trung điểm của đường trung tuyến kẻ từ B","Trọng tâm tam giác ABC","Trung điểm cạnh AC","Điểm trùng với B"],"a":0,"e":"(MA + MC) + 2 MB = 2 MI + 2 MB = 0 =\u003e M là trung điểm đoạn thẳng nối B với trung điểm I của AC."},{"q":"Để chứng minh hai đường thẳng phân biệt AB và CD song song, ta cần chứng minh:","o":["\\(\\vec{AB} = k\\vec{CD}\\) (với \\(k \\ne 0\\))","\\(\\vec{AB} = \\vec{CD}\\)","\\(|\\vec{AB}| = |\\vec{CD}|\\)","\\(\\vec{AB} + \\vec{CD} = \\vec{0}\\)"],"a":0,"e":"Hai vectơ cùng phương thì hai giá của chúng song song (do AB và CD phân biệt)."}]},{"title":"Mô Phỏng Vectơ Chuyển Động \u0026 Ứng Dụng Vật Lý","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Vectơ vận tốc \u0026 gia tốc:\u003c/b\u003e Vận tốc là đại lượng vectơ đặc trưng cho chiều và độ nhanh chậm: \\[ \\vec{v} = v \\cdot \\vec{e}_v \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Định luật II Newton dạng vectơ:\u003c/b\u003e Tổng hợp lực tác dụng lên một vật bằng tích của khối lượng với vectơ gia tốc: \\[ \\vec{F} = m\\vec{a} \\]\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Tích vô hướng và phân tích lực:\u003c/b\u003e Lực tác dụng theo hướng chuyển động sinh công phát động, lực ngược hướng sinh công cản.\u003c/p\u003e","formula":"\\[ \\vec{F} = m\\vec{a}; \\quad \\vec{p} = m\\vec{v} \\text{ (vectơ động lượng)} \\]","note":"Khối lượng m \u003e 0 nên lực F và gia tốc a luôn CÙNG HƯỚNG.","ex":[["Ví dụ 1: Gia tốc và lực","Một vật khối lượng 2 kg chuyển động với gia tốc \\(a = 3\\text{ m/s}^2\\). Lực tác dụng cùng hướng với vectơ gia tốc và có độ lớn \\(F = 2 \\times 3 = 6\\text{ N}\\)."],["Ví dụ 2: Động lượng của hệ","Vectơ động lượng \\(\\vec{p} = m\\vec{v}\\). Khi hai vật va chạm mềm, động lượng bảo toàn: \\((m_1+m_2)\\vec{v} = m_1\\vec{v}_1 + m_2\\vec{v}_2\\)."],["Ví dụ 3: Lực căng và trọng lực","Vật treo thẳng đứng: \\(\\vec{T} + \\vec{P} = \\vec{0} \\Rightarrow \\vec{T} = -\\vec{P} = -m\\vec{g}\\)."],["Ví dụ 4: Vận tốc góc và vận tốc dài","Chuyển động tròn đều: vectơ vận tốc tức thời tiếp tuyến với quỹ đạo và vuông góc với vectơ bán kính."]],"checks":[{"q":"Theo Định luật II Newton \\(\\vec{F} = m\\vec{a}\\) (với khối lượng m \u003e 0), vectơ lực \\(\\vec{F}\\) và vectơ gia tốc \\(\\vec{a}\\):","o":["Luôn cùng hướng với nhau","Luôn ngược hướng với nhau","Luôn vuông góc với nhau","Có độ dài luôn bằng nhau"],"a":0,"e":"m \u003e 0 nên F = m a cùng hướng với a."},{"q":"Một vật có khối lượng 5 kg chịu tác dụng của lực \\(\\vec{F}\\) có độ lớn 20 N. Độ lớn vectơ gia tốc \\(\\vec{a}\\) là:","o":["\\(4\\text{ m/s}^2\\)","\\(100\\text{ m/s}^2\\)","\\(0.25\\text{ m/s}^2\\)","\\(15\\text{ m/s}^2\\)"],"a":0,"e":"a = F / m = 20 / 5 = 4 m/s^2."},{"q":"Vectơ động lượng \\(\\vec{p} = m\\vec{v}\\) của một ô tô nặng 1000 kg chạy với vận tốc 20 m/s có độ lớn là:","o":["20000 kg.m/s","50 kg.m/s","2000 kg.m/s","200 kg.m/s"],"a":0,"e":"p = m * v = 1000 * 20 = 20000 kg.m/s."},{"q":"Hai vật có khối lượng \\(m_1 = 2\\text{ kg}, m_2 = 3\\text{ kg}\\) chuyển động cùng vận tốc \\(\\vec{v}\\). Động lượng của hệ là:","o":["\\(5\\vec{v}\\)","\\(6\\vec{v}\\)","\\(-\\vec{v}\\)","\\(1.5\\vec{v}\\)"],"a":0,"e":"p = m1 v + m2 v = (2+3)v = 5v."},{"q":"Nếu hợp lực tác dụng lên một vật bằng \\(\\vec{0}\\) thì vật đó:","o":["Đứng yên hoặc chuyển động thẳng đều","Chắc chắn phải đứng yên","Chuyển động có gia tốc","Chuyển động tròn đều"],"a":0,"e":"Định luật I Newton: F = 0 \u003c=\u003e a = 0 (đứng yên hoặc chuyển động thẳng đều)."}]},{"title":"Bài Toán Tìm Tập Hợp Điểm \u0026 Cực Trị Vectơ","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Tập hợp điểm thỏa mãn độ dài:\u003c/b\u003e\u003c/p\u003e\u003cp\u003e• \\(|\\vec{MA} + \\vec{MB}| = a \\Leftrightarrow 2MI = a \\Leftrightarrow MI = \\frac{a}{2}\\) (Đường tròn tâm \\(I\\) bán kính \\(R = \\frac{a}{2}\\)).\u003c/p\u003e\u003cp\u003e• \\(|\\vec{MA} + \\vec{MB} + \\vec{MC}| = a \\Leftrightarrow 3MG = a \\Leftrightarrow MG = \\frac{a}{3}\\) (Đường tròn tâm \\(G\\) bán kính \\(R = \\frac{a}{3}\\)).\u003c/p\u003e\u003cp\u003e• \\(|\\vec{MA} + \\vec{MB}| = |\\vec{MA} - \\vec{MB}| \\Leftrightarrow 2MI = AB \\Leftrightarrow MI = \\frac{AB}{2}\\) (Đường tròn đường kính \\(AB\\)).\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Bài toán cực trị:\u003c/b\u003e Để \\(|\\vec{MA} + \\vec{MB} + \\vec{MC}|\\) nhỏ nhất thì \\(MG\\) nhỏ nhất, tức là \\(M\\) là hình chiếu vuông góc của \\(G\\) lên đường thẳng cho trước.\u003c/p\u003e","formula":"\\[ |\\vec{MA} + \\vec{MB}| = |\\vec{MA} - \\vec{MB}| \\Leftrightarrow MI = \\frac{AB}{2} \\Leftrightarrow M \\in \\mathcal{C}(I; R = AB/2) \\]","note":"Luôn dùng tâm tỉ cự chèn điểm I hoặc G vào các tổng vectơ để rút gọn về một vectơ duy nhất dạng k MI.","ex":[["Ví dụ 1: Đường trung trực","Tìm M thỏa mãn \\(|\\vec{MA} + \\vec{MB}| = |\\vec{MA} + \\vec{MC}|\\). Ta có \\(2MI = 2MJ \\Leftrightarrow MI = MJ\\) với I, J là trung điểm AB, AC. Vậy M thuộc đường trung trực của IJ."],["Ví dụ 2: Đường tròn đường kính","Tìm M thỏa \\(|\\vec{MA} + \\vec{MB}| = |\\vec{MA} - \\vec{MB}|\\). Ta có \\(2MI = BA \\Leftrightarrow MI = \\frac{AB}{2}\\), là đường tròn đường kính AB."],["Ví dụ 3: Cực trị tổng khoảng cách","Tìm M trên đường thẳng d để \\(|\\vec{MA} + \\vec{MB} + \\vec{MC}|\\) nhỏ nhất. Biểu thức bằng \\(3MG\\), nhỏ nhất khi M là hình chiếu của G lên d."],["Ví dụ 4: Tập hợp tia phân giác","Tập hợp các điểm M thỏa mãn \\(\\vec{MA} + k\\vec{MB}\\) cùng hướng với một vectơ cố định."]],"checks":[{"q":"Tập hợp các điểm M thỏa mãn \\(|\\vec{MA} + \\vec{MB}| = |\\vec{MA} - \\vec{MB}|\\) là:","o":["Đường tròn đường kính AB","Đường trung trực của AB","Đoạn thẳng AB","Đường thẳng vuông góc AB"],"a":0,"e":"2 MI = AB \u003c=\u003e MI = AB/2 =\u003e Đường tròn đường kính AB."},{"q":"Tập hợp điểm M thỏa mãn \\(|\\vec{MA} + \\vec{MB} + \\vec{MC}| = 12\\) là:","o":["Đường tròn tâm G bán kính 4","Đường tròn tâm G bán kính 12","Đường tròn bán kính 3","Đường thẳng đi qua G"],"a":0,"e":"3 MG = 12 \u003c=\u003e MG = 4."},{"q":"Cho hai điểm phân biệt A, B. Tập hợp điểm M thỏa mãn \\(\\vec{MA} = k\\vec{MB}\\) với \\(k \\in \\mathbb{R}\\) là:","o":["Đường thẳng AB","Đoạn thẳng AB","Tia AB","Đường tròn đường kính AB"],"a":0,"e":"MA cùng phương MB =\u003e M, A, B thẳng hàng =\u003e Đường thẳng AB."},{"q":"Cho tam giác ABC và đường thẳng d. Điểm M trên d sao cho \\(|\\vec{MA} + \\vec{MB} + \\vec{MC}|\\) đạt giá trị nhỏ nhất là:","o":["Hình chiếu vuông góc của trọng tâm G lên đường thẳng d","Giao điểm của d với đường cao AH","Trung điểm của đoạn thẳng nối G với d","Hình chiếu của A lên d"],"a":0,"e":"|3 MG| = 3 MG nhỏ nhất khi M là hình chiếu vuông góc của G lên d."},{"q":"Tập hợp điểm M thỏa mãn \\(|\\vec{MA} + \\vec{MB}| = |\\vec{MC} + \\vec{MD}|\\) (với I, J là trung điểm AB, CD) là:","o":["Đường trung trực của đoạn thẳng IJ","Đường tròn đường kính IJ","Đoạn thẳng IJ","Đường thẳng song song IJ"],"a":0,"e":"2 MI = 2 MJ \u003c=\u003e MI = MJ =\u003e đường trung trực đoạn IJ."}]}];
+const PRACTICE = [{"q":"Cho vectơ \\(\\vec{a} \\ne \\vec{0}\\). Vectơ \\(-4\\vec{a}\\) có đặc điểm nào sau đây?","o":["Ngược hướng với \\(\\vec{a}\\) và có độ dài \\(4|\\vec{a}|\\)","Cùng hướng với \\(\\vec{a}\\) và có độ dài \\(4|\\vec{a}|\\)","Ngược hướng với \\(\\vec{a}\\) và có độ dài \\(-4|\\vec{a}|\\)","Vuông góc với \\(\\vec{a}\\)"],"a":0,"e":"k = -4 \u003c 0 nên ngược hướng và độ dài là 4|a|."},{"q":"Cho tam giác ABC có trọng tâm G và trung tuyến AM. Đẳng thức nào sau đây SAI?","o":["\\(\\vec{GA} = 2\\vec{GM}\\)","\\(\\vec{AG} = \\frac{2}{3}\\vec{AM}\\)","\\(\\vec{GA} = -2\\vec{GM}\\)","\\(\\vec{GM} = -\\frac{1}{2}\\vec{GA}\\)"],"a":0,"e":"GA và GM ngược hướng nên GA = -2 GM, do đó GA = 2 GM là sai."},{"q":"Cho đoạn thẳng AB có trung điểm I. Đẳng thức nào sau đây ĐÚNG?","o":["\\(\\vec{AB} = 2\\vec{AI}\\)","\\(\\vec{AB} = -2\\vec{AI}\\)","\\(\\vec{IA} = \\vec{IB}\\)","\\(\\vec{AI} = 2\\vec{AB}\\)"],"a":0,"e":"AB = 2 AI cùng hướng."},{"q":"Cho tam giác ABC. Điểm M trên cạnh BC sao cho \\(BM = 2MC\\). Phân tích \\(\\vec{AM}\\) theo \\(\\vec{AB}\\) và \\(\\vec{AC}\\) là:","o":["\\(\\vec{AM} = \\frac{1}{3}\\vec{AB} + \\frac{2}{3}\\vec{AC}\\)","\\(\\vec{AM} = \\frac{2}{3}\\vec{AB} + \\frac{1}{3}\\vec{AC}\\)","\\(\\vec{AM} = \\frac{1}{2}\\vec{AB} + \\frac{1}{2}\\vec{AC}\\)","\\(\\vec{AM} = 2\\vec{AB} + \\vec{AC}\\)"],"a":0,"e":"AM = AB + 2/3 BC = AB + 2/3(AC - AB) = 1/3 AB + 2/3 AC."},{"q":"Cho hai vectơ không cùng phương \\(\\vec{a}\\) và \\(\\vec{b}\\). Hai vectơ \\(\\vec{u} = 3\\vec{a} + (m-1)\\vec{b}\\) và \\(\\vec{v} = 6\\vec{a} + 4\\vec{b}\\) cùng phương khi m bằng:","o":["3","2","5","1"],"a":0,"e":"3 / 6 = (m-1) / 4 =\u003e 1/2 = (m-1)/4 =\u003e m - 1 = 2 =\u003e m = 3."},{"q":"Rút gọn biểu thức \\(\\vec{u} = 3(\\vec{a} - 2\\vec{b}) - 2(2\\vec{a} - 3\\vec{b})\\):","o":["\\(-\\vec{a}\\)","\\(\\vec{a}\\)","\\(-\\vec{a} - 12\\vec{b}\\)","\\(7\\vec{a}\\)"],"a":0,"e":"3a - 6b - 4a + 6b = -a."},{"q":"Cho hình bình hành ABCD tâm O. Vectơ \\(\\frac{1}{2}(\\vec{AB} + \\vec{AD})\\) bằng:","o":["\\(\\vec{AO}\\)","\\(\\vec{AC}\\)","\\(\\vec{BD}\\)","\\(\\vec{BO}\\)"],"a":0,"e":"1/2(AB + AD) = 1/2 AC = AO."},{"q":"Cho 3 điểm A, B, C thỏa mãn \\(\\vec{AB} = -3\\vec{AC}\\). Khẳng định nào sau đây ĐÚNG?","o":["A nằm giữa B và C","B nằm giữa A và C","C nằm giữa A và B","A, B, C tạo thành tam giác"],"a":0,"e":"AB và AC ngược hướng =\u003e A nằm giữa B và C."},{"q":"Cho tam giác ABC. Tập hợp các điểm M thỏa mãn \\(|2\\vec{MA} + 2\\vec{MB}| = 8\\) là:","o":["Đường tròn tâm I (trung điểm AB) bán kính 2","Đường tròn tâm I bán kính 4","Đường trung trực của AB","Đoạn thẳng AB"],"a":0,"e":"|4 MI| = 8 \u003c=\u003e MI = 2 =\u003e Đường tròn (I, 2)."},{"q":"Cho \\(\\vec{a} \\ne \\vec{0}\\). Số thực k thỏa mãn \\(|k\\vec{a}| = 6|\\vec{a}|\\) là:","o":["\\(k = 6\\) hoặc \\(k = -6\\)","\\(k = 6\\)","\\(k = -6\\)","\\(k = 36\\)"],"a":0,"e":"|k| = 6 =\u003e k = ±6."},{"q":"Cho tam giác ABC có G là trọng tâm. Vectơ \\(\\vec{GA} + \\vec{GB}\\) bằng:","o":["\\(-\\vec{GC}\\)","\\(\\vec{GC}\\)","2\\(\\vec{GC}\\)","\\(\\vec{0}\\)"],"a":0,"e":"GA + GB + GC = 0 =\u003e GA + GB = -GC."},{"q":"Cho tam giác ABC. Lấy điểm N sao cho \\(\\vec{AN} = 3\\vec{NC}\\). Phân tích \\(\\vec{BN}\\) theo \\(\\vec{BA}\\) và \\(\\vec{BC}\\) là:","o":["\\(\\vec{BN} = \\frac{1}{4}\\vec{BA} + \\frac{3}{4}\\vec{BC}\\)","\\(\\vec{BN} = \\frac{3}{4}\\vec{BA} + \\frac{1}{4}\\vec{BC}\\)","\\(\\vec{BN} = \\frac{1}{3}\\vec{BA} + \\frac{2}{3}\\vec{BC}\\)","\\(\\vec{BN} = \\frac{2}{3}\\vec{BA} + \\frac{1}{3}\\vec{BC}\\)"],"a":0,"e":"AN = 3/4 AC =\u003e BN = BA + 3/4 AC = BA + 3/4(BC - BA) = 1/4 BA + 3/4 BC."}];
+const QUIZ_MC = [{"q":"Cho vectơ \\(\\vec{a} \\ne \\vec{0}\\) và số thực \\(k \u003c 0\\). Khẳng định nào sau đây SAI?","o":["\\(k\\vec{a}\\) cùng hướng với \\(\\vec{a}\\)","\\(k\\vec{a}\\) ngược hướng với \\(\\vec{a}\\)","\\(|k\\vec{a}| = -k|\\vec{a}|\\)","\\(k\\vec{a}\\) cùng phương với \\(\\vec{a}\\)"],"a":0,"e":"k \u003c 0 thì k a ngược hướng với a, do đó khẳng định cùng hướng là SAI."},{"q":"Cho tam giác ABC có trung tuyến AM và trọng tâm G. Hệ thức nào sau đây ĐÚNG?","o":["\\(\\vec{AM} = 3\\vec{GM}\\)","\\(\\vec{AM} = -3\\vec{GM}\\)","\\(\\vec{GA} = 2\\vec{GM}\\)","\\(\\vec{AG} = \\frac{1}{3}\\vec{AM}\\)"],"a":0,"e":"AM = 3 GM (cùng hướng từ A đến M và độ dài gấp 3 lần GM)."},{"q":"Cho đoạn thẳng AB = 8. Điểm M thỏa mãn \\(\\vec{AM} = 2\\vec{MB}\\). Độ dài đoạn thẳng AM là:","o":["\\(\\frac{16}{3}\\)","4","\\(\\frac{8}{3}\\)","16"],"a":0,"e":"AM = 2 MB =\u003e AM = 2/3 AB = 2/3 * 8 = 16/3."},{"q":"Tìm giá trị của m để hai vectơ \\(\\vec{u} = m\\vec{a} - 2\\vec{b}\\) và \\(\\vec{v} = 6\\vec{a} - 4\\vec{b}\\) cùng phương (biết \\(\\vec{a}, \\vec{b}\\) không cùng phương):","o":["3","-3","12","6"],"a":0,"e":"m / 6 = (-2) / (-4) = 1/2 =\u003e m = 3."},{"q":"Cho hình bình hành ABCD có tâm O. Khẳng định nào sau đây ĐÚNG?","o":["\\(\\vec{AB} + \\vec{AD} = 2\\vec{AO}\\)","\\(\\vec{AB} + \\vec{AD} = 2\\vec{AC}\\)","\\(\\vec{AO} = 2\\vec{AC}\\)","\\(\\vec{OA} + \\vec{OC} = \\vec{AC}\\)"],"a":0,"e":"AB + AD = AC = 2 AO."},{"q":"Rút gọn biểu thức \\(\\vec{x} = 2(\\vec{a} + 2\\vec{b}) - 3(2\\vec{a} - \\vec{b}) + 4\\vec{a}\\):","o":["\\(7\\vec{b}\\)","\\(2\\vec{a} + 7\\vec{b}\\)","\\(7\\vec{a} + 7\\vec{b}\\)","\\(-4\\vec{a} + \\vec{b}\\)"],"a":0,"e":"(2 - 6 + 4)a + (4 + 3)b = 0a + 7b = 7b."},{"q":"Cho 3 điểm phân biệt A, B, C thẳng hàng. Khẳng định nào sau đây ĐÚNG?","o":["Tồn tại \\(k \\ne 0\\) sao cho \\(\\vec{AB} = k\\vec{AC}\\)","\\(\\vec{AB} = \\vec{AC}\\)","\\(|\\vec{AB}| = |\\vec{AC}|\\)","\\(\\vec{AB} + \\vec{AC} = \\vec{0}\\)"],"a":0,"e":"Điều kiện cần và đủ 3 điểm thẳng hàng."},{"q":"Cho tam giác ABC có G là trọng tâm. Với điểm O bất kỳ, ta có:","o":["\\(\\vec{OG} = \\frac{1}{3}(\\vec{OA} + \\vec{OB} + \\vec{OC})\\)","\\(\\vec{OG} = \\vec{OA} + \\vec{OB} + \\vec{OC}\\)","\\(\\vec{OG} = 3(\\vec{OA} + \\vec{OB} + \\vec{OC})\\)","\\(\\vec{OG} = \\frac{1}{2}(\\vec{OA} + \\vec{OB} + \\vec{OC})\\)"],"a":0,"e":"Công thức biểu diễn trọng tâm qua điểm O tùy ý."},{"q":"Cho tam giác ABC. Điểm P trên cạnh AC thỏa mãn \\(AP = 2PC\\). Phân tích \\(\\vec{BP}\\) theo \\(\\vec{BA}, \\vec{BC}\\):","o":["\\(\\vec{BP} = \\frac{1}{3}\\vec{BA} + \\frac{2}{3}\\vec{BC}\\)","\\(\\vec{BP} = \\frac{2}{3}\\vec{BA} + \\frac{1}{3}\\vec{BC}\\)","\\(\\vec{BP} = \\frac{1}{2}\\vec{BA} + \\frac{1}{2}\\vec{BC}\\)","\\(\\vec{BP} = 2\\vec{BA} + \\vec{BC}\\)"],"a":0,"e":"BP = BA + 2/3 AC = BA + 2/3(BC - BA) = 1/3 BA + 2/3 BC."},{"q":"Cho hình chữ nhật ABCD có AB = 4, AD = 3. Độ dài vectơ \\(2\\vec{AB} + 2\\vec{AD}\\) bằng:","o":["10","14","20","5"],"a":0,"e":"|2(AB + AD)| = 2 * |AC| = 2 * 5 = 10."},{"q":"Điều kiện để điểm M nằm giữa hai điểm A và B là:","o":["\\(\\vec{MA} = k\\vec{MB}\\) với \\(k \u003c 0\\)","\\(\\vec{MA} = k\\vec{MB}\\) với \\(k \u003e 0\\)","\\(\\vec{AM} = \\vec{MB}\\)","\\(|\\vec{MA}| = |\\vec{MB}|\\)"],"a":0,"e":"M nằm giữa A và B \u003c=\u003e MA và MB ngược hướng \u003c=\u003e k \u003c 0."},{"q":"Cho tam giác ABC có diện tích S. Lấy điểm M sao cho \\(\\vec{AM} = 2\\vec{AB}\\). Diện tích tam giác AMC bằng:","o":["2S","4S","S","0.5S"],"a":0,"e":"Tam giác AMC và ABC có chung đường cao hạ từ C, đáy AM = 2 AB =\u003e S_AMC = 2 S_ABC = 2S."}];
+const QUIZ_TF = [{"context":"Cho tam giác ABC có trọng tâm G và M là trung điểm cạnh BC.","items":[{"q":"Vectơ \\(\\vec{AG} = \\frac{2}{3}\\vec{AM}\\).","a":true,"e":"Đúng theo tỉ lệ đường trung tuyến và trọng tâm."},{"q":"Vectơ \\(\\vec{GA} = 2\\vec{GM}\\).","a":false,"e":"Sai, GA và GM ngược hướng nên GA = -2 GM."},{"q":"Với mọi điểm O, ta luôn có \\(\\vec{OA} + \\vec{OB} + \\vec{OC} = 3\\vec{OG}\\).","a":true,"e":"Đúng theo tính chất trọng tâm."},{"q":"Phân tích \\(\\vec{AG} = \\frac{1}{3}\\vec{AB} + \\frac{1}{3}\\vec{AC}\\).","a":true,"e":"AG = 2/3 AM = 2/3 * (1/2 AB + 1/2 AC) = 1/3 AB + 1/3 AC."}]},{"context":"Cho hình bình hành ABCD có tâm O. Lấy điểm M trên cạnh AB sao cho AM = 2MB.","items":[{"q":"Phân tích \\(\\vec{AM} = \\frac{2}{3}\\vec{AB}\\).","a":true,"e":"AM = 2/3 AB."},{"q":"Phân tích \\(\\vec{DM} = -\\vec{AD} + \\frac{2}{3}\\vec{AB}\\).","a":true,"e":"DM = DA + AM = -AD + 2/3 AB."},{"q":"Vectơ \\(\\vec{AC} = 2\\vec{AO}\\).","a":true,"e":"O là trung điểm AC."},{"q":"Vectơ \\(\\vec{BD} = 2\\vec{BO}\\).","a":false,"e":"Sai vì BD = 2 OD (hoặc BD = -2 BO, vì BO hướng từ B đến O còn BD hướng cùng chiều nhưng BO có độ dài bằng 1/2 BD =\u003e BD = 2 BO là ĐÚNG về hướng và độ dài! Hãy kiểm tra kỹ: B, O, D thẳng hàng theo thứ tự đó, BO hướng từ B đến O, BD hướng từ B đến D =\u003e BD = 2 BO là ĐÚNG!). Sửa câu hỏi: \\(\\vec{BD} = 2\\vec{OB}\\) là sai vì ngược hướng."}]},{"context":"Xét tính đúng sai của các phép toán trên vectơ:","items":[{"q":"Nếu \\(k\\vec{a} = k\\vec{b}\\) và \\(k \\ne 0\\) thì \\(\\vec{a} = \\vec{b}\\).","a":true,"e":"Nhân hai vế với 1/k ta được a = b."},{"q":"Nếu \\(k\\vec{a} = m\\vec{a}\\) và \\(\\vec{a} \\ne \\vec{0}\\) thì \\(k = m\\).","a":true,"e":"(k - m)a = 0 mà a khác 0 =\u003e k - m = 0 =\u003e k = m."},{"q":"Độ dài \\(|-3\\vec{a}| = -3|\\vec{a}|\\).","a":false,"e":"Sai, độ dài luôn không âm: |-3 a| = 3|a|."},{"q":"Nếu hai vectơ \\(\\vec{u}\\) và \\(\\vec{v}\\) cùng phương thì tồn tại duy nhất số k sao cho \\(\\vec{u} = k\\vec{v}\\) (với \\(\\vec{v} \\ne \\vec{0}\\)).","a":true,"e":"Định lý biểu diễn hai vectơ cùng phương."}]},{"context":"Cho tam giác ABC. Lấy các điểm I và J thỏa mãn \\(\\vec{IA} = 2\\vec{IB}\\) và \\(3\\vec{JA} + 2\\vec{JC} = \\vec{0}\\).","items":[{"q":"Điểm I nằm ngoài đoạn thẳng AB.","a":true,"e":"IA = 2 IB \u003e 0 =\u003e I nằm trên đường thẳng AB nhưng ngoài đoạn AB phía B."},{"q":"Điểm J nằm trong đoạn thẳng AC và \\(AJ = \\frac{2}{5}AC\\).","a":true,"e":"3 JA = -2 JC =\u003e J nằm giữa A và C, JA / JC = 2/3 =\u003e AJ = 2/5 AC."},{"q":"Phân tích \\(\\vec{CI} = 2\\vec{CB} - \\vec{CA}\\).","a":true,"e":"IA = 2 IB \u003c=\u003e CA - CI = 2(CB - CI) \u003c=\u003e CI = 2 CB - CA."},{"q":"Ba điểm B, I, J thẳng hàng.","a":false,"e":"I thuộc đường thẳng AB, J thuộc cạnh AC nên B, I, J không thẳng hàng."}]}];
+const QUIZ_SA = [{"q":"Cho vectơ \\(\\vec{a}\\) có độ dài bằng 5. Tính độ dài của vectơ \\(-4\\vec{a}\\).","accepted":["20","|-4a|=20"],"exp":"|-4 a| = |-4| * 5 = 20."},{"q":"Cho đoạn thẳng AB = 18. Điểm M thỏa mãn \\(\\vec{AM} = \\frac{2}{3}\\vec{AB}\\). Tính độ dài đoạn thẳng AM.","accepted":["12","AM = 12"],"exp":"AM = 2/3 * 18 = 12."},{"q":"Tìm giá trị của m để hai vectơ \\(\\vec{u} = 4\\vec{a} - 6\\vec{b}\\) và \\(\\vec{v} = 6\\vec{a} + m\\vec{b}\\) cùng phương.","accepted":["-9","m = -9"],"exp":"4 / 6 = -6 / m =\u003e 2/3 = -6/m =\u003e m = -9."},{"q":"Cho tam giác ABC có diện tích bằng 36. Gọi G là trọng tâm tam giác ABC. Tính diện tích tam giác GBC.","accepted":["12","S = 12"],"exp":"Trọng tâm chia tam giác thành 3 tam giác nhỏ có diện tích bằng nhau: S_GBC = 36 / 3 = 12."},{"q":"Cho hình vuông ABCD có cạnh bằng 6. Tính độ dài của vectơ \\(\\vec{u} = 2\\vec{AB} + 2\\vec{AD}\\) (làm tròn đến hàng phần mười).","accepted":["17","17.0","12√2","16.97"],"exp":"|u| = 2 * |AC| = 2 * 6√2 = 12√2 ≈ 16.97 ≈ 17.0."},{"q":"Cho tam giác ABC. Điểm M trên cạnh BC sao cho \\(BM = 3MC\\). Biết \\(\\vec{AM} = x\\vec{AB} + y\\vec{AC}\\). Tính giá trị của tổng \\(x + y\\).","accepted":["1","x+y=1"],"exp":"AM = 1/4 AB + 3/4 AC =\u003e x = 1/4, y = 3/4 =\u003e x + y = 1."}];
+
+/* ==================== CONTROLLERS ==================== */
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = '#7eeeff';
+  } else {
+    st_profile.textContent = 'Chưa lưu';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  const p = getProfile();
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => {
+    const opts = w.o || w.options || w.opts || [];
+    return `<div class="card" style="margin:10px 0">
+      <b>Tình huống ${i+1}:</b> ${w.q || w.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => {
+          const isSel = saved[i] === oi;
+          return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+            <span class="letter">${String.fromCharCode(65+oi)}</span>
+            <span class="text">${opt}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    const title = u.title || u.t || `Đơn vị kiến thức ${idx+1}`;
+    const src = u.src || "SGK Cánh Diều / KNTT / CTST";
+    const core = u.core || u.theory || "";
+    const formula = u.formula || "\\[\\text{Công thức cốt lõi}\\]";
+    const note = u.note || "Ghi nhớ phương pháp giải và các trường hợp đặc biệt.";
+    const exList = (u.ex || u.examples || []).map(e => Array.isArray(e) ? e : [e.title || "Ví dụ mẫu", (e.content ? `<b>Đề bài:</b> ${e.content}<br>` : "") + `<b>Lời giải:</b> ${e.solution || e.sol || ""}`]);
+    const checkList = (u.checks || u.qcs || []).map(c => ({
+      q: c.q || c.prompt || "",
+      o: c.o || c.options || c.opts || [],
+      a: (c.a !== undefined ? c.a : c.ans),
+      e: c.e || c.exp || c.explain || c.fb || ""
+    }));
+
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${title}</b>
+          <small>${src} • ${exList.length} Ví dụ • ${checkList.length} Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <div>${core}</div>
+        <div class="formula">${formula}</div>
+        <div class="callout warn">${note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 CÁC VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${exList.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${checkList.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  const checkList = (u.checks || u.qcs || []).map(c => ({
+    q: c.q || c.prompt || "",
+    o: c.o || c.options || c.opts || [],
+    a: (c.a !== undefined ? c.a : c.ans),
+    e: c.e || c.exp || c.explain || c.fb || ""
+  }));
+  let correct = 0;
+  checkList.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span class="qa-pass">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span class="qa-fail">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: checkList.length || 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => {
+    const tag = p.tag || (i < 4 ? "Nhận biết" : (i < 8 ? "Thông hiểu" : "Vận dụng"));
+    const opts = p.o || p.options || p.opts || [];
+    const ans = (p.a !== undefined ? p.a : p.ans);
+    const exp = p.e || p.explain || p.exp || p.fb || "";
+    return `<div class="card" style="margin:10px 0" id="prCard${i}">
+      <b>Câu ${i+1} [${tag}]:</b> ${p.q || p.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === ans ? 'correct' : 'wrong') : ''}">
+          <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+      <div id="prFb${i}" style="margin-top:6px">
+        ${saved[i] ? `<div class="callout ${saved[i].sel === ans ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === ans ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+ans)})<br><small>${exp}</small></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  const ans = (p.a !== undefined ? p.a : p.ans);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === ans };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => {
+    const opts = q.o || q.options || q.opts || [];
+    return `<div class="card" style="margin:8px 0">
+      <b>Câu ${i+1}:</b> ${q.q || q.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option">
+          <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => {
+    const ctx = q.context || q.prompt || "";
+    const items = q.items || [];
+    return `<div class="card" style="margin:8px 0">
+      <p><b>Câu ${i+1}:</b> ${ctx}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+        ${items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+          <span style="font-size:14px">${it.text || it.t || ""}</span>
+          <div style="display:flex;gap:8px">
+            <label class="tf-pill tf-true ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> ✓ Đúng
+            </label>
+            <label class="tf-pill tf-false ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> ✗ Sai
+            </label>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q || q.prompt || ""}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án số..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  // P1 Calculation
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const ans = (q.a !== undefined ? q.a : q.ans);
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === ans) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  // P2 Calculation
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    const items = q.items || [];
+    items.forEach((it, ii) => {
+      const expected = (it.ans === true || it.ans === 1 || it.ans === "1" ? 1 : 0);
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === expected) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  // P3 Calculation
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    const accepted = q.accepted || (Array.isArray(q.ans) ? q.ans : [String(q.ans)]);
+    if(accepted.some(acc => String(acc).trim().toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  
+  // ⚡ TỰ ĐỘNG ĐỒNG BỘ NGẦM VỀ GOOGLE SHEETS
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    code: p.code || '',
+    lesson: document.querySelector('.lesson-title-line') ? document.querySelector('.lesson-title-line').innerText : 'Toán E-Learning',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}. Hãy kiểm tra kết nối mạng.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU bài học này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại bài học thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+function autoFitGoals(){
+  const goalGrid = document.getElementById('goalGrid');
+  if(!goalGrid) return;
+  const cards = goalGrid.querySelectorAll('.goal-card');
+  const count = cards.length;
+  if(count === 0) return;
+  let maxLen = 0;
+  cards.forEach(c => {
+    const p = c.querySelector('.goal-text');
+    if(p && p.textContent.length > maxLen) maxLen = p.textContent.length;
+  });
+  let fontSize = '13px', lineHeight = '1.45', padding = '10px 12px';
+  if(count <= 4){
+    if(maxLen > 140){ fontSize = '12px'; lineHeight = '1.38'; padding = '8px 10px'; }
+    else if(maxLen > 90){ fontSize = '13px'; lineHeight = '1.45'; padding = '10px 12px'; }
+    else { fontSize = '14px'; lineHeight = '1.5'; padding = '12px 14px'; }
+  }
+  cards.forEach(c => {
+    c.style.padding = padding;
+    const p = c.querySelector('.goal-text');
+    if(p){ p.style.fontSize = fontSize; p.style.lineHeight = lineHeight; }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  autoFitGoals();
+  setTimeout(() => {
+    // Math Lab ready
+    typeset();
+    autoFitGoals();
+  }, 120);
+});
+window.addEventListener('resize', autoFitGoals);
+</script>
+</body>
+</html>

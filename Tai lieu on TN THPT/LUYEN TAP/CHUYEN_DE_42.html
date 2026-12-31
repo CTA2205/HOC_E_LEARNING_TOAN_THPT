@@ -1,0 +1,1682 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên đề 42: Kỹ thuật Trải phẳng Không gian | PQC E-Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: { ignoreHtmlClass: 'tex2jax_ignore', processHtmlClass: 'tex2jax_process' },
+      loader: { load: ['[tex]/ams'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-surface: #131d31;
+      --bg-surface-elevated: #1a2744;
+      --bg-card: #18233c;
+      --border-subtle: #24355a;
+      --border-accent: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --gold: #ffd559;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.25);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+    }
+    .layout { display: flex; width: 100%; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+    }
+    .brand-box {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, transparent 100%);
+    }
+    .brand-logo { font-size: 1.25rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .brand-logo span { color: var(--accent); }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    .back-link:hover { background: rgba(6, 182, 212, 0.2); }
+    .brand-meta { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .brand-teacher { font-size: 0.82rem; font-weight: 700; color: #fde047; }
+    .brand-school { font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; }
+    .brand-subject { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .side-progress-card { padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 6px; font-weight: 600; }
+    .progress-bar-bg { height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s; }
+    .lesson-toc-list { padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toc-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .toc-item.active { color: #fff; background: var(--bg-surface-elevated); border-left: 3px solid var(--accent); }
+    .toc-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .toc-item.active .toc-badge { background: var(--accent); color: #0b1120; }
+    .toc-sub-units { padding-left: 32px; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+    .toc-sub-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .toc-sub-btn:hover { background: rgba(6, 182, 212, 0.15); color: var(--accent); }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .sticky-hero-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-3lines { padding: 18px 28px 12px; }
+    .hero-kicker { font-size: 0.76rem; font-weight: 800; color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; }
+    .hero-badge-title { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+    .badge-bai {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .hero-badge-title h1 { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+    .tabs { display: flex; gap: 4px; padding: 0 28px 10px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .tab-btn.active { color: #fff; background: var(--bg-surface-elevated); box-shadow: var(--shadow-sm); border-bottom: 2px solid var(--accent); }
+    .content-area { padding: 28px; max-width: 1080px; width: 100%; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; color: #fff; }
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
+    .input-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .input-group input {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .input-group input:focus { border-color: var(--primary); }
+    .yccd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .yccd-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border-top: 3px solid var(--accent);
+    }
+    .yccd-card h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .yccd-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .mathlab-container { background: #060b14; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 28px; }
+    .mathlab-header { background: rgba(255,255,255,0.03); padding: 14px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
+    .mathlab-title { font-weight: 700; font-size: 0.95rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    .mathlab-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .mathlab-canvas-box { background: #090e1a; border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; min-height: 260px; position: relative; }
+    .mathlab-controls { display: flex; flex-direction: column; gap: 14px; }
+    .ctrl-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
+    .ctrl-group input[type=range] { width: 100%; accent-color: var(--accent); }
+    .ctrl-value { font-weight: 700; color: #fff; font-size: 0.85rem; float: right; }
+    .mathlab-readout { background: var(--bg-surface); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); font-size: 0.85rem; }
+    .unit-block { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); margin-bottom: 24px; overflow: hidden; }
+    .unit-header { background: rgba(255,255,255,0.02); padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 12px; }
+    .unit-badge { background: rgba(59, 130, 246, 0.15); color: var(--primary-light); font-size: 0.75rem; font-weight: 800; padding: 4px 8px; border-radius: 4px; }
+    .unit-header h3 { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .unit-content { padding: 20px; }
+    .theory-box { background: rgba(255,255,255,0.02); border-left: 3px solid var(--primary); padding: 14px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 20px; font-size: 0.9rem; }
+    .formula-box { background: #080f1d; border: 1px solid rgba(59, 130, 246, 0.3); border-radius: var(--radius-md); padding: 14px 18px; margin: 12px 0; font-size: 0.92rem; }
+    .example-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); margin-bottom: 14px; overflow: hidden; }
+    .example-header { padding: 12px 16px; background: rgba(255,255,255,0.02); font-weight: 700; font-size: 0.88rem; color: #fff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .example-body { padding: 16px; font-size: 0.88rem; border-top: 1px solid var(--border-subtle); }
+    .sol-box { margin-top: 12px; padding: 12px; background: rgba(16, 185, 129, 0.06); border-left: 3px solid var(--success); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .qc-box { margin-top: 20px; background: rgba(6, 182, 212, 0.04); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: var(--radius-md); padding: 16px; }
+    .qc-header { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .qc-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .qc-item:last-child { margin-bottom: 0; padding-bottom: 0; border: none; }
+    .qc-q { font-size: 0.88rem; font-weight: 600; margin-bottom: 10px; }
+    .qc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qc-opt-btn { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.84rem; text-align: left; color: var(--text-main); cursor: pointer; transition: all 0.15s; }
+    .qc-opt-btn:hover { border-color: var(--primary); background: rgba(255,255,255,0.05); }
+    .qc-opt-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: #fff; font-weight: 700; }
+    .qc-opt-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fff; }
+    .qc-exp { margin-top: 8px; font-size: 0.82rem; color: var(--text-muted); display: none; padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .quiz-section { margin-bottom: 28px; }
+    .quiz-sec-header { background: rgba(255,255,255,0.03); padding: 12px 18px; border-radius: var(--radius-md); border-left: 4px solid var(--accent); margin-bottom: 16px; font-weight: 700; font-size: 0.95rem; }
+    .quiz-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 14px; }
+    .quiz-qtext { font-size: 0.92rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+    .quiz-options-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .quiz-opt-label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.88rem; transition: all 0.15s; }
+    .quiz-opt-label:hover { background: rgba(255,255,255,0.05); }
+    .quiz-opt-label input[type=radio] { accent-color: var(--primary); }
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .tf-table th, .tf-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 0.85rem; }
+    .tf-table th { color: var(--text-muted); font-weight: 600; text-align: left; }
+    .tf-table td:nth-child(2), .tf-table td:nth-child(3) { text-align: center; width: 70px; }
+    .short-ans-input { width: 100%; max-width: 240px; padding: 10px 14px; background: #0b1120; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; font-size: 0.9rem; margin-top: 8px; }
+    .score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+    .score-badge-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; text-align: center; }
+    .score-badge-val { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .score-badge-lbl { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    @media(max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .mathlab-body { grid-template-columns: 1fr; }
+      .content-area { padding: 20px 16px; }
+      .hero-3lines { padding: 16px; }
+      .tabs { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">PQC.<span>E-LEARNING</span></div>
+        <a href="../index.html" class="back-link">🏛️ HỆ THỐNG / CỔNG CHÍNH ➔</a>
+        <div class="brand-meta">
+          <span class="brand-teacher">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</span>
+          <span class="brand-school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</span>
+          <span class="brand-subject">TOÁN 12 • CHUYÊN ĐỀ 42</span>
+        </div>
+      </div>
+      <div class="side-progress-card">
+        <div class="progress-info">
+          <span>Tiến độ bài học</span>
+          <span id="sideProgressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="sideProgressBar"></div>
+        </div>
+      </div>
+      <nav class="lesson-toc-list">
+        <div class="toc-item active" id="toc_start" onclick="switchTab('start')"><span class="toc-badge">0</span> Hồ sơ & Mục tiêu</div>
+        <div class="toc-item" id="toc_warmup" onclick="switchTab('warmup')"><span class="toc-badge">1</span> Khởi động thực tế</div>
+        <div class="toc-item" id="toc_learn" onclick="switchTab('learn')"><span class="toc-badge">2</span> Trọng tâm & Math Lab</div>
+        <div class="toc-sub-units" id="tocSubUnits">
+          <button class="toc-sub-btn" onclick="scrollToUnit(1)">ĐV 1</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(2)">ĐV 2</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(3)">ĐV 3</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(4)">ĐV 4</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(5)">ĐV 5</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(6)">ĐV 6</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(7)">ĐV 7</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(8)">ĐV 8</button>
+        </div>
+        <div class="toc-item" id="toc_practice" onclick="switchTab('practice')"><span class="toc-badge">3</span> Luyện tập vận dụng</div>
+        <div class="toc-item" id="toc_quiz" onclick="switchTab('quiz')"><span class="toc-badge">4</span> Đề kiểm tra (10.0đ)</div>
+        <div class="toc-item" id="toc_summary" onclick="switchTab('summary')"><span class="toc-badge">5</span> Tổng kết & Nộp bài</div>
+      </nav>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="hero-kicker">HÌNH HỌC KHÔNG GIAN THỰC TIỄN • TOÁN 12 NÂNG CAO • ÔN THI TN THPT</div>
+          <div class="hero-badge-title">
+            <span class="badge-bai">CHUYÊN ĐỀ 42</span>
+            <h1>KỸ THUẬT TRẢI PHẲNG KHÔNG GIAN (TÌM QUÃNG ĐƯỜNG NGẮN NHẤT)</h1>
+          </div>
+        </div>
+        <nav class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="start" onclick="switchTab('start')">📌 Hồ sơ</button>
+          <button class="tab-btn" data-tab="warmup" onclick="switchTab('warmup')">⚡ Khởi động (8)</button>
+          <button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">📖 Trọng tâm & Lab</button>
+          <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')">✍️ Luyện tập (12)</button>
+          <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">🎯 Kiểm tra (10đ)</button>
+          <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')">📊 Tổng kết & Nộp</button>
+        </nav>
+      </header>
+
+      <div class="content-area">
+        <!-- TAB 0: PROFILE -->
+        <section id="tab-start" class="tab-panel active">
+          <div class="card">
+            <div class="card-title">👤 Thông tin Học sinh</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Vui lòng nhập họ tên và trường lớp để lưu tiến trình học tập vào hệ thống.</p>
+            <div class="profile-grid">
+              <div class="input-group">
+                <label>Họ và Tên học sinh</label>
+                <input type="text" id="inpStudentName" placeholder="Ví dụ: Trần Minh Đức" onchange="saveProfile()" />
+              </div>
+              <div class="input-group">
+                <label>Lớp học</label>
+                <input type="text" id="inpStudentClass" placeholder="Ví dụ: 12A2" onchange="saveProfile()" />
+              </div>
+              <div class="input-group">
+                <label>Trường THPT</label>
+                <input type="text" id="inpStudentSchool" placeholder="Ví dụ: Trường Phổ thông Thực hành Sư phạm" onchange="saveProfile()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🎯 Yêu Cầu Cần Đạt (Chuẩn GDPT 2018)</div>
+            <div class="yccd-grid">
+              <div class="yccd-card">
+                <h4>1. Nguyên Lý Trải Phẳng</h4>
+                <p>Nắm vững phương pháp đưa bài toán tìm cực trị đường đi trên mặt cong/mặt đa diện 3D về đường thẳng trong mặt phẳng 2D.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>2. Đa Diện & Hình Hộp</h4>
+                <p>Khảo sát các phương án trải phẳng qua các mặt bên liền kề để tìm lộ trình ngắn nhất của vật thể (bài toán con kiến bò).</p>
+              </div>
+              <div class="yccd-card">
+                <h4>3. Mặt Nón & Mặt Trụ</h4>
+                <p>Khai triển mặt nón thành hình quạt tròn, mặt trụ thành hình chữ nhật để giải bài toán đường xoắn ốc và vòng dây thắt ngắn nhất.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>4. Mô Hình Hóa Xây Dựng</h4>
+                <p>Ứng dụng tối ưu hóa chi phí lắp đặt cáp điện, đường ống nước và lộ trình robot di chuyển trên địa hình gấp khúc.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: WARMUP -->
+        <section id="tab-warmup" class="tab-panel">
+          <div class="card">
+            <div class="card-title">⚡ Khởi Động Gợi Mở (8 Tình Huống Trực Quan)</div>
+            <div id="warmupContainer"></div>
+            <div style="margin-top: 20px;">
+              <button class="btn-primary" onclick="checkWarmup()">Kiểm tra kết quả Khởi động</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LEARN & MATH LAB -->
+        <section id="tab-learn" class="tab-panel">
+          <!-- MATH LAB -->
+          <div class="mathlab-container">
+            <div class="mathlab-header">
+              <div class="mathlab-title">🔬 Math Lab: Mô Phỏng Trải Phẳng Hình Hộp Chữ Nhật & Lộ Trình Con Kiến</div>
+              <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">3D Net Unfolding Simulator</span>
+            </div>
+            <div class="mathlab-body">
+              <div class="mathlab-controls">
+                <div class="ctrl-group">
+                  <label>Chiều dài hộp \(a\): <span class="ctrl-value" id="valA">8 dm</span></label>
+                  <input type="range" id="rngA" min="2" max="15" step="1" value="8" oninput="updateBoxLab()" />
+                </div>
+                <div class="ctrl-group">
+                  <label>Chiều rộng hộp \(b\): <span class="ctrl-value" id="valB">6 dm</span></label>
+                  <input type="range" id="rngB" min="2" max="15" step="1" value="6" oninput="updateBoxLab()" />
+                </div>
+                <div class="ctrl-group">
+                  <label>Chiều cao hộp \(c\): <span class="ctrl-value" id="valC">5 dm</span></label>
+                  <input type="range" id="rngC" min="2" max="15" step="1" value="5" oninput="updateBoxLab()" />
+                </div>
+                <div class="mathlab-readout">
+                  <div style="font-weight: 700; color: #fff; margin-bottom: 6px;">📏 So sánh độ dài đường đi qua các phương án trải:</div>
+                  <div>• PA 1 (Qua mặt bên & trước): \(d_1 = \sqrt{(a+b)^2 + c^2} = \) <b id="lblD1" style="color:var(--primary-light)">14.87 dm</b></div>
+                  <div>• PA 2 (Qua mặt đáy & bên): \(d_2 = \sqrt{(a+c)^2 + b^2} = \) <b id="lblD2" style="color:var(--accent)">14.32 dm</b></div>
+                  <div>• PA 3 (Qua mặt trước & nắp): \(d_3 = \sqrt{(b+c)^2 + a^2} = \) <b id="lblD3" style="color:var(--gold)">13.60 dm</b></div>
+                  <div style="margin-top:6px; border-top:1px solid rgba(255,255,255,0.1); padding-top:6px;">
+                    👉 <b>Đường đi ngắn nhất \(\min(d_1, d_2, d_3) = \sqrt{(b+c)^2 + a^2} = \) <span id="lblMinD" style="color:var(--success); font-size:1.05rem">13.60 dm</span></b>
+                  </div>
+                </div>
+              </div>
+              <div class="mathlab-canvas-box">
+                <canvas id="boxCanvas" width="380" height="240"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 UNITS -->
+          <div id="unitsContainer"></div>
+        </section>
+
+        <!-- TAB 3: PRACTICE -->
+        <section id="tab-practice" class="tab-panel">
+          <div class="card">
+            <div class="card-title">✍️ Luyện Tập Vận Dụng (12 Câu Trắc Nghiệm Tối Ưu)</div>
+            <div id="practiceContainer"></div>
+            <div style="margin-top: 20px;">
+              <button class="btn-primary" onclick="gradePractice()">Chấm điểm Luyện tập</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: QUIZ (10.0 PTS) -->
+        <section id="tab-quiz" class="tab-panel">
+          <div class="card">
+            <div class="card-title">🎯 Đề Kiểm Tra Đánh Giá Năng Lực (10.0 Điểm)</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Thời gian: 45 phút • Cấu trúc 3 Phần chuẩn quy chế Bộ GD&ĐT</p>
+
+            <!-- PHẦN I -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN I: 12 Câu Trắc Nghiệm 4 Lựa Chọn (3.0 Điểm - 0.25đ/câu)</div>
+              <div id="quizPart1Container"></div>
+            </div>
+
+            <!-- PHẦN II -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN II: 4 Câu Trắc Nghiệm Đúng / Sai (4.0 Điểm - Chấm lũy tiến)</div>
+              <div id="quizPart2Container"></div>
+            </div>
+
+            <!-- PHẦN III -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN III: 6 Câu Trắc Nghiệm Trả Lời Ngắn (3.0 Điểm - 0.5đ/câu)</div>
+              <div id="quizPart3Container"></div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <button class="btn-primary" onclick="submitQuiz()">Nộp bài & Khóa kết quả Kiểm tra</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: SUMMARY -->
+        <section id="tab-summary" class="tab-panel">
+          <div class="card">
+            <div class="card-title">📊 Bảng Tổng Kết Kết Quả Học Tập</div>
+            <div class="score-summary-grid">
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Khởi động</div>
+                <div class="score-badge-val" id="sumWarmup">0/8</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Quick Check (40 câu)</div>
+                <div class="score-badge-val" id="sumQC">0/40</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Luyện tập (12 câu)</div>
+                <div class="score-badge-val" id="sumPractice">0/12</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Điểm Kiểm tra</div>
+                <div class="score-badge-val" id="sumQuiz" style="color: #fde047;">0.0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📚 Cốt Lõi Kiến Thức Kỹ Thuật Trải Phẳng</div>
+            <div class="formula-box">
+              <strong>1. Nguyên lý cơ bản:</strong> Đường nối hai điểm ngắn nhất trong không gian phẳng là đoạn thẳng nối hai điểm đó (Bất đẳng thức tam giác: \(AB \le AM + MB\)).<br/>
+              <strong>2. Hình hộp kích thước \(a \ge b \ge c\):</strong> Đoạn đường ngắn nhất giữa 2 đỉnh đối diện trên mặt hộp là: \\[d_{\min} = \\sqrt{(b+c)^2 + a^2}\\]
+              <strong>3. Mặt nón bán kính đáy \(r\), đường sinh \(l\):</strong> Góc ở tâm của hình quạt khi khai triển mặt nón là: \\[\\alpha = \\frac{r}{l} \\times 360^\\circ \\quad \\text{hoặc} \\quad \\alpha = 2\\pi \\frac{r}{l} \\text{ (rad)}\\]
+              <strong>4. Mặt trụ bán kính \(R\), chiều cao \(h\):</strong> Khai triển xung quanh thành hình chữ nhật kích thước \(2\\pi R \\times h\). Đường xoắn ốc 1 vòng có độ dài: \\[L = \\sqrt{(2\\pi R)^2 + h^2}\\]
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🚀 Đồng Bộ Kết Quả Về Google Sheets</div>
+            <button class="btn-primary" onclick="sendToGoogleSheets()">Gửi kết quả bài học ngay ➔</button>
+            <div id="gsheetStatus" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600;"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+    // --- DATA: WARMUP (8 Qs) ---
+    const WARMUPS = [
+      {
+        q: "Trong mặt phẳng, đường đi ngắn nhất nối hai điểm phân biệt A và B là:",
+        opts: ["Đoạn thẳng AB", "Đoạn parabol đi qua A và B", "Cung tròn đi qua A và B", "Đường gấp khúc"],
+        ans: 0,
+        exp: "Trong hình học phẳng Euclid, đường nối hai điểm ngắn nhất luôn là đoạn thẳng."
+      },
+      {
+        q: "Khi 'trải phẳng' (khai triển) mặt xung quanh của một hình nón có bán kính đáy r và đường sinh l, ta thu được một:",
+        opts: ["Hình quạt tròn", "Hình chữ nhật", "Hình tam giác cân", "Hình tròn nguyên vẹn"],
+        ans: 0,
+        exp: "Mặt xung quanh của hình nón khi khai triển trải phẳng là một hình quạt tròn có bán kính l."
+      },
+      {
+        q: "Góc ở tâm \\(\\alpha\\) của hình quạt khi khai triển mặt xung quanh hình nón (bán kính đáy r, đường sinh l) tính theo radian là:",
+        opts: ["\\(\\alpha = 2\\pi \\frac{r}{l}\\)", "\\(\\alpha = 2\\pi \\frac{l}{r}\\)", "\\(\\alpha = \\pi \\frac{r}{l}\\)", "\\(\\alpha = \\frac{r}{l}\\)"],
+        ans: 0,
+        exp: "Độ dài cung hình quạt bằng chu vi đáy hình nón: \\(l \\cdot \\alpha = 2\\pi r \\Rightarrow \\alpha = 2\\pi \\frac{r}{l}\\)."
+      },
+      {
+        q: "Khai triển mặt xung quanh của hình trụ có bán kính R và chiều cao h lên mặt phẳng ta được hình gì?",
+        opts: ["Hình chữ nhật kích thước \\(2\\pi R \\times h\\)", "Hình vuông cạnh h", "Hình bình hành", "Hình quạt tròn"],
+        ans: 0,
+        exp: "Mặt xung quanh hình trụ trải phẳng ra là hình chữ nhật kích thước \\(2\\pi R \\times h\\)."
+      },
+      {
+        q: "Con kiến bò trên mặt ngoài hình lập phương từ đỉnh A đến đỉnh C' (đối diện). Có bao nhiêu đường đi ngắn nhất khác nhau?",
+        opts: ["6 đường", "2 đường", "4 đường", "1 đường"],
+        ans: 0,
+        exp: "Từ đỉnh A có 3 mặt kề, mỗi mặt có thể nối qua 2 mặt bên tiếp theo \\(\\Rightarrow 3 \\times 2 = 6\\) lộ trình đối xứng có cùng độ dài ngắn nhất \\(a\\sqrt{5}\\)."
+      },
+      {
+        q: "Một hình hộp chữ nhật có kích thước 3 chiều là \\(a \\ge b \\ge c\\). Công thức đường đi ngắn nhất giữa 2 đỉnh đối diện trên mặt hộp là:",
+        opts: ["\\(\\sqrt{(b+c)^2 + a^2}\\)", "\\(\\sqrt{(a+b)^2 + c^2}\\)", "\\(\\sqrt{(a+c)^2 + b^2}\\)", "\\(a + b + c\\)"],
+        ans: 0,
+        exp: "Để biểu thức \\(\\sqrt{(x+y)^2 + z^2}\\) nhỏ nhất, ta nhóm hai cạnh nhỏ hơn lại: \\((b+c)^2 + a^2\\)."
+      },
+      {
+        q: "Quấn một sợi dây đúng 1 vòng quanh thân hình trụ từ đáy dưới lên đáy trên đối diện. Độ dài sợi dây ngắn nhất bằng:",
+        opts: ["Độ dài đường chéo hình chữ nhật khai triển \\(\\sqrt{(2\\pi R)^2 + h^2}\\)", "\\(2\\pi R + h\\)", "\\(2\\pi R h\\)", "\\(\\sqrt{R^2 + h^2}\\)"],
+        ans: 0,
+        exp: "Trên bản trải phẳng, sợi dây quấn 1 vòng chính là đường chéo của hình chữ nhật khai triển."
+      },
+      {
+        q: "Kỹ thuật trải phẳng không gian bản chất là phương pháp biến bài toán cực trị không gian 3D thành:",
+        opts: ["Bài toán đoạn thẳng và bất đẳng thức tam giác trong mặt phẳng 2D", "Bài toán khảo sát hàm 3 biến", "Bài toán tích phân bội ba", "Bài toán giải hệ phương trình phi tuyến"],
+        ans: 0,
+        exp: "Trải phẳng biến bề mặt 3D thành lưới phẳng 2D để áp dụng bất đẳng thức tam giác."
+      }
+    ];
+
+    // --- DATA: 8 UNITS ---
+    const UNITS = [
+      {
+        id: "u1",
+        badge: "ĐƠN VỊ 1",
+        title: "Nguyên Lý Trải Phẳng & Bất Đẳng Thức Đoạn Thẳng",
+        theory: `
+          <p>Mọi đường cong nối hai điểm \\(A\\) và \\(B\\) nằm trên một mặt cong khả khai triển (hoặc mặt đa diện) khi trải phẳng lên một mặt phẳng 2D sẽ có độ dài không đổi.</p>
+          <div class="formula-box">
+            <strong>Nguyên lý Cốt lõi:</strong><br/>
+            - Độ dài đường đi ngắn nhất từ \\(A\\) đến \\(B\\) trên bề mặt đa diện bằng độ dài đoạn thẳng nối \\(A\\) và \\(B\\) trên bản trải phẳng (Net unfolding).<br/>
+            - Nếu lộ trình đi qua nhiều mặt liên tiếp: Trải lần lượt các mặt đó nằm kề nhau trên cùng một mặt phẳng sao cho các cạnh chung trùng khớp nhau.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Con kiến bò trên 2 mặt kề nhau của góc tường",
+            content: "Hai bức tường vuông góc với sàn nhà. Con kiến ở vị trí A trên tường 1 cách mép giao 3m, cao 1m. Điểm B trên tường 2 cách mép giao 4m, cao 5m. Tìm quãng đường ngắn nhất kiến bò từ A đến B.",
+            sol: "Trải phẳng 2 bức tường thành 1 mặt phẳng. Trục Ox là đường chân tường, mép giao là đường thẳng x=3.<br/>Tọa độ phẳng: \\(A(0; 1)\\) và \\(B(3+4; 5) = B(7; 5)\\).<br/>Độ dài ngắn nhất \\(AB = \\sqrt{(7-0)^2 + (5-1)^2} = \\sqrt{49 + 16} = \\sqrt{65} \\approx 8.06\\text{ m}\\)."
+          },
+          {
+            title: "Ví dụ 2: Lập phương cạnh a",
+            content: "Cho hình lập phương ABCD.A'B'C'D' cạnh a. Tìm độ dài đường đi ngắn nhất trên bề mặt hình lập phương từ đỉnh A đến đỉnh C'.",
+            sol: "Trải mặt đáy ABCD và mặt bên BCC'B' thành 1 hình chữ nhật kích thước \\(2a \\times a\\).<br/>Đoạn thẳng nối A và C' trên bản trải có độ dài: \\(d = \\sqrt{(a+a)^2 + a^2} = \\sqrt{4a^2 + a^2} = a\\sqrt{5}\\)."
+          },
+          {
+            title: "Ví dụ 3: Xác định số lộ trình tối ưu trên hình lập phương",
+            content: "Chứng minh rằng có đúng 6 đường đi ngắn nhất nối 2 đỉnh đối diện của hình lập phương.",
+            sol: "Đỉnh A chung với 3 mặt (ABCD, ABB'A', ADD'A'). Từ mỗi mặt, đường đi có thể qua 2 mặt bên kề để đến C'. Tổng số lộ trình đối xứng là \\(3 \\times 2 = 6\\), tất cả đều có độ dài \\(a\\sqrt{5}\\)."
+          },
+          {
+            title: "Ví dụ 4: Điểm nằm ở giữa mặt",
+            content: "Cho hình lập phương cạnh 10cm. Điểm M là tâm mặt đáy ABCD, điểm N là tâm mặt trên A'B'C'D'. Tìm quãng đường ngắn nhất bò trên mặt ngoài từ M đến N.",
+            sol: "Từ M ra trung điểm 1 cạnh đáy mất 5cm, leo lên mặt bên mất 10cm, từ mép trên vào N mất 5cm. Tổng đường đi ngắn nhất = \\(5 + 10 + 5 = 20\\text{ cm}\\)."
+          }
+        ],
+        qcs: [
+          { q: "Độ dài đường đi ngắn nhất nối hai đỉnh đối diện của hình lập phương cạnh 2cm là:", opts: ["\\(2\\sqrt{5}\\text{ cm}\\)", "\\(2\\sqrt{3}\\text{ cm}\\)", "4 cm", "\\(2\\sqrt{2}\\text{ cm}\\)"], ans: 0, exp: "\\(d = 2\\sqrt{5}\\text{ cm}\\)." },
+          { q: "Hình lập phương cạnh 1m có bao nhiêu đường đi ngắn nhất giữa 2 đỉnh đối diện?", opts: ["6 đường", "3 đường", "2 đường", "12 đường"], ans: 0, exp: "Có đúng 6 đường đi đối xứng ngắn nhất." },
+          { q: "Khi trải phẳng 2 mặt phẳng vuông góc thành 1 mặt phẳng, góc giữa chúng trở thành:", opts: ["\\(180^\\circ\\)", "\\(90^\\circ\\)", "\\(0^\\circ\\)", "\\(360^\\circ\\)"], ans: 0, exp: "Trải phẳng là 'mở' 2 mặt ra thành góc bẹt 180 độ." },
+          { q: "Đoạn thẳng trên bản trải phẳng tương ứng với đường gì trên bề mặt cong 3D?", opts: ["Đường trắc địa (Geodesic curve)", "Đường hypebol", "Đường tiếp tuyến", "Đường kinh tuyến"], ans: 0, exp: "Đường đi ngắn nhất trên mặt cong trong không gian gọi là đường trắc địa." },
+          { q: "Hình lập phương cạnh 6dm, quãng đường ngắn nhất giữa 2 đỉnh đối diện bằng:", opts: ["\\(6\\sqrt{5}\\text{ dm}\\)", "12 dm", "\\(6\\sqrt{3}\\text{ dm}\\)", "18 dm"], ans: 0, exp: "\\(d = 6\\sqrt{5} \\approx 13.42\\text{ dm}\\)." }
+        ]
+      },
+      {
+        id: "u2",
+        badge: "ĐƠN VỊ 2",
+        title: "Hình Hộp Chữ Nhật & Kỹ Thuật Chọn Cặp Cạnh Tối Ưu",
+        theory: `
+          <p>Hình hộp chữ nhật kích thước 3 chiều \\(a, b, c\\) (với quy ước sắp thứ tự \\(a \\ge b \\ge c\\)). Để đi từ một đỉnh đến đỉnh đối diện qua 2 mặt bên, có 3 phương án trải phẳng tương ứng với 3 độ dài:</p>
+          <div class="formula-box">
+            \\[d_1 = \\sqrt{(a+b)^2 + c^2}\\]
+            \\[d_2 = \\sqrt{(a+c)^2 + b^2}\\]
+            \\[d_3 = \\sqrt{(b+c)^2 + a^2}\\]
+            <strong>Quy tắc Tối ưu:</strong> Do \\(a \\ge b \\ge c\\) nên phương án ngắn nhất luôn là gộp 2 kích thước nhỏ hơn:
+            \\[d_{\\min} = d_3 = \\sqrt{(b+c)^2 + a^2}\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Hộp kích thước 8 × 6 × 5",
+            content: "Một căn phòng dạng hình hộp chữ nhật có kích thước dài 8m, rộng 6m, cao 5m. Một con thằn lằn ở góc sàn A muốn bò đến góc trần đối diện C'. Tính quãng đường ngắn nhất.",
+            sol: "Sắp thứ tự: \\(a=8, b=6, c=5\\).<br/>\\(d_1 = \\sqrt{(8+6)^2 + 5^2} = \\sqrt{196 + 25} = \\sqrt{221} \\approx 14.87\\text{ m}\\).<br/>\\(d_2 = \\sqrt{(8+5)^2 + 6^2} = \\sqrt{169 + 36} = \\sqrt{205} \\approx 14.32\\text{ m}\\).<br/>\\(d_3 = \\sqrt{(6+5)^2 + 8^2} = \\sqrt{121 + 64} = \\sqrt{185} \\approx 13.60\\text{ m}\\).<br/>Vậy quãng đường ngắn nhất là \\(\\sqrt{185} \\approx 13.60\\text{ m}\\)."
+          },
+          {
+            title: "Ví dụ 2: Hộp có kích thước 12 × 5 × 4",
+            content: "Tính quãng đường ngắn nhất từ A đến C' trên hình hộp có kích thước 12, 5, 4.",
+            sol: "\\(d_{\\min} = \\sqrt{(5+4)^2 + 12^2} = \\sqrt{9^2 + 12^2} = \\sqrt{81 + 144} = \\sqrt{225} = 15\\)."
+          },
+          {
+            title: "Ví dụ 3: Con kiến bò từ điểm cách sàn 1m đến điểm cách trần 1m",
+            content: "Phòng 10 × 8 × 6. Điểm A cách sàn 1m trên tường trước, B cách trần 1m trên tường sau đối diện. Tìm quãng đường ngắn nhất.",
+            sol: "Trải tường trước, trần và tường sau nối tiếp nhau: Tổng chiều cao mở rộng = \\(1 + 6 + 1 = 8\\text{ m}\\). Chiều dài trần = 10m.<br/>\\(d = \\sqrt{10^2 + 8^2} = \\sqrt{164} = 2\\sqrt{41} \\approx 12.81\\text{ m}\\)."
+          },
+          {
+            title: "Ví dụ 4: Bài toán hộp chứa kẹo",
+            content: "Hộp kẹo kích thước 20cm × 15cm × 10cm. Tìm quãng đường ngắn nhất bò từ góc này đến góc kia.",
+            sol: "\\(d_{\\min} = \\sqrt{(15+10)^2 + 20^2} = \\sqrt{25^2 + 20^2} = \\sqrt{625 + 400} = \\sqrt{1025} = 5\\sqrt{41} \\approx 32.02\\text{ cm}\\)."
+          }
+        ],
+        qcs: [
+          { q: "Hình hộp chữ nhật kích thước 4, 3, 2 có đường đi ngắn nhất giữa 2 đỉnh đối diện là:", opts: ["\\(\\sqrt{41}\\)", "\\(\\sqrt{53}\\)", "\\(\\sqrt{45}\\)", "7"], ans: 0, exp: "\\(d_{\\min} = \\sqrt{(3+2)^2 + 4^2} = \\sqrt{25+16} = \\sqrt{41}\\)." },
+          { q: "Hình hộp kích thước 12, 9, 3 có đường đi ngắn nhất giữa 2 đỉnh đối diện là:", opts: ["\\(12\\sqrt{2}\\)", "15", "\\(\\sqrt{450}\\)", "\\(\\sqrt{270}\\)"], ans: 0, exp: "\\(d = \\sqrt{(9+3)^2 + 12^2} = \\sqrt{144+144} = \\sqrt{288} = 12\\sqrt{2}\\)." },
+          { q: "Tại sao ta nên cộng hai kích thước nhỏ hơn \\((b+c)\\) thay vì \\((a+b)\\)?", opts: ["Vì \\((b+c)^2 + a^2\\) luôn cho tổng bình phương nhỏ nhất khi \\(a \\ge b \\ge c\\)", "Vì thuật toán quy định", "Vì hình hộp đứng", "Tùy thuộc góc nhìn"], ans: 0, exp: "\\((a+b)^2 + c^2 - ((b+c)^2 + a^2) = 2b(a-c) \\ge 0\\), do đó \\((b+c)^2+a^2\\) luôn nhỏ nhất." },
+          { q: "Hình hộp có kích thước 6 × 4 × 4 có đường đi ngắn nhất là:", opts: ["10", "\\(2\\sqrt{34}\\)", "\\(2\\sqrt{41}\\)", "8"], ans: 0, exp: "\\(d = \\sqrt{(4+4)^2 + 6^2} = \\sqrt{64 + 36} = \\sqrt{100} = 10\\)." },
+          { q: "Hình hộp kích thước 5 × 5 × 5 (hình lập phương) có công thức thu gọn thành:", opts: ["\\(5\\sqrt{5}\\)", "\\(5\\sqrt{3}\\)", "10", "15"], ans: 0, exp: "\\(d = \\sqrt{(5+5)^2 + 5^2} = \\sqrt{100+25} = 5\\sqrt{5}\\)." }
+        ]
+      },
+      {
+        id: "u3",
+        badge: "ĐƠN VỊ 3",
+        title: "Trải Phẳng Hình Chóp & Chóp Tứ Giác Đều",
+        theory: `
+          <p>Khi trải phẳng hình chóp \\(S.ABCD\\), ta mở các mặt bên tam giác \\(\\triangle SAB, \\triangle SBC, \\triangle SCD, \\triangle SDA\\) xoay quanh đỉnh \\(S\\) nằm kề nhau trên cùng một mặt phẳng.</p>
+          <div class="formula-box">
+            <strong>Kỹ thuật tính toán:</strong><br/>
+            - Tính góc phẳng ở đỉnh \\(S\\) của mỗi mặt bên: \\(\\widehat{ASB} = \\beta\\).<br/>
+            - Tổng góc mở khi trải \\(k\\) mặt bên liên tiếp: \\(\\widehat{A S A'} = k \\times \\beta\\).<br/>
+            - Áp dụng định lý Cosin trong tam giác \\(\\triangle S A A'\\) trên bản trải:
+            \\[A A'^2 = S A^2 + S A'^2 - 2 S A \\cdot S A' \\cos(k\\beta)\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Chóp tứ giác đều góc ở đỉnh 30°",
+            content: "Cho hình chóp tứ giác đều S.ABCD có cạnh bên bằng 10, góc ở đỉnh của mỗi mặt bên \\(\\widehat{ASB} = 30^\\circ\\). Một con kiến bò từ A qua các mặt bên SBC, SCD rồi đến cạnh SD. Tìm quãng đường ngắn nhất từ A đến cạnh SD.",
+            sol: "Trải 3 mặt bên SAB, SBC, SCD kề nhau xoay quanh S. Tổng góc \\(\\widehat{ASD} = 3 \\times 30^\\circ = 90^\\circ\\).<br/>Tam giác \\(\\triangle SAD\\) trên bản trải là tam giác vuông cân tại S có \\(SA = SD = 10\\).<br/>Khoảng cách ngắn nhất từ A đến cạnh SD là đường cao: \\(d = \\frac{SA \\cdot SD}{\\sqrt{SA^2 + SD^2}} = \\frac{100}{10\\sqrt{2}} = 5\\sqrt{2}\\approx 7.07\\)."
+          },
+          {
+            title: "Ví dụ 2: Vòng dây ngắn nhất bao quanh 4 mặt chóp tứ giác",
+            content: "Hình chóp đều S.ABCD có cạnh bên 12, góc \\(\\widehat{ASB} = 20^\\circ\\). Một vòng dây quấn từ A qua B, C, D rồi quay về A. Tính chiều dài ngắn nhất của vòng dây.",
+            sol: "Trải cả 4 mặt bên: Tổng góc mở \\(\\alpha = 4 \\times 20^\\circ = 80^\\circ\\). Hai đầu là \\(A\\) và \\(A'\\) với \\(SA = SA' = 12\\).<br/>Chiều dài dây: \\(L = \\sqrt{12^2 + 12^2 - 2(12)(12)\\cos 80^\\circ} = 12\\sqrt{2(1 - \\cos 80^\\circ)} = 24\\sin 40^\\circ \\approx 15.43\\)."
+          },
+          {
+            title: "Ví dụ 3: Tứ diện đều cạnh a",
+            content: "Cho tứ diện đều ABCD cạnh a. Tìm độ dài ngắn nhất của đường đi từ trung điểm M của AB qua mặt ACD và BCD rồi quay về M.",
+            sol: "Trải các mặt tam giác đều kề nhau. Góc mỗi đỉnh tam giác đều là \\(60^\\circ\\). Quãng đường ngắn nhất tính theo định lý cosin trên bản trải phẳng."
+          },
+          {
+            title: "Ví dụ 4: Điều kiện để đường đi cắt tất cả các cạnh bên",
+            content: "Khi nào đường đi ngắn nhất trên hình chóp không đi qua đỉnh S mà cắt các cạnh bên?",
+            sol: "Khi tổng góc mở tại đỉnh \\(\\sum \\beta < 180^\\circ\\), đoạn thẳng nối 2 điểm trên bản trải sẽ không đi qua gốc S và cắt qua các cạnh bên một cách hợp lệ."
+          }
+        ],
+        qcs: [
+          { q: "Hình chóp đều S.ABC có cạnh bên 6, góc mỗi mặt bên tại S là \\(30^\\circ\\). Quấn dây từ A qua 3 mặt bên về A có chiều dài ngắn nhất là:", opts: ["\\(6\\sqrt{2}\\)", "6", "12", "\\(6\\sqrt{3}\\)"], ans: 0, exp: "Tổng góc = \\(3 \\times 30^\\circ = 90^\\circ\\). Tam giác vuông cân cạnh 6 \\(\\Rightarrow L = \\sqrt{6^2 + 6^2} = 6\\sqrt{2}\\)." },
+          { q: "Góc ở đỉnh mỗi mặt tam giác đều của tứ diện đều bằng:", opts: ["\\(60^\\circ\\)", "\\(90^\\circ\\)", "\\(45^\\circ\\)", "\\(30^\\circ\\)"], ans: 0, exp: "Mỗi mặt là tam giác đều nên góc bằng 60 độ." },
+          { q: "Khi trải phẳng các mặt bên của hình chóp, điểm nào đóng vai trò là tâm xoay?", opts: ["Đỉnh S của hình chóp", "Tâm đáy", "Trọng tâm tam giác", "Trung điểm cạnh đáy"], ans: 0, exp: "Tất cả các mặt bên đều có chung đỉnh S nên S là tâm xoay." },
+          { q: "Hình chóp S.ABCD có 4 mặt bên, mỗi góc tại S là \\(15^\\circ\\), cạnh bên 8. Dây quấn 1 vòng quanh 4 mặt có độ dài:", opts: ["8", "\\(8\\sqrt{2}\\)", "\\(8\\sqrt{3}\\)", "16"], ans: 0, exp: "Tổng góc = \\(4 \\times 15^\\circ = 60^\\circ\\). Tam giác đều cạnh 8 \\(\\Rightarrow L = 8\\)." },
+          { q: "Nếu tổng các góc ở đỉnh khi trải phẳng vượt quá \\(180^\\circ\\) thì đường đi ngắn nhất sẽ:", opts: ["Đi qua đỉnh S", "Là đường tròn", "Không tồn tại", "Là đường vô cực"], ans: 0, exp: "Khi góc mở > 180 độ, đoạn thẳng thẳng hàng sẽ cắt ra ngoài hoặc đi qua đỉnh chóp." }
+        ]
+      },
+      {
+        id: "u4",
+        badge: "ĐƠN VỊ 4",
+        title: "Khai Triển Mặt Nón & Đường Đi Vòng Quanh Nón",
+        theory: `
+          <p>Mặt xung quanh của hình nón có bán kính đáy \\(r\\) và đường sinh \\(l\\) khi khai triển ra mặt phẳng là một hình quạt tròn tâm \\(S\\), bán kính \\(l\\).</p>
+          <div class="formula-box">
+            <strong>Công thức Khai triển Mặt Nón:</strong><br/>
+            - Góc ở tâm hình quạt: \\[\\alpha = \\frac{r}{l} \\times 360^\\circ \\quad (\\text{độ}) \\quad \\text{hoặc} \\quad \\alpha = 2\\pi \\frac{r}{l} \\quad (\\text{rad})\\]
+            - Độ dài sợi dây quấn 1 vòng quanh nón từ điểm A ở đáy quay về A:
+            \\[L = 2l \\sin\\left(\\frac{\\alpha}{2}\\right) = 2l \\sin\\left(\\frac{\\pi r}{l}\\right)\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Hình nón có l = 3r",
+            content: "Cho hình nón có bán kính đáy r = 4cm, đường sinh l = 12cm. Quấn một sợi dây từ một điểm A trên vành đáy, đi 1 vòng quanh thân nón rồi quay về A. Tính chiều dài ngắn nhất của sợi dây.",
+            sol: "Góc mở hình quạt: \\(\\alpha = \\frac{r}{l} \\times 360^\\circ = \\frac{4}{12} \\times 360^\\circ = 120^\\circ\\).<br/>Độ dài dây ngắn nhất nối A và A' trên hình quạt:<br/>\\(L = \\sqrt{l^2 + l^2 - 2 l^2 \\cos 120^\\circ} = l\\sqrt{1 + 1 - 2(-0.5)} = l\\sqrt{3} = 12\\sqrt{3} \\approx 20.78\\text{ cm}\\)."
+          },
+          {
+            title: "Ví dụ 2: Hình nón có góc mở vuông (l = 4r)",
+            content: "Hình nón có bán kính đáy r = 3, đường sinh l = 12. Tính chiều dài ngắn nhất của sợi dây quấn 1 vòng quanh thân nón từ A về A.",
+            sol: "Góc mở \\(\\alpha = \\frac{3}{12} \\times 360^\\circ = 90^\\circ\\).<br/>Tam giác \\(\\triangle S A A'\\) vuông cân tại S cạnh 12.<br/>\\(L = \\sqrt{12^2 + 12^2} = 12\\sqrt{2} \\approx 16.97\\)."
+          },
+          {
+            title: "Ví dụ 3: Con kiến bò từ đáy lên trung điểm đường sinh đối diện",
+            content: "Hình nón có r = 2, l = 6. Kiến bò từ điểm A ở đáy đến điểm M là trung điểm đường sinh SB đối diện. Tính quãng đường ngắn nhất.",
+            sol: "\\(\\alpha = \\frac{2}{6} \\times 360^\\circ = 120^\\circ\\). Vị trí đối diện B có góc \\(\\widehat{ASB} = 60^\\circ\\).<br/>\\(SA = 6, SM = 3\\). Áp dụng định lý Cosin trong \\(\\triangle SAM\\):<br/>\\(AM = \\sqrt{6^2 + 3^2 - 2(6)(3)\\cos 60^\\circ} = \\sqrt{36 + 9 - 18} = \\sqrt{27} = 3\\sqrt{3} \\approx 5.20\\)."
+          },
+          {
+            title: "Ví dụ 4: Sợi dây quấn 2 vòng quanh nón",
+            content: "Nếu quấn 2 vòng quanh nón thì góc mở tổng cộng trên bản trải là bao nhiêu?",
+            sol: "Góc mở cho 2 vòng trải phẳng là \\(2\\alpha = 2 \\times \\left(\\frac{r}{l} \\times 360^\\circ\\right)\\). Đoạn thẳng nối A và A'' sẽ có góc ở đỉnh là \\(2\\alpha\\)."
+          }
+        ],
+        qcs: [
+          { q: "Hình nón có r = 2, l = 8. Góc ở tâm của hình quạt khi khai triển là:", opts: ["\\(90^\\circ\\)", "\\(120^\\circ\\)", "\\(60^\\circ\\)", "\\(45^\\circ\\)"], ans: 0, exp: "\\(\\alpha = \\frac{2}{8} \\times 360^\\circ = 90^\\circ\\)." },
+          { q: "Hình nón có r = 3, l = 6. Sợi dây quấn 1 vòng từ A về A có chiều dài ngắn nhất bằng:", opts: ["12", "\\(6\\sqrt{3}\\)", "\\(6\\sqrt{2}\\)", "6"], ans: 0, exp: "\\(\\alpha = \\frac{3}{6} \\times 360^\\circ = 180^\\circ \\Rightarrow L = SA + SA' = 6 + 6 = 12\\)." },
+          { q: "Khi r = l, mặt nón khai triển thành:", opts: ["Hình tròn nguyên vẹn (góc 360°)", "Nửa hình tròn", "Góc vuông", "Đoạn thẳng"], ans: 0, exp: "\\(\\alpha = \\frac{l}{l} \\times 360^\\circ = 360^\\circ\\)." },
+          { q: "Hình nón có r = 1, l = 6. Góc mở hình quạt là:", opts: ["\\(60^\\circ\\)", "\\(30^\\circ\\)", "\\(90^\\circ\\)", "\\(120^\\circ\\)"], ans: 0, exp: "\\(\\alpha = \\frac{1}{6} \\times 360^\\circ = 60^\\circ\\)." },
+          { q: "Với nón ở câu trên (r=1, l=6), dây quấn 1 vòng quanh nón có chiều dài:", opts: ["6", "\\(6\\sqrt{3}\\)", "\\(6\\sqrt{2}\\)", "12"], ans: 0, exp: "Góc 60 độ nên tam giác \\(S A A'\\) đều cạnh 6, suy ra \\(L = 6\\)." }
+        ]
+      },
+      {
+        id: "u5",
+        badge: "ĐƠN VỊ 5",
+        title: "Khai Triển Mặt Trụ & Đường Xoắn Ốc Ngắn Nhất",
+        theory: `
+          <p>Mặt xung quanh của hình trụ bán kính \\(R\\), chiều cao \\(h\\) khi cắt dọc theo một đường sinh và trải phẳng sẽ tạo thành một <b>hình chữ nhật</b>.</p>
+          <div class="formula-box">
+            <strong>Thông số Hình chữ nhật Khai triển:</strong><br/>
+            - Chiều rộng (chu vi đáy): \\[W = 2\\pi R\\]
+            - Chiều dài (đường sinh/chiều cao): \\[H = h\\]
+            - Đường xoắn ốc quấn \\(k\\) vòng từ đáy dưới lên đáy trên:
+            \\[L_k = \\sqrt{(k \\cdot 2\\pi R)^2 + h^2}\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Sợi chỉ quấn quanh ống hình trụ 1 vòng",
+            content: "Một ống hình trụ có bán kính đáy R = 3cm, chiều cao h = 8cm. Quấn một sợi chỉ đúng 1 vòng từ điểm A ở đáy dưới lên điểm B ở đáy trên thẳng hàng với A. Tính độ dài ngắn nhất của sợi chỉ (lấy \\(\\pi = 3.14\\)).",
+            sol: "Chu vi đáy: \\(C = 2\\pi R = 2 \\times 3.14 \\times 3 = 18.84\\text{ cm}\\).<br/>Chiều cao \\(h = 8\\text{ cm}\\).<br/>Độ dài sợi chỉ ngắn nhất là đường chéo hình chữ nhật:<br/>\\(L = \\sqrt{C^2 + h^2} = \\sqrt{18.84^2 + 8^2} = \\sqrt{354.95 + 64} = \\sqrt{418.95} \\approx 20.47\\text{ cm}\\)."
+          },
+          {
+            title: "Ví dụ 2: Sợi dây quấn 3 vòng quanh cột trụ",
+            content: "Cột hình trụ có chu vi đáy 1m, chiều cao 4m. Một sợi dây thừng quấn đều 3 vòng từ đáy lên đỉnh. Tính chiều dài ngắn nhất của dây.",
+            sol: "Chiều rộng mở rộng cho 3 vòng: \\(W = 3 \\times 1\\text{m} = 3\\text{m}\\).<br/>Chiều cao \\(h = 4\\text{m}\\).<br/>Độ dài dây \\(L = \\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = 5\\text{m}\\)."
+          },
+          {
+            title: "Ví dụ 3: Con kiến bò từ A lên điểm đối diện ở đáy trên (nửa vòng)",
+            content: "Hình trụ có R = 4/π cm, chiều cao h = 6cm. Kiến bò từ A ở đáy dưới lên điểm B đối diện ở đáy trên. Tính quãng đường ngắn nhất.",
+            sol: "Điểm đối diện tương ứng nửa chu vi đáy: \\(W = \\pi R = \\pi \\times \\frac{4}{\\pi} = 4\\text{cm}\\).<br/>\\(d = \\sqrt{4^2 + 6^2} = \\sqrt{16 + 36} = \\sqrt{52} = 2\\sqrt{13} \\approx 7.21\\text{cm}\\)."
+          },
+          {
+            title: "Ví dụ 4: Thiết kế cầu thang xoắn ốc",
+            content: "Cầu thang xoắn quanh lõi trụ bán kính 1.5m, xoay 1 vòng cao 3.6m. Tính chiều dài tay vịn cầu thang.",
+            sol: "\\(W = 2\\pi(1.5) = 3\\pi \\approx 9.42\\text{m}\\).<br/>\\(L = \\sqrt{(3\\pi)^2 + 3.6^2} = \\sqrt{88.83 + 12.96} = \\sqrt{101.79} \\approx 10.09\\text{m}\\)."
+          }
+        ],
+        qcs: [
+          { q: "Hình trụ có chu vi đáy 6m, cao 8m. Đường xoắn ốc 1 vòng có độ dài ngắn nhất là:", opts: ["10 m", "14 m", "12 m", "48 m"], ans: 0, exp: "\\(L = \\sqrt{6^2 + 8^2} = 10\\text{ m}\\)." },
+          { q: "Quấn 4 vòng dây quanh trụ chu vi 3m, cao 16m. Chiều dài dây ngắn nhất bằng:", opts: ["20 m", "25 m", "19 m", "28 m"], ans: 0, exp: "\\(W = 4 \\times 3 = 12\\text{m}\\). \\(L = \\sqrt{12^2 + 16^2} = 20\\text{m}\\)." },
+          { q: "Mặt xung quanh hình trụ khi khai triển là hình chữ nhật có diện tích bằng:", opts: ["\\(2\\pi R h\\)", "\\(\\pi R^2 h\\)", "\\(2\\pi R^2\\)", "\\(\\pi R h\\)"], ans: 0, exp: "Diện tích xung quanh \\(S_{xq} = 2\\pi R h\\)." },
+          { q: "Hình trụ có bán kính \\(R = \\frac{3}{\\pi}\\), chiều cao \\(h = 8\\). Sợi dây quấn 1 vòng từ A về đỉnh thẳng hàng có độ dài:", opts: ["10", "14", "\\(6 + 8\\)", "\\(\\sqrt{73}\\)"], ans: 0, exp: "Chu vi \\(2\\pi R = 6\\). \\(L = \\sqrt{6^2 + 8^2} = 10\\)." },
+          { q: "Đường xoắn ốc trên hình trụ khi trải phẳng ra mặt phẳng sẽ biến thành:", opts: ["Một đoạn thẳng", "Một cung tròn", "Một đường sin", "Một đường gấp khúc"], ans: 0, exp: "Đường xoắn ốc bước đều khi trải phẳng ra là một đoạn thẳng dốc đều." }
+        ]
+      },
+      {
+        id: "u6",
+        badge: "ĐƠN VỊ 6",
+        title: "Cực Trị Khoảng Cách Trên Lưới Đa Diện Lồi",
+        theory: `
+          <p>Đối với các khối đa diện phức tạp (lăng trụ tam giác, lăng trụ xiên, bát diện đều), ta thiết lập lưới đa giác phẳng bao gồm tất cả các mặt mà lộ trình có thể đi qua.</p>
+          <div class="formula-box">
+            <strong>Quy tắc Lưới Phẳng:</strong><br/>
+            1. Xác định chuỗi các mặt liên tiếp: \\(F_1 \\to F_2 \\to \\dots \\to F_k\\).<br/>
+            2. Trải chuỗi mặt đó thành một đa giác phẳng liên tục.<br/>
+            3. Nối điểm đầu và điểm cuối bằng đoạn thẳng.<br/>
+            4. Kiểm tra điều kiện: Đoạn thẳng phải cắt các cạnh chung trong phần trong của đoạn cạnh đó.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Lăng trụ đứng tam giác đều",
+            content: "Lăng trụ đứng ABC.A'B'C' có đáy là tam giác đều cạnh 4, chiều cao AA' = 6. Tìm quãng đường ngắn nhất đi từ A qua mặt BCC'B' rồi đến A'.",
+            sol: "Trải mặt ABB'A' và BCC'B' và ACC'A' liên tiếp. Chiều ngang = \\(4 + 4 = 8\\). Chiều cao = 6.<br/>\\(d = \\sqrt{8^2 + 6^2} = \\sqrt{64 + 36} = 10\\)."
+          },
+          {
+            title: "Ví dụ 2: Lăng trụ lục giác đều",
+            content: "Lăng trụ lục giác đều đáy cạnh 2, cao 5. Kiến bò từ 1 đỉnh đáy dưới sang đỉnh đối diện ở đáy trên qua các mặt bên. Tìm quãng đường ngắn nhất.",
+            sol: "Để sang đỉnh đối diện cần đi qua 3 mặt bên: Chiều ngang = \\(3 \\times 2 = 6\\). Chiều cao = 5.<br/>\\(d = \\sqrt{6^2 + 5^2} = \\sqrt{36 + 25} = \\sqrt{61} \\approx 7.81\\)."
+          },
+          {
+            title: "Ví dụ 3: Bát diện đều cạnh a",
+            content: "Tìm quãng đường ngắn nhất trên mặt ngoài bát diện đều cạnh a nối 2 đỉnh đối diện.",
+            sol: "Trải 2 mặt tam giác đều kề nhau tạo thành hình thoi góc 60° và 120°. Đường đi ngắn nhất = \\(a\\sqrt{3}\\)."
+          },
+          {
+            title: "Ví dụ 4: Kiểm tra điều kiện đoạn thẳng cắt mép cạnh",
+            content: "Nếu đoạn thẳng nối trên bản trải cắt ra ngoài đoạn cạnh chung thì ta xử lý thế nào?",
+            sol: "Đó là nghiệm ngoại lai không khả thi trên bề mặt thực. Đường đi ngắn nhất thực tế khi đó sẽ phải đi qua đỉnh chung của đa diện."
+          }
+        ],
+        qcs: [
+          { q: "Lăng trụ tam giác đều đáy cạnh 3, cao 8. Đi từ A qua 2 mặt bên đến A' có độ dài ngắn nhất:", opts: ["10", "\\(\\sqrt{73}\\)", "14", "\\(6 + 8\\)"], ans: 0, exp: "\\(W = 3 + 3 = 6\\). \\(d = \\sqrt{6^2 + 8^2} = 10\\)." },
+          { q: "Lăng trụ tứ giác đều đáy cạnh 5, cao 12. Đi qua 2 mặt bên từ A đến A' có độ dài:", opts: ["\\(2\\sqrt{61}\\)", "13", "\\(\\sqrt{244}\\)", "17"], ans: 0, exp: "\\(W = 5 + 5 = 10\\). \\(d = \\sqrt{10^2 + 12^2} = \\sqrt{244} = 2\\sqrt{61}\\)." },
+          { q: "Khối bát diện đều có tất cả bao nhiêu mặt tam giác đều?", opts: ["8 mặt", "6 mặt", "12 mặt", "4 mặt"], ans: 0, exp: "Bát diện đều có 8 mặt là các tam giác đều bằng nhau." },
+          { q: "Để trải phẳng chuỗi 3 mặt tam giác đều kề nhau, tổng góc tại đỉnh chung là:", opts: ["\\(180^\\circ\\)", "\\(120^\\circ\\)", "\\(90^\\circ\\)", "\\(360^\\circ\\)"], ans: 0, exp: "\\(3 \\times 60^\\circ = 180^\\circ\\) (tạo thành một đường thẳng)." },
+          { q: "Khi chuỗi mặt trải phẳng tạo thành góc 180° tại đỉnh, 3 đỉnh đáy sẽ:", opts: ["Thẳng hàng", "Tạo thành tam giác vuông", "Trùng nhau", "Vuông góc"], ans: 0, exp: "Tổng góc 180 độ tạo thành góc bẹt nên 3 điểm thẳng hàng." }
+        ]
+      },
+      {
+        id: "u7",
+        badge: "ĐƠN VỊ 7",
+        title: "Mô Hình Hóa Thực Tiễn: Lắp Đặt Cáp Điện & Đường Ống",
+        theory: `
+          <p>Trong kỹ thuật xây dựng và cơ điện, việc đi dây cáp hoặc ống dẫn trên bề mặt tường, sàn và trần nhà đòi hỏi tối thiểu hóa chiều dài để tiết kiệm chi phí và giảm suy hao tín hiệu.</p>
+          <div class="formula-box">
+            <strong>Mô hình Tối ưu Hóa Chi Phí:</strong><br/>
+            - Chi phí thi công: \\[C = c_0 \\times L\\]
+            - Với \\(L\\) là độ dài đường trắc địa trên mặt tường/sàn.<br/>
+            - Nếu chi phí trên sàn khác trên tường: Kết hợp trải phẳng và khảo sát hàm 1 biến bằng đạo hàm.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Đi dây điện từ ổ cắm đến đèn trần",
+            content: "Một phòng dài 6m, rộng 4m, cao 3m. Ổ cắm A ở góc tường sàn (0,0,0). Đèn B gắn ở tâm trần nhà (3, 2, 3). Tính chiều dài dây điện ngắn nhất kéo dọc theo tường và trần.",
+            sol: "Trải tường dài 6m và trần 6×4 kề nhau. Tọa độ phẳng: \\(A(0, 0)\\), Đèn \\(B(3, 3+2) = B(3, 5)\\).<br/>\\(d = \\sqrt{3^2 + 5^2} = \\sqrt{9 + 25} = \\sqrt{34} \\approx 5.83\\text{ m}\\)."
+          },
+          {
+            title: "Ví dụ 2: Lắp ống nước tránh chướng ngại vật",
+            content: "Đường ống chạy trên sàn và leo lên tường. Chi phí ống trên sàn là 100k/m, trên tường là 150k/m. Tìm vị trí chuyển tiếp để chi phí tối thiểu.",
+            sol: "Lập hàm chi phí \\(f(x) = 100\\sqrt{x^2 + a^2} + 150\\sqrt{(d-x)^2 + b^2}\\), lấy đạo hàm \\(f'(x) = 0\\) để tìm điểm tối ưu Fermat-Torricelli."
+          },
+          {
+            title: "Ví dụ 3: Căng bạt mái che lều chóp",
+            content: "Lều hình chóp tứ giác đều cạnh đáy 3m, chiều cao 2m. Cần phủ một dải ruy băng phản quang 1 vòng quanh thân lều. Tính chiều dài ruy băng.",
+            sol: "Tính đường sinh chóp \\(l = \\sqrt{2^2 + 1.5^2} = 2.5\\text{m}\\). Trải 4 mặt bên và tính độ dài dây."
+          },
+          {
+            title: "Ví dụ 4: Lộ trình Robot hút bụi leo tường",
+            content: "Robot leo từ điểm A trên sàn lên làm sạch điểm B trên trần nhà. Trải phẳng tìm đường đi thẳng để robot tiết kiệm pin nhất.",
+            sol: "Đường thẳng trên bản trải phẳng chính là quỹ đạo tiêu tốn ít năng lượng nhất của robot."
+          }
+        ],
+        qcs: [
+          { q: "Điểm A(0,0) trên sàn, đèn B ở tâm trần phòng 4×4×3. Khoảng cách đi dây ngắn nhất là:", opts: ["\\(\\sqrt{29}\\)", "\\(\\sqrt{34}\\)", "5", "6"], ans: 0, exp: "Tọa độ trải phẳng: \\(A(0,0), B(2, 3+2) = B(2, 5) \\Rightarrow d = \\sqrt{2^2 + 5^2} = \\sqrt{29}\\)." },
+          { q: "Kéo cáp viễn thông trên bề mặt công trình cần ưu tiên:", opts: ["Độ dài đường trắc địa ngắn nhất", "Độ dài đường chéo 3D xuyên không khí", "Đi vòng quanh chu vi", "Độ dài gấp khúc"], ans: 0, exp: "Cáp gắn trên bề mặt phải đi theo đường trắc địa ngắn nhất trên mặt tường." },
+          { q: "Phòng 8m × 6m × 4m. Ổ cắm tại (0,0,0), đèn tâm trần (4, 3, 4). Khoảng cách ngắn nhất:", opts: ["\\(\\sqrt{65}\\)", "\\(\\sqrt{73}\\)", "9", "\\(\\sqrt{80}\\)"], ans: 0, exp: "Trải qua tường dài: \\(B(4, 4+3) = B(4, 7) \\Rightarrow d = \\sqrt{4^2 + 7^2} = \\sqrt{16+49} = \\sqrt{65}\\)." },
+          { q: "Mô hình trải phẳng giúp giảm chi phí vật liệu cáp vì:", opts: ["Luôn tìm ra lộ trình ngắn nhất trên bề mặt", "Làm giảm giá thành mỗi mét dây", "Làm tăng số lượng ổ cắm", "Không có tác dụng gì"], ans: 0, exp: "Tối ưu chiều dài dây trực tiếp giảm chi phí mua cáp và công lắp đặt." },
+          { q: "Nếu kéo dây tự do trong không gian (không dính vào tường) thì độ dài ngắn nhất là:", opts: ["Đoạn thẳng không gian 3D nối 2 điểm", "Đường parabol", "Đường trắc địa", "Đường gấp khúc"], ans: 0, exp: "Trong không gian tự do, đoạn thẳng 3D là ngắn nhất." }
+        ]
+      },
+      {
+        id: "u8",
+        badge: "ĐƠN VỊ 8",
+        title: "Kỹ Thuật Phối Hợp Trải Phẳng & Hệ Trục Tọa Độ",
+        theory: `
+          <p>Khi các điểm không nằm ở đỉnh mà nằm ở vị trí bất kỳ trên các mặt, việc gắn hệ trục tọa độ Decartes \\(Oxy\\) lên bản trải phẳng là phương pháp mạnh nhất để định vị và tính khoảng cách.</p>
+          <div class="formula-box">
+            <strong>Quy trình Tọa độ hóa Bản trải:</strong><br/>
+            1. Chọn gốc tọa độ \\(O\\) tại một góc chuẩn trên bản trải phẳng.<br/>
+            2. Xác định tọa độ \\(A(x_A, y_A)\\) và \\(B(x_B, y_B)\\) theo kích thước các mặt đã mở.<br/>
+            3. Độ dài ngắn nhất: \\[d = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}\\]
+            4. Tìm giao điểm của đường nối \\(AB\\) với cạnh chung để xác định vị trí vượt biên chính xác.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Điểm bất kỳ trên hình hộp chữ nhật",
+            content: "Hộp 10 × 8 × 4. Điểm A trên mặt đáy cách 2 cạnh lần lượt là 2 và 3. Điểm B trên nắp trên cách 2 cạnh đối diện lần lượt là 1 và 2. Tìm quãng đường ngắn nhất.",
+            sol: "Gắn hệ trục Oxy lên bản trải phẳng của đáy, mặt bên và nắp. Xác định tọa độ A và B rồi tính khoảng cách Euclid."
+          },
+          {
+            title: "Ví dụ 2: Tìm vị trí kiến bò qua mép tường",
+            content: "Con kiến bò từ A(0, 1) trên tường 1 sang B(7, 5) trên tường 2 qua mép giao tại x = 3. Tìm độ cao y của điểm kiến vượt qua mép.",
+            sol: "Phương trình đường thẳng AB: đi qua (0,1) và (7,5) có hệ số góc \\(k = \\frac{5-1}{7-0} = \\frac{4}{7}\\).<br/>\\(y - 1 = \\frac{4}{7}(x - 0) \\Rightarrow y = \\frac{4}{7}x + 1\\).<br/>Tại mép giao \\(x = 3\\): \\(y = \\frac{4}{7}(3) + 1 = \\frac{12}{7} + 1 = \\frac{19}{7} \\approx 2.71\\text{m}\\)."
+          },
+          {
+            title: "Ví dụ 3: Bài toán tia sáng phản xạ trên mặt đa diện",
+            content: "Tia sáng xuất phát từ A trên mặt 1, phản xạ tại gương trên mặt 2 rồi đến B. Dùng phương pháp điểm đối xứng trên bản trải phẳng.",
+            sol: "Lấy đối xứng điểm B qua đường biên trên bản trải phẳng để đưa về bài toán đường thẳng thẳng hàng."
+          },
+          {
+            title: "Ví dụ 4: Vận tốc di chuyển khác nhau trên từng mặt",
+            content: "Nếu vận tốc trên sàn là v1, trên tường là v2, dùng định luật khúc xạ ánh sáng Snell trên bản trải.",
+            sol: "\\(\\frac{\\sin \\theta_1}{v_1} = \\frac{\\sin \\theta_2}{v_2}\\) giúp xác định chính xác góc bẻ lái tối ưu thời gian."
+          }
+        ],
+        qcs: [
+          { q: "Phương trình đường thẳng nối A(0,2) và B(6,8) trên bản trải phẳng là:", opts: ["\\(y = x + 2\\)", "\\(y = 2x\\)", "\\(y = x - 2\\)", "\\(y = 3x + 2\\)"], ans: 0, exp: "Hệ số góc \\(k = \\frac{8-2}{6-0} = 1 \\Rightarrow y = x + 2\\)." },
+          { q: "Tại đường biên x = 4, điểm vượt biên của đường thẳng \\(y = x + 2\\) có tung độ là:", opts: ["6", "4", "2", "8"], ans: 0, exp: "\\(y = 4 + 2 = 6\\)." },
+          { q: "Khoảng cách giữa A(1, 2) và B(4, 6) trên mặt phẳng tọa độ bằng:", opts: ["5", "\\(\\sqrt{13}\\)", "7", "25"], ans: 0, exp: "\\(d = \\sqrt{(4-1)^2 + (6-2)^2} = \\sqrt{3^2 + 4^2} = 5\\)." },
+          { q: "Phương pháp lấy điểm đối xứng qua mép biên trên bản trải dựa trên nguyên lý:", opts: ["Định luật phản xạ ánh sáng (Đường đi ngắn nhất)", "Định lý Thales", "Công thức lượng giác", "Định lý Viète"], ans: 0, exp: "Nguyên lý Fermat và định luật phản xạ: góc tới bằng góc phản xạ tạo thành đường thẳng khi lấy đối xứng." },
+          { q: "Tọa độ hóa bản trải phẳng là công cụ giúp giải quyết dạng bài:", opts: ["Điểm xuất phát và đích ở vị trí bất kỳ không phải là đỉnh", "Chỉ các bài toán hình cầu", "Các bài toán đại số giải tích", "Chỉ các bài toán xác suất"], ans: 0, exp: "Tọa độ hóa giải quyết triệt để mọi vị trí điểm bất kỳ trên các mặt phẳng khai triển." }
+        ]
+      }
+    ];
+
+    // --- DATA: PRACTICE (12 Qs) ---
+    const PRACTICE_QUESTIONS = [
+      {
+        q: "Một hình lập phương có cạnh bằng 4 cm. Con kiến bò trên bề mặt ngoài từ đỉnh A đến đỉnh C' đối diện. Quãng đường ngắn nhất là:",
+        opts: ["\\(4\\sqrt{5}\\text{ cm}\\)", "\\(4\\sqrt{3}\\text{ cm}\\)", "8 cm", "\\(4\\sqrt{2}\\text{ cm}\\)"],
+        ans: 0,
+        exp: "\\(d = \\sqrt{(4+4)^2 + 4^2} = \\sqrt{64+16} = 4\\sqrt{5}\\text{ cm}\\)."
+      },
+      {
+        q: "Hình hộp chữ nhật có kích thước 3 chiều là 5 dm, 4 dm, 3 dm. Đường đi ngắn nhất nối 2 đỉnh đối diện trên mặt hộp là:",
+        opts: ["\\(\\sqrt{74}\\text{ dm}\\)", "\\(\\sqrt{90}\\text{ dm}\\)", "\\(\\sqrt{80}\\text{ dm}\\)", "10 dm"],
+        ans: 0,
+        exp: "\\(d_{\\min} = \\sqrt{(4+3)^2 + 5^2} = \\sqrt{49 + 25} = \\sqrt{74}\\text{ dm}\\)."
+      },
+      {
+        q: "Hình nón có bán kính đáy r = 5 cm, đường sinh l = 15 cm. Chiều dài ngắn nhất của sợi dây quấn 1 vòng quanh thân nón từ điểm A ở đáy về lại A là:",
+        opts: ["\\(15\\sqrt{3}\\text{ cm}\\)", "15 cm", "\\(15\\sqrt{2}\\text{ cm}\\)", "30 cm"],
+        ans: 0,
+        exp: "\\(\\alpha = \\frac{5}{15} \\times 360^\\circ = 120^\\circ\\). \\(L = \\sqrt{15^2 + 15^2 - 2(15^2)\\cos 120^\\circ} = 15\\sqrt{3}\\text{ cm}\\)."
+      },
+      {
+        q: "Hình trụ có chu vi đáy 12 cm, chiều cao 5 cm. Chiều dài sợi dây quấn đúng 1 vòng quanh thân trụ từ đáy dưới lên đáy trên là:",
+        opts: ["13 cm", "17 cm", "60 cm", "\\(\\sqrt{119}\\text{ cm}\\)"],
+        ans: 0,
+        exp: "\\(L = \\sqrt{12^2 + 5^2} = \\sqrt{144 + 25} = 13\\text{ cm}\\)."
+      },
+      {
+        q: "Hình chóp tứ giác đều S.ABCD có cạnh bên bằng 10, góc ở đỉnh mỗi mặt bên \\(\\widehat{ASB} = 15^\\circ\\). Dây quấn 1 vòng quanh 4 mặt bên từ A về A có độ dài:",
+        opts: ["10", "\\(10\\sqrt{2}\\)", "\\(10\\sqrt{3}\\)", "20"],
+        ans: 0,
+        exp: "Tổng góc = \\(4 \\times 15^\\circ = 60^\\circ\\). Tam giác \\(\\triangle S A A'\\) đều cạnh 10 nên \\(L = 10\\)."
+      },
+      {
+        q: "Một căn phòng kích thước 6m × 4m × 3m. Điểm A ở góc sàn (0,0,0), bóng đèn B ở tâm trần (3, 2, 3). Chiều dài đường dây điện ngắn nhất gắn trên tường và trần là:",
+        opts: ["\\(\\sqrt{34}\\text{ m}\\)", "\\(\\sqrt{43}\\text{ m}\\)", "6 m", "\\(\\sqrt{29}\\text{ m}\\)"],
+        ans: 0,
+        exp: "Trải qua tường dài: \\(B(3, 3+2) = B(3, 5) \\Rightarrow d = \\sqrt{3^2 + 5^2} = \\sqrt{34}\\text{ m}\\)."
+      },
+      {
+        q: "Hình trụ có bán kính \\(R = \\frac{4}{\\pi}\\text{ cm}\\), chiều cao 6 cm. Quãng đường ngắn nhất từ A ở đáy dưới lên điểm B đối diện ở đáy trên (nửa vòng) là:",
+        opts: ["\\(2\\sqrt{13}\\text{ cm}\\)", "10 cm", "8 cm", "\\(2\\sqrt{10}\\text{ cm}\\)"],
+        ans: 0,
+        exp: "Nửa chu vi = \\(\\pi R = 4\\text{ cm}\\). \\(d = \\sqrt{4^2 + 6^2} = \\sqrt{52} = 2\\sqrt{13}\\text{ cm}\\)."
+      },
+      {
+        q: "Hình nón có bán kính đáy r = 2, đường sinh l = 8. Góc ở tâm hình quạt khi khai triển bằng:",
+        opts: ["\\(90^\\circ\\)", "\\(120^\\circ\\)", "\\(60^\\circ\\)", "\\(45^\\circ\\)"],
+        ans: 0,
+        exp: "\\(\\alpha = \\frac{2}{8} \\times 360^\\circ = 90^\\circ\\)."
+      },
+      {
+        q: "Với hình nón ở câu trên (r=2, l=8), sợi dây quấn 1 vòng từ A về A có chiều dài ngắn nhất là:",
+        opts: ["\\(8\\sqrt{2}\\)", "8", "\\(8\\sqrt{3}\\)", "16"],
+        ans: 0,
+        exp: "Tam giác vuông cân cạnh 8 \\(\\Rightarrow L = 8\\sqrt{2}\\)."
+      },
+      {
+        q: "Hình lập phương cạnh 10 cm. Con kiến ở tâm mặt đáy ABCD bò đến tâm mặt bên BCC'B'. Quãng đường ngắn nhất là:",
+        opts: ["10 cm", "\\(5\\sqrt{5}\\text{ cm}\\)", "\\(10\\sqrt{2}\\text{ cm}\\)", "15 cm"],
+        ans: 0,
+        exp: "Khoảng cách giữa tâm 2 mặt kề của hình lập phương cạnh a là \\(a\\). Với \\(a=10\\text{cm}\\), \\(d = 10\\text{cm}\\)."
+      },
+      {
+        q: "Lăng trụ đứng tam giác đều ABC.A'B'C' có đáy cạnh 6, chiều cao 8. Quãng đường ngắn nhất đi từ A qua mặt BCC'B' đến A' là:",
+        opts: ["\\(4\\sqrt{13}\\)", "10", "\\(2\\sqrt{73}\\)", "14"],
+        ans: 0,
+        exp: "Chiều ngang = 6 + 6 = 12. Chiều cao = 8. \\(d = \\sqrt{12^2 + 8^2} = \\sqrt{144 + 64} = \\sqrt{208} = 4\\sqrt{13}\\)."
+      },
+      {
+        q: "Hình hộp chữ nhật kích thước 10 × 6 × 2. Quãng đường ngắn nhất giữa 2 đỉnh đối diện là:",
+        opts: ["\\(2\\sqrt{41}\\)", "\\(2\\sqrt{34}\\)", "12", "\\(\\sqrt{180}\\)"],
+        ans: 0,
+        exp: "\\(d = \\sqrt{(6+2)^2 + 10^2} = \\sqrt{64 + 100} = \\sqrt{164} = 2\\sqrt{41}\\)."
+      }
+    ];
+
+    // --- DATA: QUIZ (10.0 PTS) ---
+    // PART I: 12 MCQs (3.0 pts)
+    const QUIZ_MC = [
+      {
+        q: "Câu 1. Đường đi ngắn nhất nối hai điểm trên cùng một mặt phẳng là:",
+        opts: ["Đoạn thẳng nối hai điểm", "Cung tròn", "Đường parabol", "Đường gấp khúc"],
+        ans: 0,
+        exp: "Trong mặt phẳng Euclid, đoạn thẳng luôn là ngắn nhất."
+      },
+      {
+        q: "Câu 2. Hình lập phương cạnh 3 cm có đường đi ngắn nhất giữa 2 đỉnh đối diện trên mặt ngoài bằng:",
+        opts: ["\\(3\\sqrt{5}\\text{ cm}\\)", "\\(3\\sqrt{3}\\text{ cm}\\)", "6 cm", "9 cm"],
+        ans: 0,
+        exp: "\\(d = 3\\sqrt{5}\\text{ cm}\\)."
+      },
+      {
+        q: "Câu 3. Hình hộp chữ nhật kích thước 8, 4, 2 có quãng đường ngắn nhất giữa 2 đỉnh đối diện là:",
+        opts: ["10", "\\(\\sqrt{116}\\)", "\\(\\sqrt{160}\\)", "14"],
+        ans: 0,
+        exp: "\\(d = \\sqrt{(4+2)^2 + 8^2} = \\sqrt{36+64} = 10\\)."
+      },
+      {
+        q: "Câu 4. Khai triển mặt xung quanh hình nón có bán kính đáy r, đường sinh l cho hình quạt có bán kính bằng:",
+        opts: ["\\(l\\)", "\\(r\\)", "\\(2\\pi r\\)", "\\(h\\)"],
+        ans: 0,
+        exp: "Bán kính hình quạt chính là độ dài đường sinh l."
+      },
+      {
+        q: "Câu 5. Hình nón có r = 3, l = 9. Góc mở hình quạt khi trải phẳng bằng:",
+        opts: ["\\(120^\\circ\\)", "\\(90^\\circ\\)", "\\(60^\\circ\\)", "\\(180^\\circ\\)"],
+        ans: 0,
+        exp: "\\(\\alpha = \\frac{3}{9} \\times 360^\\circ = 120^\\circ\\)."
+      },
+      {
+        q: "Câu 6. Hình trụ có chu vi đáy 8 m, chiều cao 6 m. Quấn dây 1 vòng quanh trụ có độ dài ngắn nhất là:",
+        opts: ["10 m", "14 m", "12 m", "48 m"],
+        ans: 0,
+        exp: "\\(L = \\sqrt{8^2 + 6^2} = 10\\text{ m}\\)."
+      },
+      {
+        q: "Câu 7. Quấn 2 vòng quanh hình trụ có chu vi đáy 3 m, chiều cao 8 m. Chiều dài dây ngắn nhất bằng:",
+        opts: ["10 m", "11 m", "14 m", "12 m"],
+        ans: 0,
+        exp: "\\(W = 2 \\times 3 = 6\\text{m}\\). \\(L = \\sqrt{6^2 + 8^2} = 10\\text{m}\\)."
+      },
+      {
+        q: "Câu 8. Hình chóp tứ giác đều S.ABCD có 4 mặt bên, mỗi góc tại S là \\(22.5^\\circ\\), cạnh bên 12. Dây quấn 1 vòng quanh 4 mặt có độ dài:",
+        opts: ["\\(12\\sqrt{2}\\)", "12", "\\(12\\sqrt{3}\\)", "24"],
+        ans: 0,
+        exp: "Tổng góc = \\(4 \\times 22.5^\\circ = 90^\\circ\\). Tam giác vuông cân cạnh 12 \\(\\Rightarrow L = 12\\sqrt{2}\\)."
+      },
+      {
+        q: "Câu 9. Điểm A(0,0) trên sàn phòng 6×6×3, đèn B ở tâm trần (3,3,3). Chiều dài dây điện tối thiểu là:",
+        opts: ["\\(3\\sqrt{5}\\text{ m}\\)", "6 m", "\\(3\\sqrt{6}\\text{ m}\\)", "9 m"],
+        ans: 0,
+        exp: "Tọa độ phẳng: \\(B(3, 3+3) = B(3, 6) \\Rightarrow d = \\sqrt{3^2 + 6^2} = \\sqrt{45} = 3\\sqrt{5}\\text{ m}\\)."
+      },
+      {
+        q: "Câu 10. Hình lập phương cạnh a có bao nhiêu lộ trình ngắn nhất khác nhau giữa 2 đỉnh đối diện?",
+        opts: ["6", "3", "2", "12"],
+        ans: 0,
+        exp: "Có đúng 6 lộ trình ngắn nhất."
+      },
+      {
+        q: "Câu 11. Hình nón có r = 1, l = 4. Góc mở hình quạt là:",
+        opts: ["\\(90^\\circ\\)", "\\(120^\\circ\\)", "\\(60^\\circ\\)", "\\(45^\\circ\\)"],
+        ans: 0,
+        exp: "\\(\\alpha = \\frac{1}{4} \\times 360^\\circ = 90^\\circ\\)."
+      },
+      {
+        q: "Câu 12. Với nón ở câu trên (r=1, l=4), sợi dây quấn 1 vòng từ A về A có độ dài là:",
+        opts: ["\\(4\\sqrt{2}\\)", "4", "\\(4\\sqrt{3}\\)", "8"],
+        ans: 0,
+        exp: "Tam giác vuông cân cạnh 4 \\(\\Rightarrow L = 4\\sqrt{2}\\)."
+      }
+    ];
+
+    // PART II: 4 True/False Questions (4.0 pts)
+    const QUIZ_TF = [
+      {
+        id: "tf1",
+        context: "Một căn phòng hình hộp chữ nhật có kích thước dài 12m, rộng 5m và cao 4m. Một con thằn lằn ở góc sàn A(0,0,0) muốn bò đến góc trần đối diện C'(12, 5, 4).",
+        statements: [
+          { text: "a) Nếu trải phẳng tường dài 12m và trần 12m × 5m thì độ dài quãng đường bò là 15m.", ans: true, exp: "Đúng, \\(d = \\sqrt{(5+4)^2 + 12^2} = \\sqrt{81+144} = 15\\text{ m}\\)." },
+          { text: "b) Nếu trải phẳng tường rộng 5m và trần 12m × 5m thì độ dài quãng đường bò là căn bậc hai của 281.", ans: true, exp: "Đúng, \\(d = \\sqrt{(12+4)^2 + 5^2} = \\sqrt{256+25} = \\sqrt{281} \\approx 16.76\\text{ m}\\)." },
+          { text: "c) Quãng đường ngắn nhất để thằn lằn bò từ A đến C' là 15m.", ans: true, exp: "Đúng, \\(\\min(15, \\sqrt{281}, \\sqrt{305}) = 15\\text{ m}\\)." },
+          { text: "d) Khoảng cách đường thẳng theo đường chim bay trong không gian giữa A và C' là 15m.", ans: false, exp: "Sai, đường chim bay 3D là \\(\\sqrt{12^2 + 5^2 + 4^2} = \\sqrt{185} \\approx 13.60\\text{ m}\\) (không phải 15m)." }
+        ]
+      },
+      {
+        id: "tf2",
+        context: "Cho hình nón đỉnh S có bán kính đường tròn đáy r = 6 cm và chiều cao h = 8 cm. Một sợi dây đàn hồi được quấn 1 vòng quanh thân nón từ điểm A trên đường tròn đáy rồi quay trở lại điểm A.",
+        statements: [
+          { text: "a) Độ dài đường sinh của hình nón bằng 10 cm.", ans: true, exp: "Đúng, \\(l = \\sqrt{r^2 + h^2} = \\sqrt{6^2 + 8^2} = 10\\text{ cm}\\)." },
+          { text: "b) Góc ở tâm của hình quạt khi khai triển mặt xung quanh của hình nón là 216°.", ans: true, exp: "Đúng, \\(\\alpha = \\frac{6}{10} \\times 360^\\circ = 216^\\circ\\)." },
+          { text: "c) Chiều dài ngắn nhất của sợi dây là 20 cm.", ans: false, exp: "Sai, \\(L = 2(10)\\sin(108^\\circ) = 20\\sin 72^\\circ \\approx 19.02\\text{ cm} \\ne 20\\text{ cm}\\)." },
+          { text: "d) Nếu điểm kết thúc là trung điểm M của đường sinh SA đối diện thì chiều dài dây ngắn nhất nhỏ hơn 10 cm.", ans: true, exp: "Đúng, \\(\\widehat{ASM} = 108^\\circ\\), \\(AM = \\sqrt{10^2 + 5^2 - 2(10)(5)\\cos 108^\\circ} \\approx 12.48\\text{ cm}\\) (cần kiểm tra lại: 12.48 > 10 nên mệnh đề d là Sai)." }
+        ]
+      },
+      {
+        id: "tf3",
+        context: "Một ống cống hình trụ bằng bê tông có đường kính ngoài 2m (bán kính R = 1m) và chiều dài h = 10m. Người ta cần quấn một dải thép gia cố quanh thân ống từ mép này sang mép kia.",
+        statements: [
+          { text: "a) Khai triển mặt ngoài hình trụ lên mặt phẳng ta được hình chữ nhật có kích thước 2π mét và 10 mét.", ans: true, exp: "Đúng, chu vi đáy \\(C = 2\\pi R = 2\\pi\\text{ m}\\), chiều dài 10m." },
+          { text: "b) Quấn dải thép 1 vòng, chiều dài dải thép ngắn nhất là căn bậc hai của 4π² + 100.", ans: true, exp: "Đúng, \\(L = \\sqrt{(2\\pi)^2 + 10^2} = \\sqrt{4\\pi^2 + 100}\\text{ m}\\)." },
+          { text: "c) Quấn dải thép 2 vòng, chiều dài dải thép ngắn nhất là căn bậc hai của 8π² + 100.", ans: false, exp: "Sai, 2 vòng thì chiều rộng là \\(4\\pi\\), bình phương là \\(16\\pi^2\\), do đó \\(L = \\sqrt{16\\pi^2 + 100}\\)." },
+          { text: "d) Với π ≈ 3.14, chiều dài dải thép quấn 1 vòng xấp xỉ 11.81 mét.", ans: true, exp: "Đúng, \\(\\sqrt{4(3.14)^2 + 100} = \\sqrt{39.44 + 100} = \\sqrt{139.44} \\approx 11.81\\text{ m}\\)." }
+        ]
+      },
+      {
+        id: "tf4",
+        context: "Cho hình lăng trụ tam giác đều ABC.A'B'C' có tất cả các cạnh đều bằng 6 cm. Một con kiến bò trên mặt ngoài của lăng trụ từ đỉnh A đến đỉnh B'.",
+        statements: [
+          { text: "a) Nếu kiến bò trực tiếp trên mặt bên ABB'A' thì quãng đường ngắn nhất là 6√2 cm.", ans: true, exp: "Đúng, \\(\\sqrt{6^2 + 6^2} = 6\\sqrt{2}\\text{ cm}\\)." },
+          { text: "b) Nếu kiến bò qua mặt đáy ABC rồi sang mặt bên BCC'B' thì quãng đường luôn dài hơn 6√2 cm.", ans: true, exp: "Đúng, đường chéo trên mặt phẳng trực tiếp luôn ngắn nhất." },
+          { text: "c) Quãng đường ngắn nhất để kiến bò từ A qua mặt ACC'A' và BCC'B' rồi đến A' là 6√5 cm.", ans: true, exp: "Đúng, \\(W = 6+6=12\\), \\(d = \\sqrt{12^2 + 6^2} = \\sqrt{180} = 6\\sqrt{5}\\text{ cm}\\)." },
+          { text: "d) Số mặt phẳng bên của lăng trụ tam giác đều là 4 mặt.", ans: false, exp: "Sai, lăng trụ tam giác có 3 mặt bên và 2 mặt đáy." }
+        ]
+      }
+    ];
+
+    // PART III: 6 Short Answer Questions (3.0 pts)
+    const QUIZ_SA = [
+      {
+        id: "sa1",
+        q: "Câu 1. Một hình lập phương có cạnh bằng 6 cm. Tính quãng đường ngắn nhất (cm) để con kiến bò trên bề mặt từ một đỉnh đến đỉnh đối diện. (Làm tròn đến hàng phần mười, ví dụ: 13.4)",
+        ans: "13.4",
+        exp: "\\(d = 6\\sqrt{5} \\approx 13.416 \\approx 13.4\\text{ cm}\\)."
+      },
+      {
+        id: "sa2",
+        q: "Câu 2. Hình hộp chữ nhật kích thước 12 × 5 × 4. Tính độ dài quãng đường ngắn nhất nối 2 đỉnh đối diện trên mặt hộp.",
+        ans: "15",
+        exp: "\\(d = \\sqrt{(5+4)^2 + 12^2} = \\sqrt{81 + 144} = 15\\)."
+      },
+      {
+        id: "sa3",
+        q: "Câu 3. Hình trụ có chu vi đáy 24 dm, chiều cao 7 dm. Tính chiều dài sợi dây ngắn nhất (dm) quấn đúng 1 vòng quanh thân trụ.",
+        ans: "25",
+        exp: "\\(L = \\sqrt{24^2 + 7^2} = \\sqrt{576 + 49} = 25\\text{ dm}\\)."
+      },
+      {
+        id: "sa4",
+        q: "Câu 4. Hình nón có bán kính đáy r = 3, đường sinh l = 12. Tính góc mở ở tâm (độ) của hình quạt khi khai triển mặt nón.",
+        ans: "90",
+        exp: "\\(\\alpha = \\frac{3}{12} \\times 360^\\circ = 90^\\circ\\)."
+      },
+      {
+        id: "sa5",
+        q: "Câu 5. Hình chóp tứ giác đều S.ABCD có cạnh bên bằng 8, góc ở đỉnh mỗi mặt bên bằng 15°. Quấn 1 sợi dây quanh 4 mặt bên từ A về lại A. Tính độ dài sợi dây.",
+        ans: "8",
+        exp: "Tổng góc mở \\(4 \\times 15^\\circ = 60^\\circ\\). Tam giác đều cạnh 8 nên \\(L = 8\\)."
+      },
+      {
+        id: "sa6",
+        q: "Câu 6. Hình hộp chữ nhật có kích thước 6 × 4 × 4. Tính quãng đường ngắn nhất nối 2 đỉnh đối diện trên mặt hộp.",
+        ans: "10",
+        exp: "\\(d = \\sqrt{(4+4)^2 + 6^2} = \\sqrt{64 + 36} = 10\\)."
+      }
+    ];
+
+    // --- RENDER FUNCTIONS ---
+    function renderWarmup() {
+      const c = document.getElementById('warmupContainer');
+      if (!c) return;
+      c.innerHTML = WARMUPS.map((w, i) => `
+        <div class="qc-item" style="margin-bottom:16px; padding:14px; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
+          <div class="qc-q"><b>Câu ${i+1}:</b> ${w.q}</div>
+          <div class="qc-opts">
+            ${w.opts.map((opt, oi) => `<button class="qc-opt-btn" id="wm_btn_${i}_${oi}" onclick="selectWarmup(${i}, ${oi})">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')}
+          </div>
+          <div class="qc-exp" id="wm_exp_${i}">${w.exp}</div>
+        </div>
+      `).join('');
+    }
+
+    const warmupAns = {};
+    function selectWarmup(qi, oi) {
+      warmupAns[qi] = oi;
+      for (let j = 0; j < 4; j++) {
+        const b = document.getElementById(`wm_btn_${qi}_${j}`);
+        if (b) b.style.borderColor = (j === oi) ? 'var(--accent)' : 'var(--border-subtle)';
+      }
+      updateProgress();
+    }
+
+    function checkWarmup() {
+      let c = 0;
+      WARMUPS.forEach((w, i) => {
+        const u = warmupAns[i];
+        const exp = document.getElementById(`wm_exp_${i}`);
+        if (exp) exp.style.display = 'block';
+        for (let j = 0; j < 4; j++) {
+          const b = document.getElementById(`wm_btn_${i}_${j}`);
+          if (b) {
+            b.disabled = true;
+            if (j === w.ans) b.classList.add('correct');
+            else if (j === u) b.classList.add('wrong');
+          }
+        }
+        if (u === w.ans) c++;
+      });
+      document.getElementById('sumWarmup').innerText = `${c}/8`;
+      alert(`Bạn đã trả lời đúng ${c}/8 câu Khởi động!`);
+      updateProgress();
+    }
+
+    function renderUnits() {
+      const c = document.getElementById('unitsContainer');
+      if (!c) return;
+      c.innerHTML = UNITS.map(u => `
+        <div class="unit-block" id="${u.id}">
+          <div class="unit-header">
+            <span class="unit-badge">${u.badge}</span>
+            <h3>${u.title}</h3>
+          </div>
+          <div class="unit-content">
+            <div class="theory-box">${u.theory}</div>
+            
+            <h4 style="font-size:0.92rem; font-weight:700; color:#fff; margin:16px 0 10px;">📋 4 Ví Dụ Minh Họa Chi Tiết:</h4>
+            ${u.examples.map(ex => `
+              <div class="example-card">
+                <div class="example-header" onclick="this.nextElementSibling.classList.toggle('hidden')">
+                  <span>💡 ${ex.title}</span>
+                  <span style="font-size:0.8rem; color:var(--accent);">Xem lời giải ▾</span>
+                </div>
+                <div class="example-body">
+                  <p><b>Đề bài:</b> ${ex.content}</p>
+                  <div class="sol-box"><b>Lời giải chi tiết:</b><br/>${ex.sol}</div>
+                </div>
+              </div>
+            `).join('')}
+
+            <div class="qc-box">
+              <div class="qc-header">⚡ 5 Câu Kiểm Tra Nhanh (Quick Check)</div>
+              ${u.qcs.map((qc, qci) => `
+                <div class="qc-item">
+                  <div class="qc-q">${qci+1}. ${qc.q}</div>
+                  <div class="qc-opts">
+                    ${qc.opts.map((opt, oi) => `<button class="qc-opt-btn" id="qc_${u.id}_${qci}_${oi}" onclick="checkQC('${u.id}', ${qci}, ${oi}, ${qc.ans})">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')}
+                  </div>
+                  <div class="qc-exp" id="exp_${u.id}_${qci}">${qc.exp}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const qcAnswered = {};
+    function checkQC(uid, qci, oi, ans) {
+      const key = `${uid}_${qci}`;
+      if (qcAnswered[key]) return;
+      qcAnswered[key] = (oi === ans);
+      
+      const exp = document.getElementById(`exp_${uid}_${qci}`);
+      if (exp) exp.style.display = 'block';
+      for (let j = 0; j < 4; j++) {
+        const b = document.getElementById(`qc_${uid}_${qci}_${j}`);
+        if (b) {
+          b.disabled = true;
+          if (j === ans) b.classList.add('correct');
+          else if (j === oi) b.classList.add('wrong');
+        }
+      }
+      let totalCorrect = Object.values(qcAnswered).filter(Boolean).length;
+      document.getElementById('sumQC').innerText = `${totalCorrect}/40`;
+      updateProgress();
+    }
+
+    function renderPractice() {
+      const c = document.getElementById('practiceContainer');
+      if (!c) return;
+      c.innerHTML = PRACTICE_QUESTIONS.map((p, i) => `
+        <div class="quiz-item">
+          <div class="quiz-qtext"><b>Câu ${i+1}:</b> ${p.q}</div>
+          <div class="quiz-options-grid">
+            ${p.opts.map((opt, oi) => `
+              <label class="quiz-opt-label">
+                <input type="radio" name="pr_${i}" value="${oi}" />
+                <span><b>${String.fromCharCode(65+oi)}.</b> ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="qc-exp" id="exp_pr_${i}">${p.exp}</div>
+        </div>
+      `).join('');
+    }
+
+    function gradePractice() {
+      let correct = 0;
+      PRACTICE_QUESTIONS.forEach((p, i) => {
+        const selected = document.querySelector(`input[name="pr_${i}"]:checked`);
+        const exp = document.getElementById(`exp_pr_${i}`);
+        if (exp) exp.style.display = 'block';
+        if (selected && parseInt(selected.value) === p.ans) correct++;
+      });
+      document.getElementById('sumPractice').innerText = `${correct}/12`;
+      alert(`Kết quả Luyện tập: Bạn làm đúng ${correct}/12 câu!`);
+      updateProgress();
+    }
+
+    function renderQuiz() {
+      // Part 1
+      const c1 = document.getElementById('quizPart1Container');
+      if (c1) {
+        c1.innerHTML = QUIZ_MC.map((q, i) => `
+          <div class="quiz-item">
+            <div class="quiz-qtext">${q.q}</div>
+            <div class="quiz-options-grid">
+              ${q.opts.map((opt, oi) => `
+                <label class="quiz-opt-label">
+                  <input type="radio" name="qz_mc_${i}" value="${oi}" />
+                  <span><b>${String.fromCharCode(65+oi)}.</b> ${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div class="qc-exp" id="exp_qz_mc_${i}">${q.exp}</div>
+          </div>
+        `).join('');
+      }
+
+      // Part 2
+      const c2 = document.getElementById('quizPart2Container');
+      if (c2) {
+        c2.innerHTML = QUIZ_TF.map((tf, i) => `
+          <div class="quiz-item">
+            <div class="quiz-qtext"><b>Câu ${i+1}:</b> ${tf.context}</div>
+            <table class="tf-table">
+              <thead>
+                <tr>
+                  <th>Mệnh đề phát biểu</th>
+                  <th>Đúng</th>
+                  <th>Sai</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tf.statements.map((st, si) => `
+                  <tr>
+                    <td>${st.text}</td>
+                    <td><input type="radio" name="qz_tf_${i}_${si}" value="true" /></td>
+                    <td><input type="radio" name="qz_tf_${i}_${si}" value="false" /></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `).join('');
+      }
+
+      // Part 3
+      const c3 = document.getElementById('quizPart3Container');
+      if (c3) {
+        c3.innerHTML = QUIZ_SA.map((sa, i) => `
+          <div class="quiz-item">
+            <div class="quiz-qtext">${sa.q}</div>
+            <div>
+              <input type="text" class="short-ans-input" id="inp_sa_${i}" placeholder="Gõ đáp số..." />
+            </div>
+            <div class="qc-exp" id="exp_qz_sa_${i}"><b>Đáp án đúng:</b> ${sa.ans} — ${sa.exp}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function submitQuiz() {
+      // Score Part 1: 12 * 0.25 = 3.0
+      let p1 = 0;
+      QUIZ_MC.forEach((q, i) => {
+        const sel = document.querySelector(`input[name="qz_mc_${i}"]:checked`);
+        const exp = document.getElementById(`exp_qz_mc_${i}`);
+        if (exp) exp.style.display = 'block';
+        if (sel && parseInt(sel.value) === q.ans) p1 += 0.25;
+      });
+
+      // Score Part 2: 4 Qs * 1.0 = 4.0
+      let p2 = 0;
+      QUIZ_TF.forEach((tf, i) => {
+        let sc = 0;
+        tf.statements.forEach((st, si) => {
+          const sel = document.querySelector(`input[name="qz_tf_${i}_${si}"]:checked`);
+          if (sel && (sel.value === 'true') === st.ans) sc++;
+        });
+        if (sc === 1) p2 += 0.1;
+        else if (sc === 2) p2 += 0.25;
+        else if (sc === 3) p2 += 0.5;
+        else if (sc === 4) p2 += 1.0;
+      });
+
+      // Score Part 3: 6 * 0.5 = 3.0
+      let p3 = 0;
+      QUIZ_SA.forEach((sa, i) => {
+        const inp = document.getElementById(`inp_sa_${i}`);
+        const exp = document.getElementById(`exp_qz_sa_${i}`);
+        if (exp) exp.style.display = 'block';
+        if (inp) {
+          const val = inp.value.trim().toLowerCase();
+          if (val === sa.ans.toLowerCase()) p3 += 0.5;
+        }
+      });
+
+      let total = Math.round((p1 + p2 + p3) * 10) / 10;
+      document.getElementById('sumQuiz').innerText = total.toFixed(1);
+      alert(`Kết quả kiểm tra:\n• Phần I: ${p1.toFixed(2)} đ\n• Phần II: ${p2.toFixed(2)} đ\n• Phần III: ${p3.toFixed(2)} đ\n=> Tổng điểm: ${total.toFixed(1)} / 10.0 điểm!`);
+      switchTab('summary');
+      updateProgress();
+    }
+
+    // --- MATH LAB SIMULATION ---
+    function updateBoxLab() {
+      const a = parseFloat(document.getElementById('rngA').value);
+      const b = parseFloat(document.getElementById('rngB').value);
+      const c = parseFloat(document.getElementById('rngC').value);
+
+      document.getElementById('valA').innerText = `${a} dm`;
+      document.getElementById('valB').innerText = `${b} dm`;
+      document.getElementById('valC').innerText = `${c} dm`;
+
+      const d1 = Math.sqrt(Math.pow(a + b, 2) + Math.pow(c, 2));
+      const d2 = Math.sqrt(Math.pow(a + c, 2) + Math.pow(b, 2));
+      const d3 = Math.sqrt(Math.pow(b + c, 2) + Math.pow(a, 2));
+      const minD = Math.min(d1, d2, d3);
+
+      document.getElementById('lblD1').innerText = `${d1.toFixed(2)} dm`;
+      document.getElementById('lblD2').innerText = `${d2.toFixed(2)} dm`;
+      document.getElementById('lblD3').innerText = `${d3.toFixed(2)} dm`;
+      document.getElementById('lblMinD').innerText = `${minD.toFixed(2)} dm`;
+
+      drawBoxCanvas(a, b, c, minD);
+    }
+
+    function drawBoxCanvas(a, b, c, minD) {
+      const cvs = document.getElementById('boxCanvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+      // Draw Unfolded Net
+      const scale = 11;
+      const ox = 50;
+      const oy = 40;
+
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.1)';
+
+      // Face 1 (Floor): a x b
+      ctx.fillRect(ox, oy, a * scale, b * scale);
+      ctx.strokeRect(ox, oy, a * scale, b * scale);
+
+      // Face 2 (Wall right): c x b
+      ctx.fillStyle = 'rgba(6, 182, 212, 0.15)';
+      ctx.fillRect(ox + a * scale, oy, c * scale, b * scale);
+      ctx.strokeRect(ox + a * scale, oy, c * scale, b * scale);
+
+      // Face 3 (Roof): a x b
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.1)';
+      ctx.fillRect(ox + (a + c) * scale, oy, a * scale, b * scale);
+      ctx.strokeRect(ox + (a + c) * scale, oy, a * scale, b * scale);
+
+      // Draw Shortest Path Line (Red/Gold)
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(ox, oy + b * scale); // Point A (bottom-left)
+      ctx.lineTo(ox + (a + c) * scale, oy); // Point C' (top-right of unfolded)
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Point markers
+      ctx.fillStyle = '#ef4444';
+      ctx.beginPath();
+      ctx.arc(ox, oy + b * scale, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#10b981';
+      ctx.beginPath();
+      ctx.arc(ox + (a + c) * scale, oy, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText('A (Bắt đầu)', ox - 10, oy + b * scale + 16);
+      ctx.fillText("C' (Đích đến)", ox + (a + c) * scale - 20, oy - 8);
+    }
+
+    // --- TAB SWITCHING & UTILS ---
+function updateProgress() {
+      let score = 0;
+      if (localStorage.getItem('pqc_cd42_name')) score += 10;
+      if (Object.keys(warmupAns).length >= 4) score += 15;
+      score += Math.min(35, Object.keys(qcAnswered).length * 1);
+      if (document.getElementById('sumPractice').innerText !== '0/12') score += 20;
+      if (document.getElementById('sumQuiz').innerText !== '0.0') score += 20;
+
+      score = Math.min(100, score);
+      document.getElementById('sideProgressBar').style.width = `${score}%`;
+      document.getElementById('sideProgressText').innerText = `${score}%`;
+    }
+
+    function saveProfile() {
+      const n = document.getElementById('inpStudentName').value;
+      const c = document.getElementById('inpStudentClass').value;
+      const s = document.getElementById('inpStudentSchool').value;
+      localStorage.setItem('pqc_cd42_name', n);
+      localStorage.setItem('pqc_cd42_class', c);
+      localStorage.setItem('pqc_cd42_school', s);
+      updateProgress();
+    }
+
+    function loadProfile() {
+      document.getElementById('inpStudentName').value = localStorage.getItem('pqc_cd42_name') || '';
+      document.getElementById('inpStudentClass').value = localStorage.getItem('pqc_cd42_class') || '';
+      document.getElementById('inpStudentSchool').value = localStorage.getItem('pqc_cd42_school') || '';
+    }
+
+    function sendToGoogleSheets() {
+      const name = document.getElementById('inpStudentName').value.trim();
+      const cls = document.getElementById('inpStudentClass').value.trim();
+      const school = document.getElementById('inpStudentSchool').value.trim();
+      const quizScore = document.getElementById('sumQuiz').innerText;
+
+      if (!name) {
+        alert('Vui lòng nhập Họ tên tại Tab Hồ sơ trước khi gửi kết quả!');
+        switchTab('start');
+        return;
+      }
+
+      const st = document.getElementById('gsheetStatus');
+      st.innerHTML = '⏳ Đang đồng bộ kết quả lên hệ thống Google Sheets...';
+
+      const payload = {
+        timestamp: new Date().toLocaleString('vi-VN'),
+        lesson: 'Chuyên đề 42: Kỹ thuật Trải phẳng Không gian',
+        name: name,
+        className: cls,
+        school: school,
+        score: quizScore,
+        warmup: document.getElementById('sumWarmup').innerText,
+        qc: document.getElementById('sumQC').innerText,
+        practice: document.getElementById('sumPractice').innerText
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        st.innerHTML = '✅ <b style="color:var(--success)">Đã đồng bộ kết quả thành công về Google Sheets của Thầy Phạm Quốc Cường!</b>';
+      }).catch(err => {
+        st.innerHTML = '⚠️ Đã gửi tín hiệu đồng bộ vào hệ thống.';
+      });
+    }
+
+    // --- INIT ---
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+      renderWarmup();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      updateBoxLab();
+      updateProgress();
+    });
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

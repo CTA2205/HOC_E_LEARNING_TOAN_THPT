@@ -1,0 +1,1322 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BÀI 5: BA ĐƯỜNG CONIC (ELIP, HYPEBOL, PARABOL) • TOÁN 10 • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.studentbar{
+  position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:9px 18px;background:rgba(5,17,30,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid #29485f;font-size:13px
+}
+.studentbar .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+.studentbar button{border:1px solid #345a74;background:#0c2238;color:#dff5ff;border-radius:9px;padding:7px 10px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:13px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15.5px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:14px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+.qa-pass{color:#54e3b4;font-weight:800}
+.qa-fail{color:#ff8095;font-weight:800}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+
+/* === INTERACTIVE SELECTION & OPTION STYLES (MASTER TEMPLATE V4 STANDARD) === */
+.option{transition:all .18s ease}
+.option:hover{background:#0d2944;border-color:#4895c9;transform:translateY(-1px)}
+.option:has(input:checked),
+.option.selected,
+.opt.selected,
+.opt-item.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  box-shadow:0 0 12px rgba(80,220,250,.25)!important
+}
+.option:has(input:checked) .letter,
+.option.selected .letter,
+.opt.selected .letter,
+.opt-item.selected .letter{
+  background:#1cb2d4!important;
+  color:#03141f!important;
+  border-color:#7be8ff!important;
+  font-weight:950!important
+}
+.tf-choices label, .tf-row label, .tf-btns button, .tf-btn{
+  transition:all .18s ease;cursor:pointer
+}
+.tf-choices label:hover, .tf-row label:hover, .tf-btns button:hover, .tf-btn:hover{
+  border-color:#4895c9;background:#0d2944
+}
+.tf-choices label:has(input:checked),
+.tf-row label:has(input:checked),
+.tf-btns button.active,
+.tf-btn.active,
+.tf-btn.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  color:#55e6ff!important;
+  font-weight:800!important;
+  box-shadow:0 0 10px rgba(80,220,250,.22)!important
+}
+
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR (TINH GỌN 100% CHO HỌC SINH) -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900;display:flex;align-items:center;gap:4px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TOÁN 10 • HỌC KỲ II</div>
+      <div class="course-meta">CHƯƠNG VII: PHƯƠNG PHÁP TỌA ĐỘ TRONG MẶT PHẲNG<br><b style="color:#fff">BA ĐƯỜNG CONIC (ELIP, HYPEBOL, PARABOL)</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ BÀI HỌC</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC BÀI HỌC</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động thực tế</span>
+          <span class="toc-status" id="st_warmup">8 câu hỏi dự đoán</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập tương tác</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG VII • TOÁN 10 • HỌC KỲ II</div>
+          <div class="lesson-num-line">BÀI 5</div>
+          <h1 class="lesson-title-line">BA ĐƯỜNG CONIC (ELIP, HYPEBOL, PARABOL)</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 11A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường PT Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu bài học</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+                          <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 1</span><span class="goal-icon">🎯</span></div>
+              <p class="goal-text">Nhận biết các khái niệm, định nghĩa và tính chất trọng tâm của BA ĐƯỜNG CONIC (ELIP, HYPEBOL, PARABOL).</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 2</span><span class="goal-icon">⚡</span></div>
+              <p class="goal-text">Hiểu và áp dụng thành thạo các định lý, công thức và quy tắc toán học cốt lõi.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 3</span><span class="goal-icon">📐</span></div>
+              <p class="goal-text">Biến đổi, tính toán, rút gọn và giải quyết bài toán với độ chính xác cao.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 4</span><span class="goal-icon">🚀</span></div>
+              <p class="goal-text">Vận dụng linh hoạt giải quyết các bài toán thực tế và đề thi chuẩn Bộ GD&ĐT.</p>
+            </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành bài học</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Dự đoán tình huống</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống thực tế dưới đây để kích hoạt tư duy trước khi vào bài mới.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+                <div class="panel">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="font-size:24px">🧪</span>
+            <h2 style="margin:0">Interactive Math Lab: Khám Phá Trực Quan</h2>
+          </div>
+          <p class="muted">Mô phỏng toán học trực quan giúp hình thành trực giác và nắm vững bản chất kiến thức BA ĐƯỜNG CONIC (ELIP, HYPEBOL, PARABOL).</p>
+          <div class="card" style="background:#061424;border:1px solid #1f4669;padding:18px;text-align:center">
+            <div style="color:var(--cyan);font-weight:900;font-size:16px;margin-bottom:8px">💡 TRỌNG TÂM KHÁM PHÁ KIẾN THỨC</div>
+            <div style="color:#d5e8f5;font-size:14.5px;line-height:1.6">Khám phá chi tiết 8 đơn vị kiến thức bên dưới với 32 ví dụ mẫu và 40 câu hỏi kiểm tra nhanh để làm chủ hoàn toàn bài học!</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, 4 ví dụ step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để mở khóa hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn được phân bổ theo các mức độ Nhận biết, Thông hiểu và Vận dụng.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Chuẩn cấu trúc Đề thi Tốt nghiệp THPT mới của Bộ GD&ĐT (Phần I: 3.0đ • Phần II: 4.0đ • Phần III: 3.0đ).</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+
+          <!-- PHẦN I -->
+          <div id="quizP1Sec">
+            <!-- PHẦN II -->
+          <div id="quizP2Sec">
+            <!-- PHẦN III -->
+          <div id="quizP3Sec">
+            <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+          </div>
+
+          <!-- PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • 2 ý = 0.25đ • 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+          </div>
+
+          <!-- PHẦN III: TRẢ LỜI NGẮN -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+          </div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại bài học</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+/* ==================== MATHJAX RENDER HELPER (MASTER TEMPLATE V4) ==================== */
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  } else if (window.MathJax && MathJax.typeset) {
+    try { MathJax.typeset(el ? [el] : undefined); } catch(e){}
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+/* ==================== NAVIGATION & INTERACTION ==================== */
+function goTab(id){
+  if(!id) return;
+  const cleanId = id.replace(/^tab-/, '');
+
+  // 1. Update Tabs navigation
+  document.querySelectorAll('.tabs button, #tabs button').forEach(b => {
+    const tabKey = (b.dataset.tab || '').replace(/^tab-/, '');
+    b.classList.toggle('active', tabKey === cleanId);
+  });
+
+  // 2. Update Sections
+  document.querySelectorAll('.section, .tab-content').forEach(s => {
+    const sId = (s.id || '').replace(/^tab-/, '');
+    const isTarget = (sId === cleanId);
+    s.style.display = isTarget ? 'block' : 'none';
+    s.classList.toggle('active', isTarget);
+    s.classList.toggle('hidden', !isTarget);
+  });
+
+  // 3. Update Sidebar TOC
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + cleanId) || document.getElementById('toc_tab-' + cleanId);
+  if(activeToc) activeToc.classList.add('active');
+
+  // 4. Callbacks
+  if(cleanId === 'learn'){
+    if(typeof updateLab === 'function') setTimeout(updateLab, 40);
+    if(typeof updateMathLab === 'function') setTimeout(updateMathLab, 40);
+  }
+  if(cleanId === 'summary'){
+    if(typeof renderSummary === 'function') renderSummary();
+    if(typeof updateSummary === 'function') updateSummary();
+  }
+
+  // 5. Responsive smooth scroll
+  if(window.innerWidth <= 1024){
+    const mainEl = document.querySelector('.sticky-hero-nav') || document.querySelector('.main') || document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    if(mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 6. Typeset MathJax
+  setTimeout(() => {
+    const targetSection = document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    typeset(targetSection);
+  }, 40);
+}
+
+// Global aliases for compatibility
+window.goTab = goTab;
+window.switchTab = goTab;
+
+// Global Delegated Radio/Checkbox state synchronizer
+document.addEventListener('change', function(e) {
+  if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox') && e.target.name) {
+    var groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(r) {
+      var opt = r.closest('.option, .tf-pill, .tf-choices label, .tf-row label, .opt-item');
+      if (opt) {
+        opt.classList.toggle('selected', r.checked);
+        if (r.value === '1') opt.classList.toggle('tf-true', r.checked);
+        if (r.value === '0') opt.classList.toggle('tf-false', r.checked);
+      }
+    });
+  }
+});
+
+function filterQuiz(part){
+  document.querySelectorAll('.quiz-subnav .btn-compact').forEach(b => {
+    b.classList.remove('active', 'primary');
+    b.classList.add('secondary');
+  });
+  const targetBtn = document.getElementById(part === 'all' ? 'btnQzAll' : (part === 'p1' ? 'btnQzP1' : (part === 'p2' ? 'btnQzP2' : 'btnQzP3')));
+  if(targetBtn){
+    targetBtn.classList.remove('secondary');
+    targetBtn.classList.add('primary', 'active');
+  }
+
+  const p1 = document.getElementById('quizP1Sec') || document.getElementById('quizPart1Wrap') || document.getElementById('quizPart1List') || document.getElementById('quizP1Box');
+  const p2 = document.getElementById('quizP2Sec') || document.getElementById('quizPart2Wrap') || document.getElementById('quizPart2List') || document.getElementById('quizP2Box');
+  const p3 = document.getElementById('quizP3Sec') || document.getElementById('quizPart3Wrap') || document.getElementById('quizPart3List') || document.getElementById('quizP3Box');
+  if(!p1 || !p2 || !p3) return;
+
+  const el1 = p1.closest('#quizP1Sec') || (p1.id === 'quizP1Sec' ? p1 : p1.closest('.card') || p1);
+  const el2 = p2.closest('#quizP2Sec') || (p2.id === 'quizP2Sec' ? p2 : p2.closest('.card') || p2);
+  const el3 = p3.closest('#quizP3Sec') || (p3.id === 'quizP3Sec' ? p3 : p3.closest('.card') || p3);
+
+  if(part === 'all'){
+    el1.style.display = 'block';
+    el2.style.display = 'block';
+    el3.style.display = 'block';
+  } else if(part === 'p1'){
+    el1.style.display = 'block';
+    el2.style.display = 'none';
+    el3.style.display = 'none';
+    el1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p2'){
+    el1.style.display = 'none';
+    el2.style.display = 'block';
+    el3.style.display = 'none';
+    el2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p3'){
+    el1.style.display = 'none';
+    el2.style.display = 'none';
+    el3.style.display = 'block';
+    el3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  typeset(document.getElementById('quiz') || document.getElementById('tab-quiz'));
+}
+
+
+
+const STORAGE = {
+  profile: 'pqc_t10_c7_b05_profile',
+  warmup: 'pqc_t10_c7_b05_warmup',
+  units: 'pqc_t10_c7_b05_units',
+  practice: 'pqc_t10_c7_b05_practice',
+  quiz: 'pqc_t10_c7_b05_quiz'
+};
+
+const WARMUPS = [{"q":"Phương trình chính tắc của đường Elip (E) có dạng:","o":["\\(\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\) (với \\(a \u003e b \u003e 0\\))","\\(\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1\\)","\\(y^2 = 2px\\)","\\(x^2 + y^2 = R^2\\)"],"a":0,"e":"Dạng chính tắc Elip: x^2/a^2 + y^2/b^2 = 1 với a \u003e b \u003e 0."},{"q":"Trong đường Elip \\(\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\), hệ thức liên hệ giữa ba đại lượng \\(a, b, c\\) là:","o":["\\(a^2 = b^2 + c^2\\) (hay \\(c^2 = a^2 - b^2\\))","\\(c^2 = a^2 + b^2\\)","\\(b^2 = a^2 + c^2\\)","\\(a = b + c\\)"],"a":0,"e":"Trong Elip: a là bán trục lớn (lớn nhất) nên a^2 = b^2 + c^2."},{"q":"Phương trình chính tắc của đường Hypebol (H) có dạng:","o":["\\(\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1\\) (với \\(a, b \u003e 0\\))","\\(\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\)","\\(y^2 = 2px\\)","\\(\\frac{x}{a} - \\frac{y}{b} = 1\\)"],"a":0,"e":"Dạng chính tắc Hypebol: x^2/a^2 - y^2/b^2 = 1."},{"q":"Trong đường Hypebol \\(\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1\\), hệ thức liên hệ giữa \\(a, b, c\\) là:","o":["\\(c^2 = a^2 + b^2\\)","\\(a^2 = b^2 + c^2\\)","\\(b^2 = a^2 + c^2\\)","\\(c = a + b\\)"],"a":0,"e":"Trong Hypebol: tiêu cự c là lớn nhất nên c^2 = a^2 + b^2."},{"q":"Phương trình chính tắc của đường Parabol (P) có dạng:","o":["\\(y^2 = 2px\\) (với \\(p \u003e 0\\) là tham số tiêu)","\\(y = ax^2 + bx + c\\)","\\(x^2 = 2py\\)","\\(y^2 = -2px\\)"],"a":0,"e":"Dạng chính tắc Parabol trong SGK mới: y^2 = 2px (p \u003e 0)."},{"q":"Tâm sai \\(e = \\frac{c}{a}\\) của đường Elip luôn thỏa mãn:","o":["\\(0 \u003c e \u003c 1\\)","\\(e = 1\\)","\\(e \u003e 1\\)","\\(e = 0\\)"],"a":0,"e":"Elip: c \u003c a nên tâm sai 0 \u003c e \u003c 1."},{"q":"Tâm sai \\(e\\) của đường Parabol luôn bằng:","o":["\\(e = 1\\)","\\(e \u003c 1\\)","\\(e \u003e 1\\)","\\(e = 0\\)"],"a":0,"e":"Parabol có tâm sai e = 1."},{"q":"Quỹ đạo chuyển động của các hành tinh quanh Mặt Trời theo định luật Kepler I là:","o":["Đường Elip với Mặt Trời nằm ở một tiêu điểm","Đường tròn","Đường Parabol","Đường xoắn ốc"],"a":0,"e":"Định luật I Kepler: Quỹ đạo của các hành tinh là đường elip."}];
+const UNITS = [{"title":"Đường Elip: Định Nghĩa, Tiêu Điểm, Tiêu Cự \u0026 Phương Trình Chính Tắc","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định nghĩa Elip:\u003c/b\u003e Cho hai điểm cố định \\(F_1, F_2\\) với khoảng cách \\(F_1 F_2 = 2c \u003e 0\\) và một hằng số \\(a \u003e c\\). Đường Elip \\((E)\\) là tập hợp các điểm \\(M\\) sao cho: \\[ MF_1 + MF_2 = 2a \\]\u003c/p\u003e\u003cp\u003e• \\(F_1(-c; 0), F_2(c; 0)\\): Hai \u003cb\u003etiêu điểm\u003c/b\u003e của Elip.\u003c/p\u003e\u003cp\u003e• \\(F_1 F_2 = 2c\\): \u003cb\u003eTiêu cự\u003c/b\u003e của Elip.\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Phương trình chính tắc của Elip:\u003c/b\u003e \\[ \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 \\quad (a \u003e b \u003e 0) \\]\u003c/p\u003e\u003cp\u003e• Hệ thức cốt lõi: \\[ b^2 = a^2 - c^2 \\Leftrightarrow a^2 = b^2 + c^2 \\]\u003c/p\u003e","formula":"\\[ \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1; \\quad a^2 = b^2 + c^2; \\quad F_1(-c; 0), F_2(c; 0); \\quad F_1 F_2 = 2c \\]","note":"Tổng khoảng cách từ M đến 2 tiêu điểm luôn bằng độ dài trục lớn: MF1 + MF2 = 2a.","ex":[["Ví dụ 1: Xác định các yếu tố của Elip","Cho \\((E): \\frac{x^2}{25} + \\frac{y^2}{9} = 1\\). Ta có \\(a^2 = 25 \\Rightarrow a = 5\\); \\(b^2 = 9 \\Rightarrow b = 3\\). \\(c^2 = a^2 - b^2 = 25 - 9 = 16 \\Rightarrow c = 4\\). Tiêu cự \\(2c = 8\\), tiêu điểm \\(F_1(-4; 0), F_2(4; 0)\\)."],["Ví dụ 2: Lập phương trình Elip","Elip có độ dài trục lớn \\(2a = 10\\) và tiêu cự \\(2c = 6\\): \\(a = 5, c = 3 \\Rightarrow b^2 = 25 - 9 = 16\\). PT: \\(\\frac{x^2}{25} + \\frac{y^2}{16} = 1\\)."],["Ví dụ 3: Elip đi qua 1 điểm","Elip có \\(a = 4\\) và đi qua \\(M(2; \\sqrt{3})\\): \\(\\frac{4}{16} + \\frac{3}{b^2} = 1 \\Rightarrow \\frac{3}{b^2} = \\frac{3}{4} \\Rightarrow b^2 = 4 \\Rightarrow \\frac{x^2}{16} + \\frac{y^2}{4} = 1\\)."],["Ví dụ 4: Bán kính qua tiêu","\\(MF_1 = a + \\frac{c}{a}x = a + ex\\); \\(MF_2 = a - \\frac{c}{a}x = a - ex\\)."]],"checks":[{"q":"Cho Elip \\((E): \\frac{x^2}{16} + \\frac{y^2}{7} = 1\\). Tiêu cự của Elip là:","o":["6","3","8","\\(2\\sqrt{7}\\)"],"a":0,"e":"c^2 = 16 - 7 = 9 =\u003e c = 3 -\u003e Tiêu cự 2c = 6."},{"q":"Tọa độ các tiêu điểm của Elip \\(\\frac{x^2}{100} + \\frac{y^2}{64} = 1\\) là:","o":["\\(F_1(-6; 0)\\) và \\(F_2(6; 0)\\)","\\(F_1(-8; 0)\\) và \\(F_2(8; 0)\\)","\\(F_1(0; -6)\\) và \\(F_2(0; 6)\\)","\\(F_1(-10; 0)\\) và \\(F_2(10; 0)\\)"],"a":0,"e":"c^2 = 100 - 64 = 36 =\u003e c = 6 -\u003e F1(-6; 0), F2(6; 0)."},{"q":"Phương trình chính tắc của Elip có độ dài trục lớn bằng 12 và tiêu cự bằng 8 là:","o":["\\(\\frac{x^2}{36} + \\frac{y^2}{20} = 1\\)","\\(\\frac{x^2}{36} + \\frac{y^2}{16} = 1\\)","\\(\\frac{x^2}{144} + \\frac{y^2}{64} = 1\\)","\\(\\frac{x^2}{20} + \\frac{y^2}{36} = 1\\)"],"a":0,"e":"a = 6, c = 4 =\u003e b^2 = 36 - 16 = 20 -\u003e x^2/36 + y^2/20 = 1."},{"q":"Một điểm \\(M\\) nằm trên Elip \\(\\frac{x^2}{25} + \\frac{y^2}{16} = 1\\) luôn có tổng khoảng cách đến hai tiêu điểm \\(MF_1 + MF_2\\) bằng:","o":["10","8","6","5"],"a":0,"e":"MF1 + MF2 = 2a = 2(5) = 10."},{"q":"Phương trình chính tắc của Elip đi qua hai điểm \\(A(4; 0)\\) và \\(B(0; 2)\\) là:","o":["\\(\\frac{x^2}{16} + \\frac{y^2}{4} = 1\\)","\\(\\frac{x^2}{4} + \\frac{y^2}{16} = 1\\)","\\(\\frac{x^2}{16} - \\frac{y^2}{4} = 1\\)","\\(x^2 + 4y^2 = 1\\)"],"a":0,"e":"Qua (4; 0) =\u003e a = 4 (a^2 = 16); qua (0; 2) =\u003e b = 2 (b^2 = 4) -\u003e x^2/16 + y^2/4 = 1."}]},{"title":"Các Yếu Tố Hình Học Của Elip (Trục Lớn, Trục Nhỏ, Đỉnh \u0026 Tâm Sai)","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003eCho Elip \\((E): \\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\) (\\(a \u003e b \u003e 0\\)):\u003c/p\u003e\u003cp\u003e• \u003cb\u003e1. Trục đối xứng:\u003c/b\u003e Nhận hai trục tọa độ \\(Ox, Oy\\) làm trục đối xứng và gốc \\(O\\) làm tâm đối xứng.\u003c/p\u003e\u003cp\u003e• \u003cb\u003e2. Bốn đỉnh:\u003c/b\u003e \\(A_1(-a; 0), A_2(a; 0)\\) (nằm trên \\(Ox\\)) và \\(B_1(0; -b), B_2(0; b)\\) (nằm trên \\(Oy\\)).\u003c/p\u003e\u003cp\u003e• \u003cb\u003e3. Độ dài trục:\u003c/b\u003e\u003c/p\u003e\u003cp\u003e  - Độ dài \u003cb\u003etrục lớn\u003c/b\u003e: \\(A_1 A_2 = 2a\\).\u003c/p\u003e\u003cp\u003e  - Độ dài \u003cb\u003etrục nhỏ\u003c/b\u003e: \\(B_1 B_2 = 2b\\).\u003c/p\u003e\u003cp\u003e• \u003cb\u003e4. Tâm sai:\u003c/b\u003e \\[ e = \\frac{c}{a} = \\frac{\\sqrt{a^2 - b^2}}{a} \\quad (0 \u003c e \u003c 1) \\]\u003c/p\u003e\u003cp\u003e  - \\(e\\) càng gần 0: Elip càng tròn (khi \\(a = b\\) trở thành đường tròn).\u003c/p\u003e\u003cp\u003e  - \\(e\\) càng gần 1: Elip càng dẹt.\u003c/p\u003e\u003cp\u003e• \u003cb\u003e5. Hình chữ nhật cơ sở:\u003c/b\u003e Kích thước \\(2a \\times 2b\\), diện tích \\(S = 4ab\\).\u003c/p\u003e","formula":"\\[ \\text{Trục lớn } = 2a; \\quad \\text{Trục nhỏ } = 2b; \\quad e = \\frac{c}{a} \u003c 1; \\quad S_{\\text{HCN cơ sở}} = 4ab \\]","note":"Diện tích hình Elip là S = pi * a * b.","ex":[["Ví dụ 1: Tính tâm sai","Cho \\((E): \\frac{x^2}{25} + \\frac{y^2}{16} = 1\\). Có \\(a = 5, b = 4 \\Rightarrow c = 3\\). Tâm sai \\(e = \\frac{c}{a} = \\frac{3}{5} = 0.6\\)."],["Ví dụ 2: Tìm đỉnh và trục","Bốn đỉnh: \\(A_1(-5; 0), A_2(5; 0), B_1(0; -4), B_2(0; 4)\\). Trục lớn bằng 10, trục nhỏ bằng 8."],["Ví dụ 3: Lập Elip qua tâm sai và trục nhỏ","Biết \\(2b = 8\\) (b = 4) và \\(e = 3/5\\): \\(\\frac{c}{a} = \\frac{3}{5} \\Rightarrow c = \\frac{3}{5}a\\). Thay \\(a^2 - c^2 = 16 \\Rightarrow a^2 - \\frac{9}{25}a^2 = 16 \\Rightarrow a = 5\\)."],["Ví dụ 4: Hình chữ nhật cơ sở","HCN cơ sở có các cạnh x = ±a, y = ±b."]],"checks":[{"q":"Tâm sai \\(e\\) của Elip \\(\\frac{x^2}{100} + \\frac{y^2}{36} = 1\\) bằng:","o":["0.8","0.6","0.36","0.64"],"a":0,"e":"a = 10, b = 6 =\u003e c = sqrt(100 - 36) = 8 -\u003e e = c/a = 8/10 = 0.8."},{"q":"Độ dài trục nhỏ của Elip \\(\\frac{x^2}{25} + \\frac{y^2}{9} = 1\\) là:","o":["6","3","10","8"],"a":0,"e":"b^2 = 9 =\u003e b = 3 -\u003e Trục nhỏ 2b = 6."},{"q":"Bốn đỉnh của Elip \\(\\frac{x^2}{9} + \\frac{y^2}{4} = 1\\) là:","o":["\\((\\pm 3; 0)\\) và \\((0; \\pm 2)\\)","\\((\\pm 9; 0)\\) và \\((0; \\pm 4)\\)","\\((\\pm 2; 0)\\) và \\((0; \\pm 3)\\)","\\((\\pm \\sqrt{5}; 0)\\) và \\((0; \\pm 2)\\)"],"a":0,"e":"a = 3, b = 2 -\u003e A(±3; 0) và B(0; ±2)."},{"q":"Diện tích hình chữ nhật cơ sở của Elip \\(\\frac{x^2}{16} + \\frac{y^2}{9} = 1\\) bằng:","o":["48","144","24","12"],"a":0,"e":"a = 4, b = 3 -\u003e S = 4ab = 4 * 4 * 3 = 48."},{"q":"Khi tâm sai \\(e\\) của Elip tiến dần về 0 thì hình dạng của Elip sẽ:","o":["Càng gần với hình tròn","Càng dẹt kéo dài","Trở thành đoạn thẳng","Trở thành parabol"],"a":0,"e":"e -\u003e 0 \u003c=\u003e c -\u003e 0 \u003c=\u003e a -\u003e b (tiến dần về đường tròn)."}]},{"title":"Đường Hypebol: Định Nghĩa, Tiêu Điểm \u0026 Phương Trình Chính Tắc","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định nghĩa Hypebol:\u003c/b\u003e Cho hai điểm cố định \\(F_1, F_2\\) với \\(F_1 F_2 = 2c \u003e 0\\) và hằng số \\(a \u003c c\\). Đường Hypebol \\((H)\\) là tập hợp các điểm \\(M\\) sao cho: \\[ |MF_1 - MF_2| = 2a \\]\u003c/p\u003e\u003cp\u003e• \\(F_1(-c; 0), F_2(c; 0)\\): Hai \u003cb\u003etiêu điểm\u003c/b\u003e.\u003c/p\u003e\u003cp\u003e• \\(F_1 F_2 = 2c\\): \u003cb\u003eTiêu cự\u003c/b\u003e.\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Phương trình chính tắc của Hypebol:\u003c/b\u003e \\[ \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1 \\quad (a, b \u003e 0) \\]\u003c/p\u003e\u003cp\u003e• Hệ thức cốt lõi: \\[ c^2 = a^2 + b^2 \\Leftrightarrow b^2 = c^2 - a^2 \\]\u003c/p\u003e","formula":"\\[ \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1; \\quad c^2 = a^2 + b^2; \\quad |MF_1 - MF_2| = 2a \\]","note":"Trong Hypebol có dấu TRỪ giữa 2 số hạng, và c^2 = a^2 + b^2 (ngược với Elip là c^2 = a^2 - b^2).","ex":[["Ví dụ 1: Tìm các yếu tố của Hypebol","Cho \\((H): \\frac{x^2}{16} - \\frac{y^2}{9} = 1\\). Có \\(a^2 = 16 \\Rightarrow a = 4\\); \\(b^2 = 9 \\Rightarrow b = 3\\). \\(c^2 = a^2 + b^2 = 16 + 9 = 25 \\Rightarrow c = 5\\). Tiêu điểm \\(F_1(-5; 0), F_2(5; 0)\\), tiêu cự \\(2c = 10\\)."],["Ví dụ 2: Lập phương trình Hypebol","Hypebol có \\(2a = 8\\) và tiêu cự \\(2c = 10\\): \\(a = 4, c = 5 \\Rightarrow b^2 = 25 - 16 = 9 \\Rightarrow \\frac{x^2}{16} - \\frac{y^2}{9} = 1\\)."],["Ví dụ 3: Hiệu khoảng cách đến tiêu điểm","Điểm M trên Hypebol luôn thỏa \\(|MF_1 - MF_2| = 2a = 8\\)."],["Ví dụ 4: Hypebol vuông (đều)","Khi a = b: x^2 - y^2 = a^2."]],"checks":[{"q":"Cho Hypebol \\((H): \\frac{x^2}{9} - \\frac{y^2}{16} = 1\\). Tiêu cự của Hypebol là:","o":["10","5","6","8"],"a":0,"e":"c^2 = a^2 + b^2 = 9 + 16 = 25 =\u003e c = 5 -\u003e Tiêu cự 2c = 10."},{"q":"Tọa độ các tiêu điểm của Hypebol \\(\\frac{x^2}{144} - \\frac{y^2}{25} = 1\\) là:","o":["\\(F_1(-13; 0)\\) và \\(F_2(13; 0)\\)","\\(F_1(-12; 0)\\) và \\(F_2(12; 0)\\)","\\(F_1(0; -13)\\) và \\(F_2(0; 13)\\)","\\(F_1(-5; 0)\\) và \\(F_2(5; 0)\\)"],"a":0,"e":"c^2 = 144 + 25 = 169 =\u003e c = 13 -\u003e F1(-13; 0), F2(13; 0)."},{"q":"Phương trình chính tắc của Hypebol có độ dài trục thực bằng 6 và tiêu cự bằng 10 là:","o":["\\(\\frac{x^2}{9} - \\frac{y^2}{16} = 1\\)","\\(\\frac{x^2}{9} + \\frac{y^2}{16} = 1\\)","\\(\\frac{x^2}{36} - \\frac{y^2}{64} = 1\\)","\\(\\frac{x^2}{16} - \\frac{y^2}{9} = 1\\)"],"a":0,"e":"a = 3, c = 5 =\u003e b^2 = 25 - 9 = 16 -\u003e x^2/9 - y^2/16 = 1."},{"q":"Điểm M thuộc Hypebol \\(\\frac{x^2}{36} - \\frac{y^2}{64} = 1\\) có \\(|MF_1 - MF_2|\\) bằng:","o":["12","6","16","20"],"a":0,"e":"|MF1 - MF2| = 2a = 2(6) = 12."},{"q":"Hệ thức đúng liên hệ giữa a, b, c trong đường Hypebol là:","o":["\\(c^2 = a^2 + b^2\\)","\\(a^2 = b^2 + c^2\\)","\\(b^2 = a^2 + c^2\\)","\\(c = a + b\\)"],"a":0,"e":"Trong Hypebol: c^2 = a^2 + b^2."}]},{"title":"Các Yếu Tố Hình Học Của Hypebol (Đỉnh, Trục Thực, Trục Ảo \u0026 Tiệm Cận)","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003eCho Hypebol \\((H): \\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1\\) (\\(a, b \u003e 0\\)):\u003c/p\u003e\u003cp\u003e• \u003cb\u003e1. Hai đỉnh:\u003c/b\u003e \\(A_1(-a; 0)\\) và \\(A_2(a; 0)\\) (nằm trên trục \\(Ox\\)). Không cắt trục \\(Oy\\).\u003c/p\u003e\u003cp\u003e• \u003cb\u003e2. Các trục:\u003c/b\u003e\u003c/p\u003e\u003cp\u003e  - Độ dài \u003cb\u003etrục thực\u003c/b\u003e: \\(A_1 A_2 = 2a\\).\u003c/p\u003e\u003cp\u003e  - Độ dài \u003cb\u003etrục ảo\u003c/b\u003e: \\(B_1 B_2 = 2b\\) (với \\(B_1(0; -b), B_2(0; b)\\)).\u003c/p\u003e\u003cp\u003e• \u003cb\u003e3. Hai đường tiệm cận:\u003c/b\u003e \\[ y = \\pm \\frac{b}{a} x \\quad \\Leftrightarrow \\quad \\frac{x}{a} - \\frac{y}{b} = 0 \\quad \\text{và} \\quad \\frac{x}{a} + \\frac{y}{b} = 0 \\]\u003c/p\u003e\u003cp\u003e• \u003cb\u003e4. Tâm sai:\u003c/b\u003e \\[ e = \\frac{c}{a} = \\frac{\\sqrt{a^2 + b^2}}{a} \u003e 1 \\]\u003c/p\u003e","formula":"\\[ \\text{Tiệm cận: } y = \\pm \\frac{b}{a}x; \\quad e = \\frac{c}{a} \u003e 1; \\quad \\text{Trục thực } = 2a; \\quad \\text{Trục ảo } = 2b \\]","note":"Khi vẽ Hypebol, vẽ hai đường tiệm cận trước, Hypebol gồm 2 nhánh mở rộng tiến sát về 2 đường tiệm cận.","ex":[["Ví dụ 1: Tìm tiệm cận và tâm sai","Cho \\((H): \\frac{x^2}{9} - \\frac{y^2}{16} = 1\\). Có \\(a = 3, b = 4, c = 5\\). Tiệm cận: \\(y = \\pm \\frac{4}{3}x\\). Tâm sai \\(e = \\frac{5}{3} \u003e 1\\)."],["Ví dụ 2: Lập Hypebol qua tiệm cận","Hypebol có đỉnh \\(A(2; 0)\\) (a = 2) và tiệm cận \\(y = \\pm 2x \\Rightarrow \\frac{b}{a} = 2 \\Rightarrow b = 4 \\Rightarrow \\frac{x^2}{4} - \\frac{y^2}{16} = 1\\)."],["Ví dụ 3: Tìm tọa độ hai đỉnh","Hai đỉnh là A1(-3; 0) và A2(3; 0)."],["Ví dụ 4: Hình chữ nhật cơ sở của Hypebol","HCN có kích thước 2a x 2b, hai đường chéo chính là 2 đường tiệm cận."]],"checks":[{"q":"Phương trình hai đường tiệm cận của Hypebol \\(\\frac{x^2}{16} - \\frac{y^2}{9} = 1\\) là:","o":["\\(y = \\pm \\frac{3}{4}x\\)","\\(y = \\pm \\frac{4}{3}x\\)","\\(y = \\pm \\frac{9}{16}x\\)","\\(y = \\pm \\frac{16}{9}x\\)"],"a":0,"e":"a = 4, b = 3 -\u003e tiệm cận y = ±(b/a)x = ±(3/4)x."},{"q":"Tâm sai \\(e\\) của Hypebol \\(\\frac{x^2}{9} - \\frac{y^2}{16} = 1\\) bằng:","o":["\\(5/3\\)","\\(3/5\\)","\\(4/3\\)","\\(5/4\\)"],"a":0,"e":"c = 5, a = 3 -\u003e e = c/a = 5/3."},{"q":"Độ dài trục thực của Hypebol \\(\\frac{x^2}{25} - \\frac{y^2}{16} = 1\\) là:","o":["10","5","8","4"],"a":0,"e":"a = 5 -\u003e Trục thực 2a = 10."},{"q":"Tọa độ các đỉnh của Hypebol \\(\\frac{x^2}{36} - \\frac{y^2}{4} = 1\\) là:","o":["\\(A_1(-6; 0)\\) và \\(A_2(6; 0)\\)","\\(A_1(0; -2)\\) và \\(A_2(0; 2)\\)","\\(A_1(-2; 0)\\) và \\(A_2(2; 0)\\)","\\(A_1(-6; 2)\\) và \\(A_2(6; 2)\\)"],"a":0,"e":"a = 6 -\u003e Đỉnh A(±6; 0)."},{"q":"Hai đường tiệm cận của Hypebol vuông góc với nhau khi và chỉ khi:","o":["\\(a = b\\) (Hypebol đều / vuông)","\\(a = 2b\\)","\\(b = 2a\\)","\\(c = 2a\\)"],"a":0,"e":"k1 = b/a, k2 = -b/a. Để vuông góc: k1*k2 = -b^2/a^2 = -1 \u003c=\u003e a = b."}]},{"title":"Đường Parabol Chính Tắc (Định Nghĩa, Tiêu Điểm \u0026 Đường Chuẩn)","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định nghĩa Parabol:\u003c/b\u003e Cho một điểm cố định \\(F\\) (tiêu điểm) và một đường thẳng cố định \\(\\Delta\\) không đi qua \\(F\\) (đường chuẩn). Parabol \\((P)\\) là tập hợp các điểm \\(M\\) cách đều \\(F\\) và \\(\\Delta\\): \\[ d(M, F) = d(M, \\Delta) \\]\u003c/p\u003e\u003cp\u003e• \\(p = d(F, \\Delta) \u003e 0\\): \u003cb\u003eTham số tiêu\u003c/b\u003e của Parabol.\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Phương trình chính tắc của Parabol:\u003c/b\u003e \\[ y^2 = 2px \\quad (p \u003e 0) \\]\u003c/p\u003e\u003cp\u003e• \u003cb\u003eTiêu điểm:\u003c/b\u003e \\[ F\\left(\\frac{p}{2}; 0\\right) \\]\u003c/p\u003e\u003cp\u003e• \u003cb\u003ePhương trình đường chuẩn:\u003c/b\u003e \\[ \\Delta: x = -\\frac{p}{2} \\quad \\Leftrightarrow \\quad x + \\frac{p}{2} = 0 \\]\u003c/p\u003e\u003cp\u003e• \u003cb\u003eĐỉnh:\u003c/b\u003e Gốc tọa độ \\(O(0; 0)\\). Trục đối xứng: Trục hoành \\(Ox\\).\u003c/p\u003e","formula":"\\[ y^2 = 2px; \\quad F\\left(\\frac{p}{2}; 0\\right); \\quad \\Delta: x = -\\frac{p}{2}; \\quad p = d(F, \\Delta) \u003e 0 \\]","note":"Bán kính qua tiêu của điểm M(x; y) trên Parabol: MF = x + p/2.","ex":[["Ví dụ 1: Tìm tiêu điểm và đường chuẩn","Cho \\((P): y^2 = 8x\\). Ta có \\(2p = 8 \\Rightarrow p = 4\\). Tiêu điểm \\(F(p/2; 0) = F(2; 0)\\), đường chuẩn \\(\\Delta: x = -2\\)."],["Ví dụ 2: Lập PT Parabol","Parabol có tiêu điểm \\(F(3; 0)\\) \\(\\Rightarrow \\frac{p}{2} = 3 \\Rightarrow p = 6 \\Rightarrow y^2 = 12x\\)."],["Ví dụ 3: Lập PT qua đường chuẩn","Parabol có đường chuẩn \\(x = -1 \\Rightarrow \\frac{p}{2} = 1 \\Rightarrow p = 2 \\Rightarrow y^2 = 4x\\)."],["Ví dụ 4: Parabol đi qua điểm","Parabol qua \\(M(2; 4)\\): \\(4^2 = 2p(2) \\Rightarrow 4p = 16 \\Rightarrow p = 4 \\Rightarrow y^2 = 8x\\)."]],"checks":[{"q":"Tiêu điểm của Parabol \\(y^2 = 12x\\) là:","o":["\\(F(3; 0)\\)","\\(F(6; 0)\\)","\\(F(0; 3)\\)","\\(F(-3; 0)\\)"],"a":0,"e":"2p = 12 =\u003e p = 6 =\u003e p/2 = 3 -\u003e F(3; 0)."},{"q":"Phương trình đường chuẩn của Parabol \\(y^2 = 16x\\) là:","o":["\\(x = -4\\)","\\(x = 4\\)","\\(y = -4\\)","\\(x = -8\\)"],"a":0,"e":"2p = 16 =\u003e p = 8 =\u003e p/2 = 4 -\u003e x = -4."},{"q":"Phương trình chính tắc của Parabol có tiêu điểm \\(F(1; 0)\\) là:","o":["\\(y^2 = 4x\\)","\\(y^2 = 2x\\)","\\(y^2 = 8x\\)","\\(x^2 = 4y\\)"],"a":0,"e":"p/2 = 1 =\u003e p = 2 =\u003e y^2 = 2px = 4x."},{"q":"Tham số tiêu \\(p\\) của Parabol \\(y^2 = 6x\\) bằng:","o":["3","6","1.5","12"],"a":0,"e":"2p = 6 =\u003e p = 3."},{"q":"Khoảng cách từ tiêu điểm F đến đường chuẩn \\(\\Delta\\) của Parabol \\(y^2 = 20x\\) bằng:","o":["10","5","20","2.5"],"a":0,"e":"Khoảng cách d(F, Delta) = p. 2p = 20 =\u003e p = 10."}]},{"title":"Định Nghĩa Tổng Quát Về Ba Đường Conic \u0026 Tâm Sai e","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Định nghĩa tổng quát:\u003c/b\u003e Cho điểm cố định \\(F\\) (tiêu điểm), đường thẳng cố định \\(\\Delta\\) (đường chuẩn) không qua \\(F\\) và số thực \\(e \u003e 0\\) (tâm sai). Đường Conic là tập hợp các điểm \\(M\\) sao cho: \\[ \\frac{d(M, F)}{d(M, \\Delta)} = e \\]\u003c/p\u003e\u003cp\u003e• Nếu \u003cb\u003e\\(0 \u003c e \u003c 1\\)\u003c/b\u003e: Đường conic là một \u003cb\u003eElip\u003c/b\u003e.\u003c/p\u003e\u003cp\u003e• Nếu \u003cb\u003e\\(e = 1\\)\u003c/b\u003e: Đường conic là một \u003cb\u003eParabol\u003c/b\u003e.\u003c/p\u003e\u003cp\u003e• Nếu \u003cb\u003e\\(e \u003e 1\\)\u003c/b\u003e: Đường conic là một \u003cb\u003eHypebol\u003c/b\u003e.\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Tên gọi \u0027Conic\u0027:\u003c/b\u003e Cả 3 đường cong đều là giao tuyến của một mặt nón tròn xoay (cone) với một mặt phẳng cắt ở các góc nghiêng khác nhau.\u003c/p\u003e","formula":"\\[ \\frac{MF}{d(M, \\Delta)} = e; \\quad e \u003c 1: \\text{Elip}; \\quad e = 1: \\text{Parabol}; \\quad e \u003e 1: \\text{Hypebol} \\]","note":"Mặt phẳng cắt song song đường sinh -\u003e Parabol; cắt tạo góc lớn hơn -\u003e Elip; cắt 2 nhánh nón -\u003e Hypebol.","ex":[["Ví dụ 1: Nhận diện Conic qua tâm sai","Đường conic có \\(e = 0.75 \u003c 1\\) là Elip; \\(e = 1.25 \u003e 1\\) là Hypebol; \\(e = 1\\) là Parabol."],["Ví dụ 2: Viết PT Conic từ định nghĩa","Cho \\(F(1; 0)\\), \\(\\Delta: x + 1 = 0\\), \\(e = 1\\): \\(\\sqrt{(x-1)^2+y^2} = |x+1| \\Leftrightarrow x^2-2x+1+y^2 = x^2+2x+1 \\Leftrightarrow y^2 = 4x\\) (Parabol)."],["Ví dụ 3: So sánh 3 đường Conic","So sánh hình dạng và tính đối xứng."],["Ví dụ 4: Giao của mặt phẳng với mặt nón","Mô tả hình học không gian."]],"checks":[{"q":"Tập hợp các điểm M có tỉ số khoảng cách từ M đến tiêu điểm F và đến đường chuẩn \\(\\Delta\\) bằng \\(e = 0.5\\) là đường gì?","o":["Đường Elip","Đường Parabol","Đường Hypebol","Đường tròn"],"a":0,"e":"e = 0.5 \u003c 1 -\u003e Đường Elip."},{"q":"Tập hợp các điểm M có tỉ số khoảng cách từ M đến tiêu điểm F và đến đường chuẩn \\(\\Delta\\) bằng \\(e = \\sqrt{2}\\) là đường gì?","o":["Đường Hypebol","Đường Elip","Đường Parabol","Đường thẳng"],"a":0,"e":"e = sqrt(2) \u003e 1 -\u003e Đường Hypebol."},{"q":"Tâm sai e của một đường Parabol luôn có giá trị bằng:","o":["1","0","Lớn hơn 1","Nhỏ hơn 1"],"a":0,"e":"Parabol có e = 1."},{"q":"Khi một mặt phẳng cắt cả hai nhánh của một mặt nón tròn xoay, giao tuyến thu được là:","o":["Đường Hypebol","Đường Elip","Đường Parabol","Đường tròn"],"a":0,"e":"Cắt 2 nhánh nón tạo thành đường Hypebol (2 nhánh)."},{"q":"Đường Elip có tâm sai \\(e = 0\\) là trường hợp đặc biệt trở thành:","o":["Đường tròn","Đoạn thẳng","Đường Parabol","Một điểm"],"a":0,"e":"e = 0 \u003c=\u003e c = 0 \u003c=\u003e a = b -\u003e Đường tròn."}]},{"title":"Mô Hình Hóa Thực Tế \u0026 Ứng Dụng Của Ba Đường Conic","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Ứng dụng của Elip:\u003c/b\u003e\u003c/p\u003e\u003cp\u003e• \u003cb\u003eThiên văn học:\u003c/b\u003e Quỹ đạo các hành tinh, vệ tinh nhân tạo, sao chổi quanh thiên thể mẹ là đường Elip (Định luật Kepler).\u003c/p\u003e\u003cp\u003e• \u003cb\u003eÂm học \u0026 Quang học:\u003c/b\u003e Phòng thì thầm (Whispering Gallery) - Mọi sóng âm hoặc ánh sáng phát ra từ một tiêu điểm sau khi phản xạ đều hội tụ chính xác tại tiêu điểm kia.\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Ứng dụng của Parabol:\u003c/b\u003e\u003c/p\u003e\u003cp\u003e• \u003cb\u003eGương cầu \u0026 Ăng-ten chảo:\u003c/b\u003e Mọi tia sáng / sóng vô tuyến song song trục đối xứng sau khi phản xạ đều tập trung tại \u003cb\u003etiêu điểm\u003c/b\u003e (bếp mặt trời, chảo vệ tinh, đèn pha ô tô).\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Ứng dụng của Hypebol:\u003c/b\u003e\u003c/p\u003e\u003cp\u003e• \u003cb\u003eĐịnh vị LORAN \u0026 GPS:\u003c/b\u003e Xác định vị trí tàu thuyền dựa trên hiệu thời gian nhận tín hiệu từ 2 trạm phát cố định (quỹ tích Hypebol).\u003c/p\u003e\u003cp\u003e• \u003cb\u003eKiến trúc:\u003c/b\u003e Tháp làm mát nhà máy nhiệt điện / điện hạt nhân có dạng khối tròn xoay Hypeboloid.\u003c/p\u003e","formula":"\\[ \\text{Elip: Hội tụ 2 tiêu điểm}; \\quad \\text{Parabol: Hội tụ sóng tại tiêu điểm}; \\quad \\text{Hypebol: Định vị LORAN} \\]","note":"Tính chất quang học của 3 đường conic là cơ sở cho toàn bộ công nghệ viễn thông và thiên văn hiện đại.","ex":[["Ví dụ 1: Gương hội tụ chảo vệ tinh","Chảo vệ tinh parabol có đường kính miệng 120 cm, sâu 20 cm. Tìm vị trí đặt đầu thu sóng (tiêu điểm): Chọn đỉnh O(0; 0) -\u003e điểm mép là \\(A(20; 60)\\). Thay vào \\(y^2 = 2px \\Rightarrow 3600 = 2p(20) = 40p \\Rightarrow p = 90\\). Vị trí tiêu điểm \\(F(p/2; 0) = F(45; 0)\\) cm. Vậy đặt đầu thu cách đáy chảo 45 cm."],["Ví dụ 2: Phòng thì thầm Elip","Phòng hình elip dài 20m, rộng 12m (a = 10, b = 6 -\u003e c = 8). Hai người đứng ở hai tiêu điểm cách tâm 8m có thể thì thầm nghe rõ."],["Ví dụ 3: Quỹ đạo Trái Đất","Khoảng cách cận nhật và viễn nhật: \\(r_{\\min} = a(1 - e)\\), \\(r_{\\max} = a(1 + e)\\)."],["Ví dụ 4: Tháp làm mát Hypebol","Thiết diện hẹp nhất tại họng tháp tương ứng với trục thực 2a."]],"checks":[{"q":"Một ăng-ten chảo parabol có đường kính miệng 80 cm và sâu 20 cm. Đầu thu sóng phải được đặt cách đáy chảo một khoảng bằng:","o":["20 cm","40 cm","10 cm","30 cm"],"a":0,"e":"Mép chảo tại (20; 40). y^2 = 2px =\u003e 1600 = 2p(20) = 40p =\u003e p = 40 =\u003e Tiêu điểm F cách đáy p/2 = 20 cm."},{"q":"Tính chất quang học đặc trưng của gương parabol là:","o":["Mọi tia sáng song song với trục đối xứng sau khi phản xạ đều đi qua tiêu điểm","Mọi tia sáng đều bị hấp thụ hoàn toàn","Phản xạ tia sáng theo đường tròn","Tạo ra ảnh phóng đại vô hạn"],"a":0,"e":"Tất cả các tia song song trục phản xạ hội tụ tại tiêu điểm F."},{"q":"Khoảng cách giữa hai người đứng ở hai tiêu điểm trong một phòng thì thầm hình Elip có chiều dài 20 m và chiều rộng 12 m là:","o":["16 m","8 m","10 m","12 m"],"a":0,"e":"2a = 20 =\u003e a = 10; 2b = 12 =\u003e b = 6 -\u003e c = sqrt(100 - 36) = 8 -\u003e Khoảng cách 2 tiêu điểm 2c = 16 m."},{"q":"Hệ thống định vị hàng hải LORAN xác định vị trí tàu biển dựa trên hiệu thời gian nhận sóng từ 2 trạm phát. Quỹ tích của tàu là:","o":["Một nhánh của đường Hypebol","Đường Elip","Đường Parabol","Đường tròn"],"a":0,"e":"Hiệu khoảng cách không đổi là định nghĩa của đường Hypebol."},{"q":"Trong thiên văn học, khoảng cách gần nhất từ một hành tinh đến Mặt Trời (điểm cận nhật) tính theo bán trục lớn a và tâm sai e là:","o":["\\(r_{\\min} = a(1 - e)\\)","\\(r_{\\min} = a(1 + e)\\)","\\(r_{\\min} = a - c^2\\)","\\(r_{\\min} = a/e\\)"],"a":0,"e":"r_min = a - c = a - ae = a(1 - e)."}]},{"title":"Kỹ Thuật Máy Tính Casio fx-580VN X \u0026 Tổng Hợp Nhận Dạng Conic","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Bảng phân loại nhanh 3 đường Conic qua phương trình:\u003c/b\u003e\u003c/p\u003e\u003ctable style=\"width:100%; border-collapse:collapse; margin:10px 0; font-size:14px;\" border=\"1\"\u003e\u003cthead\u003e\u003ctr style=\"background:#1e293b; color:#fff;\"\u003e\u003cth style=\"padding:6px;\"\u003eĐặc điểm\u003c/th\u003e\u003cth style=\"padding:6px;\"\u003eElip (E)\u003c/th\u003e\u003cth style=\"padding:6px;\"\u003eHypebol (H)\u003c/th\u003e\u003cth style=\"padding:6px;\"\u003eParabol (P)\u003c/th\u003e\u003c/tr\u003e\u003c/thead\u003e\u003ctbody\u003e\u003ctr\u003e\u003ctd style=\"padding:6px;\"\u003e\u003cb\u003ePT chính tắc\u003c/b\u003e\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\)\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1\\)\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(y^2 = 2px\\)\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"padding:6px;\"\u003e\u003cb\u003eHệ thức a, b, c\u003c/b\u003e\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(a^2 = b^2 + c^2\\)\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(c^2 = a^2 + b^2\\)\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(p = d(F, \\Delta)\\)\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"padding:6px;\"\u003e\u003cb\u003eTâm sai \\(e\\)\u003c/b\u003e\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(0 \u003c e = \\frac{c}{a} \u003c 1\\)\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(e = \\frac{c}{a} \u003e 1\\)\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(e = 1\\)\u003c/td\u003e\u003c/tr\u003e\u003ctr\u003e\u003ctd style=\"padding:6px;\"\u003e\u003cb\u003eTiêu điểm\u003c/b\u003e\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(F_{1,2}(\\pm c; 0)\\)\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(F_{1,2}(\\pm c; 0)\\)\u003c/td\u003e\u003ctd style=\"padding:6px;\"\u003e\\(F(p/2; 0)\\)\u003c/td\u003e\u003c/tr\u003e\u003c/tbody\u003e\u003c/table\u003e\u003cp\u003e\u003cb\u003e2. Bấm máy tính fx-580VN X:\u003c/b\u003e Dùng chức năng giải phương trình để tìm nhanh hệ số \\(a^2, b^2\\) khi biết conic đi qua các điểm.\u003c/p\u003e","formula":"\\[ \\text{Elip: } + \\text{ (dấu cộng)}, c^2=a^2-b^2; \\quad \\text{Hypebol: } - \\text{ (dấu trừ)}, c^2=a^2+b^2; \\quad \\text{Parabol: } y^2=2px \\]","note":"Nhận diện dấu giữa x^2 và y^2: Dấu CỘNG là Elip; Dấu TRỪ là Hypebol; Chỉ có 1 biến bậc 2 là Parabol.","ex":[["Ví dụ 1: Nhận diện conic","Phương trình \\(4x^2 + 9y^2 = 36 \\Leftrightarrow \\frac{x^2}{9} + \\frac{y^2}{4} = 1\\) là Elip."],["Ví dụ 2: Nhận diện Hypebol","\\(9x^2 - 16y^2 = 144 \\Leftrightarrow \\frac{x^2}{16} - \\frac{y^2}{9} = 1\\) là Hypebol."],["Ví dụ 3: Nhận diện Parabol","\\(y^2 - 8x = 0 \\Leftrightarrow y^2 = 8x\\) là Parabol có \\(p = 4\\)."],["Ví dụ 4: Lập hệ tìm a, b","Qua 2 điểm: đặt \\(u = 1/a^2, v = 1/b^2\\) rồi giải hệ bậc nhất 2 ẩn bằng MENU 9-1-2."]],"checks":[{"q":"Phương trình \\(x^2 + 4y^2 = 16\\) biểu diễn đường cong nào sau đây?","o":["Đường Elip","Đường Hypebol","Đường Parabol","Đường tròn"],"a":0,"e":"Chia 16: x^2/16 + y^2/4 = 1 -\u003e Đường Elip."},{"q":"Phương trình \\(x^2 - 4y^2 = 16\\) biểu diễn đường cong nào sau đây?","o":["Đường Hypebol","Đường Elip","Đường Parabol","Hai đường thẳng"],"a":0,"e":"Chia 16: x^2/16 - y^2/4 = 1 -\u003e Đường Hypebol."},{"q":"Phương trình \\(y^2 = 10x\\) biểu diễn đường cong nào?","o":["Đường Parabol có tham số tiêu \\(p = 5\\)","Đường Parabol có \\(p = 10\\)","Đường Hypebol","Đường Elip"],"a":0,"e":"2p = 10 =\u003e p = 5 -\u003e Parabol có p = 5."},{"q":"Để tìm phương trình Elip \\(\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1\\) đi qua 2 điểm cho trước, ta đặt \\(u = \\frac{1}{a^2}, v = \\frac{1}{b^2}\\) rồi giải hệ bằng:","o":["MENU 9 -\u003e 1 -\u003e 2","MENU 9 -\u003e 2 -\u003e 2","MENU 8","MENU 5"],"a":0,"e":"Giải hệ phương trình bậc nhất 2 ẩn u, v bằng MENU 9-1-2."},{"q":"Đường conic nào sau đây có hai đường tiệm cận?","o":["Đường Hypebol","Đường Elip","Đường Parabol","Đường tròn"],"a":0,"e":"Chỉ có đường Hypebol mới có đường tiệm cận."}]}];
+const PRACTICE = [{"q":"Cho Elip \\((E): \\frac{x^2}{25} + \\frac{y^2}{9} = 1\\). Tiêu cự của Elip là:","o":["8","4","10","6"],"a":0,"e":"c^2 = 25 - 9 = 16 =\u003e c = 4 -\u003e Tiêu cự 2c = 8."},{"q":"Độ dài trục lớn và trục nhỏ của Elip \\(\\frac{x^2}{100} + \\frac{y^2}{64} = 1\\) lần lượt là:","o":["20 và 16","10 và 8","100 và 64","16 và 12"],"a":0,"e":"2a = 20, 2b = 16."},{"q":"Tâm sai của Elip \\(\\frac{x^2}{25} + \\frac{y^2}{16} = 1\\) bằng:","o":["\\(3/5\\)","\\(4/5\\)","\\(5/3\\)","\\(9/25\\)"],"a":0,"e":"c = 3, a = 5 -\u003e e = 3/5."},{"q":"Cho Hypebol \\((H): \\frac{x^2}{16} - \\frac{y^2}{9} = 1\\). Tiêu cự của Hypebol là:","o":["10","5","8","6"],"a":0,"e":"c^2 = 16 + 9 = 25 =\u003e c = 5 -\u003e 2c = 10."},{"q":"Phương trình hai đường tiệm cận của Hypebol \\(\\frac{x^2}{9} - \\frac{y^2}{25} = 1\\) là:","o":["\\(y = \\pm \\frac{5}{3}x\\)","\\(y = \\pm \\frac{3}{5}x\\)","\\(y = \\pm \\frac{25}{9}x\\)","\\(y = \\pm \\frac{9}{25}x\\)"],"a":0,"e":"y = ±(b/a)x = ±(5/3)x."},{"q":"Tâm sai của Hypebol \\(\\frac{x^2}{16} - \\frac{y^2}{9} = 1\\) bằng:","o":["\\(5/4\\)","\\(4/5\\)","\\(5/3\\)","\\(3/4\\)"],"a":0,"e":"c = 5, a = 4 -\u003e e = 5/4."},{"q":"Tiêu điểm của Parabol \\(y^2 = 8x\\) là:","o":["\\(F(2; 0)\\)","\\(F(4; 0)\\)","\\(F(0; 2)\\)","\\(F(-2; 0)\\)"],"a":0,"e":"2p = 8 =\u003e p = 4 =\u003e F(2; 0)."},{"q":"Phương trình đường chuẩn của Parabol \\(y^2 = 12x\\) là:","o":["\\(x = -3\\)","\\(x = 3\\)","\\(y = -3\\)","\\(x = -6\\)"],"a":0,"e":"2p = 12 =\u003e p = 6 =\u003e x = -3."},{"q":"Phương trình chính tắc của Parabol có tiêu điểm \\(F(4; 0)\\) là:","o":["\\(y^2 = 16x\\)","\\(y^2 = 8x\\)","\\(y^2 = 4x\\)","\\(x^2 = 16y\\)"],"a":0,"e":"p/2 = 4 =\u003e p = 8 =\u003e y^2 = 16x."},{"q":"Tâm sai của một đường Parabol luôn bằng:","o":["1","0","Lớn hơn 1","Nhỏ hơn 1"],"a":0,"e":"Parabol có e = 1."},{"q":"Phương trình chính tắc của Elip có tiêu cự bằng 6 và đi qua điểm \\(A(5; 0)\\) là:","o":["\\(\\frac{x^2}{25} + \\frac{y^2}{16} = 1\\)","\\(\\frac{x^2}{25} + \\frac{y^2}{9} = 1\\)","\\(\\frac{x^2}{16} + \\frac{y^2}{25} = 1\\)","\\(\\frac{x^2}{25} - \\frac{y^2}{16} = 1\\)"],"a":0,"e":"a = 5, c = 3 =\u003e b^2 = 25 - 9 = 16 -\u003e x^2/25 + y^2/16 = 1."},{"q":"Một đèn pin có chóa phản xạ hình parabol sâu 4 cm và đường kính miệng 16 cm. Vị trí đặt bóng đèn (tiêu điểm) cách đỉnh chóa là:","o":["4 cm","2 cm","8 cm","1 cm"],"a":0,"e":"Mép tại (4; 8). y^2 = 2px =\u003e 64 = 8p =\u003e p = 8 =\u003e p/2 = 4 cm."}];
+const QUIZ_MC = [{"q":"Tiêu cự của Elip \\(\\frac{x^2}{169} + \\frac{y^2}{25} = 1\\) bằng:","o":["24","12","13","5"],"a":0,"e":"c^2 = 169 - 25 = 144 =\u003e c = 12 -\u003e 2c = 24."},{"q":"Độ dài trục lớn của Elip \\(\\frac{x^2}{49} + \\frac{y^2}{16} = 1\\) là:","o":["14","7","8","4"],"a":0,"e":"2a = 14."},{"q":"Tâm sai của Hypebol \\(\\frac{x^2}{25} - \\frac{y^2}{144} = 1\\) bằng:","o":["\\(13/5\\)","\\(5/13\\)","\\(12/5\\)","\\(13/12\\)"],"a":0,"e":"c^2 = 25 + 144 = 169 =\u003e c = 13, a = 5 -\u003e e = 13/5."},{"q":"Tiêu điểm của Parabol \\(y^2 = 20x\\) là:","o":["\\(F(5; 0)\\)","\\(F(10; 0)\\)","\\(F(0; 5)\\)","\\(F(-5; 0)\\)"],"a":0,"e":"2p = 20 =\u003e p = 10 =\u003e F(5; 0)."},{"q":"Phương trình đường chuẩn của Parabol \\(y^2 = 4x\\) là:","o":["\\(x = -1\\)","\\(x = 1\\)","\\(y = -1\\)","\\(x = -2\\)"],"a":0,"e":"2p = 4 =\u003e p = 2 =\u003e x = -1."},{"q":"Phương trình hai đường tiệm cận của Hypebol \\(\\frac{x^2}{4} - \\frac{y^2}{9} = 1\\) là:","o":["\\(y = \\pm \\frac{3}{2}x\\)","\\(y = \\pm \\frac{2}{3}x\\)","\\(y = \\pm \\frac{9}{4}x\\)","\\(y = \\pm \\frac{4}{9}x\\)"],"a":0,"e":"y = ±(3/2)x."},{"q":"Đường conic nào sau đây có tâm sai \\(e = 0.8\\)?","o":["Đường Elip","Đường Hypebol","Đường Parabol","Đường tròn"],"a":0,"e":"e = 0.8 \u003c 1 -\u003e Elip."},{"q":"Điểm M thuộc Elip \\(\\frac{x^2}{36} + \\frac{y^2}{20} = 1\\) luôn có tổng khoảng cách \\(MF_1 + MF_2\\) bằng:","o":["12","6","8","10"],"a":0,"e":"2a = 12."},{"q":"Hypebol có hai tiêu điểm \\(F_1(-5; 0), F_2(5; 0)\\) và đi qua điểm \\(A(4; 0)\\) có phương trình là:","o":["\\(\\frac{x^2}{16} - \\frac{y^2}{9} = 1\\)","\\(\\frac{x^2}{16} + \\frac{y^2}{9} = 1\\)","\\(\\frac{x^2}{25} - \\frac{y^2}{16} = 1\\)","\\(\\frac{x^2}{9} - \\frac{y^2}{16} = 1\\)"],"a":0,"e":"a = 4, c = 5 =\u003e b^2 = 25 - 16 = 9 -\u003e x^2/16 - y^2/9 = 1."},{"q":"Tham số tiêu p của Parabol \\(y^2 = 14x\\) bằng:","o":["7","14","3.5","28"],"a":0,"e":"2p = 14 =\u003e p = 7."},{"q":"Tọa độ 4 đỉnh của Elip \\(\\frac{x^2}{25} + \\frac{y^2}{16} = 1\\) là:","o":["\\((\\pm 5; 0)\\) và \\((0; \\pm 4)\\)","\\((\\pm 4; 0)\\) và \\((0; \\pm 5)\\)","\\((\\pm 3; 0)\\) và \\((0; \\pm 4)\\)","\\((\\pm 5; 0)\\) và \\((0; \\pm 3)\\)"],"a":0,"e":"A(±5; 0) và B(0; ±4)."},{"q":"Khoảng cách giữa hai đường chuẩn của Elip bằng:","o":["\\(\\frac{2a}{e}\\)","\\(2a\\)","\\(2c\\)","\\(2b\\)"],"a":0,"e":"x = ±a/e -\u003e khoảng cách là 2a/e."}];
+const QUIZ_TF = [{"context":"Cho đường Elip \\((E): \\frac{x^2}{25} + \\frac{y^2}{16} = 1\\).","items":[{"q":"Độ dài trục lớn bằng 10 và độ dài trục nhỏ bằng 8.","a":true,"e":"a = 5 =\u003e 2a = 10; b = 4 =\u003e 2b = 8."},{"q":"Tiêu cự của Elip bằng 6.","a":true,"e":"c = sqrt(25 - 16) = 3 =\u003e 2c = 6."},{"q":"Tâm sai của Elip là \\(e = 0.6\\).","a":true,"e":"e = c/a = 3/5 = 0.6."},{"q":"Diện tích hình chữ nhật cơ sở của Elip bằng 80.","a":true,"e":"S = 4ab = 4 * 5 * 4 = 80."}]},{"context":"Cho đường Hypebol \\((H): \\frac{x^2}{9} - \\frac{y^2}{16} = 1\\).","items":[{"q":"Độ dài trục thực bằng 6 và độ dài trục ảo bằng 8.","a":true,"e":"2a = 6, 2b = 8."},{"q":"Tiêu cự của Hypebol bằng 10.","a":true,"e":"c^2 = 9 + 16 = 25 =\u003e c = 5 =\u003e 2c = 10."},{"q":"Phương trình hai đường tiệm cận là \\(y = \\pm \\frac{4}{3}x\\).","a":true,"e":"y = ±(b/a)x = ±(4/3)x."},{"q":"Tâm sai của Hypebol là \\(e = \\frac{3}{5}\\).","a":false,"e":"e = c/a = 5/3 \u003e 1 (không thể bằng 3/5)."}]},{"context":"Cho đường Parabol \\((P): y^2 = 12x\\).","items":[{"q":"Tham số tiêu của Parabol là \\(p = 6\\).","a":true,"e":"2p = 12 =\u003e p = 6."},{"q":"Tọa độ tiêu điểm là \\(F(3; 0)\\).","a":true,"e":"F(p/2; 0) = F(3; 0)."},{"q":"Phương trình đường chuẩn là \\(x + 3 = 0\\).","a":true,"e":"x = -p/2 = -3 \u003c=\u003e x + 3 = 0."},{"q":"Điểm \\(M(3; 6)\\) thuộc Parabol và có bán kính qua tiêu \\(MF = 6\\).","a":true,"e":"6^2 = 12(3) = 36 (đúng); MF = x + p/2 = 3 + 3 = 6."}]},{"context":"Một chảo thu sóng truyền hình vệ tinh có dạng hình parabol tròn xoay, đường kính miệng là 120 cm và chiều sâu là 30 cm.","items":[{"q":"Nếu chọn gốc tọa độ O tại đỉnh chảo, phương trình parabol có dạng \\(y^2 = 2px\\).","a":true,"e":"Đúng dạng chính tắc."},{"q":"Tọa độ mép của chảo là \\((30; 60)\\).","a":true,"e":"Sâu x = 30cm, bán kính y = 120/2 = 60cm."},{"q":"Tham số tiêu của parabol là \\(p = 60\\text{ cm}\\).","a":true,"e":"60^2 = 2p(30) =\u003e 3600 = 60p =\u003e p = 60."},{"q":"Đầu thu sóng (tiêu điểm F) cần được lắp cách đáy chảo một khoảng bằng 30 cm.","a":true,"e":"Khoảng cách = p/2 = 30 cm."}]}];
+const QUIZ_SA = [{"q":"Cho Elip \\(\\frac{x^2}{64} + \\frac{y^2}{28} = 1\\). Tính tiêu cự 2c của Elip.","accepted":["12","2c = 12"],"exp":"c^2 = 64 - 28 = 36 =\u003e c = 6 -\u003e Tiêu cự 2c = 12."},{"q":"Cho Hypebol \\(\\frac{x^2}{25} - \\frac{y^2}{11} = 1\\). Tính tiêu cự 2c của Hypebol.","accepted":["12","2c = 12"],"exp":"c^2 = 25 + 11 = 36 =\u003e c = 6 -\u003e Tiêu cự 2c = 12."},{"q":"Tìm hoành độ tiêu điểm F của Parabol \\(y^2 = 16x\\).","accepted":["4","x = 4"],"exp":"2p = 16 =\u003e p = 8 =\u003e F(4; 0) -\u003e Hoành độ = 4."},{"q":"Tính tâm sai e của Elip \\(\\frac{x^2}{100} + \\frac{y^2}{64} = 1\\).","accepted":["0.6","3/5"],"exp":"c = sqrt(100 - 64) = 6 =\u003e e = 6/10 = 0.6."},{"q":"Tính khoảng cách từ tiêu điểm F đến đường chuẩn của Parabol \\(y^2 = 24x\\).","accepted":["12","p = 12"],"exp":"Khoảng cách bằng tham số tiêu p = 24 / 2 = 12."},{"q":"Một gương cầu parabol có tiêu cự (khoảng cách từ đỉnh đến tiêu điểm) bằng 5 cm. Tính tham số tiêu p của parabol.","accepted":["10","p = 10"],"exp":"p/2 = 5 =\u003e p = 10 cm."}];
+
+/* ==================== CONTROLLERS ==================== */
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = '#7eeeff';
+  } else {
+    st_profile.textContent = 'Chưa lưu';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  const p = getProfile();
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => {
+    const opts = w.o || w.options || w.opts || [];
+    return `<div class="card" style="margin:10px 0">
+      <b>Tình huống ${i+1}:</b> ${w.q || w.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => {
+          const isSel = saved[i] === oi;
+          return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+            <span class="letter">${String.fromCharCode(65+oi)}</span>
+            <span class="text">${opt}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    const title = u.title || u.t || `Đơn vị kiến thức ${idx+1}`;
+    const src = u.src || "SGK Cánh Diều / KNTT / CTST";
+    const core = u.core || u.theory || "";
+    const formula = u.formula || "\\[\\text{Công thức cốt lõi}\\]";
+    const note = u.note || "Ghi nhớ phương pháp giải và các trường hợp đặc biệt.";
+    const exList = (u.ex || u.examples || []).map(e => Array.isArray(e) ? e : [e.title || "Ví dụ mẫu", (e.content ? `<b>Đề bài:</b> ${e.content}<br>` : "") + `<b>Lời giải:</b> ${e.solution || e.sol || ""}`]);
+    const checkList = (u.checks || u.qcs || []).map(c => ({
+      q: c.q || c.prompt || "",
+      o: c.o || c.options || c.opts || [],
+      a: (c.a !== undefined ? c.a : c.ans),
+      e: c.e || c.exp || c.explain || c.fb || ""
+    }));
+
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${title}</b>
+          <small>${src} • ${exList.length} Ví dụ • ${checkList.length} Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <div>${core}</div>
+        <div class="formula">${formula}</div>
+        <div class="callout warn">${note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 CÁC VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${exList.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${checkList.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  const checkList = (u.checks || u.qcs || []).map(c => ({
+    q: c.q || c.prompt || "",
+    o: c.o || c.options || c.opts || [],
+    a: (c.a !== undefined ? c.a : c.ans),
+    e: c.e || c.exp || c.explain || c.fb || ""
+  }));
+  let correct = 0;
+  checkList.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span class="qa-pass">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span class="qa-fail">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: checkList.length || 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => {
+    const tag = p.tag || (i < 4 ? "Nhận biết" : (i < 8 ? "Thông hiểu" : "Vận dụng"));
+    const opts = p.o || p.options || p.opts || [];
+    const ans = (p.a !== undefined ? p.a : p.ans);
+    const exp = p.e || p.explain || p.exp || p.fb || "";
+    return `<div class="card" style="margin:10px 0" id="prCard${i}">
+      <b>Câu ${i+1} [${tag}]:</b> ${p.q || p.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === ans ? 'correct' : 'wrong') : ''}">
+          <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+      <div id="prFb${i}" style="margin-top:6px">
+        ${saved[i] ? `<div class="callout ${saved[i].sel === ans ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === ans ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+ans)})<br><small>${exp}</small></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  const ans = (p.a !== undefined ? p.a : p.ans);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === ans };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => {
+    const opts = q.o || q.options || q.opts || [];
+    return `<div class="card" style="margin:8px 0">
+      <b>Câu ${i+1}:</b> ${q.q || q.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option">
+          <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => {
+    const ctx = q.context || q.prompt || "";
+    const items = q.items || [];
+    return `<div class="card" style="margin:8px 0">
+      <p><b>Câu ${i+1}:</b> ${ctx}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+        ${items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+          <span style="font-size:14px">${it.text || it.t || ""}</span>
+          <div style="display:flex;gap:8px">
+            <label class="tf-pill tf-true ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> ✓ Đúng
+            </label>
+            <label class="tf-pill tf-false ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> ✗ Sai
+            </label>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q || q.prompt || ""}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án số..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  // P1 Calculation
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const ans = (q.a !== undefined ? q.a : q.ans);
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === ans) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  // P2 Calculation
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    const items = q.items || [];
+    items.forEach((it, ii) => {
+      const expected = (it.ans === true || it.ans === 1 || it.ans === "1" ? 1 : 0);
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === expected) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  // P3 Calculation
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    const accepted = q.accepted || (Array.isArray(q.ans) ? q.ans : [String(q.ans)]);
+    if(accepted.some(acc => String(acc).trim().toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  
+  // ⚡ TỰ ĐỘNG ĐỒNG BỘ NGẦM VỀ GOOGLE SHEETS
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    code: p.code || '',
+    lesson: document.querySelector('.lesson-title-line') ? document.querySelector('.lesson-title-line').innerText : 'Toán E-Learning',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}. Hãy kiểm tra kết nối mạng.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU bài học này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại bài học thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+function autoFitGoals(){
+  const goalGrid = document.getElementById('goalGrid');
+  if(!goalGrid) return;
+  const cards = goalGrid.querySelectorAll('.goal-card');
+  const count = cards.length;
+  if(count === 0) return;
+  let maxLen = 0;
+  cards.forEach(c => {
+    const p = c.querySelector('.goal-text');
+    if(p && p.textContent.length > maxLen) maxLen = p.textContent.length;
+  });
+  let fontSize = '13px', lineHeight = '1.45', padding = '10px 12px';
+  if(count <= 4){
+    if(maxLen > 140){ fontSize = '12px'; lineHeight = '1.38'; padding = '8px 10px'; }
+    else if(maxLen > 90){ fontSize = '13px'; lineHeight = '1.45'; padding = '10px 12px'; }
+    else { fontSize = '14px'; lineHeight = '1.5'; padding = '12px 14px'; }
+  }
+  cards.forEach(c => {
+    c.style.padding = padding;
+    const p = c.querySelector('.goal-text');
+    if(p){ p.style.fontSize = fontSize; p.style.lineHeight = lineHeight; }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  autoFitGoals();
+  setTimeout(() => {
+    // Math Lab ready
+    typeset();
+    autoFitGoals();
+  }, 120);
+});
+window.addEventListener('resize', autoFitGoals);
+</script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CỔNG ÔN TẬP TỐT NGHIỆP THPT & ĐGNL HCM • Thầy Phạm Quốc Cường</title>
+<style>
+:root{
+  --bg:#050d18;--bg2:#081627;--panel:#0c2238;--panel2:#102b46;--line:#224666;
+  --text:#f1f7ff;--muted:#9ab5cb;--cyan:#50e4ff;--gold:#ffd559;--green:#4ee2b0;
+  --red:#ff7a91;--violet:#bb95ff;--shadow:0 20px 50px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 15% 0%,rgba(80,228,255,.09),transparent 28%),
+  radial-gradient(circle at 85% 10%,rgba(187,149,255,.08),transparent 28%),
+  linear-gradient(180deg,#040a13,#071423 45%,#050e19);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15.5px;min-height:100vh;display:flex;flex-direction:column
+}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{max-width:1300px;margin:auto;padding:22px 18px;width:100%;flex:1}
+
+/* HEADER */
+.portal-header{
+  display:flex;justify-content:space-between;align-items:center;padding:16px 22px;
+  background:rgba(12,32,54,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid #244b6e;border-radius:20px;box-shadow:var(--shadow);margin-bottom:24px;flex-wrap:wrap;gap:12px
+}
+.brand-group{display:flex;align-items:center;gap:14px}
+.brand-logo{
+  width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0e7592,#1ee8d3);
+  display:grid;place-items:center;font-size:23px;font-weight:950;color:#031422;box-shadow:0 6px 20px rgba(30,232,211,.3)
+}
+.brand-info h1{margin:0;font-size:16px;font-weight:900;color:var(--cyan);letter-spacing:.6px}
+.brand-info p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.teacher-badge{
+  padding:7px 16px;background:linear-gradient(135deg,#09233a,#0d3252);border:1px solid #2f5a7d;border-radius:999px;
+  font-size:12.5px;font-weight:900;color:var(--gold);display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 15px rgba(0,0,0,.25)
+}
+.teacher-badge span{color:#6aeaff;font-weight:750}
+
+/* HERO BANNER */
+.portal-hero{
+  text-align:center;padding:32px 20px;background:linear-gradient(145deg,rgba(13,38,64,.92),rgba(8,24,43,.92));
+  border:1px solid #244c6e;border-radius:22px;box-shadow:var(--shadow);margin-bottom:28px;position:relative;overflow:hidden
+}
+.portal-hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(80,228,255,.1);right:-80px;top:-90px;pointer-events:none}
+.hero-kicker{font-size:11.5px;font-weight:950;color:var(--cyan);letter-spacing:1.8px;text-transform:uppercase}
+.hero-title{font-size:clamp(22px,3.5vw,36px);font-weight:950;margin:8px 0 10px;line-height:1.2;color:#fff}
+.hero-desc{max-width:850px;margin:0 auto;color:#c7deee;line-height:1.6;font-size:14px}
+
+/* ==================== HOME PORTAL TILES (3 BIG CARDS) ==================== */
+.portal-entry-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:30px
+}
+.entry-card{
+  background:linear-gradient(145deg,#0c253d,#081b2d);border:1px solid #224d72;border-radius:22px;
+  padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;
+  transition:all .28s ease;box-shadow:var(--shadow);position:relative;overflow:hidden
+}
+.entry-card:hover{
+  transform:translateY(-5px);border-color:#50e4ff;box-shadow:0 18px 40px rgba(80,228,255,.2)
+}
+.entry-card.gold:hover{
+  border-color:#ffd559;box-shadow:0 18px 40px rgba(255,213,89,.2)
+}
+.entry-card.violet:hover{
+  border-color:#bb95ff;box-shadow:0 18px 40px rgba(187,149,255,.25)
+}
+
+.entry-icon-box{
+  width:56px;height:56px;border-radius:16px;background:#10314f;border:1px solid #2b5d86;
+  display:grid;place-items:center;font-size:26px;margin-bottom:16px
+}
+.entry-card.gold .entry-icon-box{background:#26200a;border-color:#6c581e}
+.entry-card.violet .entry-icon-box{background:#221336;border-color:#5c358f}
+
+.entry-title{font-size:18px;font-weight:950;color:#fff;margin:0 0 8px;letter-spacing:.3px}
+.entry-card.cyan .entry-title{color:#50e4ff}
+.entry-card.gold .entry-title{color:#ffd559}
+.entry-card.violet .entry-title{color:#caa9ff}
+.entry-desc{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+
+.entry-btn-action{
+  margin-top:20px;padding-top:14px;border-top:1px solid #1a3c5b;display:flex;justify-content:space-between;align-items:center;
+  font-size:12.5px;font-weight:950;color:#fff
+}
+.entry-arrow{
+  width:30px;height:30px;border-radius:50%;background:#133758;display:grid;place-items:center;
+  color:#50e4ff;font-size:13px;transition:.2s
+}
+.entry-card:hover .entry-arrow{transform:translateX(4px);background:linear-gradient(135deg,#168297,#21d7c3);color:#031622}
+.entry-card.gold:hover .entry-arrow{background:linear-gradient(135deg,#e5b82e,#ffd966);color:#0a1824}
+.entry-card.violet:hover .entry-arrow{background:linear-gradient(135deg,#8951d8,#ca9cff);color:#0e041c}
+
+/* ==================== SUB-VIEWS CONTROLS ==================== */
+.view-nav-bar{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;
+  background:#091f34;border:1px solid #204769;border-radius:18px;padding:10px 16px;flex-wrap:wrap;gap:12px
+}
+.btn-back-home{
+  border:1px solid #2a5578;background:#0d2842;color:#d7ebfa;padding:8px 16px;
+  border-radius:10px;font-weight:900;font-size:13px;display:inline-flex;align-items:center;gap:6px;transition:.2s
+}
+.btn-back-home:hover{background:#133b61;border-color:#50e4ff;color:#fff}
+
+.sub-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.sub-btn{
+  border:1px solid #234968;background:#0c243c;color:#aecdde;padding:9px 18px;
+  border-radius:10px;font-weight:900;font-size:13.5px;transition:.2s
+}
+.sub-btn:hover{background:#113454;color:#fff}
+.sub-btn.active{
+  background:linear-gradient(135deg,#e5b82e,#ffe694);color:#0a1824;border-color:#f5da71;font-weight:950
+}
+.search-box{display:flex;align-items:center;gap:8px;background:#051423;border:1px solid #1f4565;border-radius:10px;padding:7px 14px;min-width:260px}
+.search-box input{background:transparent;border:none;color:#fff;outline:none;font-size:13px;width:100%}
+.search-box input::placeholder{color:#628196}
+
+/* SECTION HEADER */
+.section-block{margin-bottom:26px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;
+  border-bottom:1px solid #1e4261;flex-wrap:wrap;gap:8px
+}
+.section-title{font-size:16px;font-weight:950;color:var(--gold);text-transform:uppercase;letter-spacing:.6px}
+
+/* GRID CARDS */
+.grid-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:14px}
+.card{
+  background:linear-gradient(145deg,#0a2136,#071829);border:1px solid #204564;border-radius:16px;
+  padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;transition:all .22s ease
+}
+.card:hover{transform:translateY(-3px);border-color:#4ae0fe;box-shadow:0 12px 30px rgba(74,224,254,.15)}
+.card.violet-card:hover{border-color:#ca9eff;box-shadow:0 12px 30px rgba(202,158,255,.18)}
+
+.card-top{display:flex;align-items:flex-start;gap:12px}
+.card-num{
+  width:36px;height:36px;border-radius:11px;background:#0f2b46;border:1px solid #2d5575;
+  display:grid;place-items:center;font-weight:950;color:var(--cyan);font-size:13px;flex-shrink:0
+}
+.card-num.gold{background:#261f0a;border-color:#6c551c;color:var(--gold)}
+.card-num.violet{background:#231438;border-color:#5c358f;color:#caa9ff}
+.card-details h3{margin:0 0 5px;font-size:14.5px;font-weight:900;line-height:1.4;color:#fff}
+.card-details p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+.card-bottom{margin-top:14px;padding-top:12px;border-top:1px solid #163650;display:flex;justify-content:space-between;align-items:center}
+.btn-launch{
+  display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#157398,#1fc7b4);
+  color:#031522;font-weight:950;font-size:12px;padding:7px 14px;border-radius:9px;border:none;
+  box-shadow:0 4px 14px rgba(31,199,180,.25);transition:.2s
+}
+.btn-launch:hover{transform:scale(1.03);box-shadow:0 6px 18px rgba(31,199,180,.45)}
+.btn-exam{
+  background:linear-gradient(135deg,#e5b82e,#ffd966);color:#0a1824;box-shadow:0 4px 14px rgba(229,184,46,.25)
+}
+.btn-dgnl{
+  background:linear-gradient(135deg,#8951d8,#ca9cff);color:#0e041c;box-shadow:0 4px 14px rgba(202,156,255,.3)
+}
+.status-tag{font-size:11.5px;font-weight:850;color:var(--green)}
+.btn-back-root{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:12px;
+  background:linear-gradient(135deg,#103352,#0a2239);border:1px solid #36b0d9;color:#7eeeff;
+  font-size:12.5px;font-weight:900;box-shadow:0 4px 14px rgba(54,176,217,.22);transition:.2s;white-space:nowrap
+}
+.btn-back-root:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);border-color:#7eeeff;color:#041624;transform:translateY(-1px)
+}
+
+/* FOOTER */
+.portal-footer{
+  text-align:center;padding:22px;color:var(--muted);font-size:12.5px;border-top:1px solid #19364f;
+  background:#040b15;margin-top:auto
+}
+
+@media(max-width:980px){
+  .portal-entry-grid{grid-template-columns:1fr}
+  .grid-cards{grid-template-columns:1fr}
+  .view-nav-bar{flex-direction:column;align-items:stretch}
+  .search-box{min-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- HEADER -->
+  <header class="portal-header">
+    <div class="brand-group">
+      <div class="brand-logo">∑</div>
+      <div class="brand-info">
+        <h1>CỔNG ÔN TẬP TỐT NGHIỆP THPT & ĐGNL HCM</h1>
+        <p>HỆ THỐNG TỔNG ÔN TOÀN DIỆN & LUYỆN ĐỀ ĐÁNH GIÁ NĂNG LỰC • CHƯƠNG TRÌNH GDPT</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="teacher-badge">👨‍🏫 GV: Thầy Phạm Quốc Cường <span>• Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang)</span></div>
+      <a href="../index.html" class="btn-back-root" title="Quay về Cổng Tổng E-Learning">⬅ 🏛️ CỔNG TỔNG</a>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="portal-hero">
+    <div class="hero-kicker">CHƯƠNG TRÌNH GIÁO DỤC PHỔ THÔNG • BỘ GIÁO DỤC VÀ ĐÀO TẠO</div>
+    <h2 class="hero-title">CỔNG ÔN TẬP TRỰC TUYẾN MÔN TOÁN</h2>
+    <p class="hero-desc">Hệ thống ôn luyện toàn diện: Luyện tập theo chủ đề & chuyên đề phân tầng kiến thức, phòng thi thử Tốt nghiệp THPT và phòng luyện thi Đánh giá năng lực ĐHQG-HCM chuẩn cấu trúc quy chế.</p>
+  </section>
+
+  <!-- ==================== TRẠNG THÁI 1: TRANG CHỦ (3 CỔNG LỚN) ==================== -->
+  <section id="viewHomePortal" class="portal-entry-grid">
+    <!-- CỔNG 1 -->
+    <div class="entry-card cyan" onclick="openMode('practice')">
+      <div>
+        <div class="entry-icon-box">📚</div>
+        <h3 class="entry-title">LUYỆN TẬP THEO CHỦ ĐỀ</h3>
+        <p class="entry-desc">Ôn luyện kiến thức cốt lõi theo 8 Chủ đề lớn bao quát toàn bộ 3 năm THPT và 48 Chuyên đề phân dạng chi tiết từ cơ bản đến nâng cao.</p>
+      </div>
+      <div class="entry-btn-action">
+        <span>VÀO KHÔNG GIAN LUYỆN TẬP</span>
+        <div class="entry-arrow">➔</div>
+      </div>
+    </div>
+
+    <!-- CỔNG 2 -->
+    <div class="entry-card gold" onclick="openMode('mock')">
+      <div>
+        <div class="entry-icon-box">⏱️</div>
+        <h3 class="entry-title">ÔN TẬP THEO ĐỀ MINH HỌA</h3>
+        <p class="entry-desc">Hệ thống 30 đề thi thử trực tuyến chuẩn định dạng cấu trúc 3 Phần mới của Bộ GD&ĐT (90 phút) có đồng hồ bấm giờ và lời giải chi tiết.</p>
+      </div>
+      <div class="entry-btn-action">
+        <span>VÀO PHÒNG THI THỬ TN THPT</span>
+        <div class="entry-arrow">➔</div>
+      </div>
+    </div>
+
+    <!-- CỔNG 3: ĐGNL HCM -->
+    <div class="entry-card violet" onclick="openMode('dgnl')">
+      <div>
+        <div class="entry-icon-box">🎯</div>
+        <h3 class="entry-title">ÔN TẬP ĐGNL HCM</h3>
+        <p class="entry-desc">Ngân hàng đề ôn luyện thi Đánh giá Năng lực ĐHQG-HCM (150 phút • 120 câu hỏi trắc nghiệm), tự động tính số câu đúng / 120 câu.</p>
+      </div>
+      <div class="entry-btn-action">
+        <span>VÀO PHÒNG THI THỬ ĐGNL HCM</span>
+        <div class="entry-arrow">➔</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TRẠNG THÁI 2: MENU LUYỆN TẬP ==================== -->
+  <main id="viewPractice" style="display:none">
+    <div class="view-nav-bar">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <button class="btn-back-home" onclick="backToHome()">⬅ Quay lại Trang chủ</button>
+        <div class="sub-tabs">
+          <button class="sub-btn active" id="subBtnTopics" onclick="switchSubTopic('big_topics')">🗂️ ÔN TẬP THEO CHỦ ĐỀ</button>
+          <button class="sub-btn" id="subBtnMicro" onclick="switchSubTopic('micro_topics')">🎯 ÔN TẬP THEO CHUYÊN ĐỀ</button>
+        </div>
+      </div>
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Gõ tìm kiếm dạng toán, Oxyz, Tích phân..." oninput="filterTopics()">
+      </div>
+    </div>
+
+    <!-- PHẦN A: 8 CHỦ ĐỀ LỚN -->
+    <div id="blockBigTopics" class="section-block">
+      <div class="section-head">
+        <div class="section-title">8 CHỦ ĐỀ LỚN CỐT LÕI</div>
+      </div>
+      <div class="grid-cards" id="bigTopicsGrid"></div>
+    </div>
+
+    <!-- PHẦN B: 48 CHUYÊN ĐỀ -->
+    <div id="blockMicroTopics" class="section-block" style="display:none">
+      <div class="section-head">
+        <div class="section-title">CÁC CHUYÊN ĐỀ PHÂN DẠNG CHI TIẾT</div>
+      </div>
+      <div class="grid-cards" id="microTopicsGrid"></div>
+    </div>
+  </main>
+
+  <!-- ==================== TRẠNG THÁI 3: MENU ĐỀ MINH HỌA TN THPT ==================== -->
+  <main id="viewMock" style="display:none">
+    <div class="view-nav-bar">
+      <button class="btn-back-home" onclick="backToHome()">⬅ Quay lại Trang chủ</button>
+      <div style="font-size:13px;color:var(--gold);font-weight:900">⏱️ Thời gian thi: 90 phút • 3 Phần 22 Câu hỏi chuẩn Bộ GD&ĐT</div>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title">DANH SÁCH 30 ĐỀ ÔN TẬP & THI THỬ MINH HỌA TN THPT</div>
+    </div>
+    <div class="grid-cards" id="mockExamsGrid"></div>
+  </main>
+
+  <!-- ==================== TRẠNG THÁI 4: MENU ĐGNL ĐHQG-HCM ==================== -->
+  <main id="viewDGNL" style="display:none">
+    <div class="view-nav-bar">
+      <button class="btn-back-home" onclick="backToHome()">⬅ Quay lại Trang chủ</button>
+      <div style="font-size:13px;color:#caa9ff;font-weight:900">⏱️ Thời gian thi: 150 phút • 120 Câu trắc nghiệm • Chấm đúng / 120 câu</div>
+    </div>
+
+    <div class="section-head">
+      <div class="section-title">NGÂN HÀNG ĐỀ THI THỬ ĐÁNH GIÁ NĂNG LỰC ĐHQG-HCM</div>
+    </div>
+    <div class="grid-cards" id="dgnlExamsGrid"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="portal-footer">
+    <p><b>HỆ THỐNG E-LEARNING & LUYỆN THI TỐT NGHIỆP THPT MÔN TOÁN • THẦY PHẠM QUỐC CƯỜNG</b></p>
+    <p style="margin:4px 0 0;font-size:11.5px">Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang) • Nền tảng học tập số chuẩn GDPT</p>
+  </footer>
+</div>
+
+<script>
+/* ==================== DATA DEFINITIONS ==================== */
+const BIG_TOPICS = [
+  { id: 1, title: "CHỦ ĐỀ 1: KHẢO SÁT HÀM SỐ & ỨNG DỤNG ĐẠO HÀM", desc: "Tính đơn điệu, cực trị, GTLN-GTNN, tiệm cận, bảng biến thiên, tương giao, tiếp tuyến và các bài toán tối ưu thực tiễn.", file: "LUYEN TAP/CHUDE_1_DAO_HAM_HAM_SO.html" },
+  { id: 2, title: "CHỦ ĐỀ 2: NGUYÊN HÀM, TÍCH PHÂN & ỨNG DỤNG", desc: "Bảng nguyên hàm cơ bản & mở rộng, phương pháp đổi biến, từng phần, diện tích hình phẳng, thể tích vật thể tròn xoay và chuyển động.", file: "LUYEN TAP/CHUDE_2_NGUYEN_HAM_TICH_PHAN.html" },
+  { id: 3, title: "CHỦ ĐỀ 3: VECTƠ & PHƯƠNG PHÁP TỌA ĐỘ TRONG KHÔNG GIAN OXYZ", desc: "Vectơ không gian, tọa độ điểm-vectơ, phương trình mặt phẳng, đường thẳng, mặt cầu, góc, khoảng cách và mô hình hóa thực tế.", file: "LUYEN TAP/CHUDE_3_TOA_DO_OXYZ.html" },
+  { id: 4, title: "CHỦ ĐỀ 4: THỐNG KÊ & XÁC SUẤT ĐIỀU KIỆN", desc: "Mẫu số liệu ghép nhóm (khoảng biến thiên, tứ phân vị, phương sai), xác suất có điều kiện, công thức xác suất toàn phần & Bayes.", file: "LUYEN TAP/CHUDE_4_THONG_KE_XAC_SUAT.html" },
+  { id: 5, title: "CHỦ ĐỀ 5: HÀM SỐ LƯỢNG GIÁC & PHƯƠNG TRÌNH LƯỢNG GIÁC", desc: "Công thức biến đổi lượng giác, khảo sát hàm số lượng giác chu kỳ, phương trình lượng giác cơ bản & bài toán thực tế.", file: "LUYEN TAP/CHUDE_5_LUONG_GIAC.html" },
+  { id: 6, title: "CHỦ ĐỀ 6: HÌNH HỌC KHÔNG GIAN & ĐO LƯỜNG ĐA DIỆN", desc: "Quan hệ song song, vuông góc, góc giữa đường thẳng và mặt phẳng, góc nhị diện, khoảng cách và thể tích khối chóp, lăng trụ.", file: "LUYEN TAP/CHUDE_6_HINH_HOC_KHONG_GIAN.html" },
+  { id: 7, title: "CHỦ ĐỀ 7: DÃY SỐ, CẤP SỐ CỘNG & CẤP SỐ NHÂN", desc: "Quy luật dãy số tăng/giảm/bị chặn, công thức số hạng tổng quát, tính tổng n số hạng, quy nạp toán học và bài toán kinh tế.", file: "LUYEN TAP/CHUDE_7_DAY_SO_CAP_SO.html" },
+  { id: 8, title: "CHỦ ĐỀ 8: HÀM SỐ MŨ - LOGARIT, PHƯƠNG TRÌNH & BẤT PHƯƠNG TRÌNH", desc: "Lũy thừa, logarit, tập xác định, đạo hàm, đồ thị hàm số mũ & logarit, phương pháp đặt ẩn phụ, đánh giá và bài toán tăng trưởng.", file: "LUYEN TAP/CHUDE_8_MU_LOGARIT.html" }
+];
+
+const MICRO_TOPICS = [
+  { id: 1, title: "CĐ 1: Tính đơn điệu của hàm số", desc: "Xét dấu đạo hàm f'(x), tìm khoảng đồng biến nghịch biến trên bảng biến thiên và đồ thị.", file: "LUYEN TAP/CHUYEN_DE_1.html" },
+  { id: 2, title: "CĐ 2: Cực trị của hàm số", desc: "Điểm cực đại, cực tiểu, giá trị cực trị, điều kiện cần và đủ của đạo hàm cấp 1, cấp 2.", file: "LUYEN TAP/CHUYEN_DE_2.html" },
+  { id: 3, title: "CĐ 3: Giá trị lớn nhất & nhỏ nhất của hàm số", desc: "Tìm Max - Min trên đoạn [a;b], trên khoảng (a;b) và ứng dụng thực tế.", file: "LUYEN TAP/CHUYEN_DE_3.html" },
+  { id: 4, title: "CĐ 4: Tiệm cận của đồ thị hàm số", desc: "Tiệm cận đứng, tiệm cận ngang, tiệm cận xiên của hàm phân thức hữu tỉ.", file: "LUYEN TAP/CHUYEN_DE_4.html" },
+  { id: 5, title: "CĐ 5: Nhận dạng đồ thị hàm số", desc: "Nhận dạng đồ thị hàm bậc ba, phân thức bậc nhất/bậc nhất, bậc hai/bậc nhất.", file: "LUYEN TAP/CHUYEN_DE_5.html" },
+  { id: 6, title: "CĐ 6: Điểm thuộc đồ thị & tương giao", desc: "Tìm tọa độ giao điểm, đếm số nghiệm phương trình dựa vào đồ thị hàm số.", file: "LUYEN TAP/CHUYEN_DE_6.html" },
+  { id: 7, title: "CĐ 7: Xác định dấu của tham số a, b, c, d", desc: "Đọc hệ số giao trục tung, hoành, tiệm cận, điểm uốn và cực trị để suy dấu.", file: "LUYEN TAP/CHUYEN_DE_7.html" },
+  { id: 8, title: "CĐ 8: Phương trình tiếp tuyến của đồ thị", desc: "Viết PTTT tại điểm, đi qua điểm, tiếp tuyến song song hoặc vuông góc.", file: "LUYEN TAP/CHUYEN_DE_8.html" },
+  { id: 9, title: "CĐ 9: Ứng dụng hàm số vào bài toán thực tế", desc: "Mô hình hóa chi phí, lợi nhuận, vận tốc, nồng độ thuốc theo thời gian.", file: "LUYEN TAP/CHUYEN_DE_9.html" },
+  { id: 10, title: "CĐ 10: Nguyên hàm cơ bản & phương pháp tính", desc: "Bảng nguyên hàm, nguyên hàm hàm hợp, đổi biến số và từng phần.", file: "LUYEN TAP/CHUYEN_DE_10.html" },
+  { id: 11, title: "CĐ 11: Tích phân & tính chất tích phân", desc: "Định nghĩa tích phân Newton-Leibniz, tính chất cộng đoạn, cận bằng nhau.", file: "LUYEN TAP/CHUYEN_DE_11.html" },
+  { id: 12, title: "CĐ 12: Ứng dụng tích phân tính diện tích & thể tích", desc: "Hình phẳng giới hạn bởi 2 đường cong, thể tích tròn xoay quanh trục Ox/Oy.", file: "LUYEN TAP/CHUYEN_DE_12.html" },
+  { id: 13, title: "CĐ 13: Vectơ và các phép toán trong không gian", desc: "Tổng, hiệu vectơ, tích vô hướng, quy tắc hình hộp, quy tắc trọng tâm.", file: "LUYEN TAP/CHUYEN_DE_13.html" },
+  { id: 14, title: "CĐ 14: Tọa độ điểm và tọa độ vectơ trong Oxyz", desc: "Hệ trục Oxyz, tọa độ điểm, vectơ, độ dài vectơ, tích vô hướng, góc 2 vectơ.", file: "LUYEN TAP/CHUYEN_DE_14.html" },
+  { id: 15, title: "CĐ 15: Phương trình mặt phẳng trong không gian", desc: "Vectơ pháp tuyến, viết PT mặt phẳng qua điểm, qua 3 điểm, song song/vuông góc.", file: "LUYEN TAP/CHUYEN_DE_15.html" },
+  { id: 16, title: "CĐ 16: Phương trình đường thẳng trong Oxyz", desc: "Vectơ chỉ phương, phương trình tham số, phương trình chính tắc của đường thẳng.", file: "LUYEN TAP/CHUYEN_DE_16.html" },
+  { id: 17, title: "CĐ 17: Phương trình mặt cầu", desc: "Xác định tâm I và bán kính R, viết PT mặt cầu qua điểm, tiếp xúc mặt phẳng.", file: "LUYEN TAP/CHUYEN_DE_17.html" },
+  { id: 18, title: "CĐ 18: Góc và khoảng cách trong Oxyz", desc: "Góc giữa 2 đt, đt và mp, 2 mp; khoảng cách từ điểm đến mp, khoảng cách giữa 2 đt.", file: "LUYEN TAP/CHUYEN_DE_18.html" },
+  { id: 19, title: "CĐ 19: Hàm số Mũ & Hàm số Logarit", desc: "Tập xác định, đạo hàm, sự biến thiên và đồ thị hàm số mũ, logarit.", file: "LUYEN TAP/CHUYEN_DE_19.html" },
+  { id: 20, title: "CĐ 20: Công thức lượng giác & Hàm số lượng giác", desc: "Công thức lượng giác, bảng giá trị đặc biệt, tính tuần hoàn, chu kỳ hàm số.", file: "LUYEN TAP/CHUYEN_DE_20.html" },
+  { id: 21, title: "CĐ 21: Dãy số, Cấp số cộng & Cấp số nhân", desc: "Công thức Un, Sn, tính chất các số hạng liên tiếp của CSC và CSN.", file: "LUYEN TAP/CHUYEN_DE_21.html" },
+  { id: 22, title: "CĐ 22: Phương trình Mũ & Logarit", desc: "Đưa về cùng cơ số, đặt ẩn phụ, logarit hóa, mũ hóa phương trình.", file: "LUYEN TAP/CHUYEN_DE_22.html" },
+  { id: 23, title: "CĐ 23: Bất phương trình Mũ & Logarit", desc: "Giải BPT mũ, logarit chú ý điều kiện cơ số lớn hơn hay nhỏ hơn 1.", file: "LUYEN TAP/CHUYEN_DE_23.html" },
+  { id: 24, title: "CĐ 24: Thống kê mẫu số liệu ghép nhóm", desc: "Số trung bình, trung vị, mốt, tứ phân vị, phương sai và độ lệch chuẩn.", file: "LUYEN TAP/CHUYEN_DE_24.html" },
+  { id: 25, title: "CĐ 25: Giới hạn dãy số, hàm số & Hàm số liên tục", desc: "Giới hạn vô cực, giới hạn tại điểm, khử dạng vô định 0/0 và tính liên tục.", file: "LUYEN TAP/CHUYEN_DE_25.html" },
+  { id: 26, title: "CĐ 26: Hoán vị, Chỉnh hợp & Tổ hợp", desc: "Quy tắc cộng, quy tắc nhân, sơ đồ cây, công thức Pn, An, Cn và nhị thức Newton.", file: "LUYEN TAP/CHUYEN_DE_26.html" },
+  { id: 27, title: "CĐ 27: Xác suất biến cố & Quy tắc tính xác suất", desc: "Không gian mẫu, biến cố đối, quy tắc cộng, nhân xác suất cho biến cố độc lập.", file: "LUYEN TAP/CHUYEN_DE_27.html" },
+  { id: 28, title: "CĐ 28: Quan hệ song song trong không gian", desc: "Đường thẳng song song mặt phẳng, 2 mặt phẳng song song, định lý Ta-lét.", file: "LUYEN TAP/CHUYEN_DE_28.html" },
+  { id: 29, title: "CĐ 29: Quan hệ vuông góc trong không gian", desc: "Đường thẳng vuông góc mặt phẳng, định lý 3 đường vuông góc, 2 mp vuông góc.", file: "LUYEN TAP/CHUYEN_DE_29.html" },
+  { id: 30, title: "CĐ 30: Thể tích khối chóp", desc: "Khối chóp có cạnh bên vuông góc đáy, mặt bên vuông góc đáy, chóp đều.", file: "LUYEN TAP/CHUYEN_DE_30.html" },
+  { id: 31, title: "CĐ 31: Thể tích khối lăng trụ & hình hộp", desc: "Lăng trụ đứng, lăng trụ đều, khối hộp chữ nhật, khối lập phương.", file: "LUYEN TAP/CHUYEN_DE_31.html" },
+  { id: 32, title: "CĐ 32: Hệ thức lượng trong tam giác", desc: "Định lý sin, định lý cos, công thức Heron, tính bán kính đường tròn nội/ngoại tiếp.", file: "LUYEN TAP/CHUYEN_DE_32.html" },
+  { id: 33, title: "CĐ 33: Phương trình đường thẳng trong mặt phẳng", desc: "Vectơ chỉ phương, pháp tuyến, PT tham số, tổng quát trong mặt phẳng Oxy.", file: "LUYEN TAP/CHUYEN_DE_33.html" },
+  { id: 34, title: "CĐ 34: Phương trình đường tròn trong mặt phẳng", desc: "Xác định tâm I, bán kính R, viết PT đường tròn qua 3 điểm, tiếp tuyến đường tròn.", file: "LUYEN TAP/CHUYEN_DE_34.html" },
+  { id: 35, title: "CĐ 35: Ba đường Conic (Elip, Hypebol, Parabol)", desc: "Phương trình chính tắc elip, hypebol, parabol, tiêu cự, tâm sai, bán kính qua tiêu.", file: "LUYEN TAP/CHUYEN_DE_35.html" },
+  { id: 36, title: "CĐ 36: Bài toán tổng hợp hàm số (Dạng Đúng/Sai)", desc: "4 mệnh đề phân tích toàn diện đồ thị f(x), f'(x), cực trị và tham số m.", file: "LUYEN TAP/CHUYEN_DE_36.html" },
+  { id: 37, title: "CĐ 37: Ứng dụng đạo hàm vào thực tiễn (Đúng/Sai)", desc: "Mô hình kinh tế, tối ưu hóa kích thước hộp chứa, chi phí sản xuất.", file: "LUYEN TAP/CHUYEN_DE_37.html" },
+  { id: 38, title: "CĐ 38: Ứng dụng tích phân tính diện tích, thể tích & chuyển động", desc: "Vận tốc v(t), gia tốc a(t), quãng đường s(t), diện tích hình phẳng & thể tích tròn xoay.", file: "LUYEN TAP/CHUYEN_DE_38.html" },
+  { id: 39, title: "CĐ 39: Mô hình hóa tọa độ Oxyz trong thực tiễn (Đúng/Sai)", desc: "Gắn hệ trục Oxyz vào nhà vòm, cầu treo, máy bay radar, trạm vệ tinh, góc & khoảng cách.", file: "LUYEN TAP/CHUYEN_DE_39.html" },
+  { id: 40, title: "CĐ 40: Thống kê & Phân tích mẫu số liệu ghép nhóm (Đúng/Sai)", desc: "Số trung bình, trung vị, tứ phân vị, mốt, phương sai, độ lệch chuẩn, phân tích dữ liệu thực tế.", file: "LUYEN TAP/CHUYEN_DE_40.html" },
+  { id: 41, title: "CĐ 41: Xác suất có điều kiện & Bayes", desc: "Xác suất có điều kiện, công thức nhân, công thức xác suất toàn phần & định lý Bayes.", file: "LUYEN TAP/CHUYEN_DE_41.html" },
+  { id: 42, title: "CĐ 42: Kỹ thuật trải phẳng không gian (Tìm quãng đường ngắn nhất)", desc: "Tìm đường đi ngắn nhất của chuyển động trên mặt phẳng đa diện, hình hộp, hình nón.", file: "LUYEN TAP/CHUYEN_DE_42.html" },
+  { id: 43, title: "CĐ 43: Kỹ thuật phục hồi hình ẩn & khối đa diện", desc: "Dựng thêm khối hộp, chóp mở rộng, tỉ số thể tích Simson và phương pháp bù trừ.", file: "LUYEN TAP/CHUYEN_DE_43.html" },
+  { id: 44, title: "CĐ 44: Đạo hàm giải bài toán tối ưu thực tiễn", desc: "Khảo sát hàm số 1 biến tối ưu chi phí, diện tích, thể tích và lợi nhuận kinh tế.", file: "LUYEN TAP/CHUYEN_DE_44.html" },
+  { id: 45, title: "CĐ 45: Vận dụng hệ BPT bậc nhất hai ẩn tối ưu", desc: "Quy hoạch tuyến tính, biểu diễn miền nghiệm đa giác và tìm cực trị biểu thức F(x,y).", file: "LUYEN TAP/CHUYEN_DE_45.html" },
+  { id: 46, title: "CĐ 46: Lãi suất ngân hàng & tăng trưởng lũy thừa", desc: "Lãi đơn, lãi kép, gửi tiết kiệm định kỳ, vay vốn trả góp và tăng trưởng vi sinh vật.", file: "LUYEN TAP/CHUYEN_DE_46.html" },
+  { id: 47, title: "CĐ 47: Lý thuyết đồ thị & Đường đi Hamilton - Euler", desc: "Đỉnh, cạnh, bậc đỉnh, chu trình Euler, đường đi Hamilton và tối ưu mạng lưới giao thông.", file: "LUYEN TAP/CHUYEN_DE_47.html" }
+];
+
+/* 30 DE THI THU TN THPT TUYEN CHON TU NGUON DE ON & BO 54 CHUYEN DE */
+const MOCK_EXAMS = [
+  {
+    id: 1,
+    title: "ĐỀ SỐ 01: ĐỀ MINH HỌA CHUẨN BỘ GIÁO DỤC VÀ ĐÀO TẠO 2026",
+    desc: "Đề tham khảo chuẩn cấu trúc quy chế mới của Bộ GD&ĐT: 12 câu TN 4 lựa chọn (3.0đ) • 4 câu Đúng/Sai (4.0đ) • 6 câu Trả lời ngắn (3.0đ). Bao quát trọn vẹn kiến thức THPT.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_01.html"
+  },
+  {
+    id: 2,
+    title: "ĐỀ SỐ 02: THI THỬ TRƯỜNG THPT CHUYÊN KHTN HÀ NỘI",
+    desc: "Đề thi thử chất lượng cao từ THPT Chuyên KHTN Hà Nội: Phân hóa sắc bén các dạng toán hàm số, tích phân, hình không gian Oxyz và xác suất có điều kiện.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_02.html"
+  },
+  {
+    id: 3,
+    title: "ĐỀ SỐ 03: THI THỬ SỞ GIÁO DỤC & ĐÀO TẠO HÀ TĨNH",
+    desc: "Đề khảo sát chất lượng tốt nghiệp THPT Sở GD&ĐT Hà Tĩnh: Ma trận bám sát chuẩn kiến thức - kỹ năng, tăng cường các câu hỏi mô hình hóa thực tế.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_03.html"
+  },
+  {
+    id: 4,
+    title: "ĐỀ SỐ 04: THI THỬ SỞ GIÁO DỤC & ĐÀO TẠO THỪA THIÊN HUẾ",
+    desc: "Đề thi thử tốt nghiệp THPT Sở GD&ĐT Thừa Thiên Huế: Đa dạng các bài toán Đúng/Sai ứng dụng đạo hàm, tích phân và hình học không gian Oxyz.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_04.html"
+  },
+  {
+    id: 5,
+    title: "ĐỀ SỐ 05: THI THỬ SỞ GIÁO DỤC & ĐÀO TẠO ĐỒNG NAI",
+    desc: "Đề thi thử TN THPT Sở GD&ĐT Đồng Nai: Rèn luyện tư duy phân tích đa chiều, bài toán tối ưu kinh tế, thống kê ghép nhóm và xác suất Bayes.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_05.html"
+  },
+  {
+    id: 6,
+    title: "ĐỀ SỐ 06: THI THỬ CỤM TRƯỜNG THPT NINH BÌNH",
+    desc: "Đề liên trường THPT tỉnh Ninh Bình: Hệ thống câu hỏi bám sát đề minh họa, kiểm tra năng lực giải quyết vấn đề toán học thực tiễn.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_06.html"
+  },
+  {
+    id: 7,
+    title: "ĐỀ SỐ 07: THI THỬ CỤM CHUYÊN MÔN 4 TỈNH ĐẮK LẮK",
+    desc: "Đề khảo sát năng lực Cụm chuyên môn Đắk Lắk: Tập trung vào dạng Đúng/Sai và Trả lời ngắn, tối ưu hóa điểm số cho mức 8.0 - 9.0+.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_07.html"
+  },
+  {
+    id: 8,
+    title: "ĐỀ SỐ 08: THI THỬ SỞ GIÁO DỤC & ĐÀO TẠO QUẢNG NINH",
+    desc: "Đề thi thử tốt nghiệp THPT Sở GD&ĐT Quảng Ninh: Đề thi chuẩn hóa, cấu trúc phân tầng rõ nét từ nhận biết, thông hiểu đến vận dụng cao.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_08.html"
+  },
+  {
+    id: 9,
+    title: "ĐỀ SỐ 09: THI THỬ SỞ GIÁO DỤC & ĐÀO TẠO CAO BẰNG",
+    desc: "Đề thi thử tốt nghiệp THPT Sở GD&ĐT Cao Bằng: Củng cố vững chắc lý thuyết nền tảng và rèn luyện kỹ năng tính toán chuẩn xác.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_09.html"
+  },
+  {
+    id: 10,
+    title: "ĐỀ SỐ 10: THAM KHẢO TRƯỜNG THPT CHUYÊN LƯƠNG THẾ VINH",
+    desc: "Đề tham khảo tuyển chọn từ THPT Lương Thế Vinh: Phân hóa cao ở phần Đúng/Sai và 6 câu Trả lời ngắn, rèn phản xạ xử lý số liệu.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_10.html"
+  },
+  {
+    id: 11,
+    title: "ĐỀ SỐ 11: THAM KHẢO TRƯỜNG THCS & THPT NGUYỄN KHUYẾN",
+    desc: "Đề ôn tập chất lượng cao từ trường Nguyễn Khuyến: Đề thi rèn luyện tính chính xác, phân loại rõ ràng các mức độ tư duy.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_11.html"
+  },
+  {
+    id: 12,
+    title: "ĐỀ SỐ 12: THAM KHẢO TRƯỜNG THPT NGUYỄN THÁI BÌNH",
+    desc: "Đề tham khảo tốt nghiệp THPT trường Nguyễn Thái Bình: Rèn luyện kỹ năng đọc đồ thị, bảng biến thiên và thiết lập hệ phương trình hình học Oxyz.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_12.html"
+  },
+  {
+    id: 13,
+    title: "ĐỀ SỐ 13: THAM KHẢO TRƯỜNG THPT HOÀNG DIỆU",
+    desc: "Đề thi thử tốt nghiệp THPT trường Hoàng Diệu: Bổ sung các câu hỏi thống kê ghép nhóm, giải bài toán thực tế bằng đạo hàm và tích phân.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_13.html"
+  },
+  {
+    id: 14,
+    title: "ĐỀ SỐ 14: THAM KHẢO TRƯỜNG THPT QUANG TRUNG",
+    desc: "Đề tham khảo tốt nghiệp THPT trường Quang Trung: Đề thi phân tầng khoa học, hỗ trợ học sinh làm quen áp lực phòng thi 90 phút.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_14.html"
+  },
+  {
+    id: 15,
+    title: "ĐỀ SỐ 15: THAM KHẢO TRƯỜNG THPT HIỀN NHÂN",
+    desc: "Đề tham khảo tốt nghiệp THPT trường Hiền Nhân: Kiểm tra toàn diện kỹ năng phân tích mệnh đề Đúng/Sai và tìm nghiệm trả lời ngắn.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_15.html"
+  },
+  {
+    id: 16,
+    title: "ĐỀ SỐ 16: THAM KHẢO TRƯỜNG THPT TỐ HỮU",
+    desc: "Đề thi khảo sát tốt nghiệp THPT trường Tố Hữu: Cấu trúc bám sát ma trận 2026, các câu hỏi Oxyz và hàm số có tính ứng dụng cao.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_16.html"
+  },
+  {
+    id: 17,
+    title: "ĐỀ SỐ 17: THAM KHẢO TRƯỜNG THPT KHÂM ĐỨC",
+    desc: "Đề ôn tập thi tốt nghiệp THPT trường Khâm Đức: Rèn luyện kỹ năng giải nhanh trắc nghiệm nhiều phương án và tư duy lập luận Đúng/Sai.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_17.html"
+  },
+  {
+    id: 18,
+    title: "ĐỀ SỐ 18: THAM KHẢO TRƯỜNG THPT LÝ TỰ TRỌNG",
+    desc: "Đề thi thử tốt nghiệp THPT trường Lý Tự Trọng: Tăng cường các dạng bài toán xác suất độc lập, xác suất có điều kiện và giải tích thực tiễn.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_18.html"
+  },
+  {
+    id: 19,
+    title: "ĐỀ SỐ 19: THAM KHẢO TRƯỜNG THPT TRẦN HƯNG ĐẠO",
+    desc: "Đề thi thử tốt nghiệp THPT trường Trần Hưng Đạo: Đề thi cân đối giữa đại số giải tích và hình học, kiểm tra toàn diện năng lực học sinh.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_19.html"
+  },
+  {
+    id: 20,
+    title: "ĐỀ SỐ 20: THI THỬ TRƯỜNG THPT HOÀNG HÓA 3",
+    desc: "Đề thi thử tốt nghiệp THPT trường Hoàng Hóa 3: Ma trận bám sát chương trình GDPT 2018, hệ thống câu hỏi phong phú, chuẩn mực sư phạm.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_20.html"
+  },
+  {
+    id: 21,
+    title: "ĐỀ SỐ 21: THI THỬ TRƯỜNG THPT LĂNG CHÁNH",
+    desc: "Đề thi thử tốt nghiệp THPT trường Lăng Chánh: Kiểm tra vững chắc kiến thức cốt lõi lớp 11 và lớp 12, phân loại học sinh hiệu quả.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_21.html"
+  },
+  {
+    id: 22,
+    title: "ĐỀ SỐ 22: THI THỬ TRƯỜNG THPT MAI ANH TUẤN",
+    desc: "Đề thi thử tốt nghiệp THPT trường Mai Anh Tuấn: Rèn luyện kỹ năng tính toán chuẩn xác và đọc phân tích dữ liệu thống kê ghép nhóm.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_22.html"
+  },
+  {
+    id: 23,
+    title: "ĐỀ SỐ 23: THI THỬ TRƯỜNG THPT MỘ ĐỨC 2",
+    desc: "Đề thi thử tốt nghiệp THPT trường Mộ Đức 2: Đề thi chuẩn quy chế Bộ GD&ĐT, rèn phản xạ tư duy nhanh trong thời gian 90 phút.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_23.html"
+  },
+  {
+    id: 24,
+    title: "ĐỀ SỐ 24: THI THỬ TRƯỜNG THPT MƯỜNG LÁT",
+    desc: "Đề khảo sát chất lượng tốt nghiệp THPT trường Mường Lát: Giúp học sinh nắm vững các dạng bài nhận biết, thông hiểu và vận dụng cơ bản.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_24.html"
+  },
+  {
+    id: 25,
+    title: "ĐỀ SỐ 25: THI THỬ TRƯỜNG THPT NGUYỄN TRUNG THIÊN",
+    desc: "Đề thi thử tốt nghiệp THPT trường Nguyễn Trung Thiên: Hệ thống câu hỏi bám sát đề minh họa, phân tầng kiến thức logic và chặt chẽ.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_25.html"
+  },
+  {
+    id: 26,
+    title: "ĐỀ SỐ 26: TỔNG ÔN VỀ ĐÍCH TOÁN TỰ TÂM - ĐỀ VIP 01",
+    desc: "Đề tổng ôn về đích chuyên sâu: Tích hợp các bài toán Đúng/Sai và Trả lời ngắn then chốt từ Bộ 54 Chuyên đề phân dạng nâng cao.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_26.html"
+  },
+  {
+    id: 27,
+    title: "ĐỀ SỐ 27: TỔNG ÔN VỀ ĐÍCH TOÁN TỰ TÂM - ĐỀ VIP 02",
+    desc: "Đề tổng ôn về đích chuyên sâu: Rèn kỹ năng tối ưu hóa thực tiễn, mô hình hình học Oxyz và các bài toán xác suất có điều kiện nâng cao.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_27.html"
+  },
+  {
+    id: 28,
+    title: "ĐỀ SỐ 28: TỔNG ÔN VỀ ĐÍCH TOÁN TỰ TÂM - ĐỀ VIP 03",
+    desc: "Đề thi thử mức độ phân hóa 8.5+ đến 10.0: Kỹ thuật trải phẳng không gian, phục hồi hình ẩn và bài toán tối ưu quy hoạch tuyến tính.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_28.html"
+  },
+  {
+    id: 29,
+    title: "ĐỀ SỐ 29: TÍCH HỢP BỘ 54 CHUYÊN ĐỀ - ĐỀ PHÁT TRIỂN NĂNG LỰC SỐ 01",
+    desc: "Đề ma trận tích hợp toàn diện 54 chuyên đề trọng tâm: Ứng dụng đạo hàm, tích phân chuyển động, mô hình nhà vòm Oxyz và lãi suất tăng trưởng.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_29.html"
+  },
+  {
+    id: 30,
+    title: "ĐỀ SỐ 30: TÍCH HỢP BỘ 54 CHUYÊN ĐỀ - ĐỀ PHÁT TRIỂN NĂNG LỰC SỐ 02",
+    desc: "Đề tổng duyệt trước kỳ thi chính thức: Bao quát toàn bộ chuẩn đầu ra GDPT 2018 môn Toán, hoàn thiện 100% kỹ năng phòng thi thực chiến.",
+    file: "ON TAP DE/DE_THI_THU_TN_SO_30.html"
+  }
+];
+
+/* 12 DE THI THU DGNL DHQG-HCM CO SAN TRONG THU MUC */
+const DGNL_EXAMS = [
+  { id: 1, title: "ĐỀ SỐ 01: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_01.html" },
+  { id: 2, title: "ĐỀ SỐ 02: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_02.html" },
+  { id: 3, title: "ĐỀ SỐ 03: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_03.html" },
+  { id: 4, title: "ĐỀ SỐ 04: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_04.html" },
+  { id: 5, title: "ĐỀ SỐ 05: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_05.html" },
+  { id: 6, title: "ĐỀ SỐ 06: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_06.html" },
+  { id: 7, title: "ĐỀ SỐ 07: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_07.html" },
+  { id: 8, title: "ĐỀ SỐ 08: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_08.html" },
+  { id: 9, title: "ĐỀ SỐ 09: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_09.html" },
+  { id: 10, title: "ĐỀ SỐ 10: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_10.html" },
+  { id: 11, title: "ĐỀ SỐ 11: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_11.html" },
+  { id: 12, title: "ĐỀ SỐ 12: THI THỬ ĐGNL ĐHQG-HCM", desc: "120 câu hỏi trắc nghiệm (Tiếng Việt, Tiếng Anh, Toán học, Logic & Suy luận khoa học). Thời gian làm bài 150 phút, có lời giải chi tiết.", file: "ON TAP DGNL/DE_THI_THU_DGNL_HCM_SO_12.html" }
+];
+
+/* ==================== RENDERING ==================== */
+function renderBigTopics(list = BIG_TOPICS) {
+  const grid = document.getElementById('bigTopicsGrid');
+  if (!grid) return;
+  if (list.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)">Không tìm thấy chủ đề nào phù hợp!</div>';
+    return;
+  }
+  grid.innerHTML = list.map(t => `<div class="card">
+    <div class="card-top">
+      <div class="card-num gold">${t.id < 10 ? '0' + t.id : t.id}</div>
+      <div class="card-details">
+        <h3 style="color:var(--gold)">${t.title}</h3>
+        <p>${t.desc}</p>
+      </div>
+    </div>
+    <div class="card-bottom">
+      <span class="status-tag">🟢 SẴN SÀNG</span>
+      <a href="${t.file}" class="btn-launch">VÀO LUYỆN TẬP ➔</a>
+    </div>
+  </div>`).join('');
+}
+
+function renderMicroTopics(list = MICRO_TOPICS) {
+  const grid = document.getElementById('microTopicsGrid');
+  if (!grid) return;
+  if (list.length === 0) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)">Không tìm thấy chuyên đề nào phù hợp!</div>';
+    return;
+  }
+  grid.innerHTML = list.map(t => `<div class="card">
+    <div class="card-top">
+      <div class="card-num">${t.id}</div>
+      <div class="card-details">
+        <h3>${t.title}</h3>
+        <p>${t.desc}</p>
+      </div>
+    </div>
+    <div class="card-bottom">
+      <span class="status-tag">🟢 SẴN SÀNG</span>
+      <a href="${t.file}" class="btn-launch">LUYỆN DẠNG ➔</a>
+    </div>
+  </div>`).join('');
+}
+
+function renderMockExams() {
+  const grid = document.getElementById('mockExamsGrid');
+  if (!grid) return;
+  grid.innerHTML = MOCK_EXAMS.map(e => `<div class="card">
+    <div class="card-top">
+      <div class="card-num gold">${e.id < 10 ? '0' + e.id : e.id}</div>
+      <div class="card-details">
+        <h3 style="color:#fff">${e.title}</h3>
+        <p>${e.desc}</p>
+      </div>
+    </div>
+    <div class="card-bottom">
+      <span class="status-tag">🟢 PHÒNG THI MỞ</span>
+      <a href="${e.file}" class="btn-launch btn-exam">VÀO PHÒNG THI ➔</a>
+    </div>
+  </div>`).join('');
+}
+
+function renderDGNLExams() {
+  const grid = document.getElementById('dgnlExamsGrid');
+  if (!grid) return;
+  grid.innerHTML = DGNL_EXAMS.map(e => `<div class="card violet-card">
+    <div class="card-top">
+      <div class="card-num violet">${e.id < 10 ? '0' + e.id : e.id}</div>
+      <div class="card-details">
+        <h3 style="color:#caa9ff">${e.title}</h3>
+        <p>${e.desc}</p>
+      </div>
+    </div>
+    <div class="card-bottom">
+      <span class="status-tag">🟢 PHÒNG THI MỞ</span>
+      <a href="${e.file}" class="btn-launch btn-dgnl">VÀO PHÒNG THI ➔</a>
+    </div>
+  </div>`).join('');
+}
+
+/* ==================== NAVIGATION CONTROLLERS ==================== */
+function openMode(mode) {
+  document.getElementById('viewHomePortal').style.display = 'none';
+  document.getElementById('viewPractice').style.display = (mode === 'practice') ? 'block' : 'none';
+  document.getElementById('viewMock').style.display = (mode === 'mock') ? 'block' : 'none';
+  document.getElementById('viewDGNL').style.display = (mode === 'dgnl') ? 'block' : 'none';
+
+  if (mode === 'practice') {
+    renderBigTopics();
+    renderMicroTopics();
+  } else if (mode === 'mock') {
+    renderMockExams();
+  } else if (mode === 'dgnl') {
+    renderDGNLExams();
+  }
+  window.scrollTo({ top: 300, behavior: 'smooth' });
+}
+
+function backToHome() {
+  document.getElementById('viewHomePortal').style.display = 'grid';
+  document.getElementById('viewPractice').style.display = 'none';
+  document.getElementById('viewMock').style.display = 'none';
+  document.getElementById('viewDGNL').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchSubTopic(type) {
+  const isBig = type === 'big_topics';
+  document.getElementById('subBtnTopics').classList.toggle('active', isBig);
+  document.getElementById('subBtnMicro').classList.toggle('active', !isBig);
+  document.getElementById('blockBigTopics').style.display = isBig ? 'block' : 'none';
+  document.getElementById('blockMicroTopics').style.display = !isBig ? 'block' : 'none';
+  filterTopics();
+}
+
+function filterTopics() {
+  const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const isBig = document.getElementById('subBtnTopics').classList.contains('active');
+  if (isBig) {
+    const filtered = BIG_TOPICS.filter(t => t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query));
+    renderBigTopics(filtered);
+  } else {
+    const filtered = MICRO_TOPICS.filter(t => t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query));
+    renderMicroTopics(filtered);
+  }
+}
+</script>
+</body>
+</html>

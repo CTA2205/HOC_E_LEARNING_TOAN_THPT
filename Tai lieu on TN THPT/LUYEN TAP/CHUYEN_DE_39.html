@@ -1,0 +1,1834 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên đề 39: Mô hình hóa Hình học Tọa độ Oxyz trong Thực tiễn | PQC E-Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: { ignoreHtmlClass: 'tex2jax_ignore', processHtmlClass: 'tex2jax_process' },
+      loader: { load: ['[tex]/ams'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-surface: #131d31;
+      --bg-surface-elevated: #1a2744;
+      --bg-card: #18233c;
+      --border-subtle: #24355a;
+      --border-accent: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.25);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+    }
+    .layout { display: flex; width: 100%; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 50;
+    }
+    .brand-box {
+      padding: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(59,130,246,0.12) 0%, transparent 100%);
+    }
+    .brand-logo { font-size: 1.25rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
+    .brand-logo span { color: var(--accent); }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 700; color: var(--accent); text-decoration: none; margin-top: 10px; padding: 5px 10px; background: rgba(6,182,212,0.1); border-radius: 6px; border: 1px solid rgba(6,182,212,0.2); transition: all 0.2s; }
+    .back-link:hover { background: rgba(6,182,212,0.2); transform: translateX(-2px); }
+    .brand-meta { margin-top: 14px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .brand-teacher { font-weight: 700; color: #38bdf8; display: block; font-size: 0.85rem; margin-bottom: 2px; }
+    .brand-school { font-weight: 600; color: #93c5fd; display: block; font-size: 0.76rem; }
+    .brand-subject { display: inline-block; margin-top: 8px; padding: 3px 8px; background: rgba(59,130,246,0.2); color: #93c5fd; border-radius: 6px; font-size: 0.75rem; font-weight: 600; }
+    .side-progress-card { padding: 18px 24px; border-bottom: 1px solid var(--border-subtle); background: rgba(15, 23, 42, 0.4); }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 600; margin-bottom: 8px; }
+    .progress-bar-bg { height: 8px; background: var(--border-subtle); border-radius: 99px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s ease; border-radius: 99px; }
+    .lesson-toc-list { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1; }
+    .toc-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: var(--radius-md); color: var(--text-muted); text-decoration: none; font-size: 0.88rem; font-weight: 600; transition: all 0.2s; cursor: pointer; border: 1px solid transparent; }
+    .toc-item:hover { background: rgba(255,255,255,0.04); color: var(--text-main); }
+    .toc-item.active { background: var(--bg-surface-elevated); color: #fff; border-color: var(--border-accent); box-shadow: var(--shadow-sm); }
+    .toc-badge { width: 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+    .toc-item.active .toc-badge { background: var(--primary); color: #fff; }
+    .toc-sub-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 6px 12px 10px 38px; }
+    .toc-sub-btn { font-size: 0.72rem; padding: 4px 2px; text-align: center; background: rgba(255,255,255,0.03); border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-dim); cursor: pointer; text-decoration: none; }
+    .toc-sub-btn:hover { background: rgba(59,130,246,0.15); color: var(--primary-light); }
+    .main { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; height: 100vh; overflow-y: auto; }
+    .sticky-hero-nav { position: sticky; top: 0; z-index: 40; background: rgba(11, 17, 32, 0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle); }
+    .hero-3lines { padding: 18px 36px 12px; }
+    .hero-kicker { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 4px; }
+    .hero-badge-title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .badge-bai { background: linear-gradient(135deg, var(--primary), #1d4ed8); color: #fff; font-size: 0.8rem; font-weight: 800; padding: 4px 10px; border-radius: 6px; }
+    .hero-badge-title h1 { font-size: 1.45rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .tabs { display: flex; gap: 4px; padding: 0 36px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 12px 18px; font-size: 0.86rem; font-weight: 700; color: var(--text-muted); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; display: flex; align-items: center; gap: 8px; white-space: nowrap; transition: all 0.2s; }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active { color: var(--primary-light); border-bottom-color: var(--primary); background: linear-gradient(180deg, transparent 0%, rgba(59,130,246,0.06) 100%); }
+    .content-area { padding: 32px 36px 80px; max-width: 1160px; margin: 0 auto; width: 100%; }
+    .tab-panel { display: none; animation: fadeIn 0.3s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 24px; box-shadow: var(--shadow-sm); }
+    .card-title { font-size: 1.15rem; font-weight: 700; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
+    .input-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .input-group input { width: 100%; padding: 12px 16px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: #fff; font-size: 0.9rem; font-family: inherit; }
+    .input-group input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+    .yccd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+    .yccd-card { background: var(--bg-surface-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; border-left: 4px solid var(--accent); }
+    .yccd-card h4 { font-size: 0.92rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .yccd-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+    .mathlab-container { background: #070d19; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 32px; }
+    .mathlab-header { padding: 16px 24px; background: rgba(255,255,255,0.02); border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
+    .mathlab-body { display: grid; grid-template-columns: 1fr 340px; gap: 20px; padding: 20px; }
+    .mathlab-canvas-wrap { background: #030712; border-radius: var(--radius-md); border: 1px solid rgba(255,255,255,0.05); aspect-ratio: 16/10; display: flex; align-items: center; justify-content: center; position: relative; }
+    .mathlab-controls { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+    .control-item label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .control-item input[type=range] { width: 100%; accent-color: var(--primary); }
+    .readout-box { background: rgba(0,0,0,0.3); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px; font-size: 0.82rem; line-height: 1.6; }
+    .unit-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 32px; }
+    .unit-badge { display: inline-block; padding: 4px 10px; background: rgba(6,182,212,0.15); color: var(--accent); border-radius: 6px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+    .unit-title { font-size: 1.25rem; font-weight: 800; color: #fff; margin-bottom: 16px; }
+    .formula-box { background: rgba(59,130,246,0.07); border: 1px solid rgba(59,130,246,0.25); border-left: 4px solid var(--primary); border-radius: var(--radius-md); padding: 18px 22px; margin: 16px 0; }
+    .example-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; margin-top: 16px; }
+    .example-header { font-weight: 700; color: #38bdf8; font-size: 0.92rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .solution-toggle { background: transparent; border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 6px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 600; cursor: pointer; margin-top: 12px; transition: all 0.2s; }
+    .solution-toggle:hover { background: rgba(255,255,255,0.05); color: #fff; }
+    .solution-content { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-subtle); font-size: 0.88rem; color: #cbd5e1; display: none; }
+    .solution-content.show { display: block; }
+    .quickcheck-box { background: #111a2e; border: 1px solid #1e293b; border-radius: var(--radius-md); padding: 18px; margin-top: 16px; }
+    .qc-title { font-size: 0.85rem; font-weight: 700; color: #fbbf24; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .qc-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 12px 0; }
+    .qc-opt-btn { background: var(--bg-surface); border: 1px solid var(--border-subtle); padding: 10px 14px; border-radius: var(--radius-sm); color: var(--text-main); font-size: 0.85rem; text-align: left; cursor: pointer; transition: all 0.15s; }
+    .qc-opt-btn:hover { background: var(--bg-surface-elevated); border-color: var(--primary); }
+    .qc-opt-btn.correct { background: rgba(16,185,129,0.2) !important; border-color: var(--success) !important; color: #6ee7b7 !important; }
+    .qc-opt-btn.incorrect { background: rgba(239,68,68,0.2) !important; border-color: var(--danger) !important; color: #fca5a5 !important; }
+    .qc-feedback { font-size: 0.82rem; margin-top: 10px; padding: 10px 14px; border-radius: var(--radius-sm); display: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--primary), #2563eb); color: #fff; font-weight: 700; font-size: 0.9rem; padding: 12px 24px; border-radius: var(--radius-md); border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; box-shadow: 0 4px 14px rgba(37,99,235,0.3); }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-secondary { background: var(--bg-surface-elevated); color: #fff; font-weight: 600; font-size: 0.85rem; padding: 10px 18px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); cursor: pointer; transition: all 0.2s; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+    .quiz-section { margin-bottom: 28px; }
+    .quiz-sec-header { background: rgba(255,255,255,0.03); padding: 12px 18px; border-radius: var(--radius-md); border-left: 4px solid var(--accent); margin-bottom: 16px; font-weight: 700; font-size: 0.95rem; }
+    .quiz-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 14px; }
+    .quiz-qtext { font-size: 0.92rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+    .quiz-options-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .quiz-opt-label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.88rem; transition: all 0.15s; }
+    .quiz-opt-label:hover { background: rgba(255,255,255,0.05); }
+    .quiz-opt-label input[type=radio] { accent-color: var(--primary); }
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .tf-table th, .tf-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 0.85rem; }
+    .tf-table th { color: var(--text-muted); font-weight: 600; text-align: left; }
+    .tf-table td:nth-child(2), .tf-table td:nth-child(3) { text-align: center; width: 70px; }
+    .short-ans-input { width: 100%; max-width: 240px; padding: 10px 14px; background: #0b1120; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; font-size: 0.9rem; margin-top: 8px; }
+    .score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+    .score-badge-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; text-align: center; }
+    .score-badge-val { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .score-badge-lbl { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    @media(max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .mathlab-body { grid-template-columns: 1fr; }
+      .content-area { padding: 20px 16px; }
+      .hero-3lines { padding: 16px; }
+      .tabs { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">PQC.<span>E-LEARNING</span></div>
+        <a href="../index.html" class="back-link">🏛️ HỆ THỐNG / CỔNG CHÍNH ➔</a>
+        <div class="brand-meta">
+          <span class="brand-teacher">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</span>
+          <span class="brand-school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</span>
+          <span class="brand-subject">TOÁN 12 • CHUYÊN ĐỀ 39</span>
+        </div>
+      </div>
+      <div class="side-progress-card">
+        <div class="progress-info">
+          <span>Tiến độ bài học</span>
+          <span id="sideProgressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="sideProgressBar"></div>
+        </div>
+      </div>
+      <nav class="lesson-toc-list">
+        <div class="toc-item active" id="toc_start" onclick="switchTab('start')"><span class="toc-badge">0</span> Hồ sơ & Mục tiêu</div>
+        <div class="toc-item" id="toc_warmup" onclick="switchTab('warmup')"><span class="toc-badge">1</span> Khởi động thực tế</div>
+        <div class="toc-item" id="toc_learn" onclick="switchTab('learn')"><span class="toc-badge">2</span> Trọng tâm & Math Lab</div>
+        <div class="toc-sub-units" id="tocSubUnits">
+          <button class="toc-sub-btn" onclick="scrollToUnit(1)">ĐV 1</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(2)">ĐV 2</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(3)">ĐV 3</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(4)">ĐV 4</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(5)">ĐV 5</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(6)">ĐV 6</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(7)">ĐV 7</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(8)">ĐV 8</button>
+        </div>
+        <div class="toc-item" id="toc_practice" onclick="switchTab('practice')"><span class="toc-badge">3</span> Luyện tập vận dụng</div>
+        <div class="toc-item" id="toc_quiz" onclick="switchTab('quiz')"><span class="toc-badge">4</span> Đề kiểm tra (10.0đ)</div>
+        <div class="toc-item" id="toc_summary" onclick="switchTab('summary')"><span class="toc-badge">5</span> Tổng kết & Nộp bài</div>
+      </nav>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="hero-kicker">HÌNH HỌC KHÔNG GIAN OXYZ • TOÁN 12 THỰC TIỄN • HỌC KỲ II</div>
+          <div class="hero-badge-title">
+            <span class="badge-bai">CHUYÊN ĐỀ 39</span>
+            <h1>MÔ HÌNH HÓA HÌNH HỌC TỌA ĐỘ OXYZ TRONG THỰC TIỄN</h1>
+          </div>
+        </div>
+        <nav class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="start" onclick="switchTab('start')">📌 Hồ sơ</button>
+          <button class="tab-btn" data-tab="warmup" onclick="switchTab('warmup')">⚡ Khởi động (8)</button>
+          <button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">📖 Trọng tâm & Lab</button>
+          <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')">✍️ Luyện tập (12)</button>
+          <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">🎯 Kiểm tra (10đ)</button>
+          <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')">📊 Tổng kết & Nộp</button>
+        </nav>
+      </header>
+
+      <div class="content-area">
+        <!-- TAB 0: PROFILE -->
+        <section id="tab-start" class="tab-panel active">
+          <div class="card">
+            <div class="card-title">👤 Thông tin Học sinh</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Vui lòng nhập họ tên và trường lớp để đồng bộ kết quả làm bài vào hệ thống quản lý học tập.</p>
+            <div class="profile-grid">
+              <div class="input-group">
+                <label>Họ và tên</label>
+                <input type="text" id="studentName" placeholder="Nguyễn Văn A" />
+              </div>
+              <div class="input-group">
+                <label>Lớp học</label>
+                <input type="text" id="studentClass" placeholder="12A1" />
+              </div>
+              <div class="input-group">
+                <label>Trường THPT</label>
+                <input type="text" id="studentSchool" placeholder="Trường Phổ thông Thực hành Sư phạm" />
+              </div>
+            </div>
+            <div style="margin-top: 18px;">
+              <button class="btn-primary" onclick="saveProfile()">💾 Lưu hồ sơ & Tiếp tục</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🎯 Yêu cầu Cần đạt (Chuẩn GDPT 2018)</div>
+            <div class="yccd-grid">
+              <div class="yccd-card">
+                <h4>1. Thiết lập Hệ tọa độ Oxyz Thực tế</h4>
+                <p>Biết cách chọn gốc tọa độ \(O\) và 3 trục vuông góc \(Ox, Oy, Oz\) phù hợp với các công trình kiến trúc (mái nhà, cầu vòm, giàn khoan).</p>
+              </div>
+              <div class="yccd-card">
+                <h4>2. Mô hình hóa Máy bay, Radar & Vệ tinh</h4>
+                <p>Biểu diễn quỹ đạo bay thẳng thành đường thẳng tham số, vùng quét phát sóng radar thành mặt cầu hoặc mặt nón trong không gian.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>3. Vị trí Tương đối & Khoảng cách An toàn</h4>
+                <p>Tính khoảng cách ngắn nhất giữa hai đường bay chéo nhau, khoảng cách từ máy bay đến trạm mặt đất, hoặc độ cao đường hầm ngầm.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>4. Góc & Chiếu sáng Năng lượng Mặt trời</h4>
+                <p>Tính góc nghiêng giữa mái pin mặt trời với tia sáng mặt trời, góc giữa sườn núi và phương thẳng đứng để tối ưu đón nắng.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: WARMUP -->
+        <section id="tab-warmup" class="tab-panel">
+          <div class="card">
+            <div class="card-title">⚡ 8 Tình huống Khởi động Gợi mở</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Kiểm tra năng lực chuyển đổi các đối tượng không gian đời thực sang tọa độ toán học.</p>
+            <div id="warmupContainer"></div>
+            <div style="margin-top: 20px; display: flex; gap: 12px;">
+              <button class="btn-primary" onclick="gradeWarmup()">🔒 Khóa & Chấm điểm Khởi động</button>
+              <button class="btn-secondary" onclick="resetWarmup()">🔄 Làm lại</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LEARN & LAB -->
+        <section id="tab-learn" class="tab-panel">
+          <!-- MATH LAB -->
+          <div class="mathlab-container">
+            <div class="mathlab-header">
+              <strong style="color: #38bdf8; font-size: 0.95rem;">🔬 Math Lab: Mô phỏng 3D Quỹ đạo Bay của 2 Máy bay & Radar Quét</strong>
+              <span style="font-size: 0.78rem; color: var(--text-muted);">Khám phá vị trí thời gian thực \(A(t)\) và \(B(t)\) trong không gian Oxyz</span>
+            </div>
+            <div class="mathlab-body">
+              <div class="mathlab-canvas-wrap">
+                <canvas id="oxyzCanvas" width="560" height="350"></canvas>
+              </div>
+              <div class="mathlab-controls">
+                <div class="control-item">
+                  <label><span>Thời gian bay \(t\) (phút):</span> <span id="valTimeT" style="color: #38bdf8; font-weight: 700;">2.0 phút</span></label>
+                  <input type="range" id="timeSlider" min="0" max="10" step="0.2" value="2.0" oninput="updateMathLab()" />
+                </div>
+                <div class="control-item">
+                  <label><span>Góc xoay camera 3D (\(\theta\)):</span> <span id="valRot" style="color: #6ee7b7; font-weight: 700;">45°</span></label>
+                  <input type="range" id="rotSlider" min="0" max="360" step="5" value="45" oninput="updateMathLab()" />
+                </div>
+                <div class="readout-box">
+                  <div><strong>Máy bay 1:</strong> \(A(t) = (2 + 4t; 3 + 2t; 8)\) km</div>
+                  <div><strong>Máy bay 2:</strong> \(B(t) = (10 - 2t; 1 + 5t; 9)\) km</div>
+                  <div style="margin-top: 6px; border-top: 1px dashed var(--border-subtle); padding-top: 4px;">
+                    <strong>Khoảng cách tức thời \(d(A, B)\):</strong><br/>
+                    <span id="distVal" style="font-size: 1.1rem; font-weight: 800; color: #f59e0b;">5.42</span> km
+                  </div>
+                  <div id="safeAlert" style="font-size: 0.78rem; color: #10b981; margin-top: 4px;">Khoảng cách an toàn hàng không: Đạt tiêu chuẩn</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 UNITS -->
+          <div id="unitsContainer"></div>
+        </section>
+
+        <!-- TAB 3: PRACTICE -->
+        <section id="tab-practice" class="tab-panel">
+          <div class="card">
+            <div class="card-title">✍️ 12 Câu Trắc nghiệm Luyện tập Vận dụng</div>
+            <div id="practiceContainer"></div>
+            <div style="margin-top: 24px; display: flex; gap: 12px;">
+              <button class="btn-primary" onclick="gradePractice()">Chấm điểm Luyện tập</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: QUIZ -->
+        <section id="tab-quiz" class="tab-panel">
+          <div class="card">
+            <div class="card-title" style="justify-content: space-between;">
+              <span>🎯 Đề Kiểm tra Đánh giá Năng lực (Thang điểm 10.0)</span>
+              <span id="quizTimer" style="font-size: 0.9rem; color: var(--accent); font-weight: 700;">⏱️ 45:00</span>
+            </div>
+            
+            <!-- PHẦN I -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (3.0 ĐIỂM)</div>
+              <div id="quizPart1Container"></div>
+            </div>
+
+            <!-- PHẦN II -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN II: 4 CÂU ĐÚNG / SAI (4.0 ĐIỂM - MỖI CÂU 4 Ý a, b, c, d)</div>
+              <div id="quizPart2Container"></div>
+            </div>
+
+            <!-- PHẦN III -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</div>
+              <div id="quizPart3Container"></div>
+            </div>
+
+            <div style="margin-top: 24px;">
+              <button class="btn-primary" onclick="submitQuiz()">Nộp bài Kiểm tra & Khóa điểm</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: SUMMARY -->
+        <section id="tab-summary" class="tab-panel">
+          <div class="card">
+            <div class="card-title">📊 Bảng Điểm Tổng kết Toàn diện</div>
+            <div class="score-summary-grid">
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Khởi động</div>
+                <div class="score-badge-val" id="sumWarmupScore">0/8</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Quick Check (40 câu)</div>
+                <div class="score-badge-val" id="sumQCScore">0/40</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Luyện tập (12 câu)</div>
+                <div class="score-badge-val" id="sumPracticeScore">0/12</div>
+              </div>
+              <div class="score-badge-card" style="border-color: var(--primary);">
+                <div class="score-badge-lbl">Kiểm tra ĐGNL</div>
+                <div class="score-badge-val" id="sumQuizScore" style="color: #60a5fa;">0.00 / 10</div>
+              </div>
+            </div>
+            
+            <div style="margin-top: 24px; padding: 20px; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+              <h4 style="color: #38bdf8; margin-bottom: 10px;">📤 Gửi kết quả về Hệ thống Quản lý Học tập</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">Báo cáo điểm chi tiết kèm thời gian làm bài sẽ được đồng bộ trực tiếp về Google Sheets của lớp.</p>
+              <button class="btn-primary" onclick="syncToGoogleSheets()">🚀 Đồng bộ Kết quả về Google Sheets</button>
+              <div id="syncStatus" style="font-size: 0.85rem; margin-top: 10px;"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // --- STORAGE CONFIG ---
+    const STORAGE_KEY_PREFIX = 'pqc_cd_39_oxyz_';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+    // --- DATA: WARMUP (8 Questions) ---
+    const WARMUPS = [
+      {
+        q: "Trong không gian thực tế, một ngọn hải đăng đặt tại điểm \\(O(0; 0; 0)\\), một con tàu tại vị trí \\(A(3; 4; 0)\\) (đơn vị hải lý). Khoảng cách từ ngọn hải đăng đến con tàu là:",
+        opts: ["5 hải lý", "7 hải lý", "25 hải lý", "\\(\\sqrt{7}\\) hải lý"],
+        ans: 0,
+        exp: "\\(OA = \\sqrt{3^2 + 4^2 + 0^2} = 5\\) hải lý."
+      },
+      {
+        q: "Một radar phòng không đặt tại gốc tọa độ \\(O(0; 0; 0)\\) có bán kính quét tối đa \\(R = 50\\text{ km}\\). Phương trình vùng không gian được bảo vệ bởi radar là:",
+        opts: ["\\(x^2 + y^2 + z^2 \\le 2500\\) (với \\(z \\ge 0\\))", "\\(x^2 + y^2 + z^2 = 2500\\)", "\\(x + y + z \\le 50\\)", "\\(x^2 + y^2 \\le 2500\\)"],
+        ans: 0,
+        exp: "Vùng quét trên mặt đất là nửa khối cầu tâm \\(O\\), bán kính 50 km: \\(x^2 + y^2 + z^2 \\le 2500\\) với \\(z \\ge 0\\)."
+      },
+      {
+        q: "Một máy bay chuyển động thẳng đều từ vị trí \\(A(1; 2; 10)\\) theo vectơ vận tốc \\(\\vec{v} = (3; 4; 0.5)\\) (km/phút). Tọa độ của máy bay sau \\(t\\) phút là:",
+        opts: ["\\((1 + 3t; 2 + 4t; 10 + 0.5t)\\)", "\\((3 + t; 4 + 2t; 0.5 + 10t)\\)", "\\((1 - 3t; 2 - 4t; 10 - 0.5t)\\)", "\\((4t; 6t; 10.5t)\\)"],
+        ans: 0,
+        exp: "Phương trình đường bay: \\(M(t) = A + t \\vec{v} = (1 + 3t; 2 + 4t; 10 + 0.5t)\\)."
+      },
+      {
+        q: "Mặt sàn một phòng học nằm trên mặt phẳng \\((Oxy)\\). Một bóng đèn tại trần nhà có tọa độ \\(B(3; 4; 3.5)\\) (đơn vị mét). Chiều cao từ bóng đèn đến mặt sàn là:",
+        opts: ["3.5 m", "5 m", "4 m", "3 m"],
+        ans: 0,
+        exp: "Khoảng cách từ \\(B(3; 4; 3.5)\\) đến mặt phẳng \\((Oxy)\\) (\\(z = 0\\)) chính là độ cao \\(|z_B| = 3.5\\text{ m}\\)."
+      },
+      {
+        q: "Một tia sáng laser phát ra từ \\(S(0; 0; 5)\\) chiếu thẳng tới gương đặt trên sàn tại \\(M(3; 4; 0)\\). Vectơ chỉ phương của tia sáng là:",
+        opts: ["\\(\\vec{SM} = (3; 4; -5)\\)", "\\(\\vec{SM} = (3; 4; 5)\\)", "\\(\\vec{SM} = (-3; -4; -5)\\)", "\\(\\vec{SM} = (0; 0; -5)\\)"],
+        ans: 0,
+        exp: "\\(\\vec{SM} = M - S = (3-0; 4-0; 0-5) = (3; 4; -5)\\)."
+      },
+      {
+        q: "Hai máy bay bay trên hai đường thẳng chéo nhau. Khoảng cách ngắn nhất giữa hai máy bay chính là:",
+        opts: ["Khoảng cách giữa hai đường thẳng chéo nhau", "Độ dài đoạn nối hai vị trí ban đầu", "Hiệu độ cao bay", "Bằng 0"],
+        ans: 0,
+        exp: "Khoảng cách ngắn nhất giữa hai quỹ đạo bay là khoảng cách giữa hai đường thẳng chéo nhau trong không gian."
+      },
+      {
+        q: "Mái nhà nghiêng được mô hình bởi mặt phẳng \\((P): 3x + 4y + 12z - 24 = 0\\). Vectơ pháp tuyến của mái nhà là:",
+        opts: ["\\(\\vec{n} = (3; 4; 12)\\)", "\\(\\vec{n} = (3; 4; -24)\\)", "\\(\\vec{n} = (1; 1; 1)\\)", "\\(\\vec{n} = (4; 3; 12)\\)"],
+        ans: 0,
+        exp: "Vectơ pháp tuyến của \\(Ax + By + Cz + D = 0\\) là \\(\\vec{n} = (A; B; C) = (3; 4; 12)\\)."
+      },
+      {
+        q: "Góc giữa mái nhà \\((P)\\) và mặt đất nằm ngang \\((Oxy)\\) (vectơ pháp tuyến \\(\\vec{k} = (0; 0; 1)\\)) được tính theo:",
+        opts: ["\\(\\cos \\alpha = \\frac{|12|}{\\sqrt{3^2+4^2+12^2} \\cdot 1} = \\frac{12}{13}\\)", "\\(\\cos \\alpha = \\frac{3}{13}\\)", "\\(\\cos \\alpha = \\frac{4}{13}\\)", "\\(\\cos \\alpha = \\frac{5}{13}\\)"],
+        ans: 0,
+        exp: "\\(\\cos \\alpha = \\frac{|\\vec{n} \\cdot \\vec{k}|}{|\\vec{n}| |\\vec{k}|} = \\frac{12}{\\sqrt{9+16+144} \\times 1} = \\frac{12}{13}\\)."
+      }
+    ];
+
+    // --- DATA: 8 UNITS (4 Examples + 5 Quick Checks each) ---
+    const UNITS = [
+      {
+        id: "u1",
+        badge: "ĐƠN VỊ 1",
+        title: "Thiết lập Hệ Tọa độ Oxyz vào Công trình Xây dựng & Kiến trúc",
+        theory: `
+          <p>Phương pháp gắn hệ trục Oxyz vào các khối kiến trúc (nhà chữ nhật, nhà mái vòm, hội trường, cầu treo) để giải quyết các bài toán kỹ thuật đo đạc.</p>
+          <div class="formula-box">
+            <strong>Quy tắc Chọn Hệ Trục Oxyz Tối ưu:</strong><br/>
+            - Chọn gốc \\(O\\) tại một góc nền nhà (góc vuông của sàn).<br/>
+            - Trục \\(Ox, Oy\\) nằm trên mặt sàn theo hai cạnh góc vuông của tường.<br/>
+            - Trục \\(Oz\\) thẳng đứng hướng lên trời theo cạnh cột nhà.<br/>
+            - Tọa độ các đỉnh của hình hộp chữ nhật kích thước \\(a \\times b \\times c\\): \\(O(0;0;0), A(a;0;0), B(a;b;0), C(0;b;0), S(0;0;c), \\dots\\)
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tọa độ các đỉnh ngôi nhà mái chóp tứ giác đều",
+            content: "Một ngôi nhà có tầng dưới là hình hộp chữ nhật đáy vuông cạnh 8 m, cao 4 m. Mái nhà là hình chóp tứ giác đều có chiều cao chóp là 3 m. Gắn hệ trục Oxyz với gốc \\(O\\) tại tâm đáy tầng trệt. Xác định tọa độ đỉnh chóp \\(S\\) và một góc mái.",
+            sol: "Tâm đáy tại \\(O(0; 0; 0)\\). Tâm sàn tầng trên tại \\(O'(0; 0; 4)\\). Chiều cao mái 3 m nên đỉnh chóp \\(S(0; 0; 4 + 3) = S(0; 0; 7)\\). Một góc trần nhà có tọa độ \\(A'(4; 4; 4)\\). Độ dài xà gồ mái \\(SA' = \\sqrt{(4-0)^2 + (4-0)^2 + (4-7)^2} = \\sqrt{16 + 16 + 9} = \\sqrt{41} \\approx 6.4\\text{ m}\\)."
+          },
+          {
+            title: "Ví dụ 2: Dây cáp treo cầu vòm bắt qua sông",
+            content: "Một cây cầu vòm bắc qua sông có hai trụ cầu cao 30 m cách nhau 120 m. Dây cáp chính có dạng một parabol trong mặt phẳng thẳng đứng. Tìm tọa độ điểm thấp nhất của dây cáp (cách mặt cầu 6 m) và phương trình mặt phẳng chứa khung dây cáp.",
+            sol: "Chọn gốc \\(O\\) tại trung điểm mặt cầu nối 2 chân trụ, \\(Ox\\) dọc theo cầu, \\(Oz\\) thẳng đứng hướng lên. Điểm thấp nhất \\(M(0; 0; 6)\\). Hai đỉnh trụ \\(A(-60; 0; 30)\\) và \\(B(60; 0; 30)\\). Mặt phẳng chứa khung dây cáp là mặt phẳng thẳng đứng \\((Oxz): y = 0\\). Dây cáp có phương trình parabol: \\(z = \\frac{24}{3600}x^2 + 6 = \\frac{x^2}{150} + 6\\) với \\(-60 \\le x \\le 60, y = 0\\)."
+          },
+          {
+            title: "Ví dụ 3: Giàn khoan dầu khí trên biển",
+            content: "Một giàn khoan 4 chân cắm xuống đáy biển tạo thành hình chóp cụt tứ giác đều. Đáy trên kích thước \\(40\\text{ m} \\times 40\\text{ m}\\) ở độ cao \\(z = 20\\text{ m}\\), đáy dưới kích thước \\(60\\text{ m} \\times 60\\text{ m}\\) ở độ sâu \\(z = -50\\text{ m}\\). Tính chiều dài một chân trụ giàn khoan.",
+            sol: "Tọa độ góc trên: \\(A(20; 20; 20)\\). Tọa độ góc dưới tương ứng: \\(A'(30; 30; -50)\\). Chiều dài chân trụ: \\(L = AA' = \\sqrt{(30-20)^2 + (30-20)^2 + (-50-20)^2} = \\sqrt{100 + 100 + 4900} = \\sqrt{5100} = 10\\sqrt{51} \\approx 71.41\\text{ m}\\)."
+          },
+          {
+            title: "Ví dụ 4: Lắp đặt đường ống dẫn nước trong nhà",
+            content: "Một đường ống nước nối từ van tổng \\(A(0.5; 0.2; 0)\\) ở chân tường đến bồn rửa bát tại \\(B(3.5; 2.6; 1.2)\\) (đơn vị mét). Tính chiều dài ống nước nối thẳng giữa hai điểm.",
+            sol: "\\(AB = \\sqrt{(3.5-0.5)^2 + (2.6-0.2)^2 + (1.2-0)^2} = \\sqrt{3^2 + 2.4^2 + 1.2^2} = \\sqrt{9 + 5.76 + 1.44} = \\sqrt{16.2} \\approx 4.02\\text{ m}\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Một căn phòng hình hộp chữ nhật kích thước \\(6\\text{ m} \\times 4\\text{ m} \\times 3\\text{ m}\\). Khoảng cách giữa hai góc đối diện xa nhất của căn phòng là:",
+            opts: ["\\(\\sqrt{61} \\approx 7.81\\text{ m}\\)", "\\(13\\text{ m}\\)", "\\(\\sqrt{52}\\text{ m}\\)", "\\(7\\text{ m}\\)"],
+            ans: 0,
+            exp: "\\(d = \\sqrt{6^2 + 4^2 + 3^2} = \\sqrt{36 + 16 + 9} = \\sqrt{61}\\text{ m}\\)."
+          },
+          {
+            q: "Khi gắn hệ trục Oxyz vào sàn nhà, phương trình của mặt sàn nhà là:",
+            opts: ["\\(z = 0\\)", "\\(y = 0\\)", "\\(x = 0\\)", "\\(x + y + z = 0\\)"],
+            ans: 0,
+            exp: "Mặt sàn chính là mặt phẳng tọa độ \\((Oxy)\\) có phương trình \\(z = 0\\)."
+          },
+          {
+            q: "Đỉnh mái nhà hình chóp có tọa độ \\(S(2; 3; 6)\\), mặt sàn \\(z = 0\\). Độ cao mái nhà so với sàn là:",
+            opts: ["6 m", "2 m", "3 m", "7 m"],
+            ans: 0,
+            exp: "Độ cao tính bằng cao độ \\(z_S = 6\\text{ m}\\)."
+          },
+          {
+            q: "Hai điểm \\(A(1; 2; 3)\\) và \\(B(4; 6; 3)\\) cùng ở độ cao 3 m. Khoảng cách nằm ngang giữa \\(A\\) và \\(B\\) là:",
+            opts: ["5 m", "3 m", "4 m", "\\(\\sqrt{41}\\) m"],
+            ans: 0,
+            exp: "\\(AB = \\sqrt{(4-1)^2 + (6-2)^2 + (3-3)^2} = \\sqrt{9+16} = 5\\text{ m}\\)."
+          },
+          {
+            q: "Trọng tâm tam giác tạo bởi 3 đỉnh móng nhà \\(A(0;0;0), B(6;0;0), C(0;6;0)\\) có tọa độ là:",
+            opts: ["\\((2; 2; 0)\\)", "\\((3; 3; 0)\\)", "\\((2; 2; 2)\\)", "\\((1; 1; 0)\\)"],
+            ans: 0,
+            exp: "\\(G = \\left(\\frac{0+6+0}{3}; \\frac{0+0+6}{3}; \\frac{0+0+0}{3}\\right) = (2; 2; 0)\\)."
+          }
+        ]
+      },
+      {
+        id: "u2",
+        badge: "ĐƠN VỊ 2",
+        title: "Đường thẳng & Phương trình Chuyển động của Máy bay / Tàu vũ trụ",
+        theory: `
+          <p>Mô hình hóa đường bay thẳng đều của máy bay trong không gian bằng phương trình tham số của đường thẳng kèm tham số thời gian \\(t\\).</p>
+          <div class="formula-box">
+            <strong>Phương trình Vận động Hàng không:</strong><br/>
+            - Vị trí ban đầu tại \\(t = 0\\): \\(M_0(x_0; y_0; z_0)\\).<br/>
+            - Vectơ vận tốc: \\(\\vec{v} = (v_x; v_y; v_z)\\) (tốc độ \\(v = |\\vec{v}| = \\sqrt{v_x^2 + v_y^2 + v_z^2}\\)).<br/>
+            - Vị trí máy bay tại thời điểm \\(t\\):
+            \\[\\begin{cases} x(t) = x_0 + v_x t \\\\ y(t) = y_0 + v_y t \\\\ z(t) = z_0 + v_z t \\end{cases}\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Quỹ đạo cất cánh của máy bay",
+            content: "Một máy bay sau khi rời đường băng tại điểm \\(A(0; 0; 0)\\) bay theo hướng tạo với mặt đất góc nâng, sau 2 phút đạt tọa độ \\(B(12; 16; 3)\\) (đơn vị km). Tính tốc độ trung bình và góc cất cánh của máy bay.",
+            sol: "Quãng đường bay: \\(AB = \\sqrt{12^2 + 16^2 + 3^2} = \\sqrt{144 + 256 + 9} = \\sqrt{409} \\approx 20.22\\text{ km}\\). Vận tốc trung bình: \\(v = \\frac{20.22}{2/60} = 606.7\\text{ km/h}\\). Góc nâng so với mặt đất \\((Oxy)\\): \\(\\sin \\alpha = \\frac{z_B}{AB} = \\frac{3}{20.22} \\approx 0.1483 \\Rightarrow \\alpha \\approx 8.53^\\circ\\)."
+          },
+          {
+            title: "Ví dụ 2: Hai máy bay cùng bay trên không",
+            content: "Máy bay I bay theo quy luật \\(A(t) = (100 + 400t; 200 + 300t; 10)\\), Máy bay II bay theo \\(B(t) = (500 + 300t; 100 + 400t; 10)\\) (km, \\(t\\) tính bằng giờ). Tìm khoảng cách giữa hai máy bay sau 1 giờ.",
+            sol: "Tại \\(t = 1\\text{ h}\\): \\(A(1) = (500; 500; 10)\\), \\(B(1) = (800; 500; 10)\\). Khoảng cách: \\(d = \\sqrt{(800-500)^2 + (500-500)^2 + (10-10)^2} = 300\\text{ km}\\)."
+          },
+          {
+            title: "Ví dụ 3: Xác định điểm rơi của thiên thạch",
+            content: "Một thiên thạch di chuyển trong không gian theo đường thẳng đi qua \\(M(20; 30; 50)\\) với vectơ chỉ phương \\(\\vec{u} = (2; 3; -5)\\). Giả sử mặt đất là mặt phẳng \\(z = 0\\), xác định tọa độ vị trí thiên thạch va chạm vào mặt đất.",
+            sol: "Phương trình đường chuyển động: \\(x = 20 + 2t, y = 30 + 3t, z = 50 - 5t\\). Va chạm mặt đất khi \\(z = 0 \\Leftrightarrow 50 - 5t = 0 \\Leftrightarrow t = 10\\). Khi đó \\(x = 20 + 2(10) = 40\\), \\(y = 30 + 3(10) = 60\\). Tọa độ điểm rơi: \\(K(40; 60; 0)\\)."
+          },
+          {
+            title: "Ví dụ 4: Vận tốc hạ cánh tiếp cận đường băng",
+            content: "Máy bay hạ cánh từ độ cao 3 km ở điểm \\(C(-15; -20; 3)\\) đến đầu đường băng \\(O(0; 0; 0)\\) trong 3 phút. Tính vectơ vận tốc và tốc độ tiếp đất.",
+            sol: "Vectơ dịch chuyển: \\(\\vec{CO} = (15; 20; -3)\\). Vận tốc (km/phút): \\(\\vec{v} = \\frac{\\vec{CO}}{3} = (5; \\frac{20}{3}; -1)\\). Tốc độ tiếp đất: \\(|\\vec{v}| = \\sqrt{25 + \\frac{400}{9} + 1} = \\sqrt{\\frac{634}{9}} \\approx 8.39\\text{ km/phút} \\approx 503.6\\text{ km/h}\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Vectơ vận tốc của vật chuyển động theo \\(x = 1 + 2t, y = 3 - 2t, z = 5 + t\\) có độ lớn là:",
+            opts: ["3", "5", "9", "\\(\\sqrt{5}\\)"],
+            ans: 0,
+            exp: "\\(|\\vec{v}| = \\sqrt{2^2 + (-2)^2 + 1^2} = \\sqrt{4+4+1} = 3\\)."
+          },
+          {
+            q: "Máy bay đang ở vị trí \\(A(10; 20; 8)\\) bay ngang ở độ cao 8 km thì vectơ vận tốc có đặc điểm:",
+            opts: ["Thành phần cao độ \\(v_z = 0\\)", "Thành phần \\(v_x = 0\\)", "Thành phần \\(v_y = 0\\)", "Tất cả các thành phần bằng nhau"],
+            ans: 0,
+            exp: "Bay ngang giữ nguyên độ cao đồng nghĩa \\(z(t) = \\text{const} \\Rightarrow v_z = 0\\)."
+          },
+          {
+            q: "Tia sáng truyền thẳng từ \\(A(1; 1; 2)\\) qua \\(B(2; 3; 4)\\). Phương trình chính tắc của tia sáng là:",
+            opts: ["\\(\\frac{x-1}{1} = \\frac{y-1}{2} = \\frac{z-2}{2}\\)", "\\(\\frac{x-2}{1} = \\frac{y-3}{1} = \\frac{z-4}{2}\\)", "\\(\\frac{x-1}{2} = \\frac{y-1}{3} = \\frac{z-2}{4}\\)", "\\(\\frac{x+1}{1} = \\frac{y+1}{2} = \\frac{z+2}{2}\\)"],
+            ans: 0,
+            exp: "\\(\\vec{AB} = (1; 2; 2) \\Rightarrow \\frac{x-1}{1} = \\frac{y-1}{2} = \\frac{z-2}{2}\\)."
+          },
+          {
+            q: "Vị trí máy bay lúc \\(t = 2\\) là \\((5; 7; 10)\\), lúc \\(t = 5\\) là \\((14; 16; 10)\\). Vận tốc trung bình mỗi đơn vị thời gian là:",
+            opts: ["\\(3\\sqrt{2}\\)", "3", "5", "9"],
+            ans: 0,
+            exp: "\\(\\Delta x = 9, \\Delta y = 9 \\Rightarrow d = 9\\sqrt{2}\\). Vận tốc: \\(v = \\frac{9\\sqrt{2}}{3} = 3\\sqrt{2}\\)."
+          },
+          {
+            q: "Khoảng cách từ gốc tọa độ đến máy bay tại \\(M(6; 8; 0)\\) là:",
+            opts: ["10", "14", "8", "6"],
+            ans: 0,
+            exp: "\\(OM = \\sqrt{6^2 + 8^2} = 10\\)."
+          }
+        ]
+      },
+      {
+        id: "u3",
+        badge: "ĐƠN VỊ 3",
+        title: "Mặt phẳng trong Không gian: Sườn Núi, Mái Nhà & Pin Mặt Trời",
+        theory: `
+          <p>Mặt phẳng \\(Ax + By + Cz + D = 0\\) mô hình hóa bề mặt sườn dốc địa hình, mái nhà hứng nắng, mặt gương pin năng lượng mặt trời hoặc tầng địa chất.</p>
+          <div class="formula-box">
+            <strong>Góc Nghiêng và Hướng Đón Nắng:</strong><br/>
+            - Vectơ pháp tuyến mái pin mặt trời: \\(\\vec{n} = (A; B; C)\\).<br/>
+            - Vectơ hướng tia nắng mặt trời: \\(\\vec{s} = (s_x; s_y; s_z)\\).<br/>
+            - Góc hợp bởi tia nắng và bề mặt tấm pin (\\(\\theta\\)):
+            \\[\\sin \\theta = \\frac{|\\vec{n} \\cdot \\vec{s}|}{|\\vec{n}| |\\vec{s}|}\\]
+            (Tấm pin nhận nhiều năng lượng nhất khi \\(\\theta = 90^\\circ \\Leftrightarrow \\sin \\theta = 1\\), tức tia nắng vuông góc tấm pin).
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Lắp đặt tấm pin mặt trời trên mái nhà dốc",
+            content: "Mái nhà có phương trình mặt phẳng \\((P): 2x + 2y + z - 10 = 0\\). Tia nắng mặt trời chiếu xuống theo hướng \\(\\vec{s} = (-1; -2; -2)\\). Tính sin góc hợp bởi tia nắng và bề mặt mái nhà.",
+            sol: "Vectơ pháp tuyến của mái nhà: \\(\\vec{n} = (2; 2; 1) \\Rightarrow |\\vec{n}| = \\sqrt{4+4+1} = 3\\). Vectơ tia nắng: \\(\\vec{s} = (-1; -2; -2) \\Rightarrow |\\vec{s}| = \\sqrt{1+4+4} = 3\\). Tích vô hướng: \\(\\vec{n} \\cdot \\vec{s} = 2(-1) + 2(-2) + 1(-2) = -2 - 4 - 2 = -8\\). Ta có: \\(\\sin \\theta = \\frac{|\\vec{n} \\cdot \\vec{s}|}{|\\vec{n}| |\\vec{s}|} = \\frac{|-8|}{3 \\times 3} = \\frac{8}{9} \\approx 0.8889 \\Rightarrow \\theta \\approx 62.73^\\circ\\)."
+          },
+          {
+            title: "Ví dụ 2: Mặt nghiêng sườn núi dốc chống sạt lở",
+            content: "Sườn núi đi qua 3 điểm đo đạc trắc địa \\(A(100; 0; 50)\\), \\(B(0; 200; 80)\\) và \\(C(0; 0; 0)\\) (đơn vị mét). Lập phương trình mặt phẳng sườn núi.",
+            sol: "\\(\\vec{CA} = (100; 0; 50)\\), \\(\\vec{CB} = (0; 200; 80)\\). Vectơ pháp tuyến: \\(\\vec{n} = [\\vec{CA}, \\vec{CB}] = (0 - 10000; 0 - 8000; 20000 - 0) = (-10000; -8000; 20000)\\). Chọn \\(\\vec{n}' = (5; 4; -10)\\). Mặt phẳng đi qua \\(C(0;0;0)\\): \\(5x + 4y - 10z = 0\\)."
+          },
+          {
+            title: "Ví dụ 3: Mặt phẳng phân cách địa chất trong khai thác mỏ",
+            content: "Một vỉa than ngầm nằm trong mặt phẳng đi qua điểm \\(M(10; 20; -100)\\) và vuông góc với mũi khoan có hướng \\(\\vec{u} = (1; 2; -3)\\). Lập phương trình mặt vỉa than.",
+            sol: "\\(1(x - 10) + 2(y - 20) - 3(z + 100) = 0 \\Leftrightarrow x + 2y - 3z - 10 - 40 - 300 = 0 \\Leftrightarrow x + 2y - 3z - 350 = 0\\)."
+          },
+          {
+            title: "Ví dụ 4: Độ dốc của mặt đường đèo",
+            content: "Một đoạn đường đèo nằm trên mặt phẳng \\(x + \\sqrt{3}y + 2z - 10 = 0\\). Tính góc dốc của mặt đường so với mặt đất nằm ngang.",
+            sol: "Mặt phẳng \\((P)\\) có \\(\\vec{n} = (1; \\sqrt{3}; 2)\\), mặt đất \\((Oxy)\\) có \\(\\vec{k} = (0; 0; 1)\\). \\(\\cos \\alpha = \\frac{|2|}{\\sqrt{1+3+4} \\times 1} = \\frac{2}{\\sqrt{8}} = \\frac{2}{2\\sqrt{2}} = \\frac{\\sqrt{2}}{2} \\Rightarrow \\alpha = 45^\\circ\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Vectơ nào là vectơ pháp tuyến của mặt đất nằm ngang \\((Oxy)\\)?",
+            opts: ["\\(\\vec{k} = (0; 0; 1)\\)", "\\(\\vec{i} = (1; 0; 0)\\)", "\\(\\vec{j} = (0; 1; 0)\\)", "\\(\\vec{u} = (1; 1; 1)\\)"],
+            ans: 0,
+            exp: "Mặt phẳng \\((Oxy)\\) có phương trình \\(z = 0\\) nên \\(\\vec{n} = (0; 0; 1)\\)."
+          },
+          {
+            q: "Mặt phẳng đi qua 3 điểm \\(A(2;0;0), B(0;3;0), C(0;0;4)\\) có phương trình đoạn chắn là:",
+            opts: ["\\(\\frac{x}{2} + \\frac{y}{3} + \\frac{z}{4} = 1\\)", "\\(2x + 3y + 4z = 1\\)", "\\(\\frac{x}{4} + \\frac{y}{3} + \\frac{z}{2} = 1\\)", "\\(6x + 4y + 3z = 0\\)"],
+            ans: 0,
+            exp: "Phương trình mặt phẳng theo đoạn chắn: \\(\\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} = 1\\)."
+          },
+          {
+            q: "Góc giữa hai mặt phẳng \\(x + y = 0\\) và \\(y + z = 0\\) bằng:",
+            opts: ["\\(60^\\circ\\)", "\\(45^\\circ\\)", "\\(90^\\circ\\)", "\\(30^\\circ\\)"],
+            ans: 0,
+            exp: "\\(\\cos \\alpha = \\frac{|0(0) + 1(1) + 0(1)|}{\\sqrt{2} \\sqrt{2}} = \\frac{1}{2} \\Rightarrow \\alpha = 60^\\circ\\)."
+          },
+          {
+            q: "Tia nắng \\(\\vec{s} = (0; 0; -1)\\) chiếu vuông góc vào mặt sàn nằm ngang \\(z = 0\\) tạo góc hứng nắng bằng:",
+            opts: ["\\(90^\\circ\\)", "\\(0^\\circ\\)", "\\(45^\\circ\\)", "\\(180^\\circ\\)"],
+            ans: 0,
+            exp: "Tia sáng chiếu thẳng đứng vuông góc với mặt sàn tạo góc \\(90^\\circ\\)."
+          },
+          {
+            q: "Khoảng cách từ vị trí máy bay \\(M(1; 2; 5)\\) đến mái nhà phẳng \\(x + 2y + 2z - 5 = 0\\) là:",
+            opts: ["\\(\\frac{10}{3}\\text{ km}\\)", "3 km", "4 km", "\\(\\frac{8}{3}\\text{ km}\\)"],
+            ans: 0,
+            exp: "\\(d = \\frac{|1 + 2(2) + 2(5) - 5|}{\\sqrt{1+4+4}} = \\frac{|1 + 4 + 10 - 5|}{3} = \\frac{10}{3}\\)."
+          }
+        ]
+      },
+      {
+        id: "u4",
+        badge: "ĐƠN VỊ 4",
+        title: "Mặt cầu trong Thực tế: Vùng Quét Radar, Trạm Vệ tinh GPS & Sóng Vô tuyến",
+        theory: `
+          <p>Mặt cầu \\((x - a)^2 + (y - b)^2 + (z - c)^2 = R^2\\) mô hình hóa ranh giới phát sóng của trạm BTS, tầm kiểm soát của radar sân bay, hoặc tín hiệu định vị vệ tinh GPS.</p>
+          <div class="formula-box">
+            <strong>Mô hình Định vị Tam giác GPS (Trilateration):</strong><br/>
+            - Vệ tinh thứ \\(i\\) tại \\(S_i(x_i; y_i; z_i)\\) phát tín hiệu đến máy thu tại \\(M(x; y; z)\\).<br/>
+            - Khoảng cách \\(d_i = c \\cdot \\Delta t_i\\) (với \\(c\\) là vận tốc ánh sáng).<br/>
+            - Vị trí máy thu \\(M\\) là giao điểm của ít nhất 3 mặt cầu:
+            \\[(x - x_i)^2 + (y - y_i)^2 + (z - z_i)^2 = d_i^2, \\quad (i = 1, 2, 3)\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Vùng phủ sóng của trạm phát sóng viễn thông BTS",
+            content: "Một trạm thu phát sóng di động đặt tại đỉnh đồi có tọa độ \\(T(2; 3; 1)\\) (đơn vị km) có bán kính phủ sóng 5 km. Một người ở vị trí \\(M(5; 7; 0.5)\\) có nhận được tín hiệu sóng không?",
+            sol: "Khoảng cách từ trạm \\(T\\) đến người \\(M\\): \\(TM = \\sqrt{(5-2)^2 + (7-3)^2 + (0.5-1)^2} = \\sqrt{3^2 + 4^2 + (-0.5)^2} = \\sqrt{9 + 16 + 0.25} = \\sqrt{25.25} \\approx 5.025\\text{ km}\\). Vì \\(TM > 5\\text{ km}\\) nên người này nằm ngoài vùng phủ sóng."
+          },
+          {
+            title: "Ví dụ 2: Máy bay bay xuyên qua vùng cảnh báo radar",
+            content: "Trạm radar đặt tại \\(O(0; 0; 0)\\) có tầm phát hiện \\(R = 20\\text{ km}\\). Một máy bay bay theo đường thẳng \\(d: \\begin{cases} x = -30 + 10t \\\\ y = 10 \\\\ z = 5 \\end{cases}\\). Máy bay bắt đầu bị radar phát hiện và rời khỏi tầm radar khi nào?",
+            sol: "Khoảng cách từ máy bay đến radar: \\(OM^2 = (-30 + 10t)^2 + 10^2 + 5^2 \\le 20^2 = 400 \\Leftrightarrow (10t - 30)^2 + 125 \\le 400 \\Leftrightarrow (10t - 30)^2 \\le 275 \\Leftrightarrow |10t - 30| \\le \\sqrt{275} \\approx 16.58 \\Leftrightarrow 13.42 \\le 10t \\le 46.58 \\Leftrightarrow 1.34 \\le t \\le 4.66\\text{ phút}\\)."
+          },
+          {
+            title: "Ví dụ 3: Định vị vị trí tàu thám hiểm đại dương",
+            content: "Ba phao tiêu thủy âm tại mặt nước có tọa độ \\(A(0; 0; 0), B(6; 0; 0), C(0; 8; 0)\\) (đơn vị km) đo được khoảng cách đến tàu ngầm lặn sâu lần lượt là \\(d_A = 5\\text{ km}, d_B = 5\\text{ km}, d_C = \\sqrt{41}\\text{ km}\\). Xác định tọa độ tàu ngầm.",
+            sol: "Gọi tàu ngầm \\(M(x; y; z)\\) với \\(z < 0\\). Ta có hệ: \\(x^2 + y^2 + z^2 = 25\\) (1); \\((x-6)^2 + y^2 + z^2 = 25 \\Rightarrow -12x + 36 = 0 \\Rightarrow x = 3\\); \\(x^2 + (y-8)^2 + z^2 = 41 \\Rightarrow -16y + 64 = 41 - 25 = 16 \\Rightarrow 16y = 48 \\Rightarrow y = 3\\). Thay vào (1): \\(3^2 + 3^2 + z^2 = 25 \\Rightarrow z^2 = 7 \\Rightarrow z = -\\sqrt{7} \\approx -2.65\\text{ km}\\). Tọa độ tàu ngầm là \\((3; 3; -\\sqrt{7})\\)."
+          },
+          {
+            title: "Ví dụ 4: Mặt cầu bảo vệ an toàn giàn khoan khí đốt",
+            content: "Viết phương trình mặt cầu tâm \\(I(12; 15; 0)\\) tiếp xúc với đường bay thẳng \\(d: \\frac{x-2}{3} = \\frac{y-1}{4} = \\frac{z}{0}\\) để thiết lập ranh giới an toàn hàng không.",
+            sol: "Tính khoảng cách từ \\(I\\) đến đường thẳng \\(d\\): \\(R = d(I, d)\\) rồi viết phương trình mặt cầu \\((x-12)^2 + (y-15)^2 + z^2 = R^2\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Tâm và bán kính của mặt cầu quét sóng \\(x^2 + y^2 + z^2 - 4x - 6y + 2z - 10 = 0\\) là:",
+            opts: ["\\(I(2; 3; -1), R = 2\\sqrt{6}\\)", "\\(I(-2; -3; 1), R = 24\\)", "\\(I(2; 3; -1), R = 10\\)", "\\(I(4; 6; -2), R = 5\\)"],
+            ans: 0,
+            exp: "\\(a = 2, b = 3, c = -1, d = -10 \\Rightarrow R = \\sqrt{4+9+1 - (-10)} = \\sqrt{24} = 2\\sqrt{6}\\)."
+          },
+          {
+            q: "Vị trí \\(M(2; 2; 1)\\) nằm ở đâu so với mặt cầu \\(x^2 + y^2 + z^2 = 9\\)?",
+            opts: ["Nằm trên mặt cầu", "Nằm trong mặt cầu", "Nằm ngoài mặt cầu", "Là tâm mặt cầu"],
+            ans: 0,
+            exp: "\\(2^2 + 2^2 + 1^2 = 4 + 4 + 1 = 9 = R^2 \\Rightarrow M\\) nằm đúng trên mặt cầu."
+          },
+          {
+            q: "Để định vị chính xác vị trí một điểm trong không gian 3 chiều bằng GPS cần tối thiểu bao nhiêu vệ tinh?",
+            opts: ["4 vệ tinh (3 để xác định vị trí, 1 để đồng bộ đồng hồ)", "3 vệ tinh", "2 vệ tinh", "1 vệ tinh"],
+            ans: 0,
+            exp: "Thực tế cần tối thiểu 4 vệ tinh: 3 vệ tinh giải tọa độ \\((x, y, z)\\) và 1 vệ tinh hiệu chỉnh sai số thời gian."
+          },
+          {
+            q: "Mặt cầu tâm \\(O(0;0;0)\\) bán kính \\(R = 10\\) tiếp xúc với mặt phẳng nào sau đây?",
+            opts: ["\\(z = 10\\)", "\\(z = 5\\)", "\\(x + y + z = 10\\)", "\\(x = 12\\)"],
+            ans: 0,
+            exp: "Khoảng cách từ \\(O\\) đến \\(z = 10\\) bằng đúng 10 = bán kính \\(R\\)."
+          },
+          {
+            q: "Đoạn thẳng nối 2 vị trí \\(A(1; 0; 0)\\) và \\(B(5; 0; 0)\\) làm đường kính thì phương trình mặt cầu là:",
+            opts: ["\\((x - 3)^2 + y^2 + z^2 = 4\\)", "\\((x - 3)^2 + y^2 + z^2 = 16\\)", "\\((x - 2)^2 + y^2 + z^2 = 4\\)", "\\(x^2 + y^2 + z^2 = 4\\)"],
+            ans: 0,
+            exp: "Tâm \\(I(3; 0; 0)\\), bán kính \\(R = AB/2 = 2 \\Rightarrow (x-3)^2 + y^2 + z^2 = 4\\)."
+          }
+        ]
+      },
+      {
+        id: "u5",
+        badge: "ĐƠN VỊ 5",
+        title: "Vị trí Tương đối & Khoảng cách An toàn Hàng không",
+        theory: `
+          <p>Bài toán tính khoảng cách ngắn nhất giữa hai đường bay chéo nhau trong không gian để đảm bảo an toàn bay (TCAS - Hệ thống cảnh báo va chạm giao thông trên không).</p>
+          <div class="formula-box">
+            <strong>Khoảng cách Giữa Hai Đường Bay Chéo Nhau:</strong><br/>
+            Đường bay 1 đi qua \\(M_1\\) với VTCP \\(\\vec{u}_1\\); Đường bay 2 đi qua \\(M_2\\) với VTCP \\(\\vec{u}_2\\).
+            \\[d(d_1, d_2) = \\frac{|[\\vec{u}_1, \\vec{u}_2] \\cdot \\vec{M_1 M_2}|}{|[\\vec{u}_1, \\vec{u}_2]|}\\]
+            Khoảng cách an toàn tối thiểu theo tiêu chuẩn hàng không quốc tế (ICAO) thường là 5 hải lý (khoảng 9.26 km) theo phương ngang hoặc 1000 feet (khoảng 300 m) theo phương thẳng đứng.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tính khoảng cách ngắn nhất giữa hai đường bay thương mại",
+            content: "Đường bay thứ nhất có phương trình \\(d_1: \\frac{x-1}{2} = \\frac{y-2}{1} = \\frac{z-10}{2}\\). Đường bay thứ hai có phương trình \\(d_2: \\frac{x-3}{1} = \\frac{y-1}{-2} = \\frac{z-11}{2}\\) (đơn vị km). Tính khoảng cách ngắn nhất giữa hai tuyến bay.",
+            sol: "Ta có: \\(M_1(1; 2; 10), \\vec{u}_1 = (2; 1; 2)\\); \\(M_2(3; 1; 11), \\vec{u}_2 = (1; -2; 2)\\). Vectơ \\(\\vec{M_1 M_2} = (2; -1; 1)\\). Tích có hướng: \\(\\vec{n} = [\\vec{u}_1, \\vec{u}_2] = (2 - (-4); 2 - 4; -4 - 1) = (6; -2; -5)\\). Độ dài: \\(|\\vec{n}| = \\sqrt{36 + 4 + 25} = \\sqrt{65}\\). Tích vô hướng: \\(\\vec{n} \\cdot \\vec{M_1 M_2} = 6(2) - 2(-1) - 5(1) = 12 + 2 - 5 = 9\\). Khoảng cách ngắn nhất: \\(d = \\frac{|9|}{\\sqrt{65}} = \\frac{9}{\\sqrt{65}} \\approx 1.116\\text{ km}\\)."
+          },
+          {
+            title: "Ví dụ 2: Khoảng cách tức thời giữa 2 máy bay chuyển động theo thời gian",
+            content: "Máy bay A: \\(A(t) = (2t; 3t; 10)\\), Máy bay B: \\(B(t) = (10 - t; 4t; 10)\\) (km, \\(t\\) tính bằng phút). Tìm thời điểm hai máy bay gần nhau nhất và khoảng cách đó.",
+            sol: "Vectơ \\(\\vec{AB} = (10 - 3t; t; 0)\\). Bình phương khoảng cách: \\(f(t) = AB^2 = (10 - 3t)^2 + t^2 = 10t^2 - 60t + 100\\). Tam thức bậc hai đạt cực tiểu tại \\(t = -\\frac{-60}{2(10)} = 3\\text{ phút}\\). Khi đó \\(f(3) = 10(9) - 60(3) + 100 = 90 - 180 + 100 = 10\\). Khoảng cách ngắn nhất là \\(d_{\\min} = \\sqrt{10} \\approx 3.16\\text{ km}\\)."
+          },
+          {
+            title: "Ví dụ 3: Kiểm tra hai đường ống dẫn dầu có giao nhau không",
+            content: "Đường ống 1 qua \\(A(1; 0; -5)\\) hướng \\(\\vec{u}_1 = (2; 1; 1)\\); Đường ống 2 qua \\(B(0; 2; -4)\\) hướng \\(\\vec{u}_2 = (1; -1; 2)\\). Hai đường ống có chạm nhau không?",
+            sol: "Tính \\([\\vec{u}_1, \\vec{u}_2] \\cdot \\vec{AB}\\). Nếu bằng 0 thì đồng phẳng (cắt nhau hoặc song song). Ngược lại là chéo nhau."
+          },
+          {
+            title: "Ví dụ 4: Cáp treo núi băng qua đường bộ",
+            content: "Tuyến cáp treo nối \\(S_1(0; 0; 200)\\) và \\(S_2(1000; 500; 800)\\). Tuyến đường bộ trên mặt đất chạy dọc trục \\(Oy\\). Tính độ cao tĩnh không tối thiểu từ đường bộ lên cáp treo.",
+            sol: "Dựng khoảng cách từ trục \\(Oy\\) đến đoạn thẳng cáp treo."
+          }
+        ],
+        qcs: [
+          {
+            q: "Khoảng cách giữa hai đường thẳng song song \\(d_1\\) và \\(d_2\\) được tính bằng:",
+            opts: ["Khoảng cách từ một điểm bất kỳ trên \\(d_1\\) đến \\(d_2\\)", "Khoảng cách giữa hai điểm bất kỳ", "Hiệu hai cao độ", "0"],
+            ans: 0,
+            exp: "Với hai đường song song, khoảng cách giữa chúng bằng khoảng cách từ điểm bất kỳ trên đường này tới đường kia."
+          },
+          {
+            q: "Khoảng cách giữa máy bay tại \\(A(0; 0; 10)\\) và tàu chiến tại \\(B(3; 4; 0)\\) là:",
+            opts: ["\\(5\\sqrt{5} \\approx 11.18\\) km", "10 km", "5 km", "15 km"],
+            ans: 0,
+            exp: "\\(d = \\sqrt{3^2 + 4^2 + 10^2} = \\sqrt{9 + 16 + 100} = \\sqrt{125} = 5\\sqrt{5}\\text{ km}\\)."
+          },
+          {
+            q: "Hai máy bay bay cùng độ cao \\(z = 10\\text{ km}\\) theo hai phương vuông góc nhau thì khoảng cách ngắn nhất giữa chúng bằng:",
+            opts: ["0 (nếu chúng giao nhau tại cùng thời điểm)", "10 km", "Luôn không đổi", "Vô cùng"],
+            ans: 0,
+            exp: "Nếu hai đường thẳng cắt nhau và hai máy bay đến giao điểm cùng lúc thì khoảng cách bằng 0 (va chạm)."
+          },
+          {
+            q: "Khoảng cách từ điểm \\(M(1; 2; 3)\\) đến trục \\(Oz\\) là:",
+            opts: ["\\(\\sqrt{5}\\)", "3", "\\(\\sqrt{14}\\)", "\\(\\sqrt{10}\\)"],
+            ans: 0,
+            exp: "\\(d(M, Oz) = \\sqrt{x^2 + y^2} = \\sqrt{1^2 + 2^2} = \\sqrt{5}\\)."
+          },
+          {
+            q: "Khoảng cách từ điểm \\(M(2; 3; 4)\\) đến mặt phẳng \\((Oxy)\\) là:",
+            opts: ["4", "2", "3", "\\(\\sqrt{29}\\)"],
+            ans: 0,
+            exp: "\\(d(M, (Oxy)) = |z_M| = 4\\)."
+          }
+        ]
+      },
+      {
+        id: "u6",
+        badge: "ĐƠN VỊ 6",
+        title: "Bài toán Chiếu sáng, Góc Đón Nắng & Năng lượng Tái tạo",
+        theory: `
+          <p>Mô hình toán học xác định góc chiếu của chùm sáng mặt trời, bóng đổ của tòa nhà cao tầng và tối ưu hóa vị trí lắp đặt gương cầu hội tụ năng lượng mặt trời.</p>
+          <div class="formula-box">
+            <strong>Bóng Đổ của Tòa Nhà Trên Mặt Đất:</strong><br/>
+            - Đỉnh tháp tại \\(S(x_0; y_0; h)\\).<br/>
+            - Tia nắng có vectơ chỉ phương \\(\\vec{s} = (u_x; u_y; u_z)\\) với \\(u_z < 0\\).<br/>
+            - Điểm bóng của đỉnh tháp trên mặt đất \\((Oxy)\\) là giao điểm của đường thẳng tia nắng qua \\(S\\) với mặt phẳng \\(z = 0\\):
+            \\[z(t) = h + u_z t = 0 \\Rightarrow t = -\\frac{h}{u_z}\\]
+            \\[x_{bong} = x_0 + u_x \\left(-\\frac{h}{u_z}\\right), \\quad y_{bong} = y_0 + u_y \\left(-\\frac{h}{u_z}\\right)\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Chiều dài bóng đổ của cột cờ trên sân trường",
+            content: "Cột cờ thẳng đứng cao 12 m đặt tại gốc tọa độ \\(O(0; 0; 0)\\), đỉnh cột cờ là \\(S(0; 0; 12)\\). Lúc 9 giờ sáng, ánh nắng chiếu theo hướng \\(\\vec{s} = (3; 4; -5)\\). Tính tọa độ điểm bóng đỉnh cột cờ và chiều dài bóng đổ trên sân.",
+            sol: "Đường thẳng tia nắng qua \\(S\\): \\(x = 3t, y = 4t, z = 12 - 5t\\). Tia nắng chạm đất khi \\(z = 0 \\Leftrightarrow 12 - 5t = 0 \\Leftrightarrow t = 2.4\\). Khi đó \\(x = 3(2.4) = 7.2\\), \\(y = 4(2.4) = 9.6\\). Điểm bóng: \\(S'(7.2; 9.6; 0)\\). Chiều dài bóng cột cờ: \\(L = OS' = \\sqrt{7.2^2 + 9.6^2} = \\sqrt{51.84 + 92.16} = \\sqrt{144} = 12\\text{ m}\\)."
+          },
+          {
+            title: "Ví dụ 2: Bóng của tòa nhà Landmark in lên hồ nước",
+            content: "Tòa nhà cao 100 m tại \\(A(0; 0; 0)\\) đỉnh \\(B(0; 0; 100)\\). Tia nắng chiếu theo \\(\\vec{s} = (1; 1; -2)\\). Hỏi bóng đỉnh tòa nhà có vượt qua hồ nước bắt đầu từ \\(x = 60\\text{ m}\\) không?",
+            sol: "\\(t = -100/(-2) = 50\\). Vị trí bóng: \\(x = 50\\text{ m}, y = 50\\text{ m}\\). Vì \\(x = 50 < 60\\) nên bóng chưa chạm đến hồ nước."
+          },
+          {
+            title: "Ví dụ 3: Định vị góc gương heliostat phản xạ ánh sáng về tháp nhiệt",
+            content: "Tia nắng \\(\\vec{s} = (0; 1; -1)\\) chiếu vào gương đặt tại \\(O(0; 0; 0)\\). Cần phản xạ tia sáng trúng đỉnh tháp nhiệt tại \\(T(0; 0; 50)\\). Tìm vectơ pháp tuyến của mặt gương.",
+            sol: "Vectơ tới \\(\\vec{u}_1 = \\vec{s} = (0; 1; -1)\\), vectơ phản xạ \\(\\vec{u}_2 = \\vec{OT}/|\\vec{OT}| = (0; 0; 1)\\). Pháp tuyến của gương là vectơ phân giác: \\(\\vec{n} = \\frac{-\\vec{u}_1}{|\\vec{u}_1|} + \\vec{u}_2\\)."
+          },
+          {
+            title: "Ví dụ 4: Vùng bóng râm giữa hai tòa nhà chung cư",
+            content: "Hai tòa nhà cách nhau 30 m, tòa nhà 1 cao 40 m. Góc chiếu mặt trời là \\(30^\\circ\\). Tính chiều dài bóng đổ để kiểm tra tòa nhà 2 có bị che khuất ánh sáng không.",
+            sol: "Chiều dài bóng: \\(L = 40 / \\tan 30^\\circ = 40\\sqrt{3} \\approx 69.28\\text{ m} > 30\\text{ m}\\). Tòa nhà 2 bị che khuất một phần."
+          }
+        ],
+        qcs: [
+          {
+            q: "Khi mặt trời đứng bóng vào buổi trưa (tia nắng thẳng đứng \\(\\vec{s} = (0; 0; -1)\\)), chiều dài bóng cây cọc thẳng đứng là:",
+            opts: ["0", "Bằng chiều cao cọc", "Vô cùng", "Bằng một nửa chiều cao"],
+            ans: 0,
+            exp: "Tia nắng thẳng đứng chiếu trùng đỉnh xuống chân cọc nên bóng đổ có độ dài bằng 0."
+          },
+          {
+            q: "Cột điện cao 6 m có bóng trên mặt đất dài 8 m. Khoảng cách từ đỉnh cột điện đến mút bóng là:",
+            opts: ["10 m", "14 m", "12 m", "2 m"],
+            ans: 0,
+            exp: "\\(d = \\sqrt{6^2 + 8^2} = 10\\text{ m}\\)."
+          },
+          {
+            q: "Góc chiếu của tia nắng mặt trời so với mặt đất khi cột cao 10 m có bóng dài 10 m là:",
+            opts: ["\\(45^\\circ\\)", "\\(30^\\circ\\)", "\\(60^\\circ\\)", "\\(90^\\circ\\)"],
+            ans: 0,
+            exp: "\\(\\tan \\alpha = 10/10 = 1 \\Rightarrow \\alpha = 45^\\circ\\)."
+          },
+          {
+            q: "Điểm \\(S(1; 2; 10)\\) có hình chiếu vuông góc lên mặt đất \\((Oxy)\\) là:",
+            opts: ["\\((1; 2; 0)\\)", "\\((0; 0; 10)\\)", "\\((1; 0; 0)\\)", "\\((0; 2; 0)\\)"],
+            ans: 0,
+            exp: "Chiếu vuông góc lên \\((Oxy)\\) thì giữ nguyên \\(x, y\\) và cho \\(z = 0\\)."
+          },
+          {
+            q: "Hình chiếu của \\(S(3; 4; 5)\\) lên trục \\(Oz\\) có tọa độ là:",
+            opts: ["\\((0; 0; 5)\\)", "\\((3; 4; 0)\\)", "\\((0; 0; 0)\\)", "\\((3; 0; 5)\\)"],
+            ans: 0,
+            exp: "Chiếu lên trục \\(Oz\\) cho \\(x = 0, y = 0\\), giữ nguyên \\(z = 5\\)."
+          }
+        ]
+      },
+      {
+        id: "u7",
+        badge: "ĐƠN VỊ 7",
+        title: "Tối ưu Hóa Vị trí Đặt Trạm Tiếp Sóng, Bơm Xăng & Nhà Máy",
+        theory: `
+          <p>Mô hình tìm vị trí tối ưu \\(M(x; y; z)\\) trên một mặt phẳng hoặc đường thẳng sao cho tổng khoảng cách (chi phí dây dẫn) từ \\(M\\) đến các điểm dân cư là nhỏ nhất.</p>
+          <div class="formula-box">
+            <strong>Mô hình Tối ưu Vị trí:</strong><br/>
+            - Tìm điểm \\(M \\in (P)\\) sao cho \\(MA + MB\\) nhỏ nhất (Bài toán đối xứng qua mặt phẳng nếu \\(A, B\\) cùng phía).<br/>
+            - Tìm điểm \\(M \\in (P)\\) sao cho \\(MA^2 + MB^2 + MC^2\\) nhỏ nhất: \\(M\\) chính là hình chiếu vuông góc của trọng tâm \\(G\\) của tam giác \\(ABC\\) lên mặt phẳng \\((P)\\).
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Đặt trạm phát sóng wifi tối ưu cho 3 phòng làm việc",
+            content: "Ba phòng làm việc có máy tính tại \\(A(1; 2; 3), B(3; 4; 1), C(5; 0; 2)\\). Cần đặt cục phát wifi \\(M\\) trên mặt sàn \\((Oxy)\\) sao cho tổng bình phương khoảng cách \\(MA^2 + MB^2 + MC^2\\) là nhỏ nhất. Tìm tọa độ \\(M\\).",
+            sol: "Trọng tâm \\(G\\) của tam giác \\(ABC\\): \\(x_G = \\frac{1+3+5}{3} = 3\\), \\(y_G = \\frac{2+4+0}{3} = 2\\), \\(z_G = \\frac{3+1+2}{3} = 2\\) \\(\\Rightarrow G(3; 2; 2)\\). Điểm \\(M \\in (Oxy)\\) để tổng bình phương khoảng cách nhỏ nhất chính là hình chiếu của \\(G\\) lên \\((Oxy)\\): \\(M(3; 2; 0)\\)."
+          },
+          {
+            title: "Ví dụ 2: Đặt trạm bơm nước bên bờ sông cấp cho hai ngôi làng",
+            content: "Hai ngôi làng tại \\(A(1; 3; 0)\\) và \\(B(5; 6; 0)\\). Bờ sông thẳng là trục \\(Ox\\). Tìm vị trí trạm bơm \\(M(x; 0; 0)\\) trên bờ sông để tổng độ dài đường ống \\(MA + MB\\) ngắn nhất.",
+            sol: "Lấy đối xứng của \\(A\\) qua trục \\(Ox\\) là \\(A'(1; -3; 0)\\). Điểm \\(M\\) tối ưu là giao điểm của đường thẳng \\(A'B\\) với trục \\(Ox\\). Phương trình đường \\(A'B\\): qua \\(A'(1;-3)\\) và \\(B(5;6)\\) có hệ số góc \\(k = \\frac{6 - (-3)}{5 - 1} = \\frac{9}{4}\\). Phương trình: \\(y + 3 = \\frac{9}{4}(x - 1)\\). Cho \\(y = 0 \\Rightarrow 3 = \\frac{9}{4}(x - 1) \\Rightarrow x - 1 = \\frac{12}{9} = \\frac{4}{3} \\Rightarrow x = \\frac{7}{3}\\). Vị trí đặt trạm bơm là \\(M\\left(\\frac{7}{3}; 0; 0\\right)\\)."
+          },
+          {
+            title: "Ví dụ 3: Đặt camera giám sát trong nhà kho",
+            content: "Kho hàng hình hộp chữ nhật cần gắn camera trên trần nhà \\(z = 4\\) sao cho khoảng cách tới 4 góc sàn là cân bằng nhất.",
+            sol: "Camera gắn tại tâm trần nhà: \\(M(a/2; b/2; 4)\\)."
+          },
+          {
+            title: "Ví dụ 4: Vị trí hạ cánh khẩn cấp trên mặt đường cao tốc",
+            content: "Trực thăng tại \\(H(4; 5; 2)\\) cần hạ cánh xuống đường cao tốc \\(d: \\frac{x-1}{2} = \\frac{y}{1} = \\frac{z}{0}\\) tại điểm gần nhất.",
+            sol: "Tìm hình chiếu vuông góc của điểm \\(H\\) lên đường thẳng \\(d\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Tổng bình phương khoảng cách \\(MA^2 + MB^2\\) với \\(M \\in (P)\\) đạt cực tiểu khi \\(M\\) là:",
+            opts: ["Hình chiếu vuông góc của trung điểm AB lên (P)", "Trung điểm của AB", "Hình chiếu của điểm A lên (P)", "Gốc tọa độ"],
+            ans: 0,
+            exp: "Theo tính chất trọng tâm/trung điểm: \\(MA^2 + MB^2 = 2MI^2 + AB^2/2\\), nhỏ nhất khi \\(MI \\perp (P)\\)."
+          },
+          {
+            q: "Hình chiếu vuông góc của điểm \\(A(1; 2; 3)\\) lên mặt phẳng \\(z = 0\\) là:",
+            opts: ["\\((1; 2; 0)\\)", "\\((0; 0; 3)\\)", "\\((1; 0; 3)\\)", "\\((0; 2; 3)\\)"],
+            ans: 0,
+            exp: "Chiếu lên \\((Oxy): z = 0\\) cho \\(z = 0\\), giữ nguyên \\(x, y\\)."
+          },
+          {
+            q: "Điểm đối xứng của \\(A(2; 3; 4)\\) qua mặt phẳng \\((Oxy)\\) có tọa độ là:",
+            opts: ["\\((2; 3; -4)\\)", "\\((-2; -3; 4)\\)", "\\((-2; -3; -4)\\)", "\\((2; -3; 4)\\)"],
+            ans: 0,
+            exp: "Đối xứng qua \\((Oxy)\\) chỉ đổi dấu cao độ \\(z\\): \\((2; 3; -4)\\)."
+          },
+          {
+            q: "Tọa độ trung điểm của đoạn thẳng nối \\(A(1; 2; 3)\\) và \\(B(3; 4; 5)\\) là:",
+            opts: ["\\((2; 3; 4)\\)", "\\((4; 6; 8)\\)", "\\((1; 1; 1)\\)", "\\((2; 2; 2)\\)"],
+            ans: 0,
+            exp: "\\(I = ((1+3)/2; (2+4)/2; (3+5)/2) = (2; 3; 4)\\)."
+          },
+          {
+            q: "Điểm trên trục \\(Ox\\) cách đều hai điểm \\(A(1; 2; 0)\\) và \\(B(3; 0; 0)\\) có hoành độ là:",
+            opts: ["1", "2", "3", "0"],
+            ans: 0,
+            exp: "\\(M(x; 0; 0): (x-1)^2 + 4 = (x-3)^2 \\Leftrightarrow x^2 - 2x + 5 = x^2 - 6x + 9 \\Leftrightarrow 4x = 4 \\Rightarrow x = 1\\)."
+          }
+        ]
+      },
+      {
+        id: "u8",
+        badge: "ĐƠN VỊ 8",
+        title: "Mô hình hóa Trắc địa Địa hình, Hầm Xuyên Núi & Cáp Treo",
+        theory: `
+          <p>Ứng dụng tọa độ Oxyz trong khảo sát công trình hầm đường bộ xuyên núi (như Đèo Cả, Hải Vân), thiết kế tuyến cáp treo và đo đạc độ dốc trắc địa bản đồ số.</p>
+          <div class="formula-box">
+            <strong>Thiết kế Tuyến Hầm Xuyên Núi:</strong><br/>
+            - Cửa hầm phía Bắc tại \\(A(x_1; y_1; z_1)\\), cửa hầm phía Nam tại \\(B(x_2; y_2; z_2)\\).<br/>
+            - Chiều dài đường hầm: \\(L = AB = \\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2 + (z_2-z_1)^2}\\).<br/>
+            - Độ dốc đường hầm: \\(i = \\frac{|z_2 - z_1|}{\\sqrt{(x_2-x_1)^2 + (y_2-y_1)^2}} \\times 100\\%\\).<br/>
+            - Vị trí đào hầm từ hai đầu gặp nhau chính xác tại trung điểm \\(M\\) của \\(AB\\).
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Thiết kế đường hầm xuyên đèo",
+            content: "Một dự án hầm đường bộ có cửa hầm phía Tây tại \\(A(0; 2; 0.4)\\) và cửa hầm phía Đông tại \\(B(6; 10; 0.6)\\) (đơn vị km). Tính chiều dài đường hầm và độ dốc thiết kế của hầm.",
+            sol: "Chiều dài hầm: \\(L = AB = \\sqrt{(6-0)^2 + (10-2)^2 + (0.6-0.4)^2} = \\sqrt{36 + 64 + 0.04} = \\sqrt{100.04} \\approx 10.002\\text{ km}\\). Chiều dài hình chiếu bằng: \\(d_{mp} = \\sqrt{6^2 + 8^2} = 10\\text{ km}\\). Độ dốc: \\(i = \\frac{0.6 - 0.4}{10} = \\frac{0.2}{10} = 2\\%\\)."
+          },
+          {
+            title: "Ví dụ 2: Độ sâu tối đa của hầm dưới lòng đất",
+            content: "Đỉnh núi cao nhất phía trên hầm có tọa độ \\(S(3; 6; 1.5)\\) (cao 1500 m). Hầm chạy thẳng từ \\(A(0; 2; 0.4)\\) đến \\(B(6; 10; 0.6)\\). Tính khoảng cách thẳng đứng từ đỉnh núi xuống tim đường hầm.",
+            sol: "Trung điểm của hầm nằm ngay dưới đỉnh núi là \\(M\\left(\\frac{0+6}{2}; \\frac{2+10}{2}; \\frac{0.4+0.6}{2}\\right) = M(3; 6; 0.5)\\). Độ sâu từ đỉnh núi xuống hầm: \\(h = z_S - z_M = 1.5 - 0.5 = 1.0\\text{ km} = 1000\\text{ m}\\)."
+          },
+          {
+            title: "Ví dụ 3: Trụ đỡ tuyến cáp treo Fansipan",
+            content: "Tuyến cáp treo nối từ ga đi \\(G_1(0; 0; 1.0)\\) đến đỉnh núi \\(G_2(4; 3; 3.1)\\) (km). Trụ cáp số 1 được dựng tại vị trí có hình chiếu bằng \\(x = 1.6, y = 1.2\\). Tính chiều cao dây cáp tại trụ số 1.",
+            sol: "Vị trí nằm trên đường nối: tỉ lệ \\(k = \\frac{1.6}{4} = 0.4\\). Cao độ dây cáp tại trụ: \\(z = 1.0 + 0.4(3.1 - 1.0) = 1.0 + 0.4(2.1) = 1.0 + 0.84 = 1.84\\text{ km} = 1840\\text{ m}\\)."
+          },
+          {
+            title: "Ví dụ 4: Khảo sát lún sụt móng công trình",
+            content: "Một mốc trắc địa ban đầu ở \\(M_0(100; 200; 50)\\). Sau 1 năm đo lại thấy ở \\(M_1(100.01; 199.98; 49.96)\\). Tính độ dịch chuyển không gian tổng thể.",
+            sol: "\\(\\Delta d = \\sqrt{(0.01)^2 + (-0.02)^2 + (-0.04)^2} = \\sqrt{0.0001 + 0.0004 + 0.0016} = \\sqrt{0.0021} \\approx 0.0458\\text{ m} = 4.58\\text{ cm}\\)."
+          }
+        ],
+        qcs: [
+          {
+            q: "Đường hầm dài nối \\(A(0; 0; 0.1)\\) và \\(B(3; 4; 0.1)\\) (km) có chiều dài bằng:",
+            opts: ["5 km", "7 km", "25 km", "\\(\\sqrt{7}\\) km"],
+            ans: 0,
+            exp: "\\(AB = \\sqrt{3^2 + 4^2 + (0.1-0.1)^2} = 5\\text{ km}\\)."
+          },
+          {
+            q: "Nếu hai đầu hầm có độ cao chênh nhau 100 m trên chiều dài bằng 2 km thì độ dốc là:",
+            opts: ["\\(5\\%\\)", "\\(2\\%\\)", "\\(10\\%\\)", "\\(0.5\\%\\)"],
+            ans: 0,
+            exp: "\\(i = \\frac{0.1}{2} = 0.05 = 5\\%\\)."
+          },
+          {
+            q: "Khoảng cách thẳng đứng từ đỉnh núi \\(S(2; 4; 2.0)\\) xuống vị trí hầm \\(M(2; 4; 0.8)\\) là:",
+            opts: ["1.2 km (1200 m)", "2.0 km", "0.8 km", "2.8 km"],
+            ans: 0,
+            exp: "\\(h = 2.0 - 0.8 = 1.2\\text{ km} = 1200\\text{ m}\\)."
+          },
+          {
+            q: "Vị trí chính giữa đường hầm nối \\(A(1; 2; 0.2)\\) và \\(B(5; 6; 0.8)\\) có cao độ là:",
+            opts: ["0.5 km", "0.6 km", "0.4 km", "1.0 km"],
+            ans: 0,
+            exp: "\\(z_M = \\frac{0.2 + 0.8}{2} = 0.5\\text{ km}\\)."
+          },
+          {
+            q: "Tuyến cáp treo nối hai trạm chênh cao 800 m, khoảng cách hình chiếu bằng 600 m. Chiều dài đường cáp là:",
+            opts: ["1000 m", "1400 m", "800 m", "1200 m"],
+            ans: 0,
+            exp: "\\(L = \\sqrt{800^2 + 600^2} = 1000\\text{ m}\\)."
+          }
+        ]
+      }
+    ];
+
+    // --- DATA: PRACTICE (12 MC) ---
+    const PRACTICE = [
+      {
+        q: "Một căn phòng hình hộp chữ nhật kích thước \\(4\\text{ m} \\times 5\\text{ m} \\times 3\\text{ m}\\). Gắn hệ trục tọa độ tại một góc sàn. Một bóng đèn treo chính giữa trần nhà có tọa độ là:",
+        opts: ["\\((2; 2.5; 3)\\)", "\\((4; 5; 3)\\)", "\\((2; 2.5; 0)\\)", "\\((0; 0; 3)\\)"],
+        ans: 0,
+        exp: "Tọa độ trung điểm trần nhà: \\(x = 4/2 = 2, y = 5/2 = 2.5, z = 3\\)."
+      },
+      {
+        q: "Một máy bay bay theo phương trình \\(x = 2 + 3t, y = 1 + 4t, z = 8\\) (km, \\(t\\) tính bằng phút). Tốc độ của máy bay theo km/h là:",
+        opts: ["300 km/h", "5 km/h", "180 km/h", "240 km/h"],
+        ans: 0,
+        exp: "\\(v = \\sqrt{3^2 + 4^2} = 5\\text{ km/phút} = 5 \\times 60 = 300\\text{ km/h}\\)."
+      },
+      {
+        q: "Khoảng cách từ trạm radar \\(O(0; 0; 0)\\) đến máy bay tại \\(M(6; 8; 10)\\) (km) là:",
+        opts: ["\\(10\\sqrt{2} \\approx 14.14\\text{ km}\\)", "24 km", "10 km", "20 km"],
+        ans: 0,
+        exp: "\\(OM = \\sqrt{6^2 + 8^2 + 10^2} = \\sqrt{36 + 64 + 100} = \\sqrt{200} = 10\\sqrt{2}\\text{ km}\\)."
+      },
+      {
+        q: "Mái nhà có phương trình \\(x + y + \\sqrt{2}z - 10 = 0\\). Góc nghiêng của mái nhà so với mặt đất nằm ngang \\((Oxy)\\) là:",
+        opts: ["\\(45^\\circ\\)", "\\(60^\\circ\\)", "\\(30^\\circ\\)", "\\(90^\\circ\\)"],
+        ans: 0,
+        exp: "\\(\\cos \\alpha = \\frac{\\sqrt{2}}{\\sqrt{1+1+2} \\times 1} = \\frac{\\sqrt{2}}{2} \\Rightarrow \\alpha = 45^\\circ\\)."
+      },
+      {
+        q: "Một vệ tinh tại \\(S(0; 0; 20000)\\) (km) quan sát trạm mặt đất \\(A(3000; 4000; 0)\\). Khoảng cách từ vệ tinh đến trạm là:",
+        opts: ["\\(5000\\sqrt{17} \\approx 20615.5\\text{ km}\\)", "25000 km", "20000 km", "15000 km"],
+        ans: 0,
+        exp: "\\(d = \\sqrt{3000^2 + 4000^2 + 20000^2} = \\sqrt{25 \\times 10^6 + 400 \\times 10^6} = \\sqrt{425 \\times 10^6} = 5000\\sqrt{17}\\text{ km}\\)."
+      },
+      {
+        q: "Trực thăng cứu hộ bay từ bãi đáp \\(A(0; 0; 0)\\) đến điểm gặp nạn \\(B(12; 16; 1.5)\\) (km) với tốc độ 200 km/h. Thời gian bay là:",
+        opts: ["6.02 phút", "10 phút", "5 phút", "8.5 phút"],
+        ans: 0,
+        exp: "\\(AB = \\sqrt{144 + 256 + 2.25} = \\sqrt{402.25} \\approx 20.056\\text{ km}\\). Thời gian \\(t = \\frac{20.056}{200} \\times 60 \\approx 6.02\\text{ phút}\\)."
+      },
+      {
+        q: "Vị trí đặt trạm phát sóng \\(M(x; y; 0)\\) trên mặt đất sao cho tổng bình phương khoảng cách đến \\(A(1; 2; 3)\\) và \\(B(3; 4; 5)\\) nhỏ nhất là:",
+        opts: ["\\((2; 3; 0)\\)", "\\((1; 2; 0)\\)", "\\((3; 4; 0)\\)", "\\((0; 0; 0)\\)"],
+        ans: 0,
+        exp: "Hình chiếu của trung điểm \\(I(2; 3; 4)\\) lên mặt đất là \\((2; 3; 0)\\)."
+      },
+      {
+        q: "Mặt cầu vùng quét radar \\((x - 2)^2 + (y - 3)^2 + (z - 1)^2 = 25\\). Máy bay tại \\(P(5; 7; 1)\\) ở khoảng cách nào so với tâm radar?",
+        opts: ["5 km (nằm đúng trên ranh giới vùng quét)", "7 km", "4 km", "6 km"],
+        ans: 0,
+        exp: "\\(d = \\sqrt{(5-2)^2 + (7-3)^2 + (1-1)^2} = \\sqrt{9 + 16} = 5\\text{ km} = R\\)."
+      },
+      {
+        q: "Đỉnh cột đèn cao 10 m tại \\(S(0; 0; 10)\\), bóng đổ tạo bởi tia sáng \\(\\vec{s} = (1; 2; -2)\\) có tọa độ điểm mút bóng là:",
+        opts: ["\\((5; 10; 0)\\)", "\\((1; 2; 0)\\)", "\\((10; 20; 0)\\)", "\\((2; 4; 0)\\)"],
+        ans: 0,
+        exp: "\\(t = 10/2 = 5 \\Rightarrow x = 5, y = 10, z = 0\\)."
+      },
+      {
+        q: "Độ dốc của đoạn đường hầm nối \\(A(0; 0; 0.2)\\) và \\(B(4; 3; 0.4)\\) (km) là:",
+        opts: ["\\(4\\%\\)", "\\(2\\%\\)", "\\(5\\%\\)", "\\(10\\%\\)"],
+        ans: 0,
+        exp: "Khoảng cách hình chiếu bằng là 5 km. \\(\\Delta z = 0.2\\text{ km} \\Rightarrow i = \\frac{0.2}{5} = 0.04 = 4\\%\\)."
+      },
+      {
+        q: "Đường hầm mỏ than đào nghiêng từ \\(A(0; 0; 0)\\) theo vectơ \\(\\vec{u} = (2; 1; -2)\\). Chiều dài đoạn hầm khi đạt độ sâu 100 m dưới đất là:",
+        opts: ["150 m", "300 m", "200 m", "250 m"],
+        ans: 0,
+        exp: "Cao độ \\(z = -2t = -100 \\Rightarrow t = 50\\). Vectơ dịch chuyển \\((100; 50; -100) \\Rightarrow L = \\sqrt{100^2 + 50^2 + 100^2} = \\sqrt{22500} = 150\\text{ m}\\)."
+      },
+      {
+        q: "Góc giữa đường bay \\(d: \\frac{x}{1} = \\frac{y}{1} = \\frac{z}{\\sqrt{2}}\\) và mặt đất \\((Oxy)\\) là:",
+        opts: ["\\(45^\\circ\\)", "\\(30^\\circ\\)", "\\(60^\\circ\\)", "\\(90^\\circ\\)"],
+        ans: 0,
+        exp: "\\(\\sin \\alpha = \\frac{\\sqrt{2}}{\\sqrt{1+1+2} \\times 1} = \\frac{\\sqrt{2}}{2} \\Rightarrow \\alpha = 45^\\circ\\)."
+      }
+    ];
+
+    // --- DATA: QUIZ (12 MC + 4 TF [16 sub] + 6 SA) ---
+    const QUIZ_MC = [
+      {
+        q: "Một căn phòng có kích thước \\(8\\text{ m} \\times 6\\text{ m} \\times 4\\text{ m}\\). Khoảng cách từ một góc trần nhà đến góc sàn đối diện là:",
+        opts: ["\\(2\\sqrt{29} \\approx 10.77\\text{ m}\\)", "18 m", "14 m", "10 m"],
+        ans: 0,
+        exp: "\\(d = \\sqrt{8^2 + 6^2 + 4^2} = \\sqrt{64 + 36 + 16} = \\sqrt{116} = 2\\sqrt{29}\\text{ m}\\)."
+      },
+      {
+        q: "Máy bay I bay theo \\(A(t) = (10 + 6t; 20 + 8t; 10)\\) (km, \\(t\\) phút). Vận tốc của máy bay là:",
+        opts: ["600 km/h", "10 km/h", "300 km/h", "450 km/h"],
+        ans: 0,
+        exp: "\\(v = \\sqrt{6^2 + 8^2} = 10\\text{ km/phút} = 600\\text{ km/h}\\)."
+      },
+      {
+        q: "Mặt phẳng mái kính nhà ga có phương trình \\(x + 2y + 2z - 12 = 0\\). Khoảng cách từ bóng đèn tại \\(S(1; 1; 8)\\) đến mái kính là:",
+        opts: ["\\(\\frac{7}{3}\\text{ m}\\)", "3 m", "4 m", "\\(\\frac{5}{3}\\text{ m}\\)"],
+        ans: 0,
+        exp: "\\(d = \\frac{|1 + 2(1) + 2(8) - 12|}{\\sqrt{1+4+4}} = \\frac{|1 + 2 + 16 - 12|}{3} = \\frac{7}{3}\\text{ m}\\)."
+      },
+      {
+        q: "Radar tại \\(O(0; 0; 0)\\) phát hiện mục tiêu tại \\(M(30; 40; 0)\\). Khoảng cách từ radar đến mục tiêu là:",
+        opts: ["50 km", "70 km", "40 km", "35 km"],
+        ans: 0,
+        exp: "\\(OM = \\sqrt{30^2 + 40^2} = 50\\text{ km}\\)."
+      },
+      {
+        q: "Hai máy bay bay theo hai đường thẳng song song \\(d_1\\) qua \\((0; 0; 10)\\) và \\(d_2\\) qua \\((0; 3; 14)\\) cùng hướng \\(\\vec{u} = (1; 0; 0)\\). Khoảng cách giữa hai đường bay là:",
+        opts: ["5 km", "4 km", "3 km", "7 km"],
+        ans: 0,
+        exp: "\\(d = \\sqrt{(3-0)^2 + (14-10)^2} = \\sqrt{9 + 16} = 5\\text{ km}\\)."
+      },
+      {
+        q: "Cột ăng-ten cao 20 m tại \\(S(0; 0; 20)\\). Dưới ánh nắng \\(\\vec{s} = (3; 4; -4)\\), chiều dài bóng cột trên mặt đất là:",
+        opts: ["25 m", "20 m", "15 m", "30 m"],
+        ans: 0,
+        exp: "\\(t = 20/4 = 5 \\Rightarrow x = 15, y = 20 \\Rightarrow L = \\sqrt{15^2 + 20^2} = 25\\text{ m}\\)."
+      },
+      {
+        q: "Tọa độ tâm vùng phủ sóng của mặt cầu \\(x^2 + y^2 + z^2 - 8x - 10y - 6z = 0\\) là:",
+        opts: ["\\((4; 5; 3)\\)", "\\((-4; -5; -3)\\)", "\\((8; 10; 6)\\)", "\\((2; 2.5; 1.5)\\)"],
+        ans: 0,
+        exp: "Tâm \\(I(4; 5; 3)\\)."
+      },
+      {
+        q: "Tuyến đường hầm nối \\(A(0; 0; 0.5)\\) và \\(B(6; 8; 0.5)\\) (km) có chiều dài bằng:",
+        opts: ["10 km", "14 km", "8 km", "12 km"],
+        ans: 0,
+        exp: "\\(AB = \\sqrt{6^2 + 8^2 + 0^2} = 10\\text{ km}\\)."
+      },
+      {
+        q: "Góc giữa mái nhà \\(x + z - 4 = 0\\) và mặt đất \\(z = 0\\) là:",
+        opts: ["\\(45^\\circ\\)", "\\(60^\\circ\\)", "\\(30^\\circ\\)", "\\(90^\\circ\\)"],
+        ans: 0,
+        exp: "\\(\\cos \\alpha = \\frac{1}{\\sqrt{2} \\times 1} = \\frac{\\sqrt{2}}{2} \\Rightarrow \\alpha = 45^\\circ\\)."
+      },
+      {
+        q: "Điểm trên mặt đất \\((Oxy)\\) cách đều 3 điểm \\(A(1; 0; 2), B(0; 1; 2), C(0; 0; 2)\\) có tọa độ là:",
+        opts: ["\\((0.5; 0.5; 0)\\)", "\\((1; 1; 0)\\)", "\\((0; 0; 0)\\)", "\\((0.5; 0; 0)\\)"],
+        ans: 0,
+        exp: "Tâm đường tròn ngoại tiếp tam giác đáy là \\((0.5; 0.5; 0)\\)."
+      },
+      {
+        q: "Một tàu ngầm lặn từ \\(A(0; 0; 0)\\) xuống \\(B(3; 4; -1.2)\\) (km). Độ sâu đạt được là:",
+        opts: ["1.2 km", "5 km", "5.14 km", "0.8 km"],
+        ans: 0,
+        exp: "Độ sâu tính bằng trị tuyệt đối cao độ: \\(|z_B| = 1.2\\text{ km}\\)."
+      },
+      {
+        q: "Hình chiếu vuông góc của \\(M(2; 3; 7)\\) lên trục \\(Ox\\) là:",
+        opts: ["\\((2; 0; 0)\\)", "\\((0; 3; 0)\\)", "\\((0; 0; 7)\\)", "\\((2; 3; 0)\\)"],
+        ans: 0,
+        exp: "Chiếu lên \\(Ox\\) cho \\(y = 0, z = 0\\), giữ nguyên \\(x = 2\\)."
+      }
+    ];
+
+    const QUIZ_TF = [
+      {
+        id: "tf1",
+        context: "Một trạm kiểm soát không lưu đặt tại gốc tọa độ \\(O(0; 0; 0)\\) trên mặt đất. Hai chiếc máy bay đang bay trên bầu trời có phương trình chuyển động: Máy bay 1: \\(M_1(t) = (2 + 4t; 3 + 3t; 10)\\); Máy bay 2: \\(M_2(t) = (14 - 2t; 2 + 3t; 10)\\) (đơn vị km, \\(t\\) tính bằng phút).",
+        items: [
+          { q: "Hai chiếc máy bay đang bay ở cùng độ cao 10 km so với mặt đất.", ans: true, exp: "Cao độ của cả hai máy bay đều bằng hằng số \\(z = 10\\text{ km}\\)." },
+          { q: "Tốc độ của máy bay 1 bằng 5 km/phút (tương đương 300 km/h).", ans: true, exp: "\\(v_1 = \\sqrt{4^2 + 3^2} = 5\\text{ km/phút} = 300\\text{ km/h}\\)." },
+          { q: "Hai máy bay sẽ va chạm nhau tại thời điểm \\(t = 2\\text{ phút}\\).", ans: true, exp: "Tại \\(t = 2\\): \\(M_1(2) = (10; 9; 10)\\), \\(M_2(2) = (10; 9; 10)\\) trùng nhau." },
+          { q: "Khoảng cách từ trạm kiểm soát không lưu đến vị trí va chạm là 15 km.", ans: false, exp: "\\(d = \\sqrt{10^2 + 9^2 + 10^2} = \\sqrt{100 + 81 + 100} = \\sqrt{281} \\approx 16.76\\text{ km}\\)." }
+        ]
+      },
+      {
+        id: "tf2",
+        context: "Một mái nhà của nhà triển lãm được thiết kế nằm trên mặt phẳng \\((P): 2x + y + 2z - 18 = 0\\). Một quả cầu trang trí đặt tại điểm \\(A(1; 2; 10)\\) phía trên mái nhà.",
+        items: [
+          { q: "Vectơ pháp tuyến của mặt phẳng mái nhà là \\(\\vec{n} = (2; 1; 2)\\).", ans: true, exp: "Hệ số của \\(x, y, z\\) lần lượt là 2, 1, 2." },
+          { q: "Khoảng cách từ quả cầu \\(A\\) đến mái nhà là đúng 2 m.", ans: true, exp: "\\(d = \\frac{|2(1) + 2 + 2(10) - 18|}{\\sqrt{4+1+4}} = \\frac{|2 + 2 + 20 - 18|}{3} = \\frac{6}{3} = 2\\text{ m}\\)." },
+          { q: "Mái nhà tạo với sàn nhà \\((Oxy)\\) một góc xấp xỉ \\(48.2^\\circ\\).", ans: true, exp: "\\(\\cos \\alpha = \\frac{2}{3} \\approx 0.6667 \\Rightarrow \\alpha \\approx 48.19^\\circ\\)." },
+          { q: "Hình chiếu của điểm \\(A\\) lên mái nhà có cao độ \\(z = 10\\).", ans: false, exp: "Hình chiếu theo phương pháp tuyến \\(\\vec{n}=(2;1;2)\\) sẽ có cao độ nhỏ hơn 10." }
+        ]
+      },
+      {
+        id: "tf3",
+        context: "Một radar phòng không đặt tại \\(I(0; 0; 0.1)\\) (đỉnh đồi cao 100 m) có vùng quét phát hiện mục tiêu là mặt cầu \\(S: x^2 + y^2 + (z - 0.1)^2 \\le 400\\) (bán kính 20 km).",
+        items: [
+          { q: "Một máy bay trinh sát tại \\(A(12; 16; 5)\\) nằm trong vùng bị radar phát hiện.", ans: true, exp: "\\(IA^2 = 12^2 + 16^2 + (5 - 0.1)^2 = 144 + 256 + 24.01 = 424.01 > 400\\) (Nằm ngoài). Phát biểu sai!", ans: false, exp: "\\(IA = \\sqrt{424.01} \\approx 20.59\\text{ km} > 20\\text{ km}\\) nên nằm ngoài vùng quét." },
+          { q: "Bán kính vùng quét tối đa trên mặt đất (\\(z = 0\\)) xấp xỉ 20 km.", ans: true, exp: "\\(r = \\sqrt{R^2 - (0.1)^2} = \\sqrt{400 - 0.01} \\approx 19.9997\\text{ km}\\)." },
+          { q: "Nếu radar phát hiện máy bay ở khoảng cách 15 km và độ cao 9 km thì khoảng cách trên mặt đất là 12 km.", ans: true, exp: "\\(d_{dat} = \\sqrt{15^2 - (9 - 0.1)^2} \\approx \\sqrt{225 - 79.21} = \\sqrt{145.79} \\approx 12.07\\text{ km}\\)." },
+          { q: "Phương trình mặt cầu ranh giới là \\(x^2 + y^2 + z^2 - 0.2z - 399.99 = 0\\).", ans: true, exp: "\\(x^2 + y^2 + z^2 - 0.2z + 0.01 - 400 = 0 \\Leftrightarrow x^2 + y^2 + z^2 - 0.2z - 399.99 = 0\\)." }
+        ]
+      },
+      {
+        id: "tf4",
+        context: "Một dự án cáp treo dài 5 km nối từ ga gốc \\(A(0; 0; 0.2)\\) đến ga đỉnh núi \\(B(3; 4; 2.2)\\) (đơn vị km).",
+        items: [
+          { q: "Chiều dài đường cáp treo treo thẳng giữa hai ga là đúng \\(\\sqrt{29}\\text{ km}\\).", ans: true, exp: "\\(AB = \\sqrt{3^2 + 4^2 + (2.2-0.2)^2} = \\sqrt{9 + 16 + 4} = \\sqrt{29} \\approx 5.385\\text{ km}\\)." },
+          { q: "Chênh lệch độ cao giữa ga đỉnh và ga gốc là 2000 m.", ans: true, exp: "\\(\\Delta z = 2.2 - 0.2 = 2.0\\text{ km} = 2000\\text{ m}\\)." },
+          { q: "Khoảng cách theo phương nằm ngang (hình chiếu bằng) là 5 km.", ans: true, exp: "\\(d_{mp} = \\sqrt{3^2 + 4^2} = 5\\text{ km}\\)." },
+          { q: "Góc nghiêng trung bình của tuyến cáp treo so với mặt ngang nhỏ hơn \\(20^\\circ\\).", ans: false, exp: "\\(\\tan \\alpha = \\frac{2}{5} = 0.4 \\Rightarrow \\alpha \\approx 21.8^\\circ > 20^\\circ\\)." }
+        ]
+      }
+    ];
+
+    const QUIZ_SA = [
+      {
+        q: "Khoảng cách giữa hai góc đối diện xa nhất của căn phòng kích thước \\(3\\text{ m} \\times 4\\text{ m} \\times 12\\text{ m}\\) là bao nhiêu mét? (Nhập số nguyên)",
+        ans: 13,
+        exp: "\\(d = \\sqrt{3^2 + 4^2 + 12^2} = \\sqrt{9 + 16 + 144} = \\sqrt{169} = 13\\text{ m}\\)."
+      },
+      {
+        q: "Một máy bay bay với vận tốc \\(\\vec{v} = (6; 8; 0)\\) (km/phút). Tốc độ của máy bay theo đơn vị km/h là bao nhiêu?",
+        ans: 600,
+        exp: "\\(|\\vec{v}| = \\sqrt{6^2 + 8^2} = 10\\text{ km/phút} = 600\\text{ km/h}\\)."
+      },
+      {
+        q: "Một cột cờ cao 8 m có bóng trên sân trường dài 6 m. Khoảng cách từ đỉnh cột cờ đến đầu mút bóng là bao nhiêu mét?",
+        ans: 10,
+        exp: "\\(d = \\sqrt{8^2 + 6^2} = 10\\text{ m}\\)."
+      },
+      {
+        q: "Khoảng cách từ điểm \\(M(3; 4; 12)\\) đến gốc tọa độ \\(O(0; 0; 0)\\) là bao nhiêu?",
+        ans: 13,
+        exp: "\\(OM = \\sqrt{3^2 + 4^2 + 12^2} = 13\\)."
+      },
+      {
+        q: "Độ dốc của đường hầm nối \\(A(0; 0; 0.1)\\) và \\(B(6; 8; 0.6)\\) (km) là bao nhiêu phần trăm (%)?",
+        ans: 5,
+        exp: "Hình chiếu bằng là 10 km. Chênh cao \\(0.5\\text{ km} \\Rightarrow i = 0.5/10 = 5\\%\\)."
+      },
+      {
+        q: "Một trạm radar tại \\(O(0;0;0)\\) có bán kính quét 25 km. Một máy bay tại \\(M(15; 20; 0)\\) cách ranh giới quét của radar bao nhiêu km?",
+        ans: 0,
+        exp: "\\(OM = \\sqrt{15^2 + 20^2} = 25\\text{ km} = R \\Rightarrow\\) nằm đúng trên ranh giới, khoảng cách bằng 0."
+      }
+    ];
+
+    // --- STATE TRACKING ---
+    let warmupAnswers = {};
+    let qcAnswers = {};
+    let practiceAnswers = {};
+    let quizMCAnswers = {};
+    let quizTFAnswers = {};
+    let quizSAAnswers = {};
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+      renderWarmup();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      updateMathLab();
+      updateProgress();
+      if (window.MathJax) { MathJax.typesetPromise(); }
+    });
+
+// --- PROFILE ---
+    function saveProfile() {
+      const name = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value.trim();
+      const school = document.getElementById('studentSchool').value.trim();
+      if (!name) { alert('Vui lòng nhập họ và tên!'); return; }
+      const profile = { name, sClass, school };
+      localStorage.setItem(STORAGE_KEY_PREFIX + 'profile', JSON.stringify(profile));
+      alert('Đã lưu thông tin học sinh thành công!');
+      switchTab('warmup');
+    }
+
+    function loadProfile() {
+      const saved = localStorage.getItem(STORAGE_KEY_PREFIX + 'profile');
+      if (saved) {
+        try {
+          const p = JSON.parse(saved);
+          if (p.name) document.getElementById('studentName').value = p.name;
+          if (p.sClass) document.getElementById('studentClass').value = p.sClass;
+          if (p.school) document.getElementById('studentSchool').value = p.school;
+        } catch(e){}
+      }
+    }
+
+    // --- MATH LAB: 3D OXYZ CANVAS ---
+    function updateMathLab() {
+      const t = parseFloat(document.getElementById('timeSlider').value);
+      const rot = parseFloat(document.getElementById('rotSlider').value) * Math.PI / 180;
+      document.getElementById('valTimeT').innerText = t.toFixed(1) + ' phút';
+      document.getElementById('valRot').innerText = (rot * 180 / Math.PI).toFixed(0) + '°';
+
+      // Plane 1: A(t) = (2 + 4t, 3 + 2t, 8)
+      const ax = 2 + 4 * t;
+      const ay = 3 + 2 * t;
+      const az = 8;
+
+      // Plane 2: B(t) = (10 - 2t, 1 + 5t, 9)
+      const bx = 10 - 2 * t;
+      const by = 1 + 5 * t;
+      const bz = 9;
+
+      const dist = Math.sqrt(Math.pow(bx - ax, 2) + Math.pow(by - ay, 2) + Math.pow(bz - az, 2));
+      document.getElementById('distVal').innerText = dist.toFixed(2);
+
+      const alertBox = document.getElementById('safeAlert');
+      if (dist < 3.0) {
+        alertBox.innerHTML = '<span style="color:#ef4444; font-weight:700;">⚠️ CẢNH BÁO VA CHẠM: Khoảng cách dưới 3 km!</span>';
+      } else {
+        alertBox.innerHTML = '<span style="color:#10b981; font-weight:700;">✅ Khoảng cách an toàn hàng không: Đạt tiêu chuẩn</span>';
+      }
+
+      const canvas = document.getElementById('oxyzCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2 + 40;
+      const scale = 14;
+
+      function project(x, y, z) {
+        // Isometric / Rotated projection
+        const cos = Math.cos(rot);
+        const sin = Math.sin(rot);
+        const px = (x * cos - y * sin) * scale;
+        const py = ((x * sin + y * cos) * 0.5 - z) * scale;
+        return { x: cx + px, y: cy + py };
+      }
+
+      // Draw Grid on Ground (z = 0)
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 1;
+      for (let g = -10; g <= 20; g += 5) {
+        const p1 = project(g, -10, 0);
+        const p2 = project(g, 20, 0);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        const p3 = project(-10, g, 0);
+        const p4 = project(20, g, 0);
+        ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.stroke();
+      }
+
+      // Draw 3 Axes
+      const o = project(0, 0, 0);
+      const ex = project(20, 0, 0);
+      const ey = project(0, 20, 0);
+      const ez = project(0, 0, 15);
+
+      // Ox (Red)
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(ex.x, ex.y); ctx.stroke();
+      // Oy (Green)
+      ctx.strokeStyle = '#10b981';
+      ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(ey.x, ey.y); ctx.stroke();
+      // Oz (Blue)
+      ctx.strokeStyle = '#38bdf8';
+      ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(ez.x, ez.y); ctx.stroke();
+
+      ctx.fillStyle = '#ef4444'; ctx.fillText('Ox', ex.x + 4, ex.y);
+      ctx.fillStyle = '#10b981'; ctx.fillText('Oy', ey.x + 4, ey.y);
+      ctx.fillStyle = '#38bdf8'; ctx.fillText('Oz', ez.x + 4, ez.y - 4);
+
+      // Plane 1 Path & Point
+      const pa = project(ax, ay, az);
+      const pag = project(ax, ay, 0);
+
+      // Drop line to ground
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
+      ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pag.x, pag.y); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.beginPath(); ctx.arc(pa.x, pa.y, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '11px Plus Jakarta Sans';
+      ctx.fillText(`Máy bay 1 (${ax.toFixed(1)}, ${ay.toFixed(1)}, 8)`, pa.x + 8, pa.y - 4);
+
+      // Plane 2 Path & Point
+      const pb = project(bx, by, bz);
+      const pbg = project(bx, by, 0);
+
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.4)';
+      ctx.beginPath(); ctx.moveTo(pb.x, pb.y); ctx.lineTo(pbg.x, pbg.y); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath(); ctx.arc(pb.x, pb.y, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillText(`Máy bay 2 (${bx.toFixed(1)}, ${by.toFixed(1)}, 9)`, pb.x + 8, pb.y - 4);
+
+      // Distance Line
+      ctx.strokeStyle = '#ec4899';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+    }
+
+    // --- RENDER WARMUP ---
+    function renderWarmup() {
+      const container = document.getElementById('warmupContainer');
+      container.innerHTML = WARMUPS.map((item, idx) => `
+        <div class="quiz-item" id="warmup_item_${idx}">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${item.q}</div>
+          <div class="quiz-options-grid">
+            ${item.opts.map((opt, oIdx) => `
+              <label class="quiz-opt-label" id="warmup_lbl_${idx}_${oIdx}">
+                <input type="radio" name="warmup_${idx}" value="${oIdx}" onchange="selectWarmup(${idx}, ${oIdx})" />
+                <span>${['A','B','C','D'][oIdx]}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="qc-feedback" id="warmup_fb_${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectWarmup(qIdx, oIdx) {
+      warmupAnswers[qIdx] = oIdx;
+    }
+
+    function gradeWarmup() {
+      let score = 0;
+      WARMUPS.forEach((item, idx) => {
+        const userAns = warmupAnswers[idx];
+        const fb = document.getElementById(`warmup_fb_${idx}`);
+        fb.style.display = 'block';
+        if (userAns !== undefined && userAns === item.ans) {
+          score++;
+          fb.className = 'qc-feedback correct';
+          fb.innerHTML = `<strong>Chính xác!</strong> ${item.exp}`;
+        } else {
+          fb.className = 'qc-feedback incorrect';
+          fb.innerHTML = `<strong>Chưa đúng!</strong> Đáp án: ${['A','B','C','D'][item.ans]}. ${item.exp}`;
+        }
+      });
+      document.getElementById('sumWarmupScore').innerText = `${score}/${WARMUPS.length}`;
+      if (window.MathJax) MathJax.typesetPromise();
+      alert(`Bạn đã hoàn thành Khởi động! Đạt: ${score}/${WARMUPS.length} câu đúng.`);
+      updateProgress();
+    }
+
+    function resetWarmup() {
+      warmupAnswers = {};
+      renderWarmup();
+      if (window.MathJax) MathJax.typesetPromise();
+    }
+
+    // --- RENDER 8 UNITS ---
+    function renderUnits() {
+      const container = document.getElementById('unitsContainer');
+      container.innerHTML = UNITS.map(u => `
+        <div class="unit-card" id="${u.id}">
+          <span class="unit-badge">${u.badge}</span>
+          <h2 class="unit-title">${u.title}</h2>
+          <div>${u.theory}</div>
+
+          <h3 style="font-size: 1rem; color: #38bdf8; margin: 24px 0 12px;">📚 4 Ví dụ Minh họa Chi tiết</h3>
+          ${u.examples.map((ex, exIdx) => `
+            <div class="example-box">
+              <div class="example-header">💡 ${ex.title}</div>
+              <div style="font-size: 0.88rem; color: #cbd5e1;">${ex.content}</div>
+              <button class="solution-toggle" onclick="toggleSolution('${u.id}_ex_${exIdx}')">👁️ Xem lời giải chi tiết</button>
+              <div class="solution-content" id="${u.id}_ex_${exIdx}">
+                <strong>Lời giải:</strong><br/>
+                ${ex.sol}
+              </div>
+            </div>
+          `).join('')}
+
+          <h3 style="font-size: 1rem; color: #fbbf24; margin: 28px 0 12px;">⚡ 5 Câu Kiểm tra Nhanh (Quick Check)</h3>
+          ${u.qcs.map((qc, qcIdx) => `
+            <div class="quickcheck-box" id="qc_${u.id}_${qcIdx}">
+              <div class="qc-title">❓ Quick Check ${qcIdx + 1}: ${qc.q}</div>
+              <div class="qc-options">
+                ${qc.opts.map((opt, oIdx) => `
+                  <button class="qc-opt-btn" id="qc_btn_${u.id}_${qcIdx}_${oIdx}" onclick="checkQC('${u.id}', ${qcIdx}, ${oIdx})">
+                    ${['A','B','C','D'][oIdx]}. ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="qc-feedback" id="qc_fb_${u.id}_${qcIdx}"></div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function toggleSolution(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('show');
+      if (window.MathJax) MathJax.typesetPromise();
+    }
+
+    function checkQC(unitId, qcIdx, oIdx) {
+      const unit = UNITS.find(u => u.id === unitId);
+      const qc = unit.qcs[qcIdx];
+      const fb = document.getElementById(`qc_fb_${unitId}_${qcIdx}`);
+      const key = `${unitId}_${qcIdx}`;
+      qcAnswers[key] = oIdx;
+
+      for (let i = 0; i < qc.opts.length; i++) {
+        const btn = document.getElementById(`qc_btn_${unitId}_${qcIdx}_${i}`);
+        btn.classList.remove('correct', 'incorrect');
+        if (i === qc.ans) btn.classList.add('correct');
+        else if (i === oIdx) btn.classList.add('incorrect');
+      }
+
+      fb.style.display = 'block';
+      if (oIdx === qc.ans) {
+        fb.className = 'qc-feedback correct';
+        fb.innerHTML = `<strong>Chính xác!</strong> ${qc.exp}`;
+      } else {
+        fb.className = 'qc-feedback incorrect';
+        fb.innerHTML = `<strong>Chưa chính xác!</strong> Đáp án đúng là ${['A','B','C','D'][qc.ans]}. ${qc.exp}`;
+      }
+      if (window.MathJax) MathJax.typesetPromise();
+
+      let totalCorrect = 0;
+      UNITS.forEach(u => {
+        u.qcs.forEach((q, idx) => {
+          const k = `${u.id}_${idx}`;
+          if (qcAnswers[k] !== undefined && qcAnswers[k] === q.ans) totalCorrect++;
+        });
+      });
+      document.getElementById('sumQCScore').innerText = `${totalCorrect}/40`;
+      updateProgress();
+    }
+
+    // --- RENDER PRACTICE ---
+    function renderPractice() {
+      const container = document.getElementById('practiceContainer');
+      container.innerHTML = PRACTICE.map((p, idx) => `
+        <div class="quiz-item" id="prac_item_${idx}">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${p.q}</div>
+          <div class="quiz-options-grid">
+            ${p.opts.map((opt, oIdx) => `
+              <label class="quiz-opt-label" id="prac_lbl_${idx}_${oIdx}">
+                <input type="radio" name="practice_${idx}" value="${oIdx}" onchange="selectPractice(${idx}, ${oIdx})" />
+                <span>${['A','B','C','D'][oIdx]}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="qc-feedback" id="prac_fb_${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function selectPractice(qIdx, oIdx) {
+      practiceAnswers[qIdx] = oIdx;
+    }
+
+    function gradePractice() {
+      let score = 0;
+      PRACTICE.forEach((p, idx) => {
+        const userAns = practiceAnswers[idx];
+        const fb = document.getElementById(`prac_fb_${idx}`);
+        fb.style.display = 'block';
+        if (userAns !== undefined && userAns === p.ans) {
+          score++;
+          fb.className = 'qc-feedback correct';
+          fb.innerHTML = `<strong>Chính xác!</strong> ${p.exp}`;
+        } else {
+          fb.className = 'qc-feedback incorrect';
+          fb.innerHTML = `<strong>Chưa đúng!</strong> Đáp án đúng: ${['A','B','C','D'][p.ans]}. ${p.exp}`;
+        }
+      });
+      document.getElementById('sumPracticeScore').innerText = `${score}/${PRACTICE.length}`;
+      if (window.MathJax) MathJax.typesetPromise();
+      alert(`Kết quả Luyện tập: ${score}/${PRACTICE.length} câu đúng.`);
+      updateProgress();
+    }
+
+    // --- RENDER QUIZ ---
+    function renderQuiz() {
+      // Part 1
+      document.getElementById('quizPart1Container').innerHTML = QUIZ_MC.map((q, idx) => `
+        <div class="quiz-item">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${q.q}</div>
+          <div class="quiz-options-grid">
+            ${q.opts.map((opt, oIdx) => `
+              <label class="quiz-opt-label">
+                <input type="radio" name="quiz_mc_${idx}" value="${oIdx}" onchange="quizMCAnswers[${idx}]=${oIdx}" />
+                <span>${['A','B','C','D'][oIdx]}. ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Part 2
+      document.getElementById('quizPart2Container').innerHTML = QUIZ_TF.map((tf, idx) => `
+        <div class="quiz-item">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${tf.context}</div>
+          <table class="tf-table">
+            <thead>
+              <tr>
+                <th>Phát biểu</th>
+                <th>Đúng</th>
+                <th>Sai</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tf.items.map((item, iIdx) => `
+                <tr>
+                  <td><strong>${['a','b','c','d'][iIdx]})</strong> ${item.q}</td>
+                  <td><input type="radio" name="qtf_${tf.id}_${iIdx}" value="true" onchange="recordTF('${tf.id}', ${iIdx}, true)" /></td>
+                  <td><input type="radio" name="qtf_${tf.id}_${iIdx}" value="false" onchange="recordTF('${tf.id}', ${iIdx}, false)" /></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+
+      // Part 3
+      document.getElementById('quizPart3Container').innerHTML = QUIZ_SA.map((sa, idx) => `
+        <div class="quiz-item">
+          <div class="quiz-qtext"><strong>Câu ${idx + 1}:</strong> ${sa.q}</div>
+          <div>
+            <input type="text" class="short-ans-input" placeholder="Nhập đáp số..." id="qsa_${idx}" onchange="quizSAAnswers[${idx}]=this.value.trim()" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function recordTF(tfId, itemIdx, val) {
+      if (!quizTFAnswers[tfId]) quizTFAnswers[tfId] = {};
+      quizTFAnswers[tfId][itemIdx] = val;
+    }
+
+    function submitQuiz() {
+      // Part 1: 12 questions * 0.25 = 3.0 pts
+      let p1Correct = 0;
+      QUIZ_MC.forEach((q, idx) => {
+        if (quizMCAnswers[idx] === q.ans) p1Correct++;
+      });
+      let p1Score = p1Correct * 0.25;
+
+      // Part 2: 4 questions * progressive = 4.0 pts
+      let p2Score = 0;
+      QUIZ_TF.forEach(tf => {
+        let correctSub = 0;
+        const userSubs = quizTFAnswers[tf.id] || {};
+        tf.items.forEach((item, iIdx) => {
+          if (userSubs[iIdx] === item.ans) correctSub++;
+        });
+        if (correctSub === 1) p2Score += 0.1;
+        else if (correctSub === 2) p2Score += 0.25;
+        else if (correctSub === 3) p2Score += 0.5;
+        else if (correctSub === 4) p2Score += 1.0;
+      });
+
+      // Part 3: 6 questions * 0.5 = 3.0 pts
+      let p3Correct = 0;
+      QUIZ_SA.forEach((sa, idx) => {
+        const userVal = parseFloat(quizSAAnswers[idx]);
+        if (!isNaN(userVal) && Math.abs(userVal - sa.ans) < 0.15) {
+          p3Correct++;
+        }
+      });
+      let p3Score = p3Correct * 0.5;
+
+      let totalScore = p1Score + p2Score + p3Score;
+      document.getElementById('sumQuizScore').innerText = `${totalScore.toFixed(2)} / 10`;
+
+      alert(`Đã nộp bài kiểm tra!\n- Phần I (TN 4 lựa chọn): ${p1Score.toFixed(2)}/3.0đ\n- Phần II (Đúng/Sai): ${p2Score.toFixed(2)}/4.0đ\n- Phần III (Trả lời ngắn): ${p3Score.toFixed(2)}/3.0đ\n=> TỔNG ĐIỂM: ${totalScore.toFixed(2)}/10.0đ`);
+      switchTab('summary');
+    }
+
+    // --- PROGRESS CALCULATION ---
+    function updateProgress() {
+      let completedSteps = 0;
+      const totalSteps = 6;
+      if (localStorage.getItem(STORAGE_KEY_PREFIX + 'profile')) completedSteps++;
+      if (Object.keys(warmupAnswers).length >= 4) completedSteps++;
+      if (Object.keys(qcAnswers).length >= 10) completedSteps++;
+      if (Object.keys(practiceAnswers).length >= 6) completedSteps++;
+      if (Object.keys(quizMCAnswers).length >= 6) completedSteps++;
+      if (document.getElementById('sumQuizScore').innerText.includes('/')) completedSteps++;
+
+      const pct = Math.min(100, Math.round((completedSteps / totalSteps) * 100));
+      document.getElementById('sideProgressBar').style.width = pct + '%';
+      document.getElementById('sideProgressText').innerText = pct + '%';
+    }
+
+    // --- GOOGLE SHEETS SYNC ---
+    function syncToGoogleSheets() {
+      const name = document.getElementById('studentName').value.trim() || 'Học sinh';
+      const sClass = document.getElementById('studentClass').value.trim() || '12';
+      const school = document.getElementById('studentSchool').value.trim() || 'THPT';
+      const quizScore = document.getElementById('sumQuizScore').innerText;
+      const statusDiv = document.getElementById('syncStatus');
+
+      statusDiv.innerHTML = '<span style="color:#38bdf8;">⏳ Đang đồng bộ kết quả lên máy chủ Google Sheets...</span>';
+
+      const payload = {
+        timestamp: new Date().toISOString(),
+        lesson: "Chuyên đề 39: Mô hình hóa Hình học Tọa độ Oxyz trong Thực tiễn",
+        studentName: name,
+        studentClass: sClass,
+        studentSchool: school,
+        warmupScore: document.getElementById('sumWarmupScore').innerText,
+        qcScore: document.getElementById('sumQCScore').innerText,
+        practiceScore: document.getElementById('sumPracticeScore').innerText,
+        quizScore: quizScore
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        statusDiv.innerHTML = '<span style="color:#10b981; font-weight:700;">✅ Đồng bộ thành công! Báo cáo kết quả đã được gửi tới giáo viên phụ trách.</span>';
+      })
+      .catch(err => {
+        statusDiv.innerHTML = '<span style="color:#ef4444;">⚠️ Đã lưu kết quả cục bộ trên thiết bị của bạn.</span>';
+      });
+    }
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

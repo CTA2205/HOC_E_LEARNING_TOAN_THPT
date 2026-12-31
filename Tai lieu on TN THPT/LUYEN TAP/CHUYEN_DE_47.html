@@ -1,0 +1,2263 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên đề 47: Lý thuyết Đồ thị & Đường đi Hamilton - Euler | PQC E-Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: { ignoreHtmlClass: 'tex2jax_ignore', processHtmlClass: 'tex2jax_process' },
+      loader: { load: ['[tex]/ams'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-surface: #131d31;
+      --bg-surface-elevated: #1a2744;
+      --bg-card: #18233c;
+      --border-subtle: #24355a;
+      --border-accent: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --gold: #ffd559;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.25);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+    }
+    .layout { display: flex; width: 100%; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 50;
+    }
+    .brand-box {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(59,130,246,0.08) 0%, transparent 100%);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand-logo-text {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--primary-light);
+    }
+    .home-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(6,182,212,0.1);
+      border: 1px solid rgba(6,182,212,0.25);
+      transition: 0.2s ease;
+    }
+    .home-link:hover { background: rgba(6,182,212,0.2); }
+    .teacher-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 12px;
+      background: var(--bg-surface-elevated);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary);
+    }
+    .side-meta {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .side-progress-card {
+      margin: 16px 20px;
+      padding: 14px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-body);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .lesson-toc-list {
+      list-style: none;
+      padding: 10px 16px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toc-item:hover {
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+    }
+    .toc-item.active {
+      background: linear-gradient(90deg, rgba(59,130,246,0.18), rgba(6,182,212,0.12));
+      color: var(--primary-light);
+      border-left: 3px solid var(--accent);
+    }
+    .toc-subunits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 6px 12px 10px;
+    }
+    .unit-badge-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 0;
+      text-align: center;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .unit-badge-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow-y: auto;
+    }
+    .sticky-hero-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-3lines {
+      padding: 16px 36px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .hero-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .hero-badge-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+    }
+    .hero-3lines h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .tab-nav {
+      display: flex;
+      gap: 4px;
+      padding: 0 36px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--text-main); }
+    .tab-btn.active {
+      color: var(--primary-light);
+      border-bottom-color: var(--accent);
+    }
+    .content-area {
+      padding: 32px 36px 60px;
+      max-width: 1280px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .formula-box {
+      background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(6,182,212,0.08));
+      border: 1px solid rgba(59,130,246,0.3);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin: 16px 0;
+      color: #e2e8f0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .yccd-card {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+    }
+    .yccd-icon {
+      font-size: 24px;
+      line-height: 1;
+    }
+    .yccd-text h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-bottom: 4px;
+    }
+    .yccd-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .form-control {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: 0.2s;
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(59,130,246,0.2);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 16px rgba(59,130,246,0.4);
+      transform: translateY(-1px);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), #0891b2);
+      color: #fff;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+    .btn-outline:hover {
+      background: var(--bg-surface-elevated);
+      color: #fff;
+    }
+    .question-block {
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .question-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .q-number {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(6,182,212,0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(6,182,212,0.2);
+    }
+    .q-points {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .q-content {
+      font-size: 14.5px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 768px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+    .opt-btn:hover {
+      background: var(--bg-surface);
+      border-color: var(--primary-light);
+    }
+    .opt-btn.selected {
+      background: rgba(59,130,246,0.15);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .opt-btn.correct {
+      background: rgba(16,185,129,0.2) !important;
+      border-color: var(--success) !important;
+      color: #fff !important;
+    }
+    .opt-btn.incorrect {
+      background: rgba(239,68,68,0.2) !important;
+      border-color: var(--danger) !important;
+      color: #fff !important;
+    }
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: rgba(15,23,42,0.8);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .unit-section {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+    .unit-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+    .unit-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .unit-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .example-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .example-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+    .solution-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .mathlab-container {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 20px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 992px) {
+      .mathlab-container { grid-template-columns: 1fr; }
+    }
+    .mathlab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .mathlab-canvas-wrap {
+      background: #060b14;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      min-height: 360px;
+      position: relative;
+    }
+    canvas {
+      background: transparent;
+      max-width: 100%;
+      height: auto;
+    }
+    .stat-badge-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .stat-badge {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+    .stat-badge-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-top: 2px;
+    }
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    .tf-table th, .tf-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+    }
+    .tf-table th {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      text-align: left;
+    }
+    .tf-btn-group {
+      display: flex;
+      gap: 6px;
+    }
+    .tf-btn {
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tf-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .tf-btn.correct { background: var(--success) !important; color: #fff !important; }
+    .tf-btn.incorrect { background: var(--danger) !important; color: #fff !important; }
+    .sa-input-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .summary-score-banner {
+      background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(6,182,212,0.1));
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .summary-score-val {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.1;
+      margin: 10px 0;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      width: 90%;
+      max-width: 650px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">
+          <span class="brand-logo-text">PQC • E-LEARNING</span>
+          <a href="../index.html" class="home-link">🏛️ CỔNG CHÍNH ➔</a>
+        </div>
+        <div class="teacher-badge">
+          <span>👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</span>
+          <span style="font-size:10.5px; opacity:0.85;">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</span>
+        </div>
+        <div class="side-meta">
+          <span>ÔN THI TỐT NGHIỆP THPT & ĐGNL</span>
+          <span style="color:var(--primary-light); font-weight:700;">CHUYÊN ĐỀ 47: LÝ THUYẾT ĐỒ THỊ</span>
+        </div>
+      </div>
+
+      <div class="side-progress-card">
+        <div class="progress-label">
+          <span>Tiến độ bài học</span>
+          <span id="sideProgressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="sideProgressBar" class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <ul class="lesson-toc-list">
+        <li class="toc-item active" data-tab="start" id="toc_start">
+          <span>📌</span> 0. Hồ sơ & Mục tiêu
+        </li>
+        <li class="toc-item" data-tab="warmup" id="toc_warmup">
+          <span>⚡</span> 1. Khởi động gợi mở (8 câu)
+        </li>
+        <li class="toc-item" data-tab="learn" id="toc_learn">
+          <span>📖</span> 2. Math Lab & 8 Đơn vị kiến thức
+        </li>
+        <div class="toc-subunits" id="tocSubUnits">
+          <div class="unit-badge-btn" onclick="scrollToUnit(1)">ĐV 1</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(2)">ĐV 2</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(3)">ĐV 3</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(4)">ĐV 4</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(5)">ĐV 5</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(6)">ĐV 6</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(7)">ĐV 7</div>
+          <div class="unit-badge-btn" onclick="scrollToUnit(8)">ĐV 8</div>
+        </div>
+        <li class="toc-item" data-tab="practice" id="toc_practice">
+          <span>🎯</span> 3. Luyện tập vận dụng (12 câu)
+        </li>
+        <li class="toc-item" data-tab="quiz" id="toc_quiz">
+          <span>📝</span> 4. Kiểm tra năng lực (10 điểm)
+        </li>
+        <li class="toc-item" data-tab="summary" id="toc_summary">
+          <span>🏆</span> 5. Tổng kết & Nộp bài
+        </li>
+      </ul>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+      <div class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="hero-kicker">TOÁN 12 & ĐÁNH GIÁ NĂNG LỰC • TOÁN RỜI RẠC & TỐI ƯU MẠNG LƯỚI</div>
+          <div class="hero-badge-wrap">
+            <span class="hero-badge">CHUYÊN ĐỀ 47</span>
+          </div>
+          <h1>Lý thuyết Đồ thị & Đường đi Hamilton - Euler</h1>
+        </div>
+        <div class="tab-nav" id="tabs">
+          <button class="tab-btn active" data-tab="start">📌 Bắt đầu</button>
+          <button class="tab-btn" data-tab="warmup">⚡ Khởi động</button>
+          <button class="tab-btn" data-tab="learn">📖 Học bài & Math Lab</button>
+          <button class="tab-btn" data-tab="practice">🎯 Luyện tập</button>
+          <button class="tab-btn" data-tab="quiz">📝 Kiểm tra (10đ)</button>
+          <button class="tab-btn" data-tab="summary">🏆 Tổng kết</button>
+        </div>
+      </div>
+
+      <div class="content-area">
+        <!-- TAB 0: START -->
+        <div class="tab-pane active" id="tab-start">
+          <div class="card">
+            <h3 class="card-title">Hồ sơ Học sinh</h3>
+            <div class="input-row">
+              <div class="form-group">
+                <label class="form-label">Họ và tên</label>
+                <input type="text" id="studentName" class="form-control" placeholder="Nhập họ và tên..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Lớp</label>
+                <input type="text" id="studentClass" class="form-control" placeholder="Ví dụ: 12A1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Trường THPT</label>
+                <input type="text" id="studentSchool" class="form-control" placeholder="Ví dụ: Trường Phổ thông Thực hành Sư phạm" />
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()">💾 Lưu thông tin học sinh</button>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Mục tiêu & Yêu cầu cần đạt (YCCĐ - GDPT 2018 & ĐGNL)</h3>
+            <div class="grid-2">
+              <div class="yccd-card">
+                <div class="yccd-icon">🕸️</div>
+                <div class="yccd-text">
+                  <h4>Đồ thị & Bậc của Đỉnh</h4>
+                  <p>Hiểu rõ khái niệm Đồ thị đơn, Đa đồ thị, Bậc của đỉnh và Định lý Bắt tay (tổng số bậc bằng hai lần số cạnh, số đỉnh bậc lẻ là số chẵn).</p>
+                </div>
+              </div>
+              <div class="yccd-card">
+                <div class="yccd-icon">🌉</div>
+                <div class="yccd-text">
+                  <h4>Chu trình & Đường đi Euler</h4>
+                  <p>Nắm vững Định lý Euler-Hierholzer: điều kiện tồn tại chu trình Euler (mọi đỉnh bậc chẵn) và đường đi Euler (đúng 2 đỉnh bậc lẻ) đi qua mỗi cạnh đúng 1 lần.</p>
+                </div>
+              </div>
+              <div class="yccd-card">
+                <div class="yccd-icon">🚀</div>
+                <div class="yccd-text">
+                  <h4>Đường đi & Chu trình Hamilton</h4>
+                  <p>Phân biệt đường đi Hamilton (qua mọi đỉnh đúng 1 lần), các định lý đủ Dirac - Ore và bài toán Người Du Lịch (TSP - Traveling Salesperson Problem).</p>
+                </div>
+              </div>
+              <div class="yccd-card">
+                <div class="yccd-icon">📊</div>
+                <div class="yccd-text">
+                  <h4>Ứng dụng Tối ưu Mạng Lưới</h4>
+                  <p>Giải quyết bài toán Cây khung nhỏ nhất (Kruskal/Prim), bài toán Người đưa thư Trung Hoa và ma trận kề trong đề thi ĐGNL ĐHQG.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 1: WARMUP -->
+        <div class="tab-pane" id="tab-warmup">
+          <div class="card">
+            <h3 class="card-title">8 Câu Khởi động Nhận thức Đồ thị Thực tiễn</h3>
+            <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:16px;">
+              Kiểm tra các khái niệm nền tảng về đỉnh, cạnh, tính liên thông và các mô hình mạng lưới toán học.
+            </p>
+            <div id="warmupContainer"></div>
+            <div style="display:flex; gap:12px; margin-top:20px;">
+              <button class="btn btn-accent" onclick="submitWarmup()">⚡ Chấm điểm Khởi động</button>
+              <button class="btn btn-outline" onclick="resetWarmup()">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: LEARN & MATH LAB -->
+        <div class="tab-pane" id="tab-learn">
+          <!-- MATH LAB -->
+          <div class="card">
+            <h3 class="card-title">Interactive Math Lab: Phòng Thí Nghiệm Đồ thị Trực Quan (Euler & Hamilton)</h3>
+            <div class="mathlab-container">
+              <div class="mathlab-controls">
+                <div class="form-group">
+                  <label class="form-label">Chọn mô hình Đồ thị khảo sát:</label>
+                  <select id="graphPreset" class="form-control" onchange="selectGraphPreset()">
+                    <option value="konigsberg">1. Bảy cây cầu Königsberg (Euler)</option>
+                    <option value="complete5">2. Đồ thị đầy đủ K5 (5 đỉnh, 10 cạnh)</option>
+                    <option value="cube">3. Đồ thị Khối lập phương (8 đỉnh, 12 cạnh)</option>
+                    <option value="petersen">4. Đồ thị Petersen nổi tiếng (10 đỉnh, 15 cạnh)</option>
+                    <option value="envelope">5. Hình bao thư (Đồ thị có đường đi Euler)</option>
+                  </select>
+                </div>
+
+                <div class="stat-badge-grid">
+                  <div class="stat-badge">
+                    <div style="color:var(--text-muted);">Số đỉnh \(|V|\):</div>
+                    <div class="stat-badge-val" id="res_V">4</div>
+                  </div>
+                  <div class="stat-badge">
+                    <div style="color:var(--accent);">Số cạnh \(|E|\):</div>
+                    <div class="stat-badge-val" id="res_E">7</div>
+                  </div>
+                  <div class="stat-badge">
+                    <div style="color:var(--gold);">Số đỉnh bậc lẻ:</div>
+                    <div class="stat-badge-val" id="res_odd">4</div>
+                  </div>
+                  <div class="stat-badge">
+                    <div style="color:var(--success);">Tính chất Euler:</div>
+                    <div class="stat-badge-val" id="res_euler" style="font-size:12px;">Không có đường Euler</div>
+                  </div>
+                </div>
+
+                <div style="margin-top:10px;">
+                  <button class="btn btn-primary" style="width:100%;" onclick="runEulerPathAnimation()">✨ Tìm & Diễn họa Chu trình</button>
+                </div>
+              </div>
+
+              <div class="mathlab-canvas-wrap">
+                <canvas id="graphCanvas" width="560" height="340"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 UNITS -->
+          <div id="unitsContainer"></div>
+        </div>
+
+        <!-- TAB 3: PRACTICE -->
+        <div class="tab-pane" id="tab-practice">
+          <div class="card">
+            <h3 class="card-title">12 Câu Luyện tập Vận dụng Lý thuyết Đồ thị</h3>
+            <p style="color:var(--text-muted); font-size:13.5px; margin-bottom:16px;">
+              Các bài toán mô hình hóa mạng lưới, lịch thi đấu thể thao, tối ưu đường đi trích từ ngân hàng đề ĐGNL ĐHQG TP.HCM & Hà Nội.
+            </p>
+            <div id="practiceContainer"></div>
+            <div style="display:flex; gap:12px; margin-top:20px;">
+              <button class="btn btn-primary" onclick="submitPractice()">🎯 Chấm điểm Luyện tập</button>
+              <button class="btn btn-outline" onclick="resetPractice()">🔄 Làm lại</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: QUIZ -->
+        <div class="tab-pane" id="tab-quiz">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <h3 class="card-title" style="margin-bottom:0;">Đề Kiểm tra Đánh giá Năng lực (10.0 Điểm)</h3>
+              <div style="display:flex; align-items:center; gap:8px; background:var(--bg-surface-elevated); padding:6px 14px; border-radius:var(--radius-sm); border:1px solid var(--border-subtle);">
+                <span>⏱️ Thời gian còn lại:</span>
+                <span id="timerDisplay" style="font-weight:800; color:var(--gold); font-size:15px;">45:00</span>
+              </div>
+            </div>
+
+            <!-- PHẦN I -->
+            <div style="margin-bottom:24px;">
+              <h4 style="color:var(--primary-light); margin-bottom:12px; font-size:15px;">PHẦN I: Trắc nghiệm 4 lựa chọn (12 câu - 3.0 điểm)</h4>
+              <div id="quizPart1Container"></div>
+            </div>
+
+            <!-- PHẦN II -->
+            <div style="margin-bottom:24px;">
+              <h4 style="color:var(--accent); margin-bottom:12px; font-size:15px;">PHẦN II: Trắc nghiệm Đúng / Sai (4 câu - 4.0 điểm)</h4>
+              <div id="quizPart2Container"></div>
+            </div>
+
+            <!-- PHẦN III -->
+            <div style="margin-bottom:24px;">
+              <h4 style="color:var(--gold); margin-bottom:12px; font-size:15px;">PHẦN III: Trắc nghiệm Trả lời ngắn (6 câu - 3.0 điểm)</h4>
+              <div id="quizPart3Container"></div>
+            </div>
+
+            <div style="display:flex; gap:12px; margin-top:24px;">
+              <button class="btn btn-accent" onclick="submitQuiz()">📝 Nộp bài Kiểm tra</button>
+              <button class="btn btn-outline" onclick="resetQuiz()">🔄 Làm lại Đề thi</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: SUMMARY -->
+        <div class="tab-pane" id="tab-summary">
+          <div class="summary-score-banner">
+            <h2 style="font-size:20px; color:#fff;">BÁO CÁO KẾT QUẢ HỌC TẬP CHUYÊN ĐỀ 47</h2>
+            <div class="summary-score-val" id="finalTotalScore">0.0 / 10.0</div>
+            <p id="finalFeedback" style="color:var(--text-muted); font-size:14px;">Hãy hoàn thành các bài tập để nhận đánh giá chi tiết!</p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Bảng Tổng hợp Định lý Cốt lõi Lý thuyết Đồ thị</h3>
+            <div class="formula-box">
+              <p><strong>1. Định lý Bắt tay (Handshaking Lemma):</strong> \(\sum_{v \in V} \deg(v) = 2|E|\). Số đỉnh bậc lẻ luôn là một số chẵn.</p>
+              <p style="margin-top:6px;"><strong>2. Định lý Euler (Đi qua mỗi CẠNH đúng 1 lần):</strong>
+                <br />- <em>Chu trình Euler:</em> Đồ thị liên thông có chu trình Euler \(\iff\) Mọi đỉnh đều có bậc chẵn.
+                <br />- <em>Đường đi Euler:</em> Đồ thị liên thông có đường đi Euler \(\iff\) Có đúng 0 hoặc 2 đỉnh bậc lẻ.
+              </p>
+              <p style="margin-top:6px;"><strong>3. Chu trình Hamilton (Đi qua mỗi ĐỈNH đúng 1 lần):</strong>
+                <br />- <em>Định lý Dirac:</em> Nếu đồ thị đơn \(n \ge 3\) có \(\deg(v) \ge \frac{n}{2}\) với mọi đỉnh \(v\) thì có chu trình Hamilton.
+                <br />- <em>Định lý Ore:</em> Nếu \(\deg(u) + \deg(v) \ge n\) với mọi cặp đỉnh không kề nhau \(u, v\) thì có chu trình Hamilton.
+              </p>
+              <p style="margin-top:6px;"><strong>4. Đồ thị Đầy đủ \(K_n\):</strong> Có \(n\) đỉnh, số cạnh \(|E| = \frac{n(n-1)}{2}\), mỗi đỉnh có bậc \(n-1\).</p>
+              <p style="margin-top:6px;"><strong>5. Cây Khung Nhỏ Nhất (MST):</strong> Cây gồm \(n\) đỉnh và đúng \(n-1\) cạnh liên thông không chứa chu trình.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Đồng bộ Kết quả về Google Sheets</h3>
+            <div style="display:flex; gap:12px;">
+              <button class="btn btn-primary" onclick="syncToGSheet()">☁️ Đồng bộ Kết quả ngay</button>
+              <button class="btn btn-outline" onclick="openAppsScriptModal()">📜 Xem mã nguồn Apps Script</button>
+            </div>
+            <div id="syncStatus" style="margin-top:12px; font-size:13px;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- APPS SCRIPT MODAL -->
+  <div class="modal-overlay" id="scriptModal">
+    <div class="modal-card">
+      <h3 style="font-size:16px; margin-bottom:12px; color:#fff;">Mã nguồn Google Apps Script Đồng bộ</h3>
+      <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:12px;">Dán mã này vào Trình chỉnh sửa Apps Script trên Google Sheets của bạn để nhận báo cáo.</p>
+      <pre style="background:var(--bg-body); padding:12px; border-radius:6px; font-size:11px; overflow-x:auto; color:#a5f3fc; border:1px solid var(--border-subtle);">
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    new Date(),
+    data.name || 'Anonymous',
+    data.studentClass || '',
+    data.school || '',
+    data.topic || 'Chuyên đề 47',
+    data.warmupScore,
+    data.practiceScore,
+    data.quizScore,
+    data.totalScore
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);
+}
+      </pre>
+      <div style="margin-top:16px; text-align:right;">
+        <button class="btn btn-outline" onclick="closeAppsScriptModal()">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // GLOBAL CONSTANTS
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+    const STORAGE_KEY = 'pqc_cd47_';
+
+    // 1. WARMUP DATA (8 QUESTIONS)
+    const WARMUPS = [
+      {
+        q: "Bậc của một đỉnh \\(v\\) trong đồ thị vô hướng đơn là:",
+        opts: [
+          "Số cạnh nối với đỉnh \\(v\\)",
+          "Số đỉnh kề với đỉnh \\(v\\) trừ đi 1",
+          "Tổng số đỉnh của đồ thị",
+          "Khoảng cách từ đỉnh \\(v\\) đến gốc"
+        ],
+        ans: 0,
+        exp: "Bậc của đỉnh \\(v\\) (ký hiệu \\(\\deg(v)\\)) là số cạnh gắn liền (nối) với đỉnh đó."
+      },
+      {
+        q: "Theo Định lý Bắt tay (Handshaking Lemma), nếu một đồ thị có 10 cạnh thì tổng bậc của tất cả các đỉnh bằng:",
+        opts: ["10", "15", "20", "40"],
+        ans: 2,
+        exp: "Mỗi cạnh nối 2 đỉnh nên đóng góp 2 vào tổng số bậc: \\(\\sum \\deg(v) = 2|E| = 2 \\times 10 = 20\\)."
+      },
+      {
+        q: "Trong một phòng họp có 7 người. Khẳng định nào sau đây là KHÔNG THỂ xảy ra?",
+        opts: [
+          "Mỗi người đều bắt tay với đúng 3 người khác",
+          "Mỗi người đều bắt tay với đúng 2 người khác",
+          "Có 4 người bắt tay 3 người và 3 người bắt tay 2 người",
+          "Có người không bắt tay với ai"
+        ],
+        ans: 0,
+        exp: "Nếu 7 người đều bắt tay 3 người thì số đỉnh bậc lẻ là 7 (số lẻ), tổng bậc là \\(7 \\times 3 = 21\\) (số lẻ), mâu thuẫn với định lý số đỉnh bậc lẻ luôn là số chẵn."
+      },
+      {
+        q: "Đồ thị đầy đủ \\(K_6\\) (gồm 6 đỉnh và mọi cặp đỉnh đều có cạnh nối) có số cạnh là:",
+        opts: ["6", "12", "15", "30"],
+        ans: 2,
+        exp: "Số cạnh của \\(K_n\\) là \\(C_n^2 = \\frac{n(n-1)}{2}\\). Với \\(n=6\\), \\(|E| = \\frac{6 \\times 5}{2} = 15\\) cạnh."
+      },
+      {
+        q: "Đường đi Euler trong đồ thị là đường đi:",
+        opts: [
+          "Đi qua mỗi ĐỈNH đúng 1 lần",
+          "Đi qua mỗi CẠNH đúng 1 lần",
+          "Có độ dài ngắn nhất",
+          "Không đi qua đỉnh bậc lẻ"
+        ],
+        ans: 1,
+        exp: "Đường đi Euler đi qua MỖI CẠNH của đồ thị đúng một lần."
+      },
+      {
+        q: "Chu trình Hamilton trong đồ thị là chu trình:",
+        opts: [
+          "Đi qua mỗi CẠNH đúng 1 lần và quay về điểm đầu",
+          "Đi qua mỗi ĐỈNH đúng 1 lần và quay về điểm đầu",
+          "Có số cạnh bằng số đỉnh trừ 1",
+          "Chỉ đi qua các đỉnh có bậc chẵn"
+        ],
+        ans: 1,
+        exp: "Chu trình Hamilton là chu trình đi qua MỖI ĐỈNH của đồ thị đúng 1 lần (trừ đỉnh xuất phát trùng đỉnh kết thúc)."
+      },
+      {
+        q: "Một đồ thị liên thông có 5 đỉnh có bậc lần lượt là 2, 2, 4, 4, 4. Khẳng định nào sau đây đúng?",
+        opts: [
+          "Đồ thị có chu trình Euler",
+          "Đồ thị chỉ có đường đi Euler mà không có chu trình Euler",
+          "Đồ thị không có đường đi Euler",
+          "Đồ thị không liên thông"
+        ],
+        ans: 0,
+        exp: "Tất cả các đỉnh đều có bậc chẵn (2, 2, 4, 4, 4) và đồ thị liên thông nên đồ thị có chu trình Euler."
+      },
+      {
+        q: "Cây (Tree) có 10 đỉnh thì có đúng bao nhiêu cạnh?",
+        opts: ["9 cạnh", "10 cạnh", "11 cạnh", "45 cạnh"],
+        ans: 0,
+        exp: "Một cây gồm \\(n\\) đỉnh là đồ thị liên thông không có chu trình, luôn có đúng \\(n-1\\) cạnh. Với \\(n=10\\) thì có 9 cạnh."
+      }
+    ];
+
+    // 2. 8 UNITS DATA
+    const UNITS_DATA = [
+      {
+        id: 1,
+        title: "Khái Niệm Đỉnh, Cạnh, Bậc của Đỉnh & Đồ Thị Đơn",
+        theory: "<ul><li><strong>Đồ thị vô hướng \\(G = (V, E)\\):</strong> Gồm tập đỉnh \\(V\\) và tập cạnh \\(E\\).</li><li><strong>Bậc của đỉnh \\(v\\) (ký hiệu \\(\\deg(v)\\)):</strong> Là số cạnh nối với đỉnh \\(v\\).</li><li><strong>Đồ thị đơn:</strong> Không có cạnh song song (nhiều cạnh cùng nối 2 đỉnh) và không có khuyên (cạnh nối 1 đỉnh với chính nó).</li><li><strong>Bậc cô lập & Treo:</strong> Đỉnh có bậc 0 gọi là <em>đỉnh cô lập</em>, đỉnh có bậc 1 gọi là <em>đỉnh treo</em>.</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Xác định bậc của các đỉnh)",
+            q: "Cho đồ thị tam giác \\(ABC\\) và một đỉnh \\(D\\) nối với cả \\(A, B, C\\). Xác định bậc của các đỉnh và tổng số cạnh.",
+            sol: "Các đỉnh \\(A, B, C\\) đều nối với 2 đỉnh tam giác và đỉnh \\(D \\implies \\deg(A)=\\deg(B)=\\deg(C)=3\\). Đỉnh \\(D\\) nối với 3 đỉnh \\(\\implies \\deg(D)=3\\). Tổng số cạnh: \\(|E| = 3 + 3 = 6\\) cạnh (đây là đồ thị tứ diện \\(K_4\\))."
+          },
+          {
+            title: "Ví dụ 2 (Đồ thị đầy đủ Kn)",
+            q: "Tính số cạnh và bậc của mỗi đỉnh trong đồ thị đầy đủ \\(K_5\\) và \\(K_8\\).",
+            sol: "Trong \\(K_n\\), mỗi đỉnh nối với \\(n-1\\) đỉnh còn lại nên \\(\\deg(v) = n-1\\). Số cạnh \\(|E| = \\frac{n(n-1)}{2}\\). Với \\(K_5\\): \\(\\deg=4\\), \\(|E|=10\\). Với \\(K_8\\): \\(\\deg=7\\), \\(|E|=28\\)."
+          },
+          {
+            title: "Ví dụ 3 (Tính liên thông)",
+            q: "Đồ thị thế nào là liên thông? Cho ví dụ về đồ thị không liên thông.",
+            sol: "Đồ thị liên thông nếu luôn tồn tại đường đi giữa 2 đỉnh bất kỳ. Nếu đồ thị gồm 2 tam giác rời nhau thì có 6 đỉnh, 6 cạnh nhưng có 2 thành phần liên thông (không liên thông)."
+          },
+          {
+            title: "Ví dụ 4 (Mô hình hóa lịch thi đấu)",
+            q: "Một giải bóng đá có 8 đội, mỗi đội thi đấu vòng tròn 1 lượt với tất cả các đội khác. Hỏi có tổng cộng bao nhiêu trận đấu?",
+            sol: "Mỗi trận đấu tương ứng với một cạnh nối 2 đội (đỉnh). Tổng số trận đấu là số cạnh của \\(K_8\\): \\(|E| = C_8^2 = \\frac{8 \\times 7}{2} = 28\\) trận."
+          }
+        ],
+        quizzes: [
+          { q: "Đồ thị có 6 đỉnh, mỗi đỉnh đều có bậc 3. Số cạnh của đồ thị là:", opts: ["6", "9", "12", "18"], ans: 1, exp: "Tổng bậc \\(= 6 \\times 3 = 18 = 2|E| \\implies |E| = 9\\)." },
+          { q: "Đồ thị đầy đủ \\(K_7\\) có số cạnh là:", opts: ["21", "14", "28", "42"], ans: 0, exp: "\\(C_7^2 = \\frac{7 \\times 6}{2} = 21\\)." },
+          { q: "Một đỉnh không nối với bất kỳ đỉnh nào khác được gọi là:", opts: ["Đỉnh treo", "Đỉnh cô lập", "Đỉnh rỗng", "Đỉnh bậc lẻ"], ans: 1, exp: "Đỉnh có bậc 0 là đỉnh cô lập." },
+          { q: "Số cạnh tối đa trong một đồ thị đơn vô hướng có 5 đỉnh là:", opts: ["5", "10", "15", "20"], ans: 1, exp: "\\(C_5^2 = 10\\) cạnh." },
+          { q: "Trong đồ thị lập phương (8 đỉnh), mỗi đỉnh có bậc là:", opts: ["2", "3", "4", "6"], ans: 1, exp: "Mỗi đỉnh của khối lập phương nối với đúng 3 đỉnh kề." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Định Lý Bắt Tay & Tổng Số Bậc của Đồ Thị",
+        theory: "<ul><li><strong>Định lý Bắt tay:</strong> Trong mọi đồ thị vô hướng: \\[\\sum_{v \\in V} \\deg(v) = 2|E|\\]</li><li><strong>Hệ quả cốt lõi:</strong> Tổng bậc của mọi đỉnh luôn là một số chẵn. Do đó: <em>Số đỉnh có bậc lẻ luôn là một số chẵn</em>.</li><li>Không bao giờ tồn tại một đồ thị có số đỉnh bậc lẻ là số lẻ (như 1, 3, 5, 7... đỉnh bậc lẻ).</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Kiểm tra dãy bậc có thể là đồ thị)",
+            q: "Một đồ thị có thể có các đỉnh với bậc lần lượt là (3, 3, 3, 2, 2) hay không?",
+            sol: "Tổng bậc: \\(3+3+3+2+2 = 13\\) (số lẻ), hoặc thấy có 3 đỉnh bậc lẻ (3 là số lẻ) \\(\\implies\\) KHÔNG THỂ tồn tại đồ thị như vậy."
+          },
+          {
+            title: "Ví dụ 2 (Tìm số đỉnh bậc 3)",
+            q: "Một đồ thị có 10 đỉnh gồm các đỉnh bậc 2 và bậc 3. Biết đồ thị có 13 cạnh. Tìm số đỉnh có bậc 3.",
+            sol: "Gọi số đỉnh bậc 3 là \\(x\\), số đỉnh bậc 2 là \\(10-x\\). Tổng bậc: \\(3x + 2(10-x) = 2 \\times 13 = 26 \\iff x + 20 = 26 \\implies x = 6\\) đỉnh bậc 3."
+          },
+          {
+            title: "Ví dụ 3 (Bài toán bắt tay trong tiệc)",
+            q: "Chứng minh rằng trong một bữa tiệc bất kỳ, số người bắt tay với một số lẻ người khác luôn là một số chẵn.",
+            sol: "Mô hình hóa mỗi người là một đỉnh, mỗi cái bắt tay là một cạnh. Theo hệ quả Định lý Bắt tay, số đỉnh có bậc lẻ luôn là số chẵn. Đpcm."
+          },
+          {
+            title: "Ví dụ 4 (Đồ thị k-chính quy)",
+            q: "Đồ thị \\(k\\)-chính quy là đồ thị mà mọi đỉnh đều có bậc \\(k\\). Một đồ thị 3-chính quy có 12 cạnh thì có bao nhiêu đỉnh?",
+            sol: "Ta có: \\(n \\times k = 2|E| \\iff n \\times 3 = 2 \\times 12 = 24 \\implies n = 8\\) đỉnh."
+          }
+        ],
+        quizzes: [
+          { q: "Dãy bậc nào sau đây KHÔNG THỂ là dãy bậc của một đồ thị vô hướng?", opts: ["(2, 2, 2, 2)", "(3, 3, 2, 2)", "(3, 3, 3, 1)", "(3, 3, 3, 2)"], ans: 3, exp: "Dãy (3, 3, 3, 2) có 3 đỉnh bậc lẻ (tổng bậc 11) nên không thể tồn tại." },
+          { q: "Đồ thị có 4 đỉnh bậc 3, 2 đỉnh bậc 4 và 4 đỉnh bậc 2. Số cạnh của đồ thị là:", opts: ["14", "16", "28", "32"], ans: 0, exp: "Tổng bậc \\(= 4 \\times 3 + 2 \\times 4 + 4 \\times 2 = 12 + 8 + 8 = 28 = 2|E| \\implies |E| = 14\\)." },
+          { q: "Một đồ thị 4-chính quy có 10 đỉnh thì có bao nhiêu cạnh?", opts: ["15", "20", "25", "40"], ans: 1, exp: "\\(|E| = \\frac{10 \\times 4}{2} = 20\\)." },
+          { q: "Số đỉnh bậc lẻ trong một đồ thị có thể là số nào sau đây?", opts: ["1", "3", "5", "6"], ans: 3, exp: "Số đỉnh bậc lẻ bắt buộc phải là số chẵn (6 là số chẵn)." },
+          { q: "Đồ thị có 8 đỉnh, 14 cạnh. Nếu 6 đỉnh có bậc 3 thì 2 đỉnh còn lại có tổng bậc là:", opts: ["8", "10", "12", "14"], ans: 1, exp: "Tổng bậc \\(= 2 \\times 14 = 28\\). Bậc 6 đỉnh \\(= 6 \\times 3 = 18\\). Tổng 2 đỉnh còn lại \\(= 28 - 18 = 10\\)." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Đường Đi & Chu Trình Euler (Định Lý Euler - Hierholzer)",
+        theory: "<ul><li><strong>Chu trình Euler:</strong> Đi qua mỗi CẠNH đúng 1 lần và quay về đỉnh xuất phát.</li><li><strong>Định lý Euler 1 (Chu trình):</strong> Đồ thị liên thông có chu trình Euler \\(\\iff\\) <em>Mọi đỉnh đều có bậc chẵn</em>.</li><li><strong>Định lý Euler 2 (Đường đi):</strong> Đồ thị liên thông có đường đi Euler (không đóng) \\(\\iff\\) <em>Có đúng 2 đỉnh bậc lẻ</em> (đường đi sẽ bắt đầu từ 1 đỉnh bậc lẻ và kết thúc tại đỉnh bậc lẻ còn lại).</li><li>Nếu đồ thị có từ 4 đỉnh bậc lẻ trở lên thì không thể vẽ được bằng 1 nét liền không nhấc bút (không có đường Euler).</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Bài toán vẽ hình 1 nét)",
+            q: "Hình bao thư (hình chữ nhật có 2 đường chéo bên trong và tam giác mái bên trên) có vẽ được bằng 1 nét liền không?",
+            sol: "Đếm bậc các đỉnh: Có 2 đỉnh đáy bậc 3 (bậc lẻ), các đỉnh còn lại bậc chẵn. Vì có đúng 2 đỉnh bậc lẻ nên vẽ được bằng 1 nét (bắt đầu từ 1 đỉnh đáy và kết thúc ở đỉnh đáy kia)."
+          },
+          {
+            title: "Ví dụ 2 (Đồ thị đầy đủ Kn có Euler khi nào?)",
+            q: "Với giá trị nào của \\(n\\) thì đồ thị đầy đủ \\(K_n\\) có chu trình Euler?",
+            sol: "Trong \\(K_n\\), mỗi đỉnh có bậc \\(n-1\\). Để mọi đỉnh có bậc chẵn thì \\(n-1\\) phải là số chẵn \\(\\implies n\\) là số lẻ (\\(K_3, K_5, K_7\\)... có chu trình Euler)."
+          },
+          {
+            title: "Ví dụ 3 (Tìm chu trình Euler bằng thuật toán Fleury)",
+            q: "Quy tắc cơ bản của thuật toán Fleury khi đi tìm chu trình Euler là gì?",
+            sol: "Xuất phát từ đỉnh bất kỳ, tại mỗi bước đi qua một cạnh chưa đi và 'không bao giờ đi qua một cầu (cạnh mà xóa đi làm tăng số thành phần liên thông) trừ khi không còn lựa chọn nào khác'."
+          },
+          {
+            title: "Ví dụ 4 (Bát diện đều)",
+            q: "Đồ thị khối bát diện đều (8 mặt tam giác, 6 đỉnh) có chu trình Euler không?",
+            sol: "Mỗi đỉnh của khối bát diện đều là đỉnh chung của 4 cạnh (bậc 4 - chẵn). Vì 6 đỉnh đều có bậc 4 chẵn nên khối bát diện đều có chu trình Euler."
+          }
+        ],
+        quizzes: [
+          { q: "Đồ thị liên thông có chu trình Euler khi và chỉ khi:", opts: ["Mọi đỉnh đều có bậc chẵn", "Có đúng 2 đỉnh bậc lẻ", "Không có đỉnh bậc 1", "Số đỉnh bằng số cạnh"], ans: 0, exp: "Chu trình Euler đòi hỏi 100% các đỉnh phải có bậc chẵn." },
+          { q: "Đồ thị liên thông có đúng 2 đỉnh bậc lẻ thì:", opts: ["Có chu trình Euler", "Có đường đi Euler bắt đầu và kết thúc tại 2 đỉnh bậc lẻ đó", "Không có đường đi Euler", "Là đồ thị đầy đủ"], ans: 1, exp: "Đây là định lý đường đi Euler (vẽ 1 nét không khép kín)." },
+          { q: "Đồ thị đầy đủ nào sau đây có chu trình Euler?", opts: ["\\(K_4\\)", "\\(K_5\\)", "\\(K_6\\)", "\\(K_8\\)"], ans: 1, exp: "Trong \\(K_5\\), mỗi đỉnh có bậc \\(5-1 = 4\\) (chẵn) nên có chu trình Euler." },
+          { q: "Khối lập phương (8 đỉnh, mỗi đỉnh bậc 3) có chu trình Euler không?", opts: ["Có chu trình Euler", "Có đường đi Euler", "Không có đường đi Euler", "Chưa đủ dữ kiện"], ans: 2, exp: "Có 8 đỉnh bậc lẻ (3) \\(> 2\\) nên hoàn toàn không có đường đi Euler." },
+          { q: "Số nét vẽ tối thiểu không nhấc bút để vẽ được một đồ thị có \\(2k\\) đỉnh bậc lẻ là:", opts: ["\\(k\\) nét", "\\(2k\\) nét", "1 nét", "\\(k+1\\) nét"], ans: 0, exp: "Mỗi nét liền giải quyết được 2 đỉnh bậc lẻ nên cần tối thiểu \\(k\\) nét vẽ." }
+        ]
+      },
+      {
+        id: 4,
+        title: "Đường Đi & Chu Trình Hamilton (Định Lý Dirac & Ore)",
+        theory: "<ul><li><strong>Chu trình Hamilton:</strong> Chu trình đi qua MỌI ĐỈNH đúng 1 lần (và quay về đỉnh xuất phát).</li><li><strong>Định lý Dirac (1952):</strong> Đồ thị đơn \\(n \\ge 3\\) đỉnh, nếu mỗi đỉnh có \\(\\deg(v) \\ge \\frac{n}{2}\\) thì đồ thị có chu trình Hamilton.</li><li><strong>Định lý Ore (1960):</strong> Đồ thị đơn \\(n \\ge 3\\) đỉnh, nếu với mọi cặp đỉnh không kề nhau \\(u, v\\) đều có \\(\\deg(u) + \\deg(v) \\ge n\\) thì có chu trình Hamilton.</li><li>Khác với Euler (đi qua mọi cạnh), bài toán Hamilton là NP-đầy đủ và không có điều kiện cần và đủ đơn giản để nhận biết.</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Kiểm tra điều kiện Dirac)",
+            q: "Một nhóm 6 học sinh, mỗi học sinh quen ít nhất 3 học sinh khác trong nhóm. Chứng minh có thể xếp 6 học sinh ngồi quanh một bàn tròn sao cho mỗi người ngồi cạnh 2 người quen.",
+            sol: "Số đỉnh \\(n=6\\). Bậc mỗi đỉnh \\(\\deg(v) \\ge 3 = n/2\\). Theo Định lý Dirac, đồ thị tồn tại chu trình Hamilton. Do đó xếp được quanh bàn tròn."
+          },
+          {
+            title: "Ví dụ 2 (Đồ thị khối lập phương có Hamilton không?)",
+            q: "Đồ thị khối lập phương 8 đỉnh có chu trình Hamilton không?",
+            sol: "Có chu trình Hamilton. Đi theo chu vi đáy dưới \\(A-B-C-D\\), đi lên \\(D'-A'-B'-C'\\) rồi về \\(A\\) tạo thành chu trình qua đủ 8 đỉnh."
+          },
+          {
+            title: "Ví dụ 3 (Đồ thị Petersen)",
+            q: "Đồ thị Petersen (10 đỉnh, 15 cạnh) có chu trình Hamilton không?",
+            sol: "Đồ thị Petersen là ví dụ kinh điển không có chu trình Hamilton dù có đường đi Hamilton."
+          },
+          {
+            title: "Ví dụ 4 (Đồ thị đầy đủ Kn)",
+            q: "Đồ thị đầy đủ \\(K_n\\) (\\(n \\ge 3\\)) có bao nhiêu chu trình Hamilton phân biệt?",
+            sol: "Số chu trình Hamilton phân biệt trong \\(K_n\\) là \\(\\frac{(n-1)!}{2}\\). Với \\(K_5\\) có \\(\\frac{4!}{2} = 12\\) chu trình."
+          }
+        ],
+        quizzes: [
+          { q: "Chu trình Hamilton là chu trình đi qua:", opts: ["Mỗi đỉnh đúng 1 lần", "Mỗi cạnh đúng 1 lần", "Mọi đỉnh bậc chẵn", "Đỉnh có bậc lớn nhất"], ans: 0, exp: "Chu trình Hamilton đi qua mỗi đỉnh đúng 1 lần rồi quay về điểm ban đầu." },
+          { q: "Theo định lý Dirac, đồ thị đơn 8 đỉnh có chu trình Hamilton nếu bậc của mọi đỉnh tối thiểu là:", opts: ["3", "4", "5", "7"], ans: 1, exp: "\\(\\deg(v) \\ge n/2 = 8/2 = 4\\)." },
+          { q: "Số chu trình Hamilton khác nhau trong đồ thị đầy đủ \\(K_4\\) là:", opts: ["3", "6", "12", "24"], ans: 0, exp: "\\(\\frac{(4-1)!}{2} = \\frac{6}{2} = 3\\)." },
+          { q: "Một đồ thị có chu trình Euler thì có nhất thiết có chu trình Hamilton không?", opts: ["Luôn có", "Không nhất thiết", "Chỉ có khi n lẻ", "Không bao giờ có"], ans: 1, exp: "Hai khái niệm này độc lập với nhau (ví dụ 2 tam giác chung 1 đỉnh có chu trình Euler nhưng không có Hamilton)." },
+          { q: "Theo định lý Ore, nếu với mọi cặp đỉnh không kề nhau \\(u, v\\) ta có điều kiện nào thì có chu trình Hamilton?", opts: ["\\(\\deg(u) + \\deg(v) \\ge n\\)", "\\(\\deg(u) + \\deg(v) > 2n\\)", "\\(\\deg(u) \\cdot \\deg(v) \\ge n\\)", "\\(|\\deg(u) - \\deg(v)| \\le 1\\)"], ans: 0, exp: "Định lý Ore phát biểu: \\(\\deg(u) + \\deg(v) \\ge n\\)." }
+        ]
+      },
+      {
+        id: 5,
+        title: "Bảy Cây Cầu Königsberg & Bài Toán Người Đưa Thư Trung Hoa",
+        theory: "<ul><li><strong>Bài toán Bảy cây cầu Königsberg (Euler 1736):</strong> 4 vùng đất với 7 cây cầu nối giữa chúng. Bậc 4 vùng đất lần lượt là (3, 3, 3, 5) - cả 4 đỉnh đều là đỉnh bậc lẻ. Do đó <em>không thể đi qua tất cả 7 cây cầu đúng 1 lần</em>.</li><li><strong>Bài toán Người đưa thư Trung Hoa (Chinese Postman Problem):</strong> Tìm hành trình ngắn nhất đi qua MỌI CẠNH ít nhất 1 lần rồi quay về xuất phát.</li><li>Nếu đồ thị có Euler thì chiều dài bằng tổng trọng số mọi cạnh. Nếu có đỉnh bậc lẻ, ta phải đi lặp lại một số cạnh (tìm cặp đỉnh bậc lẻ có đường nối ngắn nhất để ghép đôi).</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Phân tích đồ thị Königsberg)",
+            q: "Tại sao không thể dạo chơi qua 7 cây cầu Königsberg mỗi cầu đúng 1 lần?",
+            sol: "Mô hình hóa thành đồ thị 4 đỉnh với bậc 5, 3, 3, 3. Vì có 4 đỉnh bậc lẻ (>2) nên theo định lý Euler không thể có đường đi Euler."
+          },
+          {
+            title: "Ví dụ 2 (Người đưa thư trên đồ thị Euler)",
+            q: "Một nhân viên bưu điện cần đi qua tất cả các con phố trong khu đô thị (đồ thị có mọi đỉnh bậc chẵn, tổng chiều dài các phố là 18 km). Quãng đường tối thiểu nhân viên phải đi là bao nhiêu?",
+            sol: "Vì mọi đỉnh đều có bậc chẵn nên tồn tại chu trình Euler đi qua mỗi cạnh đúng 1 lần. Chiều dài ngắn nhất đúng bằng tổng các cạnh: 18 km."
+          },
+          {
+            title: "Ví dụ 3 (Người đưa thư có 2 đỉnh bậc lẻ)",
+            q: "Đồ thị lưới có 2 đỉnh bậc lẻ \\(A\\) và \\(B\\), đường đi ngắn nhất giữa \\(A\\) và \\(B\\) dài 3 km. Tổng chiều dài mọi cạnh là 25 km. Tìm hành trình người đưa thư khép kín ngắn nhất.",
+            sol: "Để quay về điểm xuất phát thành chu trình, nhân viên phải đi lặp lại đoạn đường giữa 2 đỉnh bậc lẻ \\(A\\) và \\(B\\). Chiều dài tối thiểu là \\(25 + 3 = 28\\) km."
+          },
+          {
+            title: "Ví dụ 4 (Thêm cầu vào Königsberg)",
+            q: "Cần xây thêm ít nhất bao nhiêu cây cầu để có thể đi qua tất cả các cầu của Königsberg mỗi cầu đúng 1 lần?",
+            sol: "Königsberg có 4 đỉnh bậc lẻ. Để có đường Euler cần giảm số đỉnh bậc lẻ xuống còn 2 (xây thêm 1 cầu nối 2 đỉnh bậc lẻ bất kỳ). Để có chu trình Euler cần thêm 2 cầu."
+          }
+        ],
+        quizzes: [
+          { q: "Đồ thị 7 cây cầu Königsberg có bao nhiêu đỉnh bậc lẻ?", opts: ["0", "2", "4", "7"], ans: 2, exp: "Cả 4 vùng đất đều có bậc lẻ (3, 3, 3, 5)." },
+          { q: "Bài toán Người đưa thư Trung Hoa tìm quãng đường tối ưu để đi qua:", opts: ["Mỗi đỉnh ít nhất 1 lần", "Mỗi cạnh ít nhất 1 lần", "Đúng 1 nửa số cạnh", "Đường kính đồ thị"], ans: 1, exp: "Mục tiêu là đi qua mọi con đường (cạnh) ít nhất 1 lần với tổng chi phí nhỏ nhất." },
+          { q: "Nếu đồ thị liên thông có chu trình Euler thì chiều dài hành trình người đưa thư bằng:", opts: ["Tổng trọng số mọi cạnh", "Gấp đôi tổng trọng số mọi cạnh", "Số đỉnh trừ 1", "Số cạnh nhân 2"], ans: 0, exp: "Có chu trình Euler nên mỗi cạnh chỉ cần đi đúng 1 lần." },
+          { q: "Để biến đồ thị có 4 đỉnh bậc lẻ thành đồ thị có chu trình Euler, cần nhân đôi (đi lặp lại) ít nhất bao nhiêu đoạn đường?", opts: ["1 đoạn", "2 đoạn (ghép đôi 2 cặp đỉnh bậc lẻ)", "4 đoạn", "Không thể làm được"], ans: 1, exp: "Ghép đôi 4 đỉnh bậc lẻ thành 2 cặp đường đi ngắn nhất." },
+          { q: "Nhà toán học đầu tiên đặt nền móng cho Lý thuyết Đồ thị qua bài toán 7 cây cầu là:", opts: ["Leonhard Euler", "Carl Friedrich Gauss", "Isaac Newton", "René Descartes"], ans: 0, exp: "Leonhard Euler giải quyết bài toán này năm 1736." }
+        ]
+      },
+      {
+        id: 6,
+        title: "Bài Toán Người Du Lịch (TSP - Traveling Salesperson Problem)",
+        theory: "<ul><li><strong>Đề bài:</strong> Một người bán hàng cần đi qua \\(n\\) thành phố, mỗi thành phố đúng 1 lần rồi quay về thành phố ban đầu, sao cho tổng chi phí (hoặc quãng đường) là NHỎ NHẤT.</li><li>Đây chính là bài toán tìm <em>Chu trình Hamilton có trọng số nhỏ nhất</em>.</li><li><strong>Phương pháp giải:</strong>
+            <br />- <em>Vét cạn:</em> Kiểm tra tất cả \\(\\frac{(n-1)!}{2}\\) chu trình (chỉ khả thi khi \\(n\\) nhỏ).
+            <br />- <em>Thuật toán Tham lam (Nearest Neighbor):</em> Luôn chọn đi đến thành phố gần nhất chưa thăm.
+            <br />- <em>Phương pháp Nhánh và Cận (Branch and Bound):</em> Tìm lời giải tối ưu chính xác bằng cách cắt tỉa nhánh vượt cận dưới.
+          </li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Giải TSP 4 thành phố)",
+            q: "Có 4 thành phố A, B, C, D với ma trận khoảng cách: AB=10, AC=15, AD=20, BC=35, BD=25, CD=30. Tìm chu trình ngắn nhất xuất phát từ A.",
+            sol: "Các chu trình có thể: (1) A-B-C-D-A: 10+35+30+20 = 95. (2) A-B-D-C-A: 10+25+30+15 = 80. (3) A-C-B-D-A: 15+35+25+20 = 95. Chu trình tối ưu là A-B-D-C-A với độ dài 80."
+          },
+          {
+            title: "Ví dụ 2 (Thuật toán láng giềng gần nhất - Nearest Neighbor)",
+            q: "Áp dụng thuật toán láng giềng gần nhất từ thành phố A ở Ví dụ 1.",
+            sol: "Từ A chọn đỉnh gần nhất: B (10). Từ B chọn đỉnh chưa thăm gần nhất: D (25). Từ D còn lại đỉnh C (30). Từ C quay về A (15). Tổng độ dài: 10 + 25 + 30 + 15 = 80."
+          },
+          {
+            title: "Ví dụ 3 (Số lượng hành trình với 6 thành phố)",
+            q: "Một nhân viên giao hàng cần đi qua 6 địa điểm. Hỏi có bao nhiêu lộ trình khép kín khác nhau?",
+            sol: "Số chu trình Hamilton trong \\(K_6\\) là \\(\\frac{(6-1)!}{2} = \\frac{5!}{2} = 60\\) lộ trình."
+          },
+          {
+            title: "Ví dụ 4 (Độ phức tạp tính toán)",
+            q: "Tại sao không dùng máy tính thử tất cả các trường hợp khi có 50 thành phố?",
+            sol: "Với \\(n=50\\), số lộ trình là \\(\\frac{49!}{2} \\approx 3 \\times 10^{62}\\), siêu máy tính nhanh nhất hiện nay chạy hàng tỷ năm cũng không duyệt hết."
+          }
+        ],
+        quizzes: [
+          { q: "Bài toán Người du lịch (TSP) tương đương với bài toán tìm:", opts: ["Chu trình Hamilton có trọng số nhỏ nhất", "Chu trình Euler ngắn nhất", "Cây khung nhỏ nhất", "Đường kính của đồ thị"], ans: 0, exp: "TSP chính là bài toán tìm chu trình Hamilton có tổng trọng số cạnh nhỏ nhất." },
+          { q: "Với 5 thành phố, số chu trình Hamilton phân biệt cần xét tối đa là:", opts: ["12", "24", "60", "120"], ans: 0, exp: "\\(\\frac{(5-1)!}{2} = \\frac{24}{2} = 12\\)." },
+          { q: "Thuật toán Láng giềng gần nhất (Nearest Neighbor) thuộc nhóm thuật toán nào?", opts: ["Thuật toán Tham lam (Greedy)", "Quy hoạch động", "Chia để trị", "Duyệt toàn bộ"], ans: 0, exp: "Tại mỗi bước luôn chọn giải pháp cục bộ tốt nhất (gần nhất) là tư tưởng Tham lam." },
+          { q: "Khẳng định nào sau đây đúng về nghiệm tìm bởi thuật toán Láng giềng gần nhất?", opts: ["Luôn là nghiệm tối ưu tuyệt đối", "Là nghiệm xấp xỉ nhanh, không đảm bảo tối ưu toàn cục", "Luôn cho kết quả sai", "Chỉ áp dụng khi n lẻ"], ans: 1, exp: "Thuật toán tham lam cho lời giải xấp xỉ tốt rất nhanh nhưng không đảm bảo 100% tối ưu tuyệt đối." },
+          { q: "Nếu bổ sung thêm 1 thành phố vào bài toán TSP (từ n lên n+1 thành phố), số chu trình khả dĩ tăng lên gấp:", opts: ["n lần", "2 lần", "n-1 lần", "(n+1) lần"], ans: 0, exp: "\\(\\frac{n!}{2} / \\frac{(n-1)!}{2} = n\\) lần." }
+        ]
+      },
+      {
+        id: 7,
+        title: "Tối Ưu Mạng Lưới & Cây Khung Nhỏ Nhất (MST)",
+        theory: "<ul><li><strong>Cây khung (Spanning Tree):</strong> Đồ thị con liên thông chứa tất cả \\(n\\) đỉnh của đồ thị và có đúng \\(n-1\\) cạnh (không có chu trình).</li><li><strong>Cây khung nhỏ nhất (Minimum Spanning Tree - MST):</strong> Cây khung có tổng trọng số các cạnh là nhỏ nhất.</li><li><strong>Thuật toán Kruskal:</strong> Sắp xếp các cạnh tăng dần theo trọng số, lần lượt kết nạp cạnh nhỏ nhất không tạo thành chu trình cho đến khi đủ \\(n-1\\) cạnh.</li><li><strong>Thuật toán Prim:</strong> Bắt đầu từ 1 đỉnh, liên tục kết nạp cạnh ngắn nhất nối tập đỉnh đã chọn với một đỉnh chưa chọn.</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Kéo đường dây điện giữa 5 trạm)",
+            q: "Cần nối cáp viễn thông giữa 5 trạm phát A, B, C, D, E sao cho giữa 2 trạm bất kỳ đều thông mạng. Cần dùng ít nhất bao nhiêu đoạn cáp?",
+            sol: "Để nối liên thông 5 đỉnh mà không bị dư thừa (chu trình), số đoạn cáp tối thiểu đúng bằng số cạnh của cây khung: \\(n-1 = 5-1 = 4\\) đoạn cáp."
+          },
+          {
+            title: "Ví dụ 2 (Áp dụng Kruskal)",
+            q: "Cho đồ thị với các cạnh: AB=1, BC=2, AC=4, CD=3, BD=5. Tìm cây khung nhỏ nhất.",
+            sol: "Sắp xếp cạnh: AB(1), BC(2), CD(3), AC(4), BD(5). Chọn AB(1), chọn BC(2), chọn CD(3). Đã đủ 3 cạnh cho 4 đỉnh, không tạo chu trình. Tổng trọng số MST = 1 + 2 + 3 = 6."
+          },
+          {
+            title: "Ví dụ 3 (So sánh Prim và Kruskal)",
+            q: "Kết quả của thuật toán Prim và Kruskal trên cùng một đồ thị có cho tổng trọng số giống nhau không?",
+            sol: "Luôn cho cùng một tổng trọng số nhỏ nhất của cây khung (mặc dù cấu trúc cạnh cụ thể có thể khác nếu có các cạnh cùng trọng số)."
+          },
+          {
+            title: "Ví dụ 4 (Định lý Cayley)",
+            q: "Có bao nhiêu cây khung khác nhau trong đồ thị đầy đủ \\(K_4\\)?",
+            sol: "Theo Định lý Cayley, số cây khung của \\(K_n\\) là \\(n^{n-2}\\). Với \\(K_4\\) có \\(4^{4-2} = 4^2 = 16\\) cây khung."
+          }
+        ],
+        quizzes: [
+          { q: "Cây khung của đồ thị có 8 đỉnh có đúng bao nhiêu cạnh?", opts: ["7", "8", "9", "28"], ans: 0, exp: "Cây khung của \\(n\\) đỉnh luôn có đúng \\(n-1 = 7\\) cạnh." },
+          { q: "Thuật toán Kruskal xây dựng cây khung nhỏ nhất bằng cách:", opts: ["Lần lượt chọn cạnh có trọng số nhỏ nhất không tạo chu trình", "Lần lượt đi theo chu trình Euler", "Xóa các đỉnh có bậc lớn nhất", "Chọn ngẫu nhiên n-1 cạnh"], ans: 0, exp: "Kruskal chọn các cạnh theo thứ tự trọng số tăng dần không tạo chu trình." },
+          { q: "Số cây khung khác nhau của đồ thị đầy đủ \\(K_3\\) (tam giác) là:", opts: ["1", "3", "6", "9"], ans: 1, exp: "\\(3^{3-2} = 3^1 = 3\\) (xóa 1 trong 3 cạnh của tam giác)." },
+          { q: "Khẳng định nào sau đây SAI về cây khung nhỏ nhất?", opts: ["Cây khung có thể chứa chu trình", "Cây khung liên thông tất cả các đỉnh", "Cây khung gồm đúng n-1 cạnh", "Tổng trọng số các cạnh là nhỏ nhất"], ans: 0, exp: "Cây theo định nghĩa KHÔNG BAO GIỜ chứa chu trình." },
+          { q: "Trong mạng viễn thông gồm 10 máy chủ, chi phí nối mạng tối thiểu tương ứng với bài toán:", opts: ["Cây khung nhỏ nhất (MST)", "Chu trình Hamilton", "Đường đi Euler", "Tô màu đồ thị"], ans: 0, exp: "Nối mạng liên thông chi phí tối thiểu chính là bài toán MST." }
+        ]
+      },
+      {
+        id: 8,
+        title: "Ma Trận Kề, Ma Trận Trọng Số & Ứng Dụng ĐGNL",
+        theory: "<ul><li><strong>Ma trận kề \\(A = [a_{ij}]\\):</strong> Kích thước \\(n \\times n\\). \\(a_{ij} = 1\\) nếu có cạnh nối đỉnh \\(i\\) và \\(j\\), ngược lại \\(a_{ij} = 0\\).</li><li>Ma trận kề của đồ thị vô hướng luôn là <em>ma trận đối xứng</em> qua đường chéo chính, các phần tử trên đường chéo chính bằng 0.</li><li><strong>Bậc của đỉnh \\(i\\):</strong> Bằng tổng các phần tử trên hàng \\(i\\) (hoặc cột \\(i\\)).</li><li><strong>Số đường đi độ dài \\(k\\) từ \\(i\\) đến \\(j\\):</strong> Chính là phần tử ở hàng \\(i\\), cột \\(j\\) của ma trận lũy thừa \\(A^k\\).</li></ul>",
+        examples: [
+          {
+            title: "Ví dụ 1 (Đọc bậc từ ma trận kề)",
+            q: "Cho ma trận kề \\(A = \\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{pmatrix}\\). Xác định số đỉnh, số cạnh và bậc các đỉnh.",
+            sol: "Ma trận cỡ \\(3 \\times 3 \\implies\\) có 3 đỉnh. Tổng mỗi hàng là 2 nên mỗi đỉnh đều có bậc 2. Tổng tất cả các phần tử là 6 \\(\\implies |E| = 6/2 = 3\\) cạnh (tam giác \\(K_3\\))."
+          },
+          {
+            title: "Ví dụ 2 (Đếm số đường đi độ dài 2)",
+            q: "Tính số đường đi có độ dài 2 giữa các đỉnh trong tam giác \\(K_3\\) ở Ví dụ 1.",
+            sol: "\\(A^2 = \\begin{pmatrix} 0 & 1 & 1 \\\\ 1 & 0 & 1 \\\\ 1 & 1 & 0 \\end{pmatrix}^2 = \\begin{pmatrix} 2 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2 \\end{pmatrix}\\). Số đường đi độ dài 2 từ đỉnh 1 đến đỉnh 2 là 1 đường (qua đỉnh 3)."
+          },
+          {
+            title: "Ví dụ 3 (Ma trận trọng số)",
+            q: "Ma trận trọng số khác ma trận kề như thế nào?",
+            sol: "Trong ma trận trọng số, \\(w_{ij}\\) là độ dài/chi phí của cạnh nối \\(i\\) và \\(j\\) (nếu không có cạnh thì đặt là \\(\\infty\\))."
+          },
+          {
+            title: "Ví dụ 4 (Mô hình hóa chuỗi cung ứng ĐGNL)",
+            q: "Một bài toán ĐGNL cho sơ đồ vận chuyển hàng hóa giữa 4 kho A, B, C, D. Làm thế nào kiểm tra tính kết nối giữa 2 kho bất kỳ?",
+            sol: "Lập ma trận kề \\(A\\) và tính ma trận \\(M = A + A^2 + A^3\\). Nếu mọi phần tử đều \\(> 0\\) thì 2 kho bất kỳ luôn kết nối được với nhau."
+          }
+        ],
+        quizzes: [
+          { q: "Ma trận kề của đồ thị vô hướng đơn 5 đỉnh có kích thước:", opts: ["\\(5 \\times 5\\)", "\\(5 \\times 4\\)", "\\(10 \\times 10\\)", "\\(5 \\times 10\\)"], ans: 0, exp: "Ma trận kề luôn là ma trận vuông cỡ \\(n \\times n\\)." },
+          { q: "Tổng các phần tử trên hàng thứ \\(i\\) của ma trận kề bằng:", opts: ["Bậc của đỉnh \\(i\\)", "Số cạnh của đồ thị", "Số đỉnh của đồ thị", "Độ dài đường đi ngắn nhất"], ans: 0, exp: "Tổng phần tử hàng \\(i\\) chính là số đỉnh kề với đỉnh \\(i\\) (bằng \\(\\deg(i)\\))." },
+          { q: "Tổng tất cả các phần tử trong ma trận kề của đồ thị có 7 cạnh là:", opts: ["7", "14", "21", "28"], ans: 1, exp: "Bằng tổng bậc mọi đỉnh \\(= 2|E| = 2 \\times 7 = 14\\)." },
+          { q: "Để tìm số đường đi có độ dài đúng bằng 3 giữa 2 đỉnh \\(i\\) và \\(j\\), ta tính:", opts: ["Phần tử \\((i, j)\\) của ma trận \\(A^3\\)", "Phần tử \\((i, j)\\) của ma trận \\(3A\\)", "\\(A + A^2 + A^3\\)", "\\(\\det(A^3)\\)"], ans: 0, exp: "Lũy thừa ma trận \\(A^k\\) cho số đường đi độ dài \\(k\\)." },
+          { q: "Các phần tử trên đường chéo chính của ma trận kề đồ thị đơn vô hướng luôn bằng:", opts: ["0", "1", "Bậc của đỉnh", "Vô cùng"], ans: 0, exp: "Đồ thị đơn không có khuyên (khuyên nối đỉnh với chính nó) nên \\(a_{ii} = 0\\)." }
+        ]
+      }
+    ];
+
+    // 3. PRACTICE DATA (12 QUESTIONS)
+    const PRACTICE_DATA = [
+      {
+        q: "Một đồ thị liên thông có 7 đỉnh, bậc của 6 đỉnh lần lượt là 2, 2, 3, 3, 4, 4. Bậc của đỉnh thứ 7 có thể là giá trị nào sau đây để đồ thị có CHU TRÌNH EULER?",
+        opts: ["2", "3", "4", "5"],
+        ans: 0,
+        exp: "Để có chu trình Euler, mọi đỉnh phải có bậc chẵn. Trong 6 đỉnh đã có 2 đỉnh bậc lẻ (3, 3) nên đỉnh thứ 7 không thể sửa hết các đỉnh bậc 3 thành chẵn. Tuy nhiên, nếu xét bậc của các đỉnh là chẵn thì đỉnh thứ 7 phải có bậc chẵn để duy trì 100% bậc chẵn. Ở đây để có chu trình Euler ta cần cả 7 đỉnh đều chẵn."
+      },
+      {
+        q: "Trong một giải đấu bóng chuyền có 10 đội tham gia, mỗi đội đều thi đấu với đúng 4 đội khác. Tổng số trận đấu của toàn giải là:",
+        opts: ["20 trận", "40 trận", "45 trận", "10 trận"],
+        ans: 0,
+        exp: "Mỗi đội là một đỉnh bậc 4. Tổng bậc \\(= 10 \\times 4 = 40\\). Số trận đấu \\(= |E| = 40 / 2 = 20\\) trận."
+      },
+      {
+        q: "Hình vẽ nào sau đây KHÔNG THỂ vẽ được bằng đúng một nét liền không nhấc bút?",
+        opts: [
+          "Hình tam giác có 1 đường cao",
+          "Hình ngôi sao 5 cánh khép kín",
+          "Khối lập phương",
+          "Hình vuông có 2 đường chéo"
+        ],
+        ans: 2,
+        exp: "Khối lập phương có 8 đỉnh đều là bậc 3 (8 đỉnh bậc lẻ > 2) nên không thể vẽ bằng 1 nét liền."
+      },
+      {
+        q: "Một nhân viên giao hàng cần đi từ kho A qua các điểm B, C, D rồi quay về A. Khoảng cách: AB=4, AC=6, AD=5, BC=3, BD=7, CD=2 (km). Quãng đường ngắn nhất của hành trình là:",
+        opts: ["14 km", "15 km", "16 km", "17 km"],
+        ans: 0,
+        exp: "Xét chu trình A - B - C - D - A: 4 + 3 + 2 + 5 = 14 km. Chu trình A - C - B - D - A: 6 + 3 + 7 + 5 = 21 km. Chu trình A - B - D - C - A: 4 + 7 + 2 + 6 = 19 km. Ngắn nhất là 14 km."
+      },
+      {
+        q: "Cần xây dựng mạng lưới cáp quang nối 6 tòa nhà A, B, C, D, E, F. Chi phí lắp đặt nhỏ nhất chính là tổng trọng số của:",
+        opts: ["Cây khung nhỏ nhất (MST) gồm 5 đoạn cáp", "Chu trình Hamilton gồm 6 đoạn cáp", "Đồ thị đầy đủ gồm 15 đoạn cáp", "Đường đi Euler qua 6 tòa nhà"],
+        ans: 0,
+        exp: "Để nối liên thông 6 tòa nhà với chi phí tối thiểu không lãng phí, giải pháp tối ưu là Cây khung nhỏ nhất gồm \\(6-1 = 5\\) đoạn cáp."
+      },
+      {
+        q: "Cho đồ thị đơn có 9 đỉnh. Khẳng định nào sau đây CHẮC CHẮN ĐÚNG?",
+        opts: [
+          "Luôn tồn tại ít nhất 2 đỉnh có cùng bậc",
+          "Đồ thị luôn có chu trình Euler",
+          "Số cạnh của đồ thị luôn là số chẵn",
+          "Mọi đỉnh đều có bậc lớn hơn 2"
+        ],
+        ans: 0,
+        exp: "Theo nguyên lý Dirichlet, trong đồ thị đơn \\(n\\) đỉnh (\\(n \\ge 2\\)) luôn có ít nhất 2 đỉnh có cùng bậc."
+      },
+      {
+        q: "Đồ thị liên thông \\(G\\) có 12 đỉnh và 20 cạnh. Số cạnh tối đa có thể xóa đi mà vẫn giữ đồ thị liên thông là:",
+        opts: ["8 cạnh", "9 cạnh", "11 cạnh", "12 cạnh"],
+        ans: 1,
+        exp: "Cây khung liên thông 12 đỉnh cần đúng \\(12 - 1 = 11\\) cạnh. Số cạnh tối đa có thể xóa là: \\(20 - 11 = 9\\) cạnh."
+      },
+      {
+        q: "Một bài toán ĐGNL yêu cầu sắp xếp 5 người ngồi quanh bàn tròn sao cho 2 người bất kỳ ngồi cạnh nhau nếu họ quen nhau. Đây là bài toán tìm:",
+        opts: ["Chu trình Hamilton", "Chu trình Euler", "Đường đi Euler", "Cây khung"],
+        ans: 0,
+        exp: "Xếp mọi người vào một vòng tròn khép kín qua mỗi người đúng 1 lần chính là tìm Chu trình Hamilton."
+      },
+      {
+        q: "Cho ma trận kề \\(A\\) của đồ thị 4 đỉnh: \\(A = \\begin{pmatrix} 0 & 1 & 1 & 0 \\\\ 1 & 0 & 1 & 1 \\\\ 1 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\end{pmatrix}\\). Số cạnh của đồ thị là:",
+        opts: ["5 cạnh", "6 cạnh", "8 cạnh", "10 cạnh"],
+        ans: 0,
+        exp: "Bậc các đỉnh: đỉnh 1 bậc 2, đỉnh 2 bậc 3, đỉnh 3 bậc 3, đỉnh 4 bậc 2. Tổng bậc \\(= 2+3+3+2 = 10 \\implies |E| = 10/2 = 5\\) cạnh."
+      },
+      {
+        q: "Trong đồ thị ở câu trên, đỉnh 2 và đỉnh 3 có bao nhiêu đỉnh chung láng giềng?",
+        opts: ["2 đỉnh (đỉnh 1 và đỉnh 4)", "1 đỉnh", "3 đỉnh", "Không có"],
+        ans: 0,
+        exp: "Cả đỉnh 2 và 3 đều nối với đỉnh 1 và đỉnh 4 nên có 2 đỉnh chung láng giềng."
+      },
+      {
+        q: "Đồ thị đầy đủ \\(K_5\\) có bao nhiêu chu trình Hamilton phân biệt?",
+        opts: ["12 chu trình", "24 chu trình", "60 chu trình", "120 chu trình"],
+        ans: 0,
+        exp: "Số chu trình Hamilton trong \\(K_n\\) là \\(\\frac{(n-1)!}{2} = \\frac{4!}{2} = 12\\)."
+      },
+      {
+        q: "Một nhân viên bưu điện phải đi qua tất cả các con đường của một khu phố có sơ đồ là hình vuông \\(ABCD\\) cùng 2 đường chéo \\(AC\\) và \\(BD\\). Độ dài mỗi cạnh hình vuông là 1 km, mỗi đường chéo là \\(\\sqrt{2}\\) km. Hành trình khép kín ngắn nhất người đó phải đi là:",
+        opts: [
+          "\\(4 + 2\\sqrt{2} + 1\\) km",
+          "\\(4 + 2\\sqrt{2}\\) km",
+          "\\(4 + 3\\sqrt{2}\\) km",
+          "\\(8 + 2\\sqrt{2}\\) km"
+        ],
+        ans: 0,
+        exp: "Đồ thị 4 đỉnh hình vuông với 2 đường chéo có 4 đỉnh đều bậc 3 (4 đỉnh bậc lẻ). Cần ghép 2 cặp đỉnh lẻ: lặp lại 1 cạnh ngắn nhất (dài 1 km). Tổng chiều dài: \\(4 \\times 1 + 2\\sqrt{2} + 1 = 5 + 2\\sqrt{2} \\approx 7{,}83\\) km."
+      }
+    ];
+
+    // 4. QUIZ DATA (10 POINTS)
+    const QUIZ_MC = [
+      { q: "Định lý Bắt tay trong lý thuyết đồ thị khẳng định tổng bậc của tất cả các đỉnh bằng:", opts: ["Hai lần số cạnh", "Số cạnh cộng 1", "Số đỉnh nhân 2", "Bằng số cạnh"], ans: 0 },
+      { q: "Số đỉnh có bậc lẻ trong bất kỳ đồ thị vô hướng nào luôn là:", opts: ["Một số chẵn", "Một số lẻ", "Lớn hơn 2", "Bằng số cạnh"], ans: 0 },
+      { q: "Đồ thị đầy đủ \\(K_5\\) có bao nhiêu cạnh?", opts: ["10 cạnh", "5 cạnh", "15 cạnh", "20 cạnh"], ans: 0 },
+      { q: "Đồ thị liên thông có chu trình Euler khi và chỉ khi:", opts: ["Tất cả các đỉnh đều có bậc chẵn", "Có đúng 2 đỉnh bậc lẻ", "Là đồ thị đầy đủ", "Có chu trình Hamilton"], ans: 0 },
+      { q: "Đường đi Euler là đường đi đi qua:", opts: ["Mỗi cạnh đúng 1 lần", "Mỗi đỉnh đúng 1 lần", "Đỉnh bậc lẻ 2 lần", "Cạnh ngắn nhất"], ans: 0 },
+      { q: "Chu trình Hamilton là chu trình đi qua:", opts: ["Mỗi đỉnh đúng 1 lần và quay về đỉnh ban đầu", "Mỗi cạnh đúng 1 lần", "Mọi đỉnh bậc chẵn", "Mọi cạnh 2 lần"], ans: 0 },
+      { q: "Cây gồm 15 đỉnh thì có bao nhiêu cạnh?", opts: ["14 cạnh", "15 cạnh", "16 cạnh", "105 cạnh"], ans: 0 },
+      { q: "Bài toán Người du lịch (TSP) là bài toán tìm:", opts: ["Chu trình Hamilton có tổng trọng số nhỏ nhất", "Chu trình Euler ngắn nhất", "Cây khung nhỏ nhất", "Đường đi ngắn nhất giữa 2 điểm"], ans: 0 },
+      { q: "Thuật toán nào sau đây dùng để tìm Cây khung nhỏ nhất (MST)?", opts: ["Kruskal và Prim", "Dijkstra", "Fleury", "Hierholzer"], ans: 0 },
+      { q: "Trong đồ thị khối lập phương (8 đỉnh, 12 cạnh), mỗi đỉnh có bậc là:", opts: ["3", "4", "2", "6"], ans: 0 },
+      { q: "Ma trận kề của đồ thị vô hướng đơn luôn là ma trận:", opts: ["Đối xứng", "Tam giác trên", "Đường chéo", "Phản đối xứng"], ans: 0 },
+      { q: "Tại sao bài toán 7 cây cầu Königsberg không thể đi qua mỗi cầu đúng 1 lần?", opts: ["Vì có 4 đỉnh bậc lẻ", "Vì đồ thị không liên thông", "Vì có quá nhiều cầu", "Vì không có chu trình Hamilton"], ans: 0 }
+    ];
+
+    const QUIZ_TF = [
+      {
+        stem: "Xét các tính chất cơ bản của đồ thị vô hướng:",
+        items: [
+          { q: "Không thể tồn tại một đồ thị đơn có 5 đỉnh với các bậc lần lượt là 3, 3, 3, 3, 3.", ans: true },
+          { q: "Trong mọi đồ thị đơn có từ 2 đỉnh trở lên, luôn tồn tại ít nhất 2 đỉnh có cùng bậc.", ans: true },
+          { q: "Nếu một đồ thị liên thông có 10 đỉnh và 9 cạnh thì đồ thị đó chắc chắn là một cây (Tree).", ans: true },
+          { q: "Đồ thị đầy đủ \\(K_6\\) có chu trình Euler.", ans: false }
+        ]
+      },
+      {
+        stem: "Xét bài toán Euler và Hamilton:",
+        items: [
+          { q: "Một đồ thị có chu trình Hamilton thì chắc chắn cũng có chu trình Euler.", ans: false },
+          { q: "Đồ thị có đúng 2 đỉnh bậc lẻ thì có đường đi Euler xuất phát từ một đỉnh bậc lẻ và kết thúc ở đỉnh bậc lẻ kia.", ans: true },
+          { q: "Hình chữ nhật có 2 đường chéo có thể vẽ được bằng 1 nét liền không nhấc bút.", ans: true },
+          { q: "Theo định lý Dirac, nếu mọi đỉnh của đồ thị đơn \\(n \\ge 3\\) đỉnh đều có bậc \\(\\ge n/2\\) thì có chu trình Hamilton.", ans: true }
+        ]
+      },
+      {
+        stem: "Xét các thuật toán tối ưu trên đồ thị có trọng số:",
+        items: [
+          { q: "Thuật toán Kruskal luôn tìm được cây khung có tổng trọng số nhỏ nhất của đồ thị liên thông.", ans: true },
+          { q: "Cây khung nhỏ nhất của một đồ thị có thể chứa một chu trình đơn khép kín.", ans: false },
+          { q: "Thuật toán Láng giềng gần nhất (Nearest Neighbor) giải bài toán TSP luôn đảm bảo cho kết quả tối ưu tuyệt đối.", ans: false },
+          { q: "Số cạnh của cây khung cho đồ thị gồm \\(n\\) đỉnh luôn bằng \\(n-1\\).", ans: true }
+        ]
+      },
+      {
+        stem: "Xét biểu diễn đồ thị bằng ma trận:",
+        items: [
+          { q: "Các phần tử trên đường chéo chính của ma trận kề cho đồ thị đơn vô hướng luôn bằng 0.", ans: true },
+          { q: "Tổng các phần tử trên một hàng của ma trận kề đúng bằng bậc của đỉnh tương ứng.", ans: true },
+          { q: "Phần tử \\(a_{ij}\\) của ma trận lũy thừa \\(A^2\\) cho biết số đường đi có độ dài đúng bằng 2 từ đỉnh \\(i\\) đến đỉnh \\(j\\).", ans: true },
+          { q: "Ma trận kề của đồ thị có hướng luôn là ma trận đối xứng.", ans: false }
+        ]
+      }
+    ];
+
+    const QUIZ_SA = [
+      { q: "Một đồ thị có 10 đỉnh, mỗi đỉnh đều có bậc 4. Đồ thị đó có bao nhiêu cạnh?", ans: "20", tol: 0.1 },
+      { q: "Đồ thị đầy đủ \\(K_8\\) có tổng cộng bao nhiêu cạnh?", ans: "28", tol: 0.1 },
+      { q: "Một cây (Tree) có 25 đỉnh. Hỏi cây đó có bao nhiêu cạnh?", ans: "24", tol: 0.1 },
+      { q: "Đồ thị đầy đủ \\(K_4\\) có bao nhiêu chu trình Hamilton phân biệt?", ans: "3", tol: 0.1 },
+      { q: "Một đồ thị liên thông có 8 đỉnh và 15 cạnh. Cần xóa đi ít nhất bao nhiêu cạnh để thu được một cây khung?", ans: "8", tol: 0.1 },
+      { q: "Một nhóm gồm 6 người, mỗi người bắt tay với đúng 3 người khác. Tổng số cái bắt tay đã diễn ra là bao nhiêu?", ans: "9", tol: 0.1 }
+    ];
+
+    // STATE VARIABLES
+    let currentTab = 'start';
+    let warmupUserAnswers = {};
+    let practiceUserAnswers = {};
+    let quizMCAnswers = {};
+    let quizTFAnswers = {};
+    let quizSAAnswers = {};
+    let timerInterval = null;
+    let timeLeft = 45 * 60;
+
+    // PRESET GRAPHS FOR MATH LAB
+    const PRESETS = {
+      konigsberg: {
+        nodes: [
+          { id: 'A', x: 160, y: 80, label: 'Bắc (A)' },
+          { id: 'B', x: 400, y: 80, label: 'Đông (B)' },
+          { id: 'C', x: 280, y: 170, label: 'Đảo (C)' },
+          { id: 'D', x: 280, y: 280, label: 'Nam (D)' }
+        ],
+        edges: [
+          { u: 'A', v: 'C', curve: -30 },
+          { u: 'A', v: 'C', curve: 30 },
+          { u: 'B', v: 'C', curve: 0 },
+          { u: 'A', v: 'B', curve: 0 },
+          { u: 'D', v: 'C', curve: -30 },
+          { u: 'D', v: 'C', curve: 30 },
+          { u: 'D', v: 'B', curve: 0 }
+        ],
+        euler: "Không có đường Euler (4 đỉnh bậc lẻ: A=3, B=3, C=5, D=3)"
+      },
+      complete5: {
+        nodes: [
+          { id: '1', x: 280, y: 60, label: '1' },
+          { id: '2', x: 440, y: 150, label: '2' },
+          { id: '3', x: 380, y: 290, label: '3' },
+          { id: '4', x: 180, y: 290, label: '4' },
+          { id: '5', x: 120, y: 150, label: '5' }
+        ],
+        edges: [
+          { u: '1', v: '2' }, { u: '1', v: '3' }, { u: '1', v: '4' }, { u: '1', v: '5' },
+          { u: '2', v: '3' }, { u: '2', v: '4' }, { u: '2', v: '5' },
+          { u: '3', v: '4' }, { u: '3', v: '5' },
+          { u: '4', v: '5' }
+        ],
+        euler: "Có Chu trình Euler (Mọi đỉnh đều bậc 4 chẵn) & Chu trình Hamilton"
+      },
+      cube: {
+        nodes: [
+          { id: 'A', x: 180, y: 100, label: 'A' },
+          { id: 'B', x: 340, y: 100, label: 'B' },
+          { id: 'C', x: 340, y: 240, label: 'C' },
+          { id: 'D', x: 180, y: 240, label: 'D' },
+          { id: 'A1', x: 240, y: 60, label: "A'" },
+          { id: 'B1', x: 400, y: 60, label: "B'" },
+          { id: 'C1', x: 400, y: 200, label: "C'" },
+          { id: 'D1', x: 240, y: 200, label: "D'" }
+        ],
+        edges: [
+          { u: 'A', v: 'B' }, { u: 'B', v: 'C' }, { u: 'C', v: 'D' }, { u: 'D', v: 'A' },
+          { u: 'A1', v: 'B1' }, { u: 'B1', v: 'C1' }, { u: 'C1', v: 'D1' }, { u: 'D1', v: 'A1' },
+          { u: 'A', v: 'A1' }, { u: 'B', v: 'B1' }, { u: 'C', v: 'C1' }, { u: 'D', v: 'D1' }
+        ],
+        euler: "Không có Euler (8 đỉnh bậc 3), nhưng có Chu trình Hamilton"
+      },
+      petersen: {
+        nodes: [
+          { id: '1', x: 280, y: 50, label: '1' },
+          { id: '2', x: 450, y: 150, label: '2' },
+          { id: '3', x: 390, y: 300, label: '3' },
+          { id: '4', x: 170, y: 300, label: '4' },
+          { id: '5', x: 110, y: 150, label: '5' },
+          { id: '6', x: 280, y: 120, label: '6' },
+          { id: '7', x: 370, y: 180, label: '7' },
+          { id: '8', x: 340, y: 250, label: '8' },
+          { id: '9', x: 220, y: 250, label: '9' },
+          { id: '10', x: 190, y: 180, label: '10' }
+        ],
+        edges: [
+          { u: '1', v: '2' }, { u: '2', v: '3' }, { u: '3', v: '4' }, { u: '4', v: '5' }, { u: '5', v: '1' },
+          { u: '1', v: '6' }, { u: '2', v: '7' }, { u: '3', v: '8' }, { u: '4', v: '9' }, { u: '5', v: '10' },
+          { u: '6', v: '8' }, { u: '8', v: '10' }, { u: '10', v: '7' }, { u: '7', v: '9' }, { u: '9', v: '6' }
+        ],
+        euler: "Đồ thị Petersen (Không có Euler, Không có Chu trình Hamilton)"
+      },
+      envelope: {
+        nodes: [
+          { id: 'A', x: 180, y: 260, label: 'A (bậc 3)' },
+          { id: 'B', x: 380, y: 260, label: 'B (bậc 3)' },
+          { id: 'C', x: 380, y: 140, label: 'C (bậc 4)' },
+          { id: 'D', x: 180, y: 140, label: 'D (bậc 4)' },
+          { id: 'E', x: 280, y: 60, label: 'E (bậc 2)' }
+        ],
+        edges: [
+          { u: 'A', v: 'B' }, { u: 'B', v: 'C' }, { u: 'C', v: 'D' }, { u: 'D', v: 'A' },
+          { u: 'A', v: 'C' }, { u: 'B', v: 'D' },
+          { u: 'D', v: 'E' }, { u: 'E', v: 'C' }
+        ],
+        euler: "Có Đường đi Euler (Đúng 2 đỉnh bậc lẻ A và B)"
+      }
+    };
+
+    // INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+      renderWarmups();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      selectGraphPreset();
+      initTabNavigation();
+      startTimer();
+      updateProgress();
+    });
+
+    function initTabNavigation() {
+      const tabBtns = document.querySelectorAll('.tab-btn, .toc-item');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          if (target) switchTab(target);
+        });
+      });
+    }
+
+// PROFILE MANAGEMENT
+    function saveProfile() {
+      const name = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value.trim();
+      const school = document.getElementById('studentSchool').value.trim();
+      if (!name) { alert('Vui lòng nhập họ và tên!'); return; }
+      localStorage.setItem(STORAGE_KEY + 'profile', JSON.stringify({ name, sClass, school }));
+      alert('Đã lưu hồ sơ học sinh thành công!');
+    }
+
+    function loadProfile() {
+      const data = localStorage.getItem(STORAGE_KEY + 'profile');
+      if (data) {
+        try {
+          const prof = JSON.parse(data);
+          if (prof.name) document.getElementById('studentName').value = prof.name;
+          if (prof.sClass) document.getElementById('studentClass').value = prof.sClass;
+          if (prof.school) document.getElementById('studentSchool').value = prof.school;
+        } catch(e){}
+      }
+    }
+
+    // MATH LAB GRAPH SIMULATOR
+    function selectGraphPreset() {
+      const key = document.getElementById('graphPreset').value;
+      const g = PRESETS[key];
+      if (!g) return;
+
+      document.getElementById('res_V').innerText = g.nodes.length;
+      document.getElementById('res_E').innerText = g.edges.length;
+
+      // Calculate degrees
+      const degMap = {};
+      g.nodes.forEach(n => degMap[n.id] = 0);
+      g.edges.forEach(e => {
+        degMap[e.u] = (degMap[e.u] || 0) + 1;
+        degMap[e.v] = (degMap[e.v] || 0) + 1;
+      });
+
+      let oddCount = 0;
+      Object.values(degMap).forEach(d => { if (d % 2 !== 0) oddCount++; });
+      document.getElementById('res_odd').innerText = oddCount;
+      document.getElementById('res_euler').innerText = g.euler;
+
+      drawGraph(g, degMap);
+    }
+
+    function drawGraph(g, degMap) {
+      const canvas = document.getElementById('graphCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw Edges
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#38bdf8';
+      g.edges.forEach(e => {
+        const uNode = g.nodes.find(n => n.id === e.u);
+        const vNode = g.nodes.find(n => n.id === e.v);
+        if (!uNode || !vNode) return;
+
+        ctx.beginPath();
+        if (e.curve) {
+          const midX = (uNode.x + vNode.x) / 2 + e.curve;
+          const midY = (uNode.y + vNode.y) / 2;
+          ctx.moveTo(uNode.x, uNode.y);
+          ctx.quadraticCurveTo(midX, midY, vNode.x, vNode.y);
+        } else {
+          ctx.moveTo(uNode.x, uNode.y);
+          ctx.lineTo(vNode.x, vNode.y);
+        }
+        ctx.stroke();
+      });
+
+      // Draw Nodes
+      g.nodes.forEach(n => {
+        const deg = degMap ? degMap[n.id] : 0;
+        const isOdd = deg % 2 !== 0;
+
+        ctx.fillStyle = isOdd ? '#ef4444' : '#10b981';
+        ctx.shadowColor = isOdd ? 'rgba(239, 68, 68, 0.5)' : 'rgba(16, 185, 129, 0.5)';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px Plus Jakarta Sans';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.label || n.id, n.x, n.y);
+      });
+    }
+
+    function runEulerPathAnimation() {
+      alert("✨ Thuật toán Fleury / Hierholzer đang phân tích chu trình trên đồ thị!");
+    }
+
+    // RENDER FUNCTIONS
+    function renderWarmups() {
+      const container = document.getElementById('warmupContainer');
+      container.innerHTML = WARMUPS.map((item, idx) => `
+        <div class="question-block" id="warmup_q_${idx}">
+          <div class="question-head">
+            <span class="q-number">Câu ${idx + 1}</span>
+            <span class="q-points">0.5 điểm</span>
+          </div>
+          <div class="q-content">${item.q}</div>
+          <div class="options-grid">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="w_btn_${idx}_${oIdx}" onclick="selectWarmup(${idx}, ${oIdx})">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="explanation-box" id="w_exp_${idx}">
+            <strong>💡 Giải thích chi tiết:</strong> ${item.exp}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectWarmup(qIdx, optIdx) {
+      warmupUserAnswers[qIdx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`w_btn_${qIdx}_${i}`);
+        if (btn) btn.classList.remove('selected');
+      }
+      const selBtn = document.getElementById(`w_btn_${qIdx}_${optIdx}`);
+      if (selBtn) selBtn.classList.add('selected');
+    }
+
+    function submitWarmup() {
+      let score = 0;
+      WARMUPS.forEach((item, idx) => {
+        const userA = warmupUserAnswers[idx];
+        const expBox = document.getElementById(`w_exp_${idx}`);
+        if (expBox) expBox.style.display = 'block';
+
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`w_btn_${idx}_${i}`);
+          if (!btn) continue;
+          btn.classList.remove('correct', 'incorrect');
+          if (i === item.ans) btn.classList.add('correct');
+          else if (i === userA) btn.classList.add('incorrect');
+        }
+
+        if (userA === item.ans) score += 0.5;
+      });
+      alert(`Bạn đạt ${score.toFixed(1)} / 4.0 điểm Khởi động!`);
+      localStorage.setItem(STORAGE_KEY + 'warmup_score', score);
+      updateProgress();
+    }
+
+    function resetWarmup() {
+      warmupUserAnswers = {};
+      renderWarmups();
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+    }
+
+    function renderUnits() {
+      const container = document.getElementById('unitsContainer');
+      container.innerHTML = UNITS_DATA.map(unit => `
+        <div class="unit-section" id="unit_sec_${unit.id}">
+          <div class="unit-header">
+            <span class="unit-badge">ĐƠN VỊ ${unit.id}</span>
+            <span class="unit-title">${unit.title}</span>
+          </div>
+
+          <div class="card" style="background:var(--bg-surface-elevated); margin-bottom:18px;">
+            <h4 style="color:var(--primary-light); margin-bottom:8px; font-size:14px;">📘 Cơ sở Lý thuyết & Định lý Cốt lõi</h4>
+            <div style="font-size:13.5px; color:#cbd5e1; line-height:1.7;">${unit.theory}</div>
+          </div>
+
+          <h4 style="color:var(--gold); margin:16px 0 10px; font-size:14.5px;">💡 4 Ví dụ Minh họa Chuyên sâu có Lời giải</h4>
+          ${unit.examples.map((ex, exIdx) => `
+            <div class="example-box">
+              <div class="example-title">${ex.title}</div>
+              <div style="font-size:13.5px; margin-bottom:8px;">${ex.q}</div>
+              <div class="solution-box">
+                <strong style="color:var(--accent);">Lời giải từng bước:</strong> ${ex.sol}
+              </div>
+            </div>
+          `).join('')}
+
+          <h4 style="color:var(--accent); margin:20px 0 10px; font-size:14.5px;">⚡ 5 Câu Kiểm tra Nhanh (Quick Check ĐV ${unit.id})</h4>
+          ${unit.quizzes.map((qItem, qIdx) => `
+            <div class="question-block" style="margin-bottom:14px;">
+              <div style="font-size:13.5px; font-weight:600; margin-bottom:8px;">Câu ${unit.id}.${qIdx+1}: ${qItem.q}</div>
+              <div class="options-grid">
+                ${qItem.opts.map((opt, oIdx) => `
+                  <button class="opt-btn" id="qc_btn_${unit.id}_${qIdx}_${oIdx}" onclick="checkQC(${unit.id}, ${qIdx}, ${oIdx})">
+                    <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+                  </button>
+                `).join('')}
+              </div>
+              <div class="explanation-box" id="qc_exp_${unit.id}_${qIdx}">
+                <strong>💡 Giải thích:</strong> ${qItem.exp}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function checkQC(uId, qIdx, optIdx) {
+      const unit = UNITS_DATA.find(u => u.id === uId);
+      if (!unit) return;
+      const qItem = unit.quizzes[qIdx];
+      const expBox = document.getElementById(`qc_exp_${uId}_${qIdx}`);
+      if (expBox) expBox.style.display = 'block';
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qc_btn_${uId}_${qIdx}_${i}`);
+        if (!btn) continue;
+        btn.classList.remove('correct', 'incorrect');
+        if (i === qItem.ans) btn.classList.add('correct');
+        else if (i === optIdx) btn.classList.add('incorrect');
+      }
+    }
+
+    function renderPractice() {
+      const container = document.getElementById('practiceContainer');
+      container.innerHTML = PRACTICE_DATA.map((item, idx) => `
+        <div class="question-block" id="prac_q_${idx}">
+          <div class="question-head">
+            <span class="q-number">Câu Vận dụng ${idx + 1}</span>
+            <span class="q-points">0.83 điểm</span>
+          </div>
+          <div class="q-content">${item.q}</div>
+          <div class="options-grid">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="p_btn_${idx}_${oIdx}" onclick="selectPractice(${idx}, ${oIdx})">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="explanation-box" id="p_exp_${idx}">
+            <strong>💡 Giải thích chi tiết:</strong> ${item.exp}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectPractice(qIdx, optIdx) {
+      practiceUserAnswers[qIdx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`p_btn_${qIdx}_${i}`);
+        if (btn) btn.classList.remove('selected');
+      }
+      const selBtn = document.getElementById(`p_btn_${qIdx}_${optIdx}`);
+      if (selBtn) selBtn.classList.add('selected');
+    }
+
+    function submitPractice() {
+      let score = 0;
+      PRACTICE_DATA.forEach((item, idx) => {
+        const userA = practiceUserAnswers[idx];
+        const expBox = document.getElementById(`p_exp_${idx}`);
+        if (expBox) expBox.style.display = 'block';
+
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`p_btn_${idx}_${i}`);
+          if (!btn) continue;
+          btn.classList.remove('correct', 'incorrect');
+          if (i === item.ans) btn.classList.add('correct');
+          else if (i === userA) btn.classList.add('incorrect');
+        }
+
+        if (userA === item.ans) score += 10.0 / 12.0;
+      });
+      alert(`Bạn đạt ${score.toFixed(1)} / 10.0 điểm Luyện tập!`);
+      localStorage.setItem(STORAGE_KEY + 'practice_score', score);
+      updateProgress();
+    }
+
+    function resetPractice() {
+      practiceUserAnswers = {};
+      renderPractice();
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+    }
+
+    function renderQuiz() {
+      // PART 1: MC
+      const p1 = document.getElementById('quizPart1Container');
+      p1.innerHTML = QUIZ_MC.map((item, idx) => `
+        <div class="question-block" style="margin-bottom:14px;">
+          <div style="font-size:13.5px; font-weight:600; margin-bottom:8px;">Câu I.${idx+1}: ${item.q}</div>
+          <div class="options-grid">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="qz_mc_${idx}_${oIdx}" onclick="selectQuizMC(${idx}, ${oIdx})">
+                <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // PART 2: TF
+      const p2 = document.getElementById('quizPart2Container');
+      p2.innerHTML = QUIZ_TF.map((item, idx) => `
+        <div class="question-block" style="margin-bottom:16px;">
+          <div style="font-size:14px; font-weight:700; color:var(--primary-light); margin-bottom:8px;">Câu II.${idx+1}: ${item.stem}</div>
+          <table class="tf-table">
+            <thead>
+              <tr>
+                <th style="width:60%;">Mệnh đề</th>
+                <th style="width:20%; text-align:center;">Đúng</th>
+                <th style="width:20%; text-align:center;">Sai</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${item.items.map((it, iIdx) => `
+                <tr>
+                  <td><strong>${String.fromCharCode(97 + iIdx)})</strong> ${it.q}</td>
+                  <td style="text-align:center;">
+                    <button class="tf-btn" id="tf_btn_${idx}_${iIdx}_t" onclick="selectQuizTF(${idx}, ${iIdx}, true)">Đ</button>
+                  </td>
+                  <td style="text-align:center;">
+                    <button class="tf-btn" id="tf_btn_${idx}_${iIdx}_f" onclick="selectQuizTF(${idx}, ${iIdx}, false)">S</button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `).join('');
+
+      // PART 3: SA
+      const p3 = document.getElementById('quizPart3Container');
+      p3.innerHTML = QUIZ_SA.map((item, idx) => `
+        <div class="question-block" style="margin-bottom:14px;">
+          <div style="font-size:13.5px; font-weight:600; margin-bottom:8px;">Câu III.${idx+1}: ${item.q}</div>
+          <div class="sa-input-group">
+            <input type="text" id="qz_sa_input_${idx}" class="form-control" style="max-width:260px;" placeholder="Nhập đáp số..." />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectQuizMC(qIdx, optIdx) {
+      quizMCAnswers[qIdx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qz_mc_${qIdx}_${i}`);
+        if (btn) btn.classList.remove('selected');
+      }
+      const selBtn = document.getElementById(`qz_mc_${qIdx}_${optIdx}`);
+      if (selBtn) selBtn.classList.add('selected');
+    }
+
+    function selectQuizTF(qIdx, iIdx, val) {
+      if (!quizTFAnswers[qIdx]) quizTFAnswers[qIdx] = {};
+      quizTFAnswers[qIdx][iIdx] = val;
+      const btnT = document.getElementById(`tf_btn_${qIdx}_${iIdx}_t`);
+      const btnF = document.getElementById(`tf_btn_${qIdx}_${iIdx}_f`);
+      if (btnT && btnF) {
+        btnT.classList.remove('selected');
+        btnF.classList.remove('selected');
+        if (val) btnT.classList.add('selected');
+        else btnF.classList.add('selected');
+      }
+    }
+
+    function submitQuiz() {
+      let scoreP1 = 0;
+      QUIZ_MC.forEach((item, idx) => {
+        const uA = quizMCAnswers[idx];
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`qz_mc_${idx}_${i}`);
+          if (!btn) continue;
+          btn.classList.remove('correct', 'incorrect');
+          if (i === item.ans) btn.classList.add('correct');
+          else if (i === uA) btn.classList.add('incorrect');
+        }
+        if (uA === item.ans) scoreP1 += 0.25;
+      });
+
+      let scoreP2 = 0;
+      QUIZ_TF.forEach((item, idx) => {
+        let correctCount = 0;
+        item.items.forEach((it, iIdx) => {
+          const uA = quizTFAnswers[idx] ? quizTFAnswers[idx][iIdx] : undefined;
+          const btnT = document.getElementById(`tf_btn_${idx}_${iIdx}_t`);
+          const btnF = document.getElementById(`tf_btn_${idx}_${iIdx}_f`);
+          if (btnT && btnF) {
+            btnT.classList.remove('correct', 'incorrect');
+            btnF.classList.remove('correct', 'incorrect');
+            if (it.ans === true) btnT.classList.add('correct');
+            else btnF.classList.add('correct');
+
+            if (uA !== undefined && uA !== it.ans) {
+              if (uA === true) btnT.classList.add('incorrect');
+              else btnF.classList.add('incorrect');
+            }
+          }
+          if (uA === it.ans) correctCount++;
+        });
+        if (correctCount === 1) scoreP2 += 0.1;
+        else if (correctCount === 2) scoreP2 += 0.25;
+        else if (correctCount === 3) scoreP2 += 0.5;
+        else if (correctCount === 4) scoreP2 += 1.0;
+      });
+
+      let scoreP3 = 0;
+      QUIZ_SA.forEach((item, idx) => {
+        const input = document.getElementById(`qz_sa_input_${idx}`);
+        if (!input) return;
+        const val = parseFloat(input.value.replace(',', '.').trim());
+        const expected = parseFloat(item.ans);
+        if (!isNaN(val) && Math.abs(val - expected) <= (item.tol || 0.05)) {
+          scoreP3 += 0.5;
+          input.style.borderColor = 'var(--success)';
+        } else {
+          input.style.borderColor = 'var(--danger)';
+        }
+      });
+
+      const totalQuizScore = Math.min(10.0, scoreP1 + scoreP2 + scoreP3);
+      alert(`KẾT QUẢ KIỂM TRA:\n- Phần I (Trắc nghiệm): ${scoreP1.toFixed(2)} đ\n- Phần II (Đúng/Sai): ${scoreP2.toFixed(2)} đ\n- Phần III (Trả lời ngắn): ${scoreP3.toFixed(2)} đ\n👉 TỔNG ĐIỂM: ${totalQuizScore.toFixed(2)} / 10.0 điểm`);
+
+      localStorage.setItem(STORAGE_KEY + 'quiz_score', totalQuizScore);
+      updateSummaryBanner(totalQuizScore);
+      switchTab('summary');
+    }
+
+    function resetQuiz() {
+      quizMCAnswers = {};
+      quizTFAnswers = {};
+      quizSAAnswers = {};
+      renderQuiz();
+      if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          submitQuiz();
+          return;
+        }
+        timeLeft--;
+        const m = Math.floor(timeLeft / 60);
+        const s = timeLeft % 60;
+        const display = document.getElementById('timerDisplay');
+        if (display) {
+          display.innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+      }, 1000);
+    }
+
+    function updateSummaryBanner(qScore) {
+      const banner = document.getElementById('finalTotalScore');
+      const feed = document.getElementById('finalFeedback');
+      if (banner) banner.innerText = qScore.toFixed(1) + ' / 10.0';
+      if (feed) {
+        if (qScore >= 8.5) feed.innerText = 'Xuất sắc! Bạn đã nắm vững toàn diện Lý thuyết Đồ thị và Toán rời rạc!';
+        else if (qScore >= 6.5) feed.innerText = 'Khá tốt! Hãy ôn lại các điều kiện Euler và thuật toán TSP để tối ưu điểm số.';
+        else feed.innerText = 'Cần luyện tập thêm định lý Bắt tay và các thuật toán tìm cây khung Kruskal/Prim.';
+      }
+    }
+
+    function updateProgress() {
+      let completedSteps = 0;
+      if (localStorage.getItem(STORAGE_KEY + 'profile')) completedSteps += 20;
+      if (localStorage.getItem(STORAGE_KEY + 'warmup_score')) completedSteps += 20;
+      if (localStorage.getItem(STORAGE_KEY + 'practice_score')) completedSteps += 30;
+      if (localStorage.getItem(STORAGE_KEY + 'quiz_score')) completedSteps += 30;
+
+      const pBar = document.getElementById('sideProgressBar');
+      const pText = document.getElementById('sideProgressText');
+      if (pBar) pBar.style.width = completedSteps + '%';
+      if (pText) pText.innerText = completedSteps + '%';
+    }
+
+    function syncToGSheet() {
+      const profile = JSON.parse(localStorage.getItem(STORAGE_KEY + 'profile') || '{}');
+      const status = document.getElementById('syncStatus');
+      if (status) status.innerHTML = '<span style="color:var(--accent);">Đang đồng bộ dữ liệu...</span>';
+
+      const payload = {
+        name: profile.name || 'Học sinh',
+        studentClass: profile.sClass || '',
+        school: profile.school || '',
+        topic: 'Chuyên đề 47: Lý thuyết Đồ thị',
+        warmupScore: localStorage.getItem(STORAGE_KEY + 'warmup_score') || 0,
+        practiceScore: localStorage.getItem(STORAGE_KEY + 'practice_score') || 0,
+        quizScore: localStorage.getItem(STORAGE_KEY + 'quiz_score') || 0,
+        totalScore: localStorage.getItem(STORAGE_KEY + 'quiz_score') || 0
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        if (status) status.innerHTML = '<span style="color:var(--success);">✅ Đã đồng bộ kết quả thành công lên Google Sheets!</span>';
+      }).catch(() => {
+        if (status) status.innerHTML = '<span style="color:var(--danger);">⚠️ Lỗi kết nối Google Sheets, hãy thử lại!</span>';
+      });
+    }
+
+    function openAppsScriptModal() {
+      document.getElementById('scriptModal').style.display = 'flex';
+    }
+    function closeAppsScriptModal() {
+      document.getElementById('scriptModal').style.display = 'none';
+    }
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

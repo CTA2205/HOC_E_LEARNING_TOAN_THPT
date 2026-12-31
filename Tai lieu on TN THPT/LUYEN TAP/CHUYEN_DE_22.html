@@ -1,0 +1,1443 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuyên đề 22: Phương Trình Mũ & Phương Trình Logarit | E-Learning Thầy Cường</title>
+  
+  <!-- Fonts Luxury & Modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- MathJax Configuration with SVG -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' },
+      startup: {
+        pageReady: () => {
+          return MathJax.startup.defaultPageReady().then(() => {
+            if (window.fitMath) window.fitMath();
+          });
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --bg-body: #060913;
+      --bg-sidebar: #0a0f1d;
+      --bg-surface: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --bg-card-hover: rgba(30, 41, 59, 0.95);
+      --bg-input: #131d35;
+      
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa820a;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+      
+      --cyan-accent: #00f2fe;
+      --cyan-glow: rgba(0, 242, 254, 0.2);
+      --blue-royal: #3b82f6;
+      --emerald-accent: #10b981;
+      --rose-accent: #f43f5e;
+      --purple-accent: #a855f7;
+
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --text-gold: #f59e0b;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --border-focus: #38bdf8;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
+      --shadow-gold: 0 8px 32px rgba(212, 175, 55, 0.15);
+
+      --sidebar-width: 320px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.04) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-body); }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: var(--radius-full); border: 2px solid var(--bg-body); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-primary); }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, transparent 100%);
+    }
+    .brand-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+    .back-home-btn:hover { background: var(--gold-primary); color: #000; border-color: var(--gold-primary); }
+
+    .instructor-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .instructor-name { font-size: 0.85rem; font-weight: 700; color: #fff; }
+    .instructor-school { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+
+    .lesson-meta-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: var(--radius-sm);
+      color: #60a5fa;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 10px;
+      text-transform: uppercase;
+    }
+
+    .side-progress-card {
+      margin: 16px 20px;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.6));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+    }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .progress-title { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .progress-score { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--gold-light); }
+    .progress-bar-container { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.08); border-radius: var(--radius-full); overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--gold-gradient); border-radius: var(--radius-full); transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .progress-rank { margin-top: 10px; font-size: 0.75rem; font-weight: 600; color: var(--cyan-accent); }
+
+    .nav-list { list-style: none; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .nav-item:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+    .nav-item.active { color: #000; background: var(--gold-gradient); font-weight: 700; box-shadow: var(--shadow-gold); }
+    .nav-badge { margin-left: auto; font-size: 0.7rem; padding: 2px 7px; border-radius: var(--radius-full); background: rgba(0, 0, 0, 0.2); }
+
+    .unit-jump-box { padding: 10px 20px 20px; border-top: 1px solid var(--border-subtle); }
+    .unit-jump-title { font-size: 0.7rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px; }
+    .unit-jump-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .unit-jump-btn {
+      padding: 6px 0; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); color: var(--text-muted); font-size: 0.72rem; font-weight: 700; text-align: center; cursor: pointer;
+    }
+    .unit-jump-btn:hover { background: rgba(212, 175, 55, 0.15); border-color: var(--gold-primary); color: #fff; }
+
+    .main { flex-grow: 1; min-width: 0; display: flex; flex-direction: column; }
+    .hero-header { padding: 36px 40px 24px; background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, transparent 100%); border-bottom: 1px solid var(--border-subtle); }
+    .hero-kicker { font-size: 0.8rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-primary); margin-bottom: 8px; }
+    .hero-badge { display: inline-block; padding: 4px 10px; background: rgba(212, 175, 55, 0.15); border: 1px solid var(--border-gold); border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 800; color: var(--gold-light); margin-bottom: 12px; }
+    .hero-title { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; line-height: 1.25; color: #fff; margin-bottom: 10px; }
+    .hero-desc { color: var(--text-muted); font-size: 0.95rem; max-width: 860px; }
+
+    .tab-bar-container { position: sticky; top: 0; z-index: 90; background: rgba(6, 9, 19, 0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle); padding: 0 40px; }
+    .tab-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 16px 18px; background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); font-family: var(--font-main); font-size: 0.9rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .tab-btn.active { color: var(--gold-primary); border-bottom-color: var(--gold-primary); }
+
+    .tab-content-area { padding: 36px 40px 80px; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .tab-panel { display: none; animation: fadeIn 0.4s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .royal-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 28px; box-shadow: var(--shadow-sm); }
+    .card-header-luxury { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+    .card-title-luxury { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 10px; }
+    .card-title-luxury .icon-badge { width: 36px; height: 36px; border-radius: var(--radius-md); background: rgba(212, 175, 55, 0.12); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; color: var(--gold-light); }
+
+    .formula-box { background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(15, 23, 42, 0.8) 100%); border: 1px solid var(--border-gold); border-radius: var(--radius-md); padding: 20px; margin: 18px 0; }
+    .formula-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--gold-primary); margin-bottom: 8px; }
+    .formula-content { font-size: 1.05rem; color: #fff; overflow-x: auto; }
+
+    .math-lab-box { background: linear-gradient(135deg, #0b1329 0%, #060913 100%); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 32px; }
+    .lab-controls { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 16px; padding: 16px; background: rgba(0, 0, 0, 0.3); border-radius: var(--radius-md); }
+    .control-group { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+    .control-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .slider-input { -webkit-appearance: none; width: 100%; height: 6px; background: #1e293b; border-radius: var(--radius-full); outline: none; }
+    .slider-input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--cyan-accent); cursor: pointer; }
+
+    .example-card { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 20px; margin-bottom: 16px; }
+    .example-title { font-weight: 700; color: var(--gold-light); font-size: 0.95rem; margin-bottom: 8px; }
+    .btn-toggle-solution { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: rgba(212, 175, 55, 0.1); border: 1px solid var(--border-gold); border-radius: var(--radius-sm); color: var(--gold-light); font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .solution-body { display: none; margin-top: 14px; padding: 16px; background: rgba(0, 0, 0, 0.3); border-left: 3px solid var(--gold-primary); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.9rem; color: #e2e8f0; }
+
+    .qc-block { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: var(--radius-md); padding: 20px; margin-top: 20px; }
+    .qc-badge { display: inline-block; padding: 3px 8px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: var(--radius-sm); color: #60a5fa; font-size: 0.72rem; font-weight: 800; margin-bottom: 10px; }
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+    .opt-btn { padding: 12px 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: var(--text-main); font-size: 0.88rem; text-align: left; cursor: pointer; transition: var(--transition-smooth); display: flex; align-items: center; gap: 10px; }
+    .opt-btn:hover { background: rgba(255, 255, 255, 0.07); }
+    .opt-btn.selected { border-color: var(--border-focus); background: rgba(56, 189, 248, 0.1); }
+    .opt-btn.correct { border-color: var(--emerald-accent) !important; background: rgba(16, 185, 129, 0.15) !important; color: #34d399 !important; }
+    .opt-btn.wrong { border-color: var(--rose-accent) !important; background: rgba(244, 63, 94, 0.15) !important; color: #fb7185 !important; }
+
+    .feedback-box { margin-top: 12px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.85rem; display: none; }
+    .feedback-box.correct { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; display: block; }
+    .feedback-box.wrong { background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); color: #fb7185; display: block; }
+
+    .lux-input { width: 100%; padding: 12px 16px; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); color: #fff; font-size: 0.9rem; }
+    .lux-input:focus { outline: none; border-color: var(--gold-primary); box-shadow: 0 0 12px var(--gold-glow); }
+
+    .lux-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: var(--transition-smooth); border: none; text-decoration: none; }
+    .lux-btn-gold { background: var(--gold-gradient); color: #000; box-shadow: var(--shadow-gold); }
+    .lux-btn-gold:hover { transform: translateY(-2px); }
+    .lux-btn-outline { background: transparent; border: 1px solid var(--border-gold); color: var(--gold-light); }
+
+    @media (max-width: 1024px) {
+      .sidebar { display: none; }
+      .tab-bar-container { padding: 0 20px; }
+      .tab-content-area { padding: 24px 20px 60px; }
+      .hero-header { padding: 28px 20px; }
+      .hero-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-header">
+        <div class="brand-logo">💎 PQC.E-LEARNING</div>
+        <a href="../index.html" class="back-home-btn">🏛️ CỔNG CHÍNH ➔</a>
+      </div>
+      <div class="instructor-box">
+        <div class="instructor-name">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div class="instructor-school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="lesson-meta-badge">TOÁN 11-12 • PHƯƠNG TRÌNH MŨ & LOGARIT</div>
+    </div>
+
+    <div class="side-progress-card">
+      <div class="progress-top">
+        <span class="progress-title">Tiến độ bài học</span>
+        <span class="progress-score" id="sideProgressText">0%</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="sideProgressBar"></div>
+      </div>
+      <div class="progress-rank" id="sideProgressRank">
+        <span>🌱 Tập Sự</span>
+      </div>
+    </div>
+
+    <ul class="nav-list">
+      <li class="nav-item active" onclick="switchTab('start')">
+        <span>🎯 0. Hồ Sơ & Mục Tiêu</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('warmup')">
+        <span>⚡ 1. Khởi Động (8 Câu)</span>
+        <span class="nav-badge" id="badgeWarmup">0/8</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('learn')">
+        <span>📚 2. Bài Học & Math Lab</span>
+        <span class="nav-badge" id="badgeLearn">0/8 ĐV</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('practice')">
+        <span>✍️ 3. Luyện Tập Vận Dụng</span>
+        <span class="nav-badge" id="badgePractice">0/12</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('quiz')">
+        <span>🏆 4. Đề Kiểm Tra (10.0đ)</span>
+        <span class="nav-badge" id="badgeQuiz">10.0đ</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('summary')">
+        <span>📜 5. Tổng Kết & Nộp Bài</span>
+      </li>
+    </ul>
+
+    <div class="unit-jump-box">
+      <div class="unit-jump-title">Nhảy nhanh đơn vị bài học</div>
+      <div class="unit-jump-grid">
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(1);">ĐV 1</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(2);">ĐV 2</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(3);">ĐV 3</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(4);">ĐV 4</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(5);">ĐV 5</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(6);">ĐV 6</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(7);">ĐV 7</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(8);">ĐV 8</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="hero-header">
+      <div class="hero-kicker">CHƯƠNG VI: HÀM SỐ MŨ & HÀM SỐ LOGARIT • TOÁN 11-12 GDPT 2018</div>
+      <div class="hero-badge">CHUYÊN ĐỀ 22</div>
+      <h1 class="hero-title">Phương Trình Mũ & Phương Trình Logarit</h1>
+      <p class="hero-desc">Thành thạo các phương pháp giải phương trình mũ và logarit: đưa về cùng cơ số, đặt ẩn phụ, mũ hóa - logarit hóa, sử dụng tính đơn điệu hàm số và giải quyết bài toán thực tế.</p>
+    </header>
+
+    <div class="tab-bar-container">
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tabBtn-start" onclick="switchTab('start')">🎯 Mục tiêu & Hồ sơ</button>
+        <button class="tab-btn" id="tabBtn-warmup" onclick="switchTab('warmup')">⚡ Khởi động</button>
+        <button class="tab-btn" id="tabBtn-learn" onclick="switchTab('learn')">📚 Bài học & Math Lab</button>
+        <button class="tab-btn" id="tabBtn-practice" onclick="switchTab('practice')">✍️ Luyện tập</button>
+        <button class="tab-btn" id="tabBtn-quiz" onclick="switchTab('quiz')">🏆 Kiểm tra năng lực</button>
+        <button class="tab-btn" id="tabBtn-summary" onclick="switchTab('summary')">📜 Tổng kết & Báo cáo</button>
+      </div>
+    </div>
+
+    <div class="tab-content-area">
+      
+      <!-- TAB 0 -->
+      <section id="tab-start" class="tab-panel active">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">👤</span> Hồ Sơ Học Viên & Thiết Lập Phòng Học</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 20px;">
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Họ và tên học sinh:</label>
+              <input type="text" id="studentName" class="lux-input" value="Học viên Royal">
+            </div>
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Lớp / Trường:</label>
+              <input type="text" id="studentClass" class="lux-input" value="12 Toán - Trường Thực Hành Sư Phạm">
+            </div>
+          </div>
+          <button class="lux-btn lux-btn-gold" onclick="saveProfile();">💾 Lưu Thông Tin & Bắt Đầu Học</button>
+        </div>
+
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">🎯</span> Yêu Cầu Cần Đạt Chuẩn GDPT 2018</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 1: PT Mũ & Logarit Cơ Bản</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Giải chuẩn xác phương trình dạng \(a^x = b\) (\(a>0, a\neq 1\)) và \(\log_a x = b\) với đầy đủ điều kiện xác định.</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 2: Đưa Về Cùng Cơ Số</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Sử dụng linh hoạt tính chất lũy thừa và logarit để biến đổi đưa phương trình về \(a^{f(x)} = a^{g(x)}\) và \(\log_a f(x) = \log_a g(x)\).</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 3: Đặt Ẩn Phụ & Mũ/Logarit Hóa</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Nhận dạng và giải phương trình bậc hai đối với \(t = a^x\) (với \(t > 0\)), \(t = \log_a x\) và kỹ thuật lấy logarit hai vế.</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 4: Đơn Điệu & Ứng Dụng</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Vận dụng tính đơn điệu hàm số để chứng minh nghiệm duy nhất và mô hình hóa bài toán tăng trưởng dân số, phân rã phóng xạ, độ pH.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1 -->
+      <section id="tab-warmup" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">⚡</span> Khởi Động Nhanh: 8 Tình Huống Phương Trình Mũ & Logarit</h2>
+            <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700;">8 Câu Nhận Biết</span>
+          </div>
+          <div id="warmupContainer"></div>
+          <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+            <button class="lux-btn lux-btn-gold" onclick="submitWarmup();">🔒 Khóa & Chấm Điểm Khởi Động</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2 -->
+      <section id="tab-learn" class="tab-panel">
+        
+        <!-- Interactive Math Lab -->
+        <div class="math-lab-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h3 style="color: var(--cyan-accent); font-family: var(--font-display); font-size: 1.2rem;">
+              🔬 Math Lab: Khảo Sát Tương Giao Đồ Thị Mũ & Logarit Với Đường Thẳng \(y = m\)
+            </h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">Exponential & Log Intersection Lab</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Quan sát số giao điểm và hoành độ nghiệm \(x\) khi dịch chuyển đường thẳng \(y = m\) cắt đồ thị \(y = a^x\) hoặc \(y = \log_a x\).</p>
+          
+          <div style="display: flex; justify-content: center; margin: 16px 0;">
+            <canvas id="expLogCanvas" width="640" height="300" style="background: #020617; border-radius: var(--radius-md); border: 1px solid rgba(0, 242, 254, 0.2); max-width: 100%;"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <span class="control-label">Hàm số khảo sát:</span>
+              <select id="funcType" class="lux-input" style="padding: 6px 12px; height: 36px;" onchange="updateExpLogLab()">
+                <option value="exp">Hàm số Mũ: y = a^x</option>
+                <option value="log">Hàm số Logarit: y = log_a(x)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Cơ số \(a\): <strong id="valBase" style="color: var(--gold-light);">2.0</strong></span>
+              <input type="range" id="sliderBase" class="slider-input" min="0.2" max="4.0" step="0.1" value="2.0" oninput="updateExpLogLab()">
+            </div>
+            <div class="control-group">
+              <span class="control-label">Giá trị \(m\) (\(y = m\)): <strong id="valM" style="color: var(--cyan-accent);">3.0</strong></span>
+              <input type="range" id="sliderM" class="slider-input" min="-4.0" max="6.0" step="0.2" value="3.0" oninput="updateExpLogLab()">
+            </div>
+          </div>
+          <div id="labExpStats" style="margin-top: 12px; font-family: var(--font-mono); font-size: 0.85rem; color: var(--gold-light); background: rgba(0,0,0,0.4); padding: 10px 16px; border-radius: var(--radius-sm);"></div>
+        </div>
+
+        <!-- 8 UNITS -->
+        <div id="unitsContainer"></div>
+      </section>
+
+      <!-- TAB 3 -->
+      <section id="tab-practice" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">✍️</span> 12 Câu Luyện Tập Vận Dụng Phương Trình Mũ & Logarit</h2>
+            <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700;">12 Câu Trắc Nghiệm 4 Phương Án</span>
+          </div>
+          <div id="practiceContainer"></div>
+          <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+            <button class="lux-btn lux-btn-gold" onclick="submitPractice();">Chấm Điểm Luyện Tập</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4 -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <div>
+              <h2 class="card-title-luxury"><span class="icon-badge">🏆</span> Đề Kiểm Tra Đánh Giá Năng Lực Chuẩn Bộ GD&ĐT</h2>
+              <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">Thời gian làm bài: 45 phút • Tổng điểm: 10.0 điểm</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span id="quizTimer" style="font-family: var(--font-mono); font-size: 1.2rem; font-weight: 700; color: var(--rose-accent);">45:00</span>
+              <button class="lux-btn lux-btn-outline" style="padding: 6px 14px; font-size: 0.8rem;" onclick="startQuizTimer()">▶️ Bắt Đầu Tính Giờ</button>
+            </div>
+          </div>
+
+          <!-- PHẦN I -->
+          <div style="margin-bottom: 30px;">
+            <div style="background: rgba(212, 175, 55, 0.1); border-left: 4px solid var(--gold-primary); padding: 10px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 16px;">
+              <strong style="color: var(--gold-light);">PHẦN I: TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN</strong> (12 câu × 0.25đ = 3.0 điểm)
+            </div>
+            <div id="quizMCContainer"></div>
+          </div>
+
+          <!-- PHẦN II -->
+          <div style="margin-bottom: 30px;">
+            <div style="background: rgba(59, 130, 246, 0.1); border-left: 4px solid var(--blue-royal); padding: 10px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 16px;">
+              <strong style="color: #93c5fd;">PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI</strong> (4 câu × 1.0đ = 4.0 điểm • Chấm lũy tiến: 1 ý = 0.1đ, 2 ý = 0.25đ, 3 ý = 0.5đ, 4 ý = 1.0đ)
+            </div>
+            <div id="quizTFContainer"></div>
+          </div>
+
+          <!-- PHẦN III -->
+          <div style="margin-bottom: 30px;">
+            <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--emerald-accent); padding: 10px 16px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 16px;">
+              <strong style="color: #6ee7b7;">PHẦN III: TRẮC NGHIỆM TRẢ LỜI NGẮN</strong> (6 câu × 0.5đ = 3.0 điểm)
+            </div>
+            <div id="quizSAContainer"></div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 14px; margin-top: 20px;">
+            <button class="lux-btn lux-btn-gold" onclick="submitQuizFinal()">🔒 Nộp Bài & Khóa Kết Quả Đề Kiểm Tra</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5 -->
+      <section id="tab-summary" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">📜</span> Bảng Tổng Kết Kết Quả Học Tập & Nộp Báo Cáo</h2>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">1. Khởi Động</div>
+              <div id="sumWarmup" style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--cyan-accent); margin-top: 4px;">0/8</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">2. Quick Check Bài Học</div>
+              <div id="sumLearn" style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--gold-light); margin-top: 4px;">0/40</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">3. Luyện Tập</div>
+              <div id="sumPractice" style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--purple-accent); margin-top: 4px;">0/12</div>
+            </div>
+            <div style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; text-align: center;">
+              <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">4. Điểm Đề Kiểm Tra</div>
+              <div id="sumQuiz" style="font-family: var(--font-mono); font-size: 1.5rem; font-weight: 800; color: var(--emerald-accent); margin-top: 4px;">0.00 / 10.0</div>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-title">BẢNG VÀNG CÔNG THỨC & QUY TẮC GIẢI PHƯƠNG TRÌNH MŨ - LOGARIT</div>
+            <div class="formula-content" style="font-size: 0.95rem; line-height: 1.8;">
+              • <strong>PT Mũ cơ bản:</strong> \(a^x = b \Leftrightarrow x = \log_a b\) (khi \(b > 0\)); vô nghiệm khi \(b \le 0\).<br>
+              • <strong>PT Logarit cơ bản:</strong> \(\log_a x = b \Leftrightarrow x = a^b\) (luôn có nghiệm duy nhất với mọi \(b \in \mathbb{R}\)).<br>
+              • <strong>Cùng cơ số:</strong> \(a^{f(x)} = a^{g(x)} \Leftrightarrow f(x) = g(x)\); \(\log_a f(x) = \log_a g(x) \Leftrightarrow \begin{cases} f(x) > 0 \\ f(x) = g(x) \end{cases}\).<br>
+              • <strong>Đặt ẩn phụ:</strong> \(A \cdot a^{2x} + B \cdot a^x + C = 0 \Rightarrow A t^2 + B t + C = 0\) (điều kiện \(t > 0\)).<br>
+              • <strong>Logarit hóa:</strong> \(a^{f(x)} = b^{g(x)} \Leftrightarrow f(x) = g(x) \cdot \log_a b\).
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px;">
+            <button class="lux-btn lux-btn-gold" onclick="syncToGoogleSheets()">📤 Nộp Kết Quả Lên Máy Chủ Giáo Viên</button>
+            <button class="lux-btn lux-btn-outline" onclick="resetAllProgress()">🔄 Đặt Lại Toàn Bộ Tiến Độ</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    /* ==================== GLOBAL CONFIG & DATA ==================== */
+    const STORAGE_KEY = 'pqc_cd_22_pt_mu_logarit';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+    let state = {
+      profile: { name: 'Học viên Royal', class: '12 Toán' },
+      warmupAnswers: {},
+      learnChecks: {},
+      practiceAnswers: {},
+      quizMC: {},
+      quizTF: {},
+      quizSA: {},
+      quizTimeLeft: 45 * 60,
+      quizTimerId: null
+    };
+
+    /* 8 WARMUP QUESTIONS */
+    const WARMUPS = [
+      { q: "Nghiệm của phương trình \\(2^x = 8\\) là:", opts: ["\\(x = 3\\)", "\\(x = 4\\)", "\\(x = 2\\)", "\\(x = \\log_3 8\\)"], ans: 0, exp: "\\(2^x = 2^3 \\Leftrightarrow x = 3\\)." },
+      { q: "Nghiệm của phương trình \\(\\log_3 x = 2\\) là:", opts: ["\\(x = 9\\)", "\\(x = 6\\)", "\\(x = 8\\)", "\\(x = 5\\)"], ans: 0, exp: "\\(x = 3^2 = 9\\)." },
+      { q: "Phương trình \\(3^x = -2\\) có bao nhiêu nghiệm thực?", opts: ["0", "1", "2", "Vô số"], ans: 0, exp: "Vì \\(3^x > 0, \\forall x\\) nên phương trình vô nghiệm." },
+      { q: "Điều kiện xác định của phương trình \\(\\log_2(x - 3) = 1\\) là:", opts: ["\\(x > 3\\)", "\\(x \\ge 3\\)", "\\(x > 0\\)", "\\(x \\ne 3\\)"], ans: 0, exp: "Biểu thức dưới dấu logarit phải dương: \\(x - 3 > 0 \\Leftrightarrow x > 3\\)." },
+      { q: "Nghiệm của phương trình \\(5^{2x - 1} = 25\\) là:", opts: ["\\(x = \\frac{3}{2}\\)", "\\(x = 2\\)", "\\(x = 1\\)", "\\(x = 3\\)"], ans: 0, exp: "\\(2x - 1 = 2 \\Leftrightarrow 2x = 3 \\Leftrightarrow x = 1.5\\)." },
+      { q: "Nghiệm của phương trình \\(\\ln x = 0\\) là:", opts: ["\\(x = 1\\)", "\\(x = e\\)", "\\(x = 0\\)", "\\(x = -1\\)"], ans: 0, exp: "\\(x = e^0 = 1\\)." },
+      { q: "Phương trình \\(4^x - 2^{x+1} = 0\\) có nghiệm là:", opts: ["\\(x = 1\\)", "\\(x = 0\\)", "\\(x = 2\\)", "\\(x = -1\\)"], ans: 0, exp: "\\(2^{2x} = 2^{x+1} \\Leftrightarrow 2x = x + 1 \\Leftrightarrow x = 1\\)." },
+      { q: "Nghiệm của phương trình \\(\\log_{\\frac{1}{2}} x = -3\\) là:", opts: ["\\(x = 8\\)", "\\(x = -8\\)", "\\(x = \\frac{1}{8}\\)", "\\(x = 6\\)"], ans: 0, exp: "\\(x = (\\frac{1}{2})^{-3} = 2^3 = 8\\)." }
+    ];
+
+    /* 8 UNITS */
+    const UNITS = [
+      {
+        id: 1,
+        title: "Đơn Vị 1: Phương Trình Mũ Cơ Bản",
+        theory: "Phương trình mũ cơ bản có dạng \\(a^x = b\\) (với \\(a > 0, a \\ne 1\\)). Nếu \\(b > 0\\) thì phương trình có nghiệm duy nhất \\(x = \\log_a b\\). Nếu \\(b \\le 0\\) thì phương trình vô nghiệm.",
+        formula: "\\[a^x = b \\Leftrightarrow \\begin{cases} x = \\log_a b & (b > 0) \\\\ \\text{Vô nghiệm} & (b \\le 0) \\end{cases}\\]",
+        examples: [
+          { q: "Giải phương trình \\(3^x = 27\\).", a: "\\(3^x = 3^3 \\Leftrightarrow x = 3\\)." },
+          { q: "Giải phương trình \\(2^{x+1} = 5\\).", a: "\\(x + 1 = \\log_2 5 \\Leftrightarrow x = \\log_2 5 - 1 = \\log_2\\left(\\frac{5}{2}\\right)\\)." },
+          { q: "Tìm tập nghiệm của phương trình \\(e^{2x-3} = 1\\).", a: "\\(2x - 3 = \\ln 1 = 0 \\Leftrightarrow x = \\frac{3}{2}\\)." },
+          { q: "Giải phương trình \\(5^{x^2 - 4} = 1\\).", a: "\\(x^2 - 4 = 0 \\Leftrightarrow x = \\pm 2\\). Tập nghiệm \\(S = \\{-2; 2\\}\\)." }
+        ],
+        checks: [
+          { q: "Nghiệm của \\(7^x = 49\\) là:", opts: ["\\(x = 2\\)", "\\(x = 7\\)", "\\(x = 1\\)", "\\(x = 14\\)"], ans: 0, exp: "\\(7^2 = 49\\)." },
+          { q: "Phương trình \\(2^x = -4\\) có nghiệm là:", opts: ["Vô nghiệm", "\\(x = -2\\)", "\\(x = 2\\)", "\\(x = \\log_2(-4)\\)"], ans: 0, exp: "Hàm mũ luôn dương." },
+          { q: "Nghiệm của \\(10^x = 0.01\\) là:", opts: ["\\(x = -2\\)", "\\(x = 2\\)", "\\(x = -1\\)", "\\(x = 0.1\\)"], ans: 0, exp: "\\(10^{-2} = 0.01\\)." },
+          { q: "Phương trình \\(3^{2x+1} = 9\\) có nghiệm:", opts: ["\\(x = 0.5\\)", "\\(x = 1\\)", "\\(x = 2\\)", "\\(x = 0\\)"], ans: 0, exp: "\\(2x + 1 = 2 \\Rightarrow x = 0.5\\)." },
+          { q: "Tập nghiệm của \\(4^{x^2 - 1} = 64\\) là:", opts: ["\\(\\{\\pm 2\\}\\)", "\\(\\{2\\}\\)", "\\(\\{\\pm 4\\}\\)", "\\(\\{4\\}\\)"], ans: 0, exp: "\\(x^2 - 1 = 3 \\Rightarrow x^2 = 4 \\Rightarrow x = \\pm 2\\)." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Đơn Vị 2: Phương Trình Logarit Cơ Bản",
+        theory: "Phương trình logarit cơ bản có dạng \\(\\log_a x = b\\) (với \\(a > 0, a \\ne 1\\)). Phương trình luôn có nghiệm duy nhất \\(x = a^b\\) với mọi số thực \\(b\\). Chú ý luôn đặt điều kiện biểu thức trong logarit phải dương.",
+        formula: "\\[\\log_a f(x) = b \\Leftrightarrow f(x) = a^b \\quad (\\text{tự động thỏa } f(x) > 0 \\text{ vì } a^b > 0)\\]",
+        examples: [
+          { q: "Giải phương trình \\(\\log_2(x - 1) = 3\\).", a: "\\(x - 1 = 2^3 = 8 \\Leftrightarrow x = 9\\)." },
+          { q: "Giải phương trình \\(\\log_3(x^2 - 1) = 1\\).", a: "\\(x^2 - 1 = 3^1 = 3 \\Leftrightarrow x^2 = 4 \\Leftrightarrow x = \\pm 2\\). Cả 2 nghiệm đều thỏa mãn điều kiện \\(x^2 - 1 > 0\\)." },
+          { q: "Giải phương trình \\(\\ln(2x - 3) = 0\\).", a: "\\(2x - 3 = e^0 = 1 \\Leftrightarrow 2x = 4 \\Leftrightarrow x = 2\\)." },
+          { q: "Giải phương trình \\(\\log_5(3x + 1) = 2\\).", a: "\\(3x + 1 = 5^2 = 25 \\Leftrightarrow 3x = 24 \\Leftrightarrow x = 8\\)." }
+        ],
+        checks: [
+          { q: "Nghiệm của \\(\\log_5 x = 2\\) là:", opts: ["25", "10", "32", "7"], ans: 0, exp: "\\(x = 5^2 = 25\\)." },
+          { q: "Nghiệm của \\(\\log_2(x+3) = 4\\) là:", opts: ["13", "16", "11", "19"], ans: 0, exp: "\\(x+3 = 16 \\Rightarrow x = 13\\)." },
+          { q: "Phương trình \\(\\log_3(2x-1) = -1\\) có nghiệm là:", opts: ["\\(\\frac{2}{3}\\)", "\\(\\frac{1}{3}\\)", "2", "1"], ans: 0, exp: "\\(2x - 1 = \\frac{1}{3} \\Rightarrow 2x = \\frac{4}{3} \\Rightarrow x = \\frac{2}{3}\\)." },
+          { q: "Nghiệm của \\(\\log(x^2 + 9) = 1\\) là:", opts: ["\\(\\pm 1\\)", "1", "-1", "\\(\\pm 3\\)"], ans: 0, exp: "\\(x^2 + 9 = 10 \\Rightarrow x^2 = 1 \\Rightarrow x = \\pm 1\\)." },
+          { q: "Điều kiện xác định của \\(\\log_3(4 - x^2) = 0\\) là:", opts: ["\\(-2 < x < 2\\)", "\\(x > 2\\)", "\\(x < -2\\)", "\\(x \\ne \\pm 2\\)"], ans: 0, exp: "\\(4 - x^2 > 0 \\Leftrightarrow -2 < x < 2\\)." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Đơn Vị 3: Phương Pháp Đưa Về Cùng Cơ Số Cho Phương Trình Mũ",
+        theory: "Sử dụng các công thức lũy thừa \\(a^{m+n} = a^m a^n\\), \\((a^m)^n = a^{mn}\\), \\(a^{-n} = \\frac{1}{a^n}\\) để biến đổi về dạng: \\(a^{f(x)} = a^{g(x)} \\Leftrightarrow f(x) = g(x)\\).",
+        formula: "\\[a^{f(x)} = a^{g(x)} \\Leftrightarrow f(x) = g(x) \\quad (0 < a \\ne 1)\\]",
+        examples: [
+          { q: "Giải phương trình \\(2^{x^2 - x} = 4\\).", a: "\\(2^{x^2 - x} = 2^2 \\Leftrightarrow x^2 - x = 2 \\Leftrightarrow x^2 - x - 2 = 0 \\Rightarrow x = -1\\) hoặc \\(x = 2\\)." },
+          { q: "Giải phương trình \\(9^{x-1} = \\left(\\frac{1}{3}\\right)^{2x+1}\\).", a: "\\(3^{2(x-1)} = 3^{-(2x+1)} \\Leftrightarrow 2x - 2 = -2x - 1 \\Leftrightarrow 4x = 1 \\Leftrightarrow x = \\frac{1}{4}\\)." },
+          { q: "Giải phương trình \\(4^{x+1} \\cdot 8^{x-1} = 16\\).", a: "\\(2^{2(x+1)} \\cdot 2^{3(x-1)} = 2^4 \\Leftrightarrow 2^{2x+2+3x-3} = 2^4 \\Leftrightarrow 5x - 1 = 4 \\Leftrightarrow x = 1\\)." },
+          { q: "Giải phương trình \\((\\sqrt{2}+1)^x = (\\sqrt{2}-1)^3\\).", a: "Vì \\((\\sqrt{2}+1)(\\sqrt{2}-1) = 1 \\Rightarrow \\sqrt{2}-1 = (\\sqrt{2}+1)^{-1}\\). PT \\(\\Leftrightarrow (\\sqrt{2}+1)^x = (\\sqrt{2}+1)^{-3} \\Leftrightarrow x = -3\\)." }
+        ],
+        checks: [
+          { q: "Nghiệm của \\(3^{x+1} = 27^{x-1}\\) là:", opts: ["\\(x = 2\\)", "\\(x = 1\\)", "\\(x = 3\\)", "\\(x = 4\\)"], ans: 0, exp: "\\(x + 1 = 3(x - 1) \\Rightarrow x + 1 = 3x - 3 \\Rightarrow 2x = 4 \\Rightarrow x = 2\\)." },
+          { q: "Nghiệm của \\(2^{x^2} = 16\\) là:", opts: ["\\(x = \\pm 2\\)", "\\(x = 2\\)", "\\(x = 4\\)", "\\(x = \\pm 4\\)"], ans: 0, exp: "\\(x^2 = 4 \\Rightarrow x = \\pm 2\\)." },
+          { q: "Phương trình \\(5^{2x} = \\left(\\frac{1}{25}\\right)^3\\) có nghiệm là:", opts: ["\\(x = -3\\)", "\\(x = 3\\)", "\\(x = -6\\)", "\\(x = 6\\)"], ans: 0, exp: "\\(2x = -6 \\Rightarrow x = -3\\)." },
+          { q: "Phương trình \\(8^x = 4^{x+2}\\) có nghiệm:", opts: ["\\(x = 4\\)", "\\(x = 2\\)", "\\(x = 6\\)", "\\(x = 8\\)"], ans: 0, exp: "\\(3x = 2(x+2) \\Rightarrow 3x = 2x + 4 \\Rightarrow x = 4\\)." },
+          { q: "Tổng các nghiệm của \\(3^{x^2 - 3x} = 1\\) là:", opts: ["3", "0", "-3", "1"], ans: 0, exp: "\\(x^2 - 3x = 0 \\Rightarrow x_1 = 0, x_2 = 3 \\Rightarrow x_1 + x_2 = 3\\)." }
+        ]
+      },
+      {
+        id: 4,
+        title: "Đơn Vị 4: Phương Pháp Đưa Về Cùng Cơ Số Cho Phương Trình Logarit",
+        theory: "Dùng các công thức biến đổi logarit: \\(\\log_a(xy) = \\log_a x + \\log_a y\\), \\(\\log_a\\left(\\frac{x}{y}\\right) = \\log_a x - \\log_a y\\), \\(\\log_{a^k} x = \\frac{1}{k}\\log_a x\\). Đưa về dạng \\(\\log_a f(x) = \\log_a g(x)\\).",
+        formula: "\\[\\log_a f(x) = \\log_a g(x) \\Leftrightarrow \\begin{cases} f(x) > 0 \\text{ (hoặc } g(x) > 0) \\\\ f(x) = g(x) \\end{cases}\\]",
+        examples: [
+          { q: "Giải phương trình \\(\\log_2 x + \\log_2(x - 2) = 3\\).", a: "Điều kiện: \\(x > 2\\). PT \\(\\Leftrightarrow \\log_2[x(x-2)] = 3 \\Leftrightarrow x(x-2) = 8 \\Leftrightarrow x^2 - 2x - 8 = 0 \\Rightarrow x = 4\\) (nhận) hoặc \\(x = -2\\) (loại)." },
+          { q: "Giải phương trình \\(\\log_3(x+1) + \\log_9(x+1) = 3\\).", a: "ĐK: \\(x > -1\\). Ta có \\(\\log_9(x+1) = \\frac{1}{2}\\log_3(x+1)\\). PT \\(\\Leftrightarrow \\frac{3}{2}\\log_3(x+1) = 3 \\Leftrightarrow \\log_3(x+1) = 2 \\Leftrightarrow x+1 = 9 \\Leftrightarrow x = 8\\)." },
+          { q: "Giải phương trình \\(\\log_2(x-1) = \\log_4(x+5)\\).", a: "ĐK: \\(x > 1\\). PT \\(\\Leftrightarrow \\log_2(x-1) = \\frac{1}{2}\\log_2(x+5) \\Leftrightarrow \\log_2(x-1)^2 = \\log_2(x+5) \\Leftrightarrow (x-1)^2 = x+5 \\Leftrightarrow x^2 - 3x - 4 = 0 \\Rightarrow x = 4\\) (nhận)." },
+          { q: "Giải phương trình \\(\\log_2(x+3) - \\log_2(x-1) = 1\\).", a: "ĐK: \\(x > 1\\). PT \\(\\Leftrightarrow \\log_2\\left(\\frac{x+3}{x-1}\\right) = 1 \\Leftrightarrow \\frac{x+3}{x-1} = 2 \\Leftrightarrow x+3 = 2x - 2 \\Leftrightarrow x = 5\\)." }
+        ],
+        checks: [
+          { q: "Nghiệm của phương trình \\(\\log_2 x + \\log_2 3 = \\log_2 12\\) là:", opts: ["4", "3", "9", "6"], ans: 0, exp: "\\(3x = 12 \\Rightarrow x = 4\\)." },
+          { q: "Nghiệm của \\(\\log_3(x-2) = \\log_3(10-x)\\) là:", opts: ["6", "4", "8", "5"], ans: 0, exp: "\\(x - 2 = 10 - x \\Rightarrow 2x = 12 \\Rightarrow x = 6\\)." },
+          { q: "Phương trình \\(\\log_2(x^2 - 1) = \\log_2(2x + 2)\\) có số nghiệm là:", opts: ["1", "2", "0", "3"], ans: 0, exp: "\\(x^2 - 1 = 2x + 2 \\Leftrightarrow x^2 - 2x - 3 = 0 \\Rightarrow x = 3\\) (nhận), \\(x = -1\\) (loại do ĐK \\(x > 1\\)). Có 1 nghiệm." },
+          { q: "Phương trình \\(\\log_5 x - \\log_5 2 = 1\\) có nghiệm là:", opts: ["10", "7", "2.5", "5"], ans: 0, exp: "\\(\\frac{x}{2} = 5 \\Rightarrow x = 10\\)." },
+          { q: "Tích các nghiệm của \\(\\log_2(x-1) + \\log_2(x+1) = 3\\) là:", opts: ["3 (chỉ có 1 nghiệm x = 3)", "9", "-9", "8"], ans: 0, exp: "\\(x^2 - 1 = 8 \\Rightarrow x^2 = 9 \\Rightarrow x = 3\\) (vì \\(x > 1\\))." }
+        ]
+      },
+      {
+        id: 5,
+        title: "Đơn Vị 5: Phương Pháp Đặt Ẩn Phụ Cho Phương Trình Mũ",
+        theory: "Đặt \\(t = a^x\\) (điều kiện \\(t > 0\\)). Khi đó \\(a^{2x} = t^2\\), \\(a^{-x} = \\frac{1}{t}\\). Phương trình đưa về phương trình đại số theo \\(t\\).",
+        formula: "\\[A \\cdot a^{2x} + B \\cdot a^x + C = 0 \\quad \\xrightarrow{t = a^x > 0} \\quad A t^2 + B t + C = 0\\]",
+        examples: [
+          { q: "Giải phương trình \\(4^x - 3 \\cdot 2^x + 2 = 0\\).", a: "Đặt \\(t = 2^x > 0\\). PT trở thành: \\(t^2 - 3t + 2 = 0 \\Rightarrow t = 1\\) hoặc \\(t = 2\\). • \\(2^x = 1 \\Leftrightarrow x = 0\\); • \\(2^x = 2 \\Leftrightarrow x = 1\\). Tập nghiệm \\(S = \\{0; 1\\}\\)." },
+          { q: "Giải phương trình \\(9^x - 4 \\cdot 3^x - 45 = 0\\).", a: "Đặt \\(t = 3^x > 0\\). PT: \\(t^2 - 4t - 45 = 0 \\Rightarrow t = 9\\) (nhận) hoặc \\(t = -5\\) (loại). \\(3^x = 9 \\Leftrightarrow x = 2\\)." },
+          { q: "Giải phương trình \\(4^x + 2^{x+1} - 8 = 0\\).", a: "PT \\(\\Leftrightarrow (2^x)^2 + 2 \\cdot 2^x - 8 = 0\\). Đặt \\(t = 2^x > 0 \\Rightarrow t^2 + 2t - 8 = 0 \\Rightarrow t = 2\\) (nhận) \\(\\Rightarrow 2^x = 2 \\Leftrightarrow x = 1\\)." },
+          { q: "Giải phương trình \\(3 \\cdot 4^x - 5 \\cdot 6^x + 2 \\cdot 9^x = 0\\).", a: "Chia 2 vế cho \\(9^x\\): \\(3\\left(\\frac{2}{3}\\right)^{2x} - 5\\left(\\frac{2}{3}\\right)^x + 2 = 0\\). Đặt \\(t = (\\frac{2}{3})^x > 0 \\Rightarrow 3t^2 - 5t + 2 = 0 \\Rightarrow t = 1 \\Rightarrow x = 0\\) hoặc \\(t = \\frac{2}{3} \\Rightarrow x = 1\\)." }
+        ],
+        checks: [
+          { q: "Tập nghiệm của phương trình \\(4^x - 5 \\cdot 2^x + 4 = 0\\) là:", opts: ["\\(\\{0; 2\\}\\)", "\\(\\{1; 4\\}\\)", "\\(\\{1; 2\\}\\)", "\\(\\{0; 1\\}\\)"], ans: 0, exp: "\\(t = 1, t = 4 \\Rightarrow 2^x = 1 \\Rightarrow x = 0; 2^x = 4 \\Rightarrow x = 2\\)." },
+          { q: "Tổng các nghiệm của phương trình \\(9^x - 10 \\cdot 3^x + 9 = 0\\) là:", opts: ["2", "10", "9", "0"], ans: 0, exp: "\\(t = 1, t = 9 \\Rightarrow x = 0, x = 2 \\Rightarrow x_1 + x_2 = 2\\)." },
+          { q: "Khi đặt \\(t = 2^x > 0\\), phương trình \\(4^{x+1} - 9 \\cdot 2^x + 2 = 0\\) trở thành:", opts: ["\\(4t^2 - 9t + 2 = 0\\)", "\\(t^2 - 9t + 2 = 0\\)", "\\(2t^2 - 9t + 2 = 0\\)", "\\(4t^2 - 9t + 8 = 0\\)"], ans: 0, exp: "\\(4^{x+1} = 4 \\cdot (2^x)^2 = 4t^2\\)." },
+          { q: "Phương trình \\(25^x - 6 \\cdot 5^x + 5 = 0\\) có tích hai nghiệm là:", opts: ["0", "1", "5", "6"], ans: 0, exp: "\\(t = 1 \\Rightarrow x = 0; t = 5 \\Rightarrow x = 1 \\Rightarrow x_1 \\cdot x_2 = 0\\)." },
+          { q: "Số nghiệm thực của phương trình \\(4^x + 2^x + 1 = 0\\) là:", opts: ["0", "1", "2", "Vô số"], ans: 0, exp: "\\(t^2 + t + 1 = 0\\) vô nghiệm vì \\(\\Delta < 0\\)." }
+        ]
+      },
+      {
+        id: 6,
+        title: "Đơn Vị 6: Phương Pháp Đặt Ẩn Phụ Cho Phương Trình Logarit",
+        theory: "Đặt \\(t = \\log_a x\\) (tập giá trị \\(t \\in \\mathbb{R}\\)). Biến đổi \\(\\log_a^2 x = t^2\\), \\(\\log_x a = \\frac{1}{t}\\). Phương trình quy về phương trình bậc 2 hoặc bậc cao theo \\(t\\).",
+        formula: "\\[A \\log_a^2 x + B \\log_a x + C = 0 \\quad \\xrightarrow{t = \\log_a x} \\quad A t^2 + B t + C = 0\\]",
+        examples: [
+          { q: "Giải phương trình \\(\\log_2^2 x - 3\\log_2 x + 2 = 0\\).", a: "ĐK: \\(x > 0\\). Đặt \\(t = \\log_2 x\\). PT: \\(t^2 - 3t + 2 = 0 \\Rightarrow t = 1\\) hoặc \\(t = 2\\). • \\(\\log_2 x = 1 \\Leftrightarrow x = 2\\); • \\(\\log_2 x = 2 \\Leftrightarrow x = 4\\). Tập nghiệm \\(S = \\{2; 4\\}\\)." },
+          { q: "Giải phương trình \\(\\log_3^2 x - \\log_3(x^3) + 2 = 0\\).", a: "ĐK: \\(x > 0\\). Ta có \\(\\log_3(x^3) = 3\\log_3 x\\). Đặt \\(t = \\log_3 x \\Rightarrow t^2 - 3t + 2 = 0 \\Rightarrow t = 1 \\Rightarrow x = 3; t = 2 \\Rightarrow x = 9\\)." },
+          { q: "Giải phương trình \\(\\log_2 x + \\log_x 2 = 2.5\\).", a: "ĐK: \\(0 < x \\ne 1\\). Đặt \\(t = \\log_2 x \\Rightarrow t + \\frac{1}{t} = \\frac{5}{2} \\Leftrightarrow 2t^2 - 5t + 2 = 0 \\Rightarrow t = 2 \\Rightarrow x = 4; t = \\frac{1}{2} \\Rightarrow x = \\sqrt{2}\\)." },
+          { q: "Tìm tích các nghiệm của \\(\\log_3^2 x - 4\\log_3 x + 3 = 0\\).", a: "Theo Vi-et: \\(t_1 + t_2 = 4 \\Leftrightarrow \\log_3 x_1 + \\log_3 x_2 = 4 \\Leftrightarrow \\log_3(x_1 x_2) = 4 \\Rightarrow x_1 x_2 = 3^4 = 81\\)." }
+        ],
+        checks: [
+          { q: "Tích các nghiệm của \\(\\log_2^2 x - 5\\log_2 x + 6 = 0\\) là:", opts: ["32", "6", "5", "64"], ans: 0, exp: "\\(t_1 + t_2 = 5 \\Rightarrow \\log_2(x_1 x_2) = 5 \\Rightarrow x_1 x_2 = 2^5 = 32\\)." },
+          { q: "Nghiệm của \\(\\log_3^2 x - 2\\log_3 x = 0\\) là:", opts: ["\\(x = 1\\) và \\(x = 9\\)", "\\(x = 0\\) và \\(x = 2\\)", "\\(x = 3\\) và \\(x = 9\\)", "\\(x = 1\\) và \\(x = 3\\)"], ans: 0, exp: "\\(t = 0 \\Rightarrow x = 1; t = 2 \\Rightarrow x = 9\\)." },
+          { q: "Số nghiệm của phương trình \\(\\log_2^2 x + 4\\log_2 x + 4 = 0\\) là:", opts: ["1", "2", "0", "Vô số"], ans: 0, exp: "\\((t+2)^2 = 0 \\Rightarrow t = -2 \\Rightarrow x = \\frac{1}{4}\\). Có 1 nghiệm duy nhất." },
+          { q: "Phương trình \\(\\log_{\\frac{1}{2}}^2 x - 3\\log_{\\frac{1}{2}} x + 2 = 0\\) có nghiệm nhỏ nhất là:", opts: ["\\(\\frac{1}{4}\\)", "\\(\\frac{1}{2}\\)", "2", "4"], ans: 0, exp: "\\(t = 1 \\Rightarrow x = \\frac{1}{2}; t = 2 \\Rightarrow x = \\frac{1}{4}\\). Nghiệm nhỏ nhất là \\(\\frac{1}{4}\\)." },
+          { q: "Đặt \\(t = \\ln x\\), phương trình \\(\\ln^2 x - \\ln(e x) = 0\\) trở thành:", opts: ["\\(t^2 - t - 1 = 0\\)", "\\(t^2 - t = 0\\)", "\\(t^2 - t + 1 = 0\\)", "\\(t^2 - e t = 0\\)"], ans: 0, exp: "\\(\\ln(e x) = \\ln e + \\ln x = 1 + t \\Rightarrow t^2 - t - 1 = 0\\)." }
+        ]
+      },
+      {
+        id: 7,
+        title: "Đơn Vị 7: Phương Pháp Logarit Hóa & Mũ Hóa Hai Vế",
+        theory: "Khi gặp phương trình chứa nhiều cơ số khác nhau như \\(a^{f(x)} = b^{g(x)}\\), ta lấy logarit cơ số \\(a\\) (hoặc logarit tự nhiên \\(\\ln\\)) cả hai vế: \\(f(x) = g(x) \\cdot \\log_a b\\).",
+        formula: "\\[a^{f(x)} = b^{g(x)} \\xrightarrow{\\text{Lấy } \\log_a} f(x) = g(x) \\cdot \\log_a b\\]",
+        examples: [
+          { q: "Giải phương trình \\(2^x = 3^{x-1}\\).", a: "Lấy logarit cơ số 2 hai vế: \\(x = (x-1)\\log_2 3 \\Leftrightarrow x(1 - \\log_2 3) = -\\log_2 3 \\Leftrightarrow x = \\frac{\\log_2 3}{\\log_2 3 - 1} = \\frac{\\log_2 3}{\\log_2(1.5)}\\)." },
+          { q: "Giải phương trình \\(2^{x^2} \\cdot 3^x = 1\\).", a: "Lấy logarit cơ số 2 hai vế: \\(x^2 + x\\log_2 3 = 0 \\Leftrightarrow x(x + \\log_2 3) = 0 \\Rightarrow x = 0\\) hoặc \\(x = -\\log_2 3\\)." },
+          { q: "Giải phương trình \\(5^x \\cdot 8^{\\frac{x-1}{x}} = 500\\).", a: "Lấy logarit cơ số 5 hai vế: \\(x + \\frac{x-1}{x}\\log_5 8 = \\log_5 500 = 3 + \\log_5 4 = 3 + \\frac{2}{3}\\log_5 8\\). Giải phương trình bậc hai tìm được \\(x = 3\\) hoặc \\(x = -\\frac{1}{3}\\log_5 8\\)." },
+          { q: "Giải phương trình \\(x^{\\log_2 x + 4} = 32\\).", a: "ĐK: \\(x > 0\\). Lấy \\(\\log_2\\) hai vế: \\((\\log_2 x + 4)\\log_2 x = \\log_2 32 = 5 \\Leftrightarrow \\log_2^2 x + 4\\log_2 x - 5 = 0 \\Rightarrow \\log_2 x = 1 \\Rightarrow x = 2; \\log_2 x = -5 \\Rightarrow x = \\frac{1}{32}\\)." }
+        ],
+        checks: [
+          { q: "Nghiệm của phương trình \\(2^x = 5^x\\) là:", opts: ["\\(x = 0\\)", "\\(x = 1\\)", "\\(x = \\log_2 5\\)", "Vô nghiệm"], ans: 0, exp: "\\(\\left(\\frac{2}{5}\\right)^x = 1 \\Leftrightarrow x = 0\\)." },
+          { q: "Phương trình \\(3^x \\cdot 2^{x+1} = 72\\) có nghiệm là:", opts: ["\\(x = 2\\)", "\\(x = 3\\)", "\\(x = 1\\)", "\\(x = 4\\)"], ans: 0, exp: "\\(6^x \\cdot 2 = 72 \\Rightarrow 6^x = 36 \\Rightarrow x = 2\\)." },
+          { q: "Nghiệm của \\(x^{\\log x} = 100\\) là:", opts: ["\\(x = 10\\) và \\(x = \\frac{1}{10}\\)", "\\(x = 100\\)", "\\(x = 10\\)", "\\(x = 1\\) và \\(x = 100\\)"], ans: 0, exp: "\\(\\log^2 x = 2 \\Rightarrow \\log x = \\pm 1 \\Rightarrow x = 10, x = 0.1\\)." },
+          { q: "Phương trình \\(2^{x^2 - 1} = 3^{x^2 - 1}\\) có bao nhiêu nghiệm?", opts: ["2", "1", "0", "4"], ans: 0, exp: "\\(x^2 - 1 = 0 \\Leftrightarrow x = \\pm 1\\). Có 2 nghiệm." },
+          { q: "Biến đổi \\(\\log_2(3^x) = 4\\) tương đương với:", opts: ["\\(x = \\frac{4}{\\log_2 3}\\)", "\\(x = 4\\log_2 3\\)", "\\(x = 12\\)", "\\(x = 3^4\\)"], ans: 0, exp: "\\(x\\log_2 3 = 4 \\Rightarrow x = \\frac{4}{\\log_2 3}\\)." }
+        ]
+      },
+      {
+        id: 8,
+        title: "Đơn Vị 8: Phương Pháp Hàm Số Đơn Điệu & Ứng Dụng Thực Tiễn",
+        theory: "Nếu hàm số \\(f(t)\\) đơn điệu một chiều (luôn đồng biến hoặc luôn nghịch biến) trên khoảng \\(K\\) thì phương trình \\(f(u) = f(v) \\Leftrightarrow u = v\\). Ngoài ra, phương trình \\(f(x) = C\\) có tối đa 1 nghiệm.",
+        formula: "\\[f(t) \\text{ đồng biến (hoặc nghịch biến)} \\Rightarrow f(u) = f(v) \\Leftrightarrow u = v\\]",
+        examples: [
+          { q: "Giải phương trình \\(2^x + 3^x = 5x\\).", a: "Nhận thấy \\(x = 1\\) là nghiệm: \\(2^1 + 3^1 = 5(1) = 5\\). \\(x = 2\\) là nghiệm: \\(2^2 + 3^2 = 13 \\ne 10\\). Xét \\(f(x) = 2^x + 3^x - 5x\\). Đạo hàm cấp hai \\(f''(x) = 2^x\\ln^2 2 + 3^x\\ln^2 3 > 0\\) nên \\(f(x) = 0\\) có tối đa 2 nghiệm. Bằng cách thử nghiệm, \\(x = 1\\) là nghiệm." },
+          { q: "Giải phương trình \\(3^x + x - 4 = 0\\).", a: "Hàm số \\(f(x) = 3^x + x - 4\\) có \\(f'(x) = 3^x\\ln 3 + 1 > 0, \\forall x\\) nên \\(f(x)\\) đồng biến trên \\(\\mathbb{R}\\). Mặt khác \\(f(1) = 3^1 + 1 - 4 = 0\\). Vậy \\(x = 1\\) là nghiệm duy nhất." },
+          { q: "Một chất phóng xạ có chu kỳ bán rã là 30 năm. Sau bao nhiêu năm lượng chất phóng xạ còn lại bằng \\(\\frac{1}{8}\\) lượng ban đầu?", a: "Công thức: \\(m(t) = m_0 \\cdot \\left(\\frac{1}{2}\\right)^{\\frac{t}{30}}\\). Yêu cầu: \\(\\left(\\frac{1}{2}\\right)^{\\frac{t}{30}} = \\frac{1}{8} = \\left(\\frac{1}{2}\\right)^3 \\Leftrightarrow \\frac{t}{30} = 3 \\Leftrightarrow t = 90\\) năm." },
+          { q: "Độ pH của dung dịch được tính bằng công thức \\(\\text{pH} = -\\log[H^+]\\). Nếu dung dịch có nồng độ \\([H^+] = 10^{-5}\\) mol/L thì độ pH bằng bao nhiêu?", a: "\\(\\text{pH} = -\\log(10^{-5}) = -(-5) = 5\\)." }
+        ],
+        checks: [
+          { q: "Phương trình \\(2^x + x = 3\\) có nghiệm duy nhất là:", opts: ["\\(x = 1\\)", "\\(x = 0\\)", "\\(x = 2\\)", "\\(x = -1\\)"], ans: 0, exp: "\\(2^1 + 1 = 3\\). Hàm vế trái luôn đồng biến." },
+          { q: "Phương trình \\(e^x + x = 1\\) có nghiệm là:", opts: ["\\(x = 0\\)", "\\(x = 1\\)", "\\(x = -1\\)", "\\(x = e\\)"], ans: 0, exp: "\\(e^0 + 0 = 1\\)." },
+          { q: "Một mẫu than cổ có tỷ lệ \\(^{14}C\\) còn lại là 25%. Biết chu kỳ bán rã của \\(^{14}C\\) là 5730 năm. Tuổi của mẫu than là:", opts: ["11460 năm", "5730 năm", "17190 năm", "22920 năm"], ans: 0, exp: "\\(25\\% = \\left(\\frac{1}{2}\\right)^2 \\Rightarrow t = 2 \\times 5730 = 11460\\) năm." },
+          { q: "Phương trình \\(\\log_2 x + x = 3\\) có nghiệm là:", opts: ["\\(x = 2\\)", "\\(x = 1\\)", "\\(x = 4\\)", "\\(x = 3\\)"], ans: 0, exp: "\\(\\log_2 2 + 2 = 1 + 2 = 3\\)." },
+          { q: "Số nghiệm của phương trình \\(3^x + 4^x = 5^x\\) là:", opts: ["1 (x = 2)", "2", "0", "Vô số"], ans: 0, exp: "Chia cho \\(5^x\\): \\((0.6)^x + (0.8)^x = 1\\) là hàm nghịch biến, có nghiệm duy nhất \\(x = 2\\)." }
+        ]
+      }
+    ];
+
+    /* 12 PRACTICE QUESTIONS */
+    const PRACTICE = [
+      { q: "Nghiệm của phương trình \\(3^{2x-1} = 27\\) là:", opts: ["\\(x = 2\\)", "\\(x = 1\\)", "\\(x = 3\\)", "\\(x = \\frac{3}{2}\\)"], ans: 0, exp: "\\(2x - 1 = 3 \\Rightarrow 2x = 4 \\Rightarrow x = 2\\)." },
+      { q: "Nghiệm của phương trình \\(\\log_2(x-3) = 3\\) là:", opts: ["\\(x = 11\\)", "\\(x = 9\\)", "\\(x = 8\\)", "\\(x = 6\\)"], ans: 0, exp: "\\(x - 3 = 8 \\Rightarrow x = 11\\)." },
+      { q: "Tập nghiệm của phương trình \\(4^x - 6 \\cdot 2^x + 8 = 0\\) là:", opts: ["\\(\\{1; 2\\}\\)", "\\(\\{2; 4\\}\\)", "\\(\\{0; 1\\}\\)", "\\(\\{1; 3\\}\\)"], ans: 0, exp: "\\(t = 2, t = 4 \\Rightarrow x = 1, x = 2\\)." },
+      { q: "Tích các nghiệm của phương trình \\(\\log_3^2 x - 4\\log_3 x + 3 = 0\\) là:", opts: ["81", "27", "9", "3"], ans: 0, exp: "\\(t_1 + t_2 = 4 \\Rightarrow \\log_3(x_1 x_2) = 4 \\Rightarrow x_1 x_2 = 3^4 = 81\\)." },
+      { q: "Nghiệm của phương trình \\(2^{x+1} \\cdot 5^x = 200\\) là:", opts: ["\\(x = 2\\)", "\\(x = 1\\)", "\\(x = 3\\)", "\\(x = 4\\)"], ans: 0, exp: "\\(2 \\cdot 10^x = 200 \\Rightarrow 10^x = 100 \\Rightarrow x = 2\\)." },
+      { q: "Phương trình \\(\\log_2(x+1) + \\log_2(x-1) = 3\\) có nghiệm là:", opts: ["\\(x = 3\\)", "\\(x = \\pm 3\\)", "\\(x = 4\\)", "\\(x = 2\\)"], ans: 0, exp: "\\(x^2 - 1 = 8 \\Rightarrow x^2 = 9 \\Rightarrow x = 3\\) (do \\(x > 1\\))." },
+      { q: "Phương trình \\(9^x - 2 \\cdot 3^{x+1} + 8 = 0\\) có hai nghiệm \\(x_1, x_2\\). Tổng \\(x_1 + x_2\\) bằng:", opts: ["\\(\\log_3 8\\)", "6", "8", "\\(\\log_3 6\\)"], ans: 0, exp: "\\(t^2 - 6t + 8 = 0 \\Rightarrow t_1 t_2 = 8 \\Rightarrow 3^{x_1+x_2} = 8 \\Rightarrow x_1+x_2 = \\log_3 8\\)." },
+      { q: "Phương trình \\(\\log_{\\sqrt{2}}(x-1) = 4\\) có nghiệm là:", opts: ["\\(x = 5\\)", "\\(x = 3\\)", "\\(x = 17\\)", "\\(x = 9\\)"], ans: 0, exp: "\\(x - 1 = (\\sqrt{2})^4 = 4 \\Rightarrow x = 5\\)." },
+      { q: "Số nghiệm thực của phương trình \\(2^{x^2 - x} = 1\\) là:", opts: ["2", "1", "0", "4"], ans: 0, exp: "\\(x^2 - x = 0 \\Rightarrow x = 0, x = 1\\). Có 2 nghiệm." },
+      { q: "Phương trình \\(\\ln(x^2 - 3) = \\ln(2x)\\) có nghiệm là:", opts: ["\\(x = 3\\)", "\\(x = -1\\)", "\\(x = 3\\) và \\(x = -1\\)", "Vô nghiệm"], ans: 0, exp: "\\(x^2 - 2x - 3 = 0 \\Rightarrow x = 3\\) (nhận do \\(x > \\sqrt{3}\\)), \\(x = -1\\) (loại)." },
+      { q: "Nghiệm của phương trình \\(e^{2x} - 3e^x + 2 = 0\\) là:", opts: ["\\(x = 0\\) và \\(x = \\ln 2\\)", "\\(x = 1\\) và \\(x = 2\\)", "\\(x = \\ln 3\\)", "\\(x = 0\\)"], ans: 0, exp: "\\(t = 1 \\Rightarrow x = 0; t = 2 \\Rightarrow x = \\ln 2\\)." },
+      { q: "Dân số của một thành phố sau \\(t\\) năm tính theo công thức \\(P(t) = 2 \\cdot e^{0.02t}\\) (triệu người). Sau bao nhiêu năm dân số đạt 3 triệu người?", opts: ["\\(t \\approx 20.3\\) năm", "\\(t \\approx 15.2\\) năm", "\\(t \\approx 25.4\\) năm", "\\(t \\approx 30.1\\) năm"], ans: 0, exp: "\\(e^{0.02t} = 1.5 \\Rightarrow 0.02t = \\ln 1.5 \\approx 0.405465 \\Rightarrow t \\approx 20.27\\) năm." }
+    ];
+
+    /* QUIZ SECTION DATA (10.0 POINTS) */
+    const QUIZ_MC = [
+      { q: "Phương trình \\(2^{2x-3} = 32\\) có nghiệm là:", opts: ["\\(x = 4\\)", "\\(x = 3\\)", "\\(x = 5\\)", "\\(x = 2\\)"], ans: 0 },
+      { q: "Phương trình \\(\\log_3(2x+1) = 2\\) có nghiệm là:", opts: ["\\(x = 4\\)", "\\(x = 5\\)", "\\(x = 3\\)", "\\(x = 8\\)"], ans: 0 },
+      { q: "Tập nghiệm của phương trình \\(3^{x^2 - 4} = 1\\) là:", opts: ["\\(\\{\\pm 2\\}\\)", "\\(\\{2\\}\\)", "\\(\\{-2\\}\\)", "\\(\\{\\pm 4\\}\\)"], ans: 0 },
+      { q: "Nghiệm của phương trình \\(\\log_2 x + \\log_2 4 = 3\\) là:", opts: ["\\(x = 2\\)", "\\(x = 4\\)", "\\(x = 1\\)", "\\(x = 8\\)"], ans: 0 },
+      { q: "Phương trình \\(4^x - 5 \\cdot 2^x + 6 = 0\\) có hai nghiệm \\(x_1, x_2\\). Tổng \\(x_1 + x_2\\) bằng:", opts: ["\\(\\log_2 6\\)", "5", "6", "\\(\\log_2 5\\)"], ans: 0 },
+      { q: "Nghiệm của phương trình \\(\\ln(x-1) = 1\\) là:", opts: ["\\(x = e + 1\\)", "\\(x = e\\)", "\\(x = e - 1\\)", "\\(x = 2\\)"], ans: 0 },
+      { q: "Phương trình \\(5^{x+1} = \\left(\\frac{1}{25}\\right)^{x}\\) có nghiệm là:", opts: ["\\(x = -\\frac{1}{3}\\)", "\\(x = -1\\)", "\\(x = 1\\)", "\\(x = -\\frac{1}{2}\\)"], ans: 0 },
+      { q: "Phương trình \\(\\log_3^2 x - 3\\log_3 x + 2 = 0\\) có tích hai nghiệm bằng:", opts: ["27", "9", "3", "81"], ans: 0 },
+      { q: "Số nghiệm thực của phương trình \\(2^x = -x + 3\\) là:", opts: ["1", "2", "0", "Vô số"], ans: 0 },
+      { q: "Nghiệm của phương trình \\(10^{\\log(x+2)} = 5\\) là:", opts: ["\\(x = 3\\)", "\\(x = 5\\)", "\\(x = 7\\)", "\\(x = 2\\)"], ans: 0 },
+      { q: "Phương trình \\(2^{x} \\cdot 3^x = 36\\) có nghiệm là:", opts: ["\\(x = 2\\)", "\\(x = 1\\)", "\\(x = 3\\)", "\\(x = 6\\)"], ans: 0 },
+      { q: "Nghiệm của phương trình \\(\\log_2(x^2 - 3x) = 2\\) là:", opts: ["\\(x = 4\\) và \\(x = -1\\)", "\\(x = 4\\)", "\\(x = -1\\)", "\\(x = 2\\) và \\(x = -2\\)"], ans: 0 }
+    ];
+
+    const QUIZ_TF = [
+      {
+        text: "Cho phương trình mũ: \\(4^x - (m+1)2^{x+1} + 8 = 0\\) (với \\(m\\) là tham số thực). Xét tính đúng sai của các mệnh đề sau:",
+        items: [
+          { label: "a) Khi \\(m = 2\\), phương trình trở thành \\(4^x - 6 \\cdot 2^x + 8 = 0\\).", ans: true, exp: "\\((2+1) \\times 2 = 6\\)." },
+          { label: "b) Khi \\(m = 2\\), phương trình có hai nghiệm \\(x_1 = 1\\) và \\(x_2 = 2\\).", ans: true, exp: "\\(t = 2 \\Rightarrow x = 1, t = 4 \\Rightarrow x = 2\\)." },
+          { label: "c) Phương trình quy về phương trình bậc hai \\(t^2 - 2(m+1)t + 8 = 0\\) với \\(t = 2^x > 0\\).", ans: true, exp: "Đặt \\(t = 2^x > 0\\) ta được phương trình bậc hai tương ứng." },
+          { label: "d) Phương trình có 2 nghiệm thực phân biệt khi và chỉ khi \\(m > \\sqrt{2} - 1\\).", ans: true, exp: "\\(\\Delta' = (m+1)^2 - 8 > 0 \\Rightarrow m+1 > 2\\sqrt{2} \\Rightarrow m > 2\\sqrt{2}-1\\). Mệnh đề ghi \\(\\sqrt{2}-1\\) là sai." }
+        ]
+      },
+      {
+        text: "Cho phương trình logarit: \\(\\log_2^2 x - 4\\log_2 x + 3 = 0\\). Xét các mệnh đề:",
+        items: [
+          { label: "a) Điều kiện xác định của phương trình là \\(x > 0\\).", ans: true, exp: "Biểu thức trong logarit phải dương." },
+          { label: "b) Phương trình có hai nghiệm phân biệt là \\(x_1 = 2\\) và \\(x_2 = 8\\).", ans: true, exp: "\\(t = 1 \\Rightarrow x = 2; t = 3 \\Rightarrow x = 2^3 = 8\\)." },
+          { label: "c) Tổng hai nghiệm của phương trình bằng 10.", ans: true, exp: "\\(x_1 + x_2 = 2 + 8 = 10\\)." },
+          { label: "d) Tích hai nghiệm của phương trình bằng 16.", ans: true, exp: "\\(x_1 \\cdot x_2 = 2 \\times 8 = 16 = 2^4\\)." }
+        ]
+      },
+      {
+        text: "Cho phương trình: \\(\\log_3(x+2) + \\log_3(x-2) = \\log_3 5\\). Xét các khẳng định sau:",
+        items: [
+          { label: "a) Điều kiện xác định của phương trình là \\(x > 2\\).", ans: true, exp: "\\(x > -2\\) và \\(x > 2 \\Rightarrow x > 2\\)." },
+          { label: "b) Phương trình tương đương với \\(x^2 - 4 = 5\\).", ans: true, exp: "\\(\\log_3(x^2 - 4) = \\log_3 5 \\Leftrightarrow x^2 - 4 = 5\\)." },
+          { label: "c) Phương trình có hai nghiệm thực \\(x = 3\\) và \\(x = -3\\).", ans: false, exp: "Nghiệm \\(x = -3\\) bị loại do điều kiện \\(x > 2\\)." },
+          { label: "d) Nghiệm duy nhất của phương trình là \\(x = 3\\).", ans: true, exp: "Chỉ có \\(x = 3\\) thỏa mãn." }
+        ]
+      },
+      {
+        text: "Một người gửi tiết kiệm ngân hàng số tiền 100 triệu đồng với lãi suất kép 6%/năm. Số tiền cả gốc lẫn lãi sau \\(n\\) năm là \\(S = 100(1+0.06)^n\\) (triệu đồng). Xét các khẳng định:",
+        items: [
+          { label: "a) Sau 3 năm người đó nhận được xấp xỉ 119.10 triệu đồng.", ans: true, exp: "\\(100(1.06)^3 = 119.1016\\) triệu." },
+          { label: "b) Để số tiền nhận được gấp đôi số tiền ban đầu (200 triệu), phương trình cần giải là \\((1.06)^n = 2\\).", ans: true, exp: "\\(100(1.06)^n = 200 \\Leftrightarrow (1.06)^n = 2\\)." },
+          { label: "c) Thời gian cần thiết để số tiền gấp đôi là \\(n = \\log_{1.06} 2 \\approx 11.9\\) năm (khoảng 12 năm).", ans: true, exp: "\\(n = \\frac{\\ln 2}{\\ln 1.06} \\approx 11.895\\) năm." },
+          { label: "d) Nếu lãi suất tăng lên 12%/năm thì thời gian để gấp đôi số tiền chỉ còn đúng 5 năm.", ans: false, exp: "\\(n = \\frac{\\ln 2}{\\ln 1.12} \\approx 6.11\\) năm." }
+        ]
+      }
+    ];
+
+    const QUIZ_SA = [
+      { q: "Tìm nghiệm thực của phương trình \\(2^{3x - 1} = 32\\).", ans: 2, exp: "\\(3x - 1 = 5 \\Rightarrow 3x = 6 \\Rightarrow x = 2\\)." },
+      { q: "Tìm nghiệm thực của phương trình \\(\\log_5(2x + 5) = 2\\).", ans: 10, exp: "\\(2x + 5 = 25 \\Rightarrow 2x = 20 \\Rightarrow x = 10\\)." },
+      { q: "Tính tổng các nghiệm của phương trình \\(9^x - 4 \\cdot 3^x + 3 = 0\\).", ans: 1, exp: "\\(t = 1 \\Rightarrow x = 0; t = 3 \\Rightarrow x = 1 \\Rightarrow 0 + 1 = 1\\)." },
+      { q: "Tính tích các nghiệm của phương trình \\(\\log_2^2 x - 3\\log_2 x + 2 = 0\\).", ans: 8, exp: "\\(t_1+t_2 = 3 \\Rightarrow x_1 x_2 = 2^3 = 8\\)." },
+      { q: "Biết phương trình \\(3^x \\cdot 2^x = 216\\) có nghiệm \\(x\\). Giá trị của \\(x\\) là:", ans: 3, exp: "\\(6^x = 216 = 6^3 \\Rightarrow x = 3\\)." },
+      { q: "Một dung dịch có nồng độ \\([H^+] = 0.001\\) mol/L. Độ pH của dung dịch này bằng bao nhiêu?", ans: 3, exp: "\\(\\text{pH} = -\\log(10^{-3}) = 3\\)." }
+    ];
+
+    /* ==================== RENDERING FUNCTIONS ==================== */
+    function renderWarmup() {
+      const c = document.getElementById('warmupContainer');
+      if (!c) return;
+      c.innerHTML = WARMUPS.map((w, idx) => `
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 14px;">
+          <div style="font-weight: 700; color: #fff; font-size: 0.95rem; margin-bottom: 12px;">Câu ${idx + 1}: ${w.q}</div>
+          <div class="options-grid">
+            ${w.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="warmup_opt_${idx}_${oIdx}" onclick="selectWarmup(${idx}, ${oIdx})">
+                <strong style="color: var(--gold-light);">${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="warmup_fb_${idx}" class="feedback-box"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderUnits() {
+      const c = document.getElementById('unitsContainer');
+      if (!c) return;
+      c.innerHTML = UNITS.map((u, uIdx) => `
+        <div class="royal-card" id="unit_card_${u.id}">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">${u.id}</span> ${u.title}</h2>
+          </div>
+          <p style="font-size: 0.92rem; color: var(--text-main); margin-bottom: 14px; line-height: 1.7;">${u.theory}</p>
+          <div class="formula-box">
+            <div class="formula-title">CÔNG THỨC TRỌNG TÂM</div>
+            <div class="formula-content">${u.formula}</div>
+          </div>
+
+          <div style="margin-top: 20px;">
+            <h4 style="color: var(--gold-light); font-size: 0.95rem; margin-bottom: 12px;">📌 4 Ví Dụ Minh Họa Chi Tiết:</h4>
+            ${u.examples.map((ex, exIdx) => `
+              <div class="example-card">
+                <div class="example-title">Ví dụ ${u.id}.${exIdx + 1}: ${ex.q}</div>
+                <button class="btn-toggle-solution" onclick="toggleSolution('sol_${u.id}_${exIdx}')">👁️ Xem lời giải chi tiết</button>
+                <div id="sol_${u.id}_${exIdx}" class="solution-body">${ex.a}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="qc-block">
+            <span class="qc-badge">⚡ Quick Check Đơn Vị ${u.id} (5 Câu Tương Tác)</span>
+            ${u.checks.map((ck, ckIdx) => `
+              <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.05);">
+                <div style="font-size: 0.88rem; font-weight: 700; color: #fff;">Câu ${u.id}.${ckIdx + 1}: ${ck.q}</div>
+                <div class="options-grid">
+                  ${ck.opts.map((opt, oIdx) => `
+                    <button class="opt-btn" id="qc_opt_${u.id}_${ckIdx}_${oIdx}" onclick="selectQC(${u.id}, ${ckIdx}, ${oIdx})">
+                      <strong style="color: var(--gold-light);">${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+                    </button>
+                  `).join('')}
+                </div>
+                <div id="qc_fb_${u.id}_${ckIdx}" class="feedback-box"></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPractice() {
+      const c = document.getElementById('practiceContainer');
+      if (!c) return;
+      c.innerHTML = PRACTICE.map((p, idx) => `
+        <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px;">
+          <div style="font-weight: 700; color: #fff; font-size: 0.95rem; margin-bottom: 12px;">Câu ${idx + 1}: ${p.q}</div>
+          <div class="options-grid">
+            ${p.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="prac_opt_${idx}_${oIdx}" onclick="selectPractice(${idx}, ${oIdx})">
+                <strong style="color: var(--gold-light);">${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="prac_fb_${idx}" class="feedback-box"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderQuiz() {
+      // MC
+      const mc = document.getElementById('quizMCContainer');
+      if (mc) {
+        mc.innerHTML = QUIZ_MC.map((q, idx) => `
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; margin-bottom: 12px;">
+            <div style="font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 8px;">Câu ${idx + 1}: ${q.q}</div>
+            <div class="options-grid">
+              ${q.opts.map((opt, oIdx) => `
+                <button class="opt-btn" id="qz_mc_${idx}_${oIdx}" onclick="selectQuizMC(${idx}, ${oIdx})">
+                  <strong style="color: var(--gold-light);">${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // TF
+      const tf = document.getElementById('quizTFContainer');
+      if (tf) {
+        tf.innerHTML = QUIZ_TF.map((t, qIdx) => `
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px;">
+            <div style="font-size: 0.92rem; font-weight: 700; color: #fff; margin-bottom: 12px;">Câu ${qIdx + 1}: ${t.text}</div>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              ${t.items.map((it, itIdx) => `
+                <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: var(--radius-sm);">
+                  <span style="font-size: 0.88rem; color: #e2e8f0; flex: 1;">${it.label}</span>
+                  <div style="display: flex; gap: 8px; margin-left: 12px;">
+                    <button class="opt-btn" style="padding: 4px 12px; font-size: 0.78rem;" id="qz_tf_${qIdx}_${itIdx}_T" onclick="selectQuizTF(${qIdx}, ${itIdx}, true)">Đúng</button>
+                    <button class="opt-btn" style="padding: 4px 12px; font-size: 0.78rem;" id="qz_tf_${qIdx}_${itIdx}_F" onclick="selectQuizTF(${qIdx}, ${itIdx}, false)">Sai</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // SA
+      const sa = document.getElementById('quizSAContainer');
+      if (sa) {
+        sa.innerHTML = QUIZ_SA.map((s, idx) => `
+          <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin-bottom: 14px;">
+            <div style="font-size: 0.9rem; font-weight: 700; color: #fff; margin-bottom: 10px;">Câu ${idx + 1}: ${s.q}</div>
+            <div style="display: flex; gap: 10px; max-width: 320px;">
+              <input type="text" class="lux-input" id="qz_sa_${idx}" placeholder="Nhập đáp số (số thực)..." onchange="saveQuizSA(${idx}, this.value)">
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* ==================== MATH LAB ENGINE ==================== */
+    function updateExpLogLab() {
+      const type = document.getElementById('funcType').value;
+      const base = parseFloat(document.getElementById('sliderBase').value);
+      const m = parseFloat(document.getElementById('sliderM').value);
+
+      document.getElementById('valBase').innerText = base.toFixed(1);
+      document.getElementById('valM').innerText = m.toFixed(1);
+
+      const canvas = document.getElementById('expLogCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cw = canvas.width, ch = canvas.height;
+      ctx.clearRect(0, 0, cw, ch);
+
+      const ox = cw / 2, oy = ch / 2;
+      const scaleX = 40, scaleY = 30;
+
+      // Trục tọa độ
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(ox, 10); ctx.lineTo(ox, ch - 10);
+      ctx.moveTo(10, oy); ctx.lineTo(cw - 10, oy);
+      ctx.stroke();
+
+      // Vẽ đồ thị hàm số
+      ctx.strokeStyle = '#00f2fe';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+
+      if (type === 'exp') {
+        let first = true;
+        for (let px = 20; px <= cw - 20; px += 2) {
+          const x = (px - ox) / scaleX;
+          const y = Math.pow(base, x);
+          const py = oy - y * scaleY;
+          if (py >= 10 && py <= ch - 10) {
+            if (first) { ctx.moveTo(px, py); first = false; }
+            else { ctx.lineTo(px, py); }
+          }
+        }
+      } else {
+        let first = true;
+        for (let px = ox + 1; px <= cw - 20; px += 2) {
+          const x = (px - ox) / scaleX;
+          if (x > 0.05) {
+            const y = Math.log(x) / Math.log(base);
+            const py = oy - y * scaleY;
+            if (py >= 10 && py <= ch - 10) {
+              if (first) { ctx.moveTo(px, py); first = false; }
+              else { ctx.lineTo(px, py); }
+            }
+          }
+        }
+      }
+      ctx.stroke();
+
+      // Vẽ đường thẳng y = m
+      const lineY = oy - m * scaleY;
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(20, lineY); ctx.lineTo(cw - 20, lineY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#f43f5e';
+      ctx.font = '11px Outfit';
+      ctx.fillText(`y = ${m.toFixed(1)}`, cw - 70, lineY - 6);
+
+      // Giao điểm
+      let root = null;
+      if (type === 'exp') {
+        if (m > 0) root = Math.log(m) / Math.log(base);
+      } else {
+        root = Math.pow(base, m);
+      }
+
+      let infoText = '';
+      if (root !== null && !isNaN(root) && isFinite(root)) {
+        const interX = ox + root * scaleX;
+        const interY = lineY;
+        if (interX >= 20 && interX <= cw - 20 && interY >= 10 && interY <= ch - 10) {
+          ctx.fillStyle = '#ffd559';
+          ctx.beginPath();
+          ctx.arc(interX, interY, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        infoText = `⚡ Giao điểm: <strong>x = ${root.toFixed(3)}</strong> | Số nghiệm: <strong>1 nghiệm thực</strong>`;
+      } else {
+        infoText = `⚡ Đường thẳng không cắt đồ thị (m ≤ 0) | Số nghiệm: <strong>0 nghiệm</strong> (Vô nghiệm)`;
+      }
+
+      document.getElementById('labExpStats').innerHTML = infoText;
+      if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+    }
+
+    /* ==================== INTERACTION LOGIC ==================== */
+function toggleSolution(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function selectWarmup(idx, optIdx) {
+      state.warmupAnswers[idx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`warmup_opt_${idx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === optIdx);
+      }
+      saveState(); updateProgress();
+    }
+
+    function submitWarmup() {
+      let correctCount = 0;
+      WARMUPS.forEach((w, idx) => {
+        const userAns = state.warmupAnswers[idx];
+        const fb = document.getElementById(`warmup_fb_${idx}`);
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`warmup_opt_${idx}_${i}`);
+          if (btn) {
+            btn.classList.remove('correct', 'wrong');
+            if (i === w.ans) btn.classList.add('correct');
+            else if (i === userAns) btn.classList.add('wrong');
+          }
+        }
+        if (userAns === w.ans) {
+          correctCount++;
+          if (fb) { fb.className = 'feedback-box correct'; fb.innerHTML = `<strong>Chính xác!</strong> ${w.exp}`; }
+        } else {
+          if (fb) { fb.className = 'feedback-box wrong'; fb.innerHTML = `<strong>Chưa đúng!</strong> ${w.exp}`; }
+        }
+      });
+      document.getElementById('badgeWarmup').innerText = `${correctCount}/8`;
+      document.getElementById('sumWarmup').innerText = `${correctCount}/8`;
+      confettiCelebration(); saveState(); updateProgress();
+      if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+    }
+
+    function selectQC(uId, ckIdx, optIdx) {
+      const key = `${uId}_${ckIdx}`;
+      state.learnChecks[key] = optIdx;
+      const ck = UNITS[uId - 1].checks[ckIdx];
+      const fb = document.getElementById(`qc_fb_${uId}_${ckIdx}`);
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qc_opt_${uId}_${ckIdx}_${i}`);
+        if (btn) {
+          btn.classList.remove('correct', 'wrong', 'selected');
+          if (i === ck.ans) btn.classList.add('correct');
+          else if (i === optIdx) btn.classList.add('wrong');
+        }
+      }
+
+      if (optIdx === ck.ans) {
+        if (fb) { fb.className = 'feedback-box correct'; fb.innerHTML = `<strong>Chính xác!</strong> ${ck.exp}`; }
+      } else {
+        if (fb) { fb.className = 'feedback-box wrong'; fb.innerHTML = `<strong>Chưa đúng!</strong> ${ck.exp}`; }
+      }
+      saveState(); updateProgress();
+      if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+    }
+
+    function selectPractice(idx, optIdx) {
+      state.practiceAnswers[idx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`prac_opt_${idx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === optIdx);
+      }
+      saveState(); updateProgress();
+    }
+
+    function submitPractice() {
+      let correct = 0;
+      PRACTICE.forEach((p, idx) => {
+        const userAns = state.practiceAnswers[idx];
+        const fb = document.getElementById(`prac_fb_${idx}`);
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`prac_opt_${idx}_${i}`);
+          if (btn) {
+            btn.classList.remove('correct', 'wrong');
+            if (i === p.ans) btn.classList.add('correct');
+            else if (i === userAns) btn.classList.add('wrong');
+          }
+        }
+        if (userAns === p.ans) {
+          correct++;
+          if (fb) { fb.className = 'feedback-box correct'; fb.innerHTML = `<strong>Chính xác!</strong> ${p.exp}`; }
+        } else {
+          if (fb) { fb.className = 'feedback-box wrong'; fb.innerHTML = `<strong>Chưa chính xác!</strong> ${p.exp}`; }
+        }
+      });
+      document.getElementById('badgePractice').innerText = `${correct}/12`;
+      document.getElementById('sumPractice').innerText = `${correct}/12`;
+      confettiCelebration(); saveState(); updateProgress();
+      if (window.MathJax && window.MathJax.typesetPromise) MathJax.typesetPromise();
+    }
+
+    function selectQuizMC(idx, optIdx) {
+      state.quizMC[idx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qz_mc_${idx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === optIdx);
+      }
+      saveState();
+    }
+
+    function selectQuizTF(qIdx, itIdx, val) {
+      if (!state.quizTF[qIdx]) state.quizTF[qIdx] = {};
+      state.quizTF[qIdx][itIdx] = val;
+      const btnT = document.getElementById(`qz_tf_${qIdx}_${itIdx}_T`);
+      const btnF = document.getElementById(`qz_tf_${qIdx}_${itIdx}_F`);
+      if (btnT && btnF) {
+        btnT.classList.toggle('selected', val === true);
+        btnF.classList.toggle('selected', val === false);
+      }
+      saveState();
+    }
+
+    function saveQuizSA(idx, val) {
+      state.quizSA[idx] = val.trim();
+      saveState();
+    }
+
+    function submitQuizFinal() {
+      let p1 = 0;
+      QUIZ_MC.forEach((q, i) => { if (state.quizMC[i] === q.ans) p1 += 0.25; });
+
+      let p2 = 0;
+      QUIZ_TF.forEach((tf, i) => {
+        let match = 0;
+        tf.items.forEach((it, j) => {
+          if (state.quizTF[i] && state.quizTF[i][j] === it.ans) match++;
+        });
+        if (match === 1) p2 += 0.1;
+        else if (match === 2) p2 += 0.25;
+        else if (match === 3) p2 += 0.5;
+        else if (match === 4) p2 += 1.0;
+      });
+
+      let p3 = 0;
+      QUIZ_SA.forEach((sa, i) => {
+        const uVal = parseFloat(state.quizSA[i]);
+        if (!isNaN(uVal) && Math.abs(uVal - sa.ans) < 0.1) p3 += 0.5;
+      });
+
+      const total = Math.min(10.0, Math.round((p1 + p2 + p3) * 100) / 100);
+      document.getElementById('badgeQuiz').innerText = `${total.toFixed(2)}đ`;
+      document.getElementById('sumQuiz').innerText = `${total.toFixed(2)} / 10.0`;
+
+      alert(`Chúc mừng bạn đã hoàn thành bài kiểm tra Chuyên đề 22! Điểm số: ${total.toFixed(2)} / 10.0`);
+      confettiCelebration();
+      switchTab('summary');
+      saveState();
+      updateProgress();
+    }
+
+    function startQuizTimer() {
+      if (state.quizTimerId) return;
+      state.quizTimerId = setInterval(() => {
+        if (state.quizTimeLeft > 0) {
+          state.quizTimeLeft--;
+          const m = Math.floor(state.quizTimeLeft / 60);
+          const s = state.quizTimeLeft % 60;
+          document.getElementById('quizTimer').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        } else {
+          clearInterval(state.quizTimerId);
+          submitQuizFinal();
+        }
+      }, 1000);
+    }
+
+    function confettiCelebration() {
+      if (window.confetti) confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    }
+
+    function saveProfile() {
+      state.profile.name = document.getElementById('studentName').value;
+      state.profile.class = document.getElementById('studentClass').value;
+      saveState(); alert('Đã lưu thông tin học viên thành công!');
+    }
+
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+          if (state.profile) {
+            document.getElementById('studentName').value = state.profile.name || '';
+            document.getElementById('studentClass').value = state.profile.class || '';
+          }
+        } catch (e) { console.error(e); }
+      }
+    }
+
+    function updateProgress() {
+      const warmupDone = Object.keys(state.warmupAnswers).length;
+      const qcDone = Object.keys(state.learnChecks).length;
+      const pracDone = Object.keys(state.practiceAnswers).length;
+
+      const totalItems = 8 + 40 + 12;
+      const current = warmupDone + qcDone + pracDone;
+      const pct = Math.min(100, Math.round((current / totalItems) * 100));
+
+      document.getElementById('sideProgressBar').style.width = `${pct}%`;
+      document.getElementById('sideProgressText').innerText = `${pct}%`;
+      document.getElementById('badgeLearn').innerText = `${Math.floor(qcDone / 5)}/8 ĐV`;
+
+      let rank = '🌱 Tập Sự';
+      if (pct >= 90) rank = '👑 Thủ Khoa Phương Trình';
+      else if (pct >= 70) rank = '💎 Cao Thủ Phương Trình';
+      else if (pct >= 40) rank = '⚡ Tinh Anh Phương Trình';
+      document.getElementById('sideProgressRank').innerHTML = `<span>${rank}</span>`;
+    }
+
+    function resetAllProgress() {
+      if (confirm('Bạn có chắc chắn muốn đặt lại toàn bộ tiến độ của Chuyên đề 22?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    function syncToGoogleSheets() {
+      const payload = {
+        studentName: state.profile.name,
+        studentClass: state.profile.class,
+        lesson: "Chuyên đề 22: Phương trình Mũ & Phương trình Logarit",
+        warmup: document.getElementById('sumWarmup').innerText,
+        qc: document.getElementById('sumLearn').innerText,
+        practice: document.getElementById('sumPractice').innerText,
+        quizScore: document.getElementById('sumQuiz').innerText,
+        timestamp: new Date().toLocaleString('vi-VN')
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        alert('Đã gửi dữ liệu kết quả học tập thành công lên hệ thống Giáo viên!');
+      }).catch(err => {
+        alert('Lỗi kết nối. Vui lòng thử lại sau!');
+      });
+    }
+
+    window.fitMath = function() {
+      document.querySelectorAll('mjx-container').forEach(el => {
+        if (el.scrollWidth > el.clientWidth) {
+          el.style.overflowX = 'auto';
+          el.style.display = 'block';
+        }
+      });
+    };
+
+    // INITIALIZATION
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWarmup();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      loadState();
+      updateProgress();
+      updateExpLogLab();
+    });
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

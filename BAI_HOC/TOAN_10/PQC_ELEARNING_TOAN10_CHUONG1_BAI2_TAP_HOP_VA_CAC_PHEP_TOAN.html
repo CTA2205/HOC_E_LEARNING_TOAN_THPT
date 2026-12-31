@@ -1,0 +1,1322 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>BÀI 2: TẬP HỢP VÀ CÁC PHÉP TOÁN TRÊN TẬP HỢP • TOÁN 10 • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.studentbar{
+  position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:9px 18px;background:rgba(5,17,30,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid #29485f;font-size:13px
+}
+.studentbar .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+.studentbar button{border:1px solid #345a74;background:#0c2238;color:#dff5ff;border-radius:9px;padding:7px 10px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:13px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15.5px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:14px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+.qa-pass{color:#54e3b4;font-weight:800}
+.qa-fail{color:#ff8095;font-weight:800}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+
+/* === INTERACTIVE SELECTION & OPTION STYLES (MASTER TEMPLATE V4 STANDARD) === */
+.option{transition:all .18s ease}
+.option:hover{background:#0d2944;border-color:#4895c9;transform:translateY(-1px)}
+.option:has(input:checked),
+.option.selected,
+.opt.selected,
+.opt-item.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  box-shadow:0 0 12px rgba(80,220,250,.25)!important
+}
+.option:has(input:checked) .letter,
+.option.selected .letter,
+.opt.selected .letter,
+.opt-item.selected .letter{
+  background:#1cb2d4!important;
+  color:#03141f!important;
+  border-color:#7be8ff!important;
+  font-weight:950!important
+}
+.tf-choices label, .tf-row label, .tf-btns button, .tf-btn{
+  transition:all .18s ease;cursor:pointer
+}
+.tf-choices label:hover, .tf-row label:hover, .tf-btns button:hover, .tf-btn:hover{
+  border-color:#4895c9;background:#0d2944
+}
+.tf-choices label:has(input:checked),
+.tf-row label:has(input:checked),
+.tf-btns button.active,
+.tf-btn.active,
+.tf-btn.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  color:#55e6ff!important;
+  font-weight:800!important;
+  box-shadow:0 0 10px rgba(80,220,250,.22)!important
+}
+
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR (TINH GỌN 100% CHO HỌC SINH) -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900;display:flex;align-items:center;gap:4px">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TOÁN 10 • HỌC KỲ I</div>
+      <div class="course-meta">CHƯƠNG I: MỆNH ĐỀ VÀ TẬP HỢP<br><b style="color:#fff">TẬP HỢP VÀ CÁC PHÉP TOÁN TRÊN TẬP HỢP</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ BÀI HỌC</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC BÀI HỌC</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động thực tế</span>
+          <span class="toc-status" id="st_warmup">8 câu hỏi dự đoán</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập tương tác</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG I • TOÁN 10 • HỌC KỲ I</div>
+          <div class="lesson-num-line">BÀI 2</div>
+          <h1 class="lesson-title-line">TẬP HỢP VÀ CÁC PHÉP TOÁN TRÊN TẬP HỢP</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 11A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường PT Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu bài học</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+                          <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 1</span><span class="goal-icon">🎯</span></div>
+              <p class="goal-text">Nhận biết các khái niệm, định nghĩa và tính chất trọng tâm của TẬP HỢP VÀ CÁC PHÉP TOÁN TRÊN TẬP HỢP.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 2</span><span class="goal-icon">⚡</span></div>
+              <p class="goal-text">Hiểu và áp dụng thành thạo các định lý, công thức và quy tắc toán học cốt lõi.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 3</span><span class="goal-icon">📐</span></div>
+              <p class="goal-text">Biến đổi, tính toán, rút gọn và giải quyết bài toán với độ chính xác cao.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 4</span><span class="goal-icon">🚀</span></div>
+              <p class="goal-text">Vận dụng linh hoạt giải quyết các bài toán thực tế và đề thi chuẩn Bộ GD&ĐT.</p>
+            </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành bài học</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Dự đoán tình huống</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống thực tế dưới đây để kích hoạt tư duy trước khi vào bài mới.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+                <div class="panel">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+            <span style="font-size:24px">🧪</span>
+            <h2 style="margin:0">Interactive Math Lab: Khám Phá Trực Quan</h2>
+          </div>
+          <p class="muted">Mô phỏng toán học trực quan giúp hình thành trực giác và nắm vững bản chất kiến thức TẬP HỢP VÀ CÁC PHÉP TOÁN TRÊN TẬP HỢP.</p>
+          <div class="card" style="background:#061424;border:1px solid #1f4669;padding:18px;text-align:center">
+            <div style="color:var(--cyan);font-weight:900;font-size:16px;margin-bottom:8px">💡 TRỌNG TÂM KHÁM PHÁ KIẾN THỨC</div>
+            <div style="color:#d5e8f5;font-size:14.5px;line-height:1.6">Khám phá chi tiết 8 đơn vị kiến thức bên dưới với 32 ví dụ mẫu và 40 câu hỏi kiểm tra nhanh để làm chủ hoàn toàn bài học!</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, 4 ví dụ step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để mở khóa hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm 4 lựa chọn được phân bổ theo các mức độ Nhận biết, Thông hiểu và Vận dụng.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Chuẩn cấu trúc Đề thi Tốt nghiệp THPT mới của Bộ GD&ĐT (Phần I: 3.0đ • Phần II: 4.0đ • Phần III: 3.0đ).</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+
+          <!-- PHẦN I -->
+          <div id="quizP1Sec">
+            <!-- PHẦN II -->
+          <div id="quizP2Sec">
+            <!-- PHẦN III -->
+          <div id="quizP3Sec">
+            <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+          </div>
+
+          <!-- PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • 2 ý = 0.25đ • 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+          </div>
+
+          <!-- PHẦN III: TRẢ LỜI NGẮN -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+          </div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại bài học</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+/* ==================== MATHJAX RENDER HELPER (MASTER TEMPLATE V4) ==================== */
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  } else if (window.MathJax && MathJax.typeset) {
+    try { MathJax.typeset(el ? [el] : undefined); } catch(e){}
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+/* ==================== NAVIGATION & INTERACTION ==================== */
+function goTab(id){
+  if(!id) return;
+  const cleanId = id.replace(/^tab-/, '');
+
+  // 1. Update Tabs navigation
+  document.querySelectorAll('.tabs button, #tabs button').forEach(b => {
+    const tabKey = (b.dataset.tab || '').replace(/^tab-/, '');
+    b.classList.toggle('active', tabKey === cleanId);
+  });
+
+  // 2. Update Sections
+  document.querySelectorAll('.section, .tab-content').forEach(s => {
+    const sId = (s.id || '').replace(/^tab-/, '');
+    const isTarget = (sId === cleanId);
+    s.style.display = isTarget ? 'block' : 'none';
+    s.classList.toggle('active', isTarget);
+    s.classList.toggle('hidden', !isTarget);
+  });
+
+  // 3. Update Sidebar TOC
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + cleanId) || document.getElementById('toc_tab-' + cleanId);
+  if(activeToc) activeToc.classList.add('active');
+
+  // 4. Callbacks
+  if(cleanId === 'learn'){
+    if(typeof updateLab === 'function') setTimeout(updateLab, 40);
+    if(typeof updateMathLab === 'function') setTimeout(updateMathLab, 40);
+  }
+  if(cleanId === 'summary'){
+    if(typeof renderSummary === 'function') renderSummary();
+    if(typeof updateSummary === 'function') updateSummary();
+  }
+
+  // 5. Responsive smooth scroll
+  if(window.innerWidth <= 1024){
+    const mainEl = document.querySelector('.sticky-hero-nav') || document.querySelector('.main') || document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    if(mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 6. Typeset MathJax
+  setTimeout(() => {
+    const targetSection = document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    typeset(targetSection);
+  }, 40);
+}
+
+// Global aliases for compatibility
+window.goTab = goTab;
+window.switchTab = goTab;
+
+// Global Delegated Radio/Checkbox state synchronizer
+document.addEventListener('change', function(e) {
+  if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox') && e.target.name) {
+    var groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(r) {
+      var opt = r.closest('.option, .tf-pill, .tf-choices label, .tf-row label, .opt-item');
+      if (opt) {
+        opt.classList.toggle('selected', r.checked);
+        if (r.value === '1') opt.classList.toggle('tf-true', r.checked);
+        if (r.value === '0') opt.classList.toggle('tf-false', r.checked);
+      }
+    });
+  }
+});
+
+function filterQuiz(part){
+  document.querySelectorAll('.quiz-subnav .btn-compact').forEach(b => {
+    b.classList.remove('active', 'primary');
+    b.classList.add('secondary');
+  });
+  const targetBtn = document.getElementById(part === 'all' ? 'btnQzAll' : (part === 'p1' ? 'btnQzP1' : (part === 'p2' ? 'btnQzP2' : 'btnQzP3')));
+  if(targetBtn){
+    targetBtn.classList.remove('secondary');
+    targetBtn.classList.add('primary', 'active');
+  }
+
+  const p1 = document.getElementById('quizP1Sec') || document.getElementById('quizPart1Wrap') || document.getElementById('quizPart1List') || document.getElementById('quizP1Box');
+  const p2 = document.getElementById('quizP2Sec') || document.getElementById('quizPart2Wrap') || document.getElementById('quizPart2List') || document.getElementById('quizP2Box');
+  const p3 = document.getElementById('quizP3Sec') || document.getElementById('quizPart3Wrap') || document.getElementById('quizPart3List') || document.getElementById('quizP3Box');
+  if(!p1 || !p2 || !p3) return;
+
+  const el1 = p1.closest('#quizP1Sec') || (p1.id === 'quizP1Sec' ? p1 : p1.closest('.card') || p1);
+  const el2 = p2.closest('#quizP2Sec') || (p2.id === 'quizP2Sec' ? p2 : p2.closest('.card') || p2);
+  const el3 = p3.closest('#quizP3Sec') || (p3.id === 'quizP3Sec' ? p3 : p3.closest('.card') || p3);
+
+  if(part === 'all'){
+    el1.style.display = 'block';
+    el2.style.display = 'block';
+    el3.style.display = 'block';
+  } else if(part === 'p1'){
+    el1.style.display = 'block';
+    el2.style.display = 'none';
+    el3.style.display = 'none';
+    el1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p2'){
+    el1.style.display = 'none';
+    el2.style.display = 'block';
+    el3.style.display = 'none';
+    el2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p3'){
+    el1.style.display = 'none';
+    el2.style.display = 'none';
+    el3.style.display = 'block';
+    el3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  typeset(document.getElementById('quiz') || document.getElementById('tab-quiz'));
+}
+
+
+
+const STORAGE = {
+  profile: 'pqc_t10_c1_b02_profile',
+  warmup: 'pqc_t10_c1_b02_warmup',
+  units: 'pqc_t10_c1_b02_units',
+  practice: 'pqc_t10_c1_b02_practice',
+  quiz: 'pqc_t10_c1_b02_quiz'
+};
+
+const WARMUPS = [{"q":"Ký hiệu \\(x \\in A\\) có nghĩa là:","o":["x thuộc tập hợp A","x không thuộc A","A là tập con của x","x chứa tập A"],"a":0,"e":"\\(x \\in A\\) biểu thị x là một phần tử của tập hợp A."},{"q":"Tập hợp rỗng được ký hiệu là:","o":["\\(\\emptyset\\)","\\(\\{0\\}\\)","\\(\\{\\emptyset\\}\\)","\\(\\mathbb{R}\\)"],"a":0,"e":"\\(\\emptyset\\) là tập hợp không chứa bất kỳ phần tử nào."},{"q":"Tập hợp \\(A = \\{x \\in \\mathbb{N} \\mid x \u003c 4\\}\\) gồm các phần tử:","o":["\\(\\{0, 1, 2, 3\\}\\)","\\(\\{1, 2, 3, 4\\}\\)","\\(\\{1, 2, 3\\}\\)","\\(\\{0, 1, 2, 3, 4\\}\\)"],"a":0,"e":"Các số tự nhiên nhỏ hơn 4 là 0, 1, 2, 3."},{"q":"Giao của hai tập hợp A và B (\\(A \\cap B\\)) là tập hợp các phần tử:","o":["Thuộc cả A và B","Thuộc A hoặc thuộc B","Thuộc A nhưng không thuộc B","Chỉ thuộc B"],"a":0,"e":"\\(A \\cap B = \\{x \\mid x \\in A \\text{ và } x \\in B\\}\\)."},{"q":"Hợp của hai tập hợp A và B (\\(A \\cup B\\)) là tập hợp các phần tử:","o":["Thuộc A hoặc thuộc B","Thuộc cả A và B","Thuộc A nhưng không thuộc B","Không thuộc A và B"],"a":0,"e":"\\(A \\cup B = \\{x \\mid x \\in A \\text{ hoặc } x \\in B\\}\\)."},{"q":"Hiệu của hai tập hợp \\(A \\setminus B\\) là tập hợp gồm các phần tử:","o":["Thuộc A nhưng không thuộc B","Thuộc B nhưng không thuộc A","Thuộc cả A và B","Không thuộc A"],"a":0,"e":"\\(A \\setminus B = \\{x \\mid x \\in A \\text{ và } x \\notin B\\}\\)."},{"q":"Khoảng \\((a; b)\\) trên trục số thực được biểu diễn là:","o":["Tập hợp \\(\\{x \\in \\mathbb{R} \\mid a \u003c x \u003c b\\}\\)","Tập hợp \\(\\{x \\in \\mathbb{R} \\mid a \\le x \\le b\\}\\)","Tập hợp \\(\\{x \\in \\mathbb{R} \\mid a \\le x \u003c b\\}\\)","Tập hợp \\(\\{x \\in \\mathbb{R} \\mid a \u003c x \\le b\\}\\)"],"a":0,"e":"Khoảng \\((a; b)\\) không lấy 2 đầu mút a và b."},{"q":"Số tập con của tập hợp có n phần tử là:","o":["\\(2^n\\)","\\(2n\\)","\\(n^2\\)","\\(n!\\)"],"a":0,"e":"Tập hợp có n phần tử có tất cả \\(2^n\\) tập con."}];
+const UNITS = [{"title":"Khái Niệm Tập Hợp \u0026 Cách Xác Định","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Tập hợp:\u003c/b\u003e Là khái niệm cơ bản. Phần tử \\(a\\) thuộc \\(A\\) ký hiệu \\(a \\in A\\), không thuộc ký hiệu \\(a \\notin A\\).\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Cách xác định tập hợp:\u003c/b\u003e\u003cbr\u003e• Liệt kê các phần tử: \\(A = \\{a_1, a_2, \\dots\\}\\).\u003cbr\u003e• Chỉ ra tính chất đặc trưng: \\(A = \\{x \\in X \\mid P(x)\\}\\).\u003c/p\u003e","formula":"\\[ a \\in A \\quad \\text{hoặc} \\quad a \\notin A; \\quad A = \\{x \\in X \\mid P(x)\\} \\]","note":"Mỗi phần tử trong tập hợp chỉ được viết một lần duy nhất.","ex":[["Ví dụ 1: Liệt kê phần tử","Tập hợp nghiệm của \\(x^2 - 5x + 6 = 0\\) là \\(A = \\{2, 3\\}\\)."],["Ví dụ 2: Nêu tính chất đặc trưng","Tập hợp \\(B = \\{1, 3, 5, 7, 9\\}\\) viết dưới dạng đặc trưng là \\(B = \\{x \\in \\mathbb{N} \\mid x \\text{ lẻ}, x \u003c 10\\}\\)."],["Ví dụ 3: Tập rỗng","Tập hợp \\(C = \\{x \\in \\mathbb{R} \\mid x^2 + 1 = 0\\} = \\emptyset\\) vì phương trình vô nghiệm."],["Ví dụ 4: Tập số tự nhiên, nguyên, hữu tỉ","Số 0 là số tự nhiên (\\(0 \\in \\mathbb{N}\\)), \\(-\\frac{3}{4} \\in \\mathbb{Q}\\), \\(\\sqrt{2} \\notin \\mathbb{Q}\\)."]],"checks":[{"q":"Tập hợp \\(A = \\{x \\in \\mathbb{Z} \\mid |x| \\le 2\\}\\) có bao nhiêu phần tử?","o":["5","4","3","2"],"a":0,"e":"x thuộc {-2, -1, 0, 1, 2} có 5 phần tử."},{"q":"Khẳng định nào sau đây là SAI?","o":["\\(\\sqrt{3} \\in \\mathbb{Q}\\)","\\(0 \\in \\mathbb{N}\\)","\\(-5 \\in \\mathbb{Z}\\)","\\(\\frac{2}{3} \\in \\mathbb{R}\\)"],"a":0,"e":"\\(\\sqrt{3}\\) là số vô tỉ nên không thuộc Q."},{"q":"Viết tập hợp \\(A = \\{1, 4, 9, 16, 25\\}\\) bằng tính chất đặc trưng:","o":["\\(A = \\{n^2 \\mid n \\in \\mathbb{N}^*, n \\le 5\\}\\)","\\(A = \\{2n \\mid n \\in \\mathbb{N}^*, n \\le 5\\}\\)","\\(A = \\{n^3 \\mid n \\in \\mathbb{N}^*, n \\le 5\\}\\)","\\(A = \\{n+3 \\mid n \\in \\mathbb{N}^*, n \\le 5\\}\\)"],"a":0,"e":"Các phần tử là bình phương của 1, 2, 3, 4, 5."},{"q":"Tập hợp \\(S = \\{x \\in \\mathbb{R} \\mid x^2 - 4x + 4 = 0\\}\\) là:","o":["\\(\\{2\\}\\)","\\(\\{2, -2\\}\\)","\\(\\emptyset\\)","\\(\\{-2\\}\\)"],"a":0,"e":"(x-2)^2 = 0 \u003c=\u003e x = 2."},{"q":"Phần tử nào sau đây thuộc tập \\(B = \\{x \\in \\mathbb{N} \\mid 2x + 1 \\le 9\\}\\)?","o":["3","5","6","10"],"a":0,"e":"2(3)+1 = 7 \u003c= 9."}]},{"title":"Tập Hợp Con \u0026 Hai Tập Hợp Bằng Nhau","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Tập con:\u003c/b\u003e Nếu mọi phần tử của \\(A\\) đều là phần tử của \\(B\\) thì \\(A \\subset B\\).\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Tính chất:\u003c/b\u003e \\(\\emptyset \\subset A\\) và \\(A \\subset A\\) với mọi tập hợp \\(A\\).\u003c/p\u003e\u003cp\u003e\u003cb\u003e3. Hai tập bằng nhau:\u003c/b\u003e \\(A = B \\Leftrightarrow (A \\subset B \\text{ và } B \\subset A)\\).\u003c/p\u003e","formula":"\\[ A \\subset B \\Leftrightarrow (\\forall x \\in A \\Rightarrow x \\in B); \\quad A = B \\Leftrightarrow (\\forall x, x \\in A \\Leftrightarrow x \\in B) \\]","note":"Số tập con của tập n phần tử là 2^n. Số tập con thực sự là 2^n - 1.","ex":[["Ví dụ 1: Tìm các tập con","Tập \\(A = \\{1, 2\\}\\) có 4 tập con là: \\(\\emptyset, \\{1\\}, \\{2\\}, \\{1, 2\\}\\)."],["Ví dụ 2: Chứng minh hai tập bằng nhau","Tập ước tự nhiên của 6 là \\(A = \\{1, 2, 3, 6\\}\\). Tập nghiệm dương của \\((x-1)(x-2)(x-3)(x-6)=0\\) là \\(B = \\{1, 2, 3, 6\\}\\). Do đó \\(A = B\\)."],["Ví dụ 3: Quan hệ bao hàm tập số","\\(\\mathbb{N} \\subset \\mathbb{Z} \\subset \\mathbb{Q} \\subset \\mathbb{R}\\)."],["Ví dụ 4: Tập con có k phần tử","Số tập con có 2 phần tử của tập 4 phần tử là \\(C_4^2 = 6\\)."]],"checks":[{"q":"Tập hợp \\(A = \\{a, b, c\\}\\) có tất cả bao nhiêu tập con?","o":["8","6","4","3"],"a":0,"e":"\\(2^3 = 8\\) tập con."},{"q":"Khẳng định nào sau đây là ĐÚNG?","o":["\\(\\emptyset \\subset A, \\forall A\\)","\\(\\{a\\} \\in \\{a, b\\}\\)","\\(a \\subset \\{a, b\\}\\)","\\(\\emptyset \\in A, \\forall A\\)"],"a":0,"e":"Tập rỗng luôn là tập con của mọi tập hợp."},{"q":"Số tập con gồm 2 phần tử của tập \\(X = \\{1, 2, 3, 4\\}\\) là:","o":["6","4","8","12"],"a":0,"e":"Các cặp: {1,2},{1,3},{1,4},{2,3},{2,4},{3,4} -\u003e 6 tập."},{"q":"Cho \\(A = \\{x \\in \\mathbb{R} \\mid x^2 - 1 = 0\\}\\) và \\(B = \\{-1, 1\\}\\). Quan hệ giữa A và B là:","o":["\\(A = B\\)","\\(A \\subset B \\text{ và } A \\ne B\\)","\\(B \\subset A \\text{ và } A \\ne B\\)","\\(A \\cap B = \\emptyset\\)"],"a":0,"e":"A = {-1, 1} = B."},{"q":"Tập hợp nào là tập con của mọi tập hợp?","o":["\\(\\emptyset\\)","\\(\\{0\\}\\)","\\(\\{1\\}\\)","\\(\\mathbb{R}\\)"],"a":0,"e":"Tập rỗng."}]},{"title":"Phép Giao Của Hai Tập Hợp","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003eGiao của hai tập hợp \\(A\\) và \\(B\\), ký hiệu \\(A \\cap B\\), là tập hợp gồm tất cả các phần tử vừa thuộc \\(A\\), vừa thuộc \\(B\\).\u003c/p\u003e","formula":"\\[ A \\cap B = \\{x \\mid x \\in A \\text{ và } x \\in B\\} \\]","note":"Nếu \\(A \\cap B = \\emptyset\\), ta nói A và B là hai tập hợp rời nhau.","ex":[["Ví dụ 1: Giao tập hữu hạn","Cho \\(A = \\{1, 2, 3, 4\\}\\), \\(B = \\{3, 4, 5, 6\\}\\). Khi đó \\(A \\cap B = \\{3, 4\\}\\)."],["Ví dụ 2: Hai tập rời nhau","Cho \\(A = \\{1, 3, 5\\}\\), \\(B = \\{2, 4, 6\\}\\). Khi đó \\(A \\cap B = \\emptyset\\)."],["Ví dụ 3: Giao khoảng trên R","Cho \\(A = (1; 5)\\), \\(B = (3; 7)\\). Khi đó \\(A \\cap B = (3; 5)\\)."],["Ví dụ 4: Tính chất giao","\\(A \\cap A = A\\), \\(A \\cap \\emptyset = \\emptyset\\), \\(A \\cap B = B \\cap A\\)."]],"checks":[{"q":"Cho \\(A = \\{1, 2, 3, 5\\}\\) và \\(B = \\{2, 4, 5, 6\\}\\). Tìm \\(A \\cap B\\):","o":["\\(\\{2, 5\\}\\)","\\(\\{1, 3\\}\\)","\\(\\{4, 6\\}\\)","\\(\\{1, 2, 3, 4, 5, 6\\}\\)"],"a":0,"e":"Phần tử chung là 2 và 5."},{"q":"Giao của tập các số chẵn và tập các số nguyên tố là:","o":["\\(\\{2\\}\\)","\\(\\emptyset\\)","\\(\\{0, 2\\}\\)","\\(\\{2, 4\\}\\)"],"a":0,"e":"Số 2 là số nguyên tố chẵn duy nhất."},{"q":"Cho \\(A = [-2; 3]\\) và \\(B = (1; 5)\\). Khi đó \\(A \\cap B\\) là:","o":["\\((1; 3]\\)","\\([-2; 5)\\)","\\([-2; 1)\\)","\\((3; 5)\\)"],"a":0,"e":"Giao lấy phần chung: 1 \u003c x \u003c= 3 -\u003e (1; 3]."},{"q":"Nếu \\(A \\subset B\\) thì \\(A \\cap B\\) bằng:","o":["A","B","\\(\\emptyset\\)","\\(\\mathbb{R}\\)"],"a":0,"e":"Khi A là con của B thì phần chung chính là A."},{"q":"Cho \\(A = (0; 4)\\) và \\(B = [4; 7)\\). Khi đó \\(A \\cap B\\) bằng:","o":["\\(\\emptyset\\)","\\(\\{4\\}\\)","\\((0; 7)\\)","\\([0; 4]\\)"],"a":0,"e":"A không chứa 4, nên không có phần tử chung."}]},{"title":"Phép Hợp Của Hai Tập Hợp","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003eHợp của hai tập hợp \\(A\\) và \\(B\\), ký hiệu \\(A \\cup B\\), là tập hợp gồm tất cả các phần tử thuộc \\(A\\) hoặc thuộc \\(B\\).\u003c/p\u003e","formula":"\\[ A \\cup B = \\{x \\mid x \\in A \\text{ hoặc } x \\in B\\} \\]","note":"Công thức số phần tử: n(A ∪ B) = n(A) + n(B) - n(A ∩ B).","ex":[["Ví dụ 1: Hợp tập hữu hạn","Cho \\(A = \\{1, 2, 3\\}\\), \\(B = \\{2, 3, 4, 5\\}\\). Khi đó \\(A \\cup B = \\{1, 2, 3, 4, 5\\}\\)."],["Ví dụ 2: Hợp khoảng","Cho \\(A = (-\\infty; 3)\\), \\(B = [1; 6]\\). Khi đó \\(A \\cup B = (-\\infty; 6]\\)."],["Ví dụ 3: Tính chất hợp","\\(A \\cup A = A\\), \\(A \\cup \\emptyset = A\\), \\(A \\cup B = B \\cup A\\)."],["Ví dụ 4: Công thức cộng phần tử","Lớp có 25 bạn giỏi Toán, 20 bạn giỏi Văn, 10 bạn giỏi cả hai môn. Số bạn giỏi ít nhất một môn là: \\(25 + 20 - 10 = 35\\)."]],"checks":[{"q":"Cho \\(A = \\{0, 1, 2\\}\\) và \\(B = \\{2, 3, 4\\}\\). Tìm \\(A \\cup B\\):","o":["\\(\\{0, 1, 2, 3, 4\\}\\)","\\(\\{2\\}\\)","\\(\\{0, 1, 3, 4\\}\\)","\\(\\{0, 1, 2, 2, 3, 4\\}\\)"],"a":0,"e":"Gộp các phần tử, không viết lặp: {0, 1, 2, 3, 4}."},{"q":"Cho \\(A = [-3; 2)\\) và \\(B = (0; 5]\\). Khi đó \\(A \\cup B\\) là:","o":["\\([-3; 5]\\)","\\((0; 2)\\)","\\([-3; 0]\\)","\\([2; 5]\\)"],"a":0,"e":"Hợp phủ từ -3 đến 5 -\u003e [-3; 5]."},{"q":"Nếu \\(A \\subset B\\) thì \\(A \\cup B\\) bằng:","o":["B","A","\\(\\emptyset\\)","\\(\\mathbb{R}\\)"],"a":0,"e":"A là con của B thì hợp bằng B."},{"q":"Lớp có 30 học sinh thích đá bóng, 20 học sinh thích cầu lông, 12 học sinh thích cả hai. Có bao nhiêu bạn thích ít nhất một môn?","o":["38","50","42","26"],"a":0,"e":"30 + 20 - 12 = 38."},{"q":"Hợp của \\((-\\infty; 2]\\) và \\((2; +\\infty)\\) là:","o":["\\(\\mathbb{R}\\)","\\(\\emptyset\\)","\\(\\{2\\}\\)","\\((-\\infty; +\\infty) \\setminus \\{2\\}\\)"],"a":0,"e":"Phủ kín toàn bộ trục số thực R."}]},{"title":"Phép Hiệu \u0026 Phần Bù Của Tập Hợp","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003e\u003cb\u003e1. Phép hiệu:\u003c/b\u003e Hiệu của \\(A\\) và \\(B\\), ký hiệu \\(A \\setminus B\\), gồm các phần tử thuộc \\(A\\) nhưng không thuộc \\(B\\).\u003c/p\u003e\u003cp\u003e\u003cb\u003e2. Phần bù:\u003c/b\u003e Khi \\(A \\subset E\\), hiệu \\(E \\setminus A\\) được gọi là phần bù của \\(A\\) trong \\(E\\), ký hiệu \\(C_E A\\).\u003c/p\u003e","formula":"\\[ A \\setminus B = \\{x \\mid x \\in A \\text{ và } x \\notin B\\}; \\quad C_E A = E \\setminus A \\quad (A \\subset E) \\]","note":"C_R A là phần bù của tập A trên trục số thực R.","ex":[["Ví dụ 1: Phép hiệu","Cho \\(A = \\{1, 2, 3, 4, 5\\}\\), \\(B = \\{3, 5, 7\\}\\). Khi đó \\(A \\setminus B = \\{1, 2, 4\\}\\)."],["Ví dụ 2: Hiệu ngược lại","\\(B \\setminus A = \\{7\\}\\)."],["Ví dụ 3: Phần bù trên R","Cho \\(A = [2; +\\infty)\\). Khi đó \\(C_{\\mathbb{R}} A = \\mathbb{R} \\setminus [2; +\\infty) = (-\\infty; 2)\\)."],["Ví dụ 4: Phần bù của khoảng","Cho \\(B = (-3; 5]\\). Khi đó \\(C_{\\mathbb{R}} B = (-\\infty; -3] \\cup (5; +\\infty)\\)."]],"checks":[{"q":"Cho \\(A = \\{1, 3, 5, 7\\}\\) và \\(B = \\{3, 7, 9\\}\\). Tìm \\(A \\setminus B\\):","o":["\\(\\{1, 5\\}\\)","\\(\\{9\\}\\)","\\(\\{3, 7\\}\\)","\\(\\{1, 3, 5, 7, 9\\}\\)"],"a":0,"e":"Lấy các phần tử thuộc A bỏ đi các phần tử thuộc B -\u003e {1, 5}."},{"q":"Cho \\(A = [1; 6]\\) và \\(B = (3; 8)\\). Khi đó \\(A \\setminus B\\) bằng:","o":["\\([1; 3]\\)","\\([1; 3)\\)","\\((6; 8)\\)","\\([6; 8)\\)"],"a":0,"e":"Thuộc [1; 6] nhưng không thuộc (3; 8) -\u003e [1; 3]."},{"q":"Tìm phần bù của tập \\(A = (-\\infty; 4)\\) trong \\(\\mathbb{R}\\):","o":["\\([4; +\\infty)\\)","\\((4; +\\infty)\\)","\\((-\\infty; 4]\\)","\\(\\{4\\}\\)"],"a":0,"e":"R bỏ đi (-inf; 4) còn [4; +inf)."},{"q":"Nếu \\(A \\cap B = \\emptyset\\) thì \\(A \\setminus B\\) bằng:","o":["A","B","\\(\\emptyset\\)","\\(\\mathbb{R}\\)"],"a":0,"e":"Hai tập rời nhau nên bỏ đi B không làm mất phần tử nào của A."},{"q":"Cho \\(E = \\{1, 2, 3, 4, 5, 6\\}\\) và \\(A = \\{2, 4, 6\\}\\). Tìm \\(C_E A\\):","o":["\\(\\{1, 3, 5\\}\\)","\\(\\{2, 4, 6\\}\\)","\\(\\emptyset\\)","E"],"a":0,"e":"E bỏ đi {2, 4, 6} còn {1, 3, 5}."}]},{"title":"Các Tập Hợp Con Của Tập Số Thực","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003eCác tập con quan trọng của \\(\\mathbb{R}\\):\u003c/p\u003e\u003cp\u003e• \u003cb\u003eĐoạn:\u003c/b\u003e \\([a; b] = \\{x \\in \\mathbb{R} \\mid a \\le x \\le b\\}\\).\u003cbr\u003e• \u003cb\u003eKhoảng:\u003c/b\u003e \\((a; b) = \\{x \\in \\mathbb{R} \\mid a \u003c x \u003c b\\}\\), \\((a; +\\infty)\\), \\((-\\infty; b)\\).\u003cbr\u003e• \u003cb\u003eNửa khoảng:\u003c/b\u003e \\([a; b) = \\{x \\in \\mathbb{R} \\mid a \\le x \u003c b\\}\\), \\((a; b]\\), \\([a; +\\infty)\\), \\((-\\infty; b]\\).\u003c/p\u003e","formula":"\\[ [a; b], \\quad (a; b), \\quad [a; b), \\quad (a; b], \\quad (-\\infty; a), \\quad [a; +\\infty) \\]","note":"Biểu diễn trên trục số: Dùng ngoặc vuông [ ] lấy đầu mút, ngoặc tròn ( ) không lấy.","ex":[["Ví dụ 1: Nhận biết đoạn","\\([-2; 3]\\) gồm tất cả các số thực x thỏa mãn \\(-2 \\le x \\le 3\\)."],["Ví dụ 2: Nửa khoảng vô cực","\\([5; +\\infty)\\) là tập hợp các số thực x thỏa mãn \\(x \\ge 5\\)."],["Ví dụ 3: Giao hai khoảng","\\((-3; 4) \\cap [0; 6) = [0; 4)\\)."],["Ví dụ 4: Hiệu hai khoảng","\\([-1; 5) \\setminus [2; 7) = [-1; 2)\\)."]],"checks":[{"q":"Tập hợp \\(\\{x \\in \\mathbb{R} \\mid -1 \\le x \u003c 4\\}\\) được viết dưới dạng ký hiệu là:","o":["\\([-1; 4)\\)","\\((-1; 4]\\)","\\([-1; 4]\\)","\\((-1; 4)\\)"],"a":0,"e":"Ngoặc vuông tại -1 và ngoặc tròn tại 4."},{"q":"Tìm \\((-\\infty; 2) \\cap [-1; 5]\\):","o":["\\([-1; 2)\\)","\\((-\\infty; 5]\\)","\\([-1; 2]\\)","\\((-\\infty; -1)\\)"],"a":0,"e":"Giao chung: -1 \u003c= x \u003c 2 -\u003e [-1; 2)."},{"q":"Tìm \\((-2; 3] \\cup [1; 7)\\):","o":["\\((-2; 7)\\)","\\([1; 3]\\)","\\((-2; 1]\\)","\\([3; 7)\\)"],"a":0,"e":"Hợp liên tục từ -2 đến 7 -\u003e (-2; 7)."},{"q":"Tìm \\(\\mathbb{R} \\setminus [-3; 2]\\):","o":["\\((-\\infty; -3) \\cup (2; +\\infty)\\)","\\((-\\infty; -3] \\cup [2; +\\infty)\\)","\\((-3; 2)\\)","\\([-3; 2]\\)"],"a":0,"e":"Bỏ đoạn [-3; 2] thì hai đầu mút đổi thành ngoặc tròn."},{"q":"Số nguyên x nhỏ nhất thuộc nửa khoảng \\([-4.5; 3)\\) là:","o":["-4","-5","-4.5","0"],"a":0,"e":"x nguyên \u003e= -4.5 nên x nhỏ nhất là -4."}]},{"title":"Biểu Đồ Venn \u0026 Ứng Dụng Giải Toán Thực Tế","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003eBiểu đồ Venn là công cụ trực quan biểu diễn tập hợp bằng các hình elip hoặc hình tròn khép kín.\u003c/p\u003e\u003cp\u003e\u003cb\u003eCông thức nguyên lý bù trừ:\u003c/b\u003e\u003cbr\u003e• Với 2 tập: \\(n(A \\cup B) = n(A) + n(B) - n(A \\cap B)\\).\u003cbr\u003e• Với 3 tập: \\(n(A \\cup B \\cup C) = n(A) + n(B) + n(C) - n(A \\cap B) - n(B \\cap C) - n(C \\cap A) + n(A \\cap B \\cap C)\\).\u003c/p\u003e","formula":"\\[ n(A \\cup B) = n(A) + n(B) - n(A \\cap B) \\]","note":"Biểu đồ Venn giúp giải quyết các bài toán đếm thống kê khảo sát cực kỳ trực quan.","ex":[["Ví dụ 1: Khảo sát ngoại ngữ","Một nhóm 40 học sinh: 25 bạn biết tiếng Anh, 18 bạn biết tiếng Pháp, 8 bạn biết cả hai. Số bạn không biết tiếng nào là: \\(40 - (25 + 18 - 8) = 5\\) bạn."],["Ví dụ 2: Số phần tử chỉ thuộc 1 tập","Số bạn chỉ biết tiếng Anh là: \\(25 - 8 = 17\\) bạn."],["Ví dụ 3: Ba tập hợp","Lớp 45 em: 20 em thích Toán, 18 em thích Lý, 15 em thích Hóa, 7 em thích Toán-Lý, 6 em thích Lý-Hóa, 5 em thích Toán-Hóa, 3 em thích cả 3 môn. Số em thích ít nhất 1 môn là: \\(20+18+15-7-6-5+3 = 38\\) em."],["Ví dụ 4: Biểu diễn quan hệ bao hàm","Biểu đồ Venn hình tròn nhỏ nằm hoàn toàn trong hình tròn lớn thể hiện \\(A \\subset B\\)."]],"checks":[{"q":"Một lớp có 45 học sinh, trong đó có 28 bạn chơi bóng đá, 20 bạn chơi cầu lông và 10 bạn chơi cả hai môn. Hỏi có bao nhiêu bạn không chơi môn nào?","o":["7","5","10","12"],"a":0,"e":"Chơi ít nhất 1 môn = 28 + 20 - 10 = 38. Không chơi = 45 - 38 = 7."},{"q":"Trong bài toán trên, có bao nhiêu bạn CHỈ chơi bóng đá?","o":["18","28","10","20"],"a":0,"e":"Chỉ bóng đá = 28 - 10 = 18."},{"q":"Cho \\(n(A) = 15, n(B) = 22, n(A \\cap B) = 8\\). Tính \\(n(A \\cup B)\\):","o":["29","37","45","14"],"a":0,"e":"15 + 22 - 8 = 29."},{"q":"Nếu hai tập A và B rời nhau (\\(A \\cap B = \\emptyset\\)) thì \\(n(A \\cup B)\\) bằng:","o":["\\(n(A) + n(B)\\)","\\(n(A) - n(B)\\)","\\(n(A) \\cdot n(B)\\)","0"],"a":0,"e":"Vì giao rỗng nên n(A ∩ B) = 0."},{"q":"Biểu đồ Venn gồm hai hình tròn không giao nhau thể hiện:","o":["Hai tập hợp rời nhau","Hai tập hợp bằng nhau","Tập này là con tập kia","Một tập là tập rỗng"],"a":0,"e":"Không giao nhau tức giao bằng rỗng."}]},{"title":"Phương Pháp Giải Bài Toán Chứa Tham Số Về Tập Hợp","src":"SGK Cánh Diều / KNTT / CTST","core":"\u003cp\u003eBài toán tìm tham số \\(m\\) để quan hệ tập hợp thỏa mãn:\u003c/p\u003e\u003cp\u003e• \u003cb\u003e\\(A \\subset B\\):\u003c/b\u003e Mọi điểm của \\(A\\) phải nằm trong miền của \\(B\\).\u003cbr\u003e• \u003cb\u003e\\(A \\cap B \\ne \\emptyset\\):\u003c/b\u003e Hai miền có điểm chung.\u003cbr\u003e• \u003cb\u003e\\(A \\cap B = \\emptyset\\):\u003c/b\u003e Hai miền không giao nhau.\u003c/p\u003e","formula":"\\[ [a; b] \\subset (c; d) \\Leftrightarrow c \u003c a \\le b \u003c d \\]","note":"Cần chú ý kỹ điều kiện lấy dấu bằng \u0027=\u0027 tại các đầu mút tròn và vuông.","ex":[["Ví dụ 1: Tìm m để A con B","Cho \\(A = [1; 3]\\), \\(B = (m; m+4)\\). Để \\(A \\subset B\\) thì \\(m \u003c 1\\) và \\(m+4 \u003e 3 \\Leftrightarrow -1 \u003c m \u003c 1\\)."],["Ví dụ 2: Tìm m để giao rỗng","Cho \\(A = (-\\infty; m)\\), \\(B = [3; +\\infty)\\). Để \\(A \\cap B = \\emptyset\\) thì \\(m \\le 3\\)."],["Ví dụ 3: Tìm m để giao khác rỗng","Cho \\(A = (m-1; m+2)\\), \\(B = (1; 4)\\). Để \\(A \\cap B \\ne \\emptyset\\) thì \\(m-1 \u003c 4\\) và \\(m+2 \u003e 1 \\Leftrightarrow -1 \u003c m \u003c 5\\)."],["Ví dụ 4: Tập hợp khác rỗng","Tập \\(A = (m; 2m-1)\\) khác rỗng khi và chỉ khi \\(m \u003c 2m - 1 \\Leftrightarrow m \u003e 1\\)."]],"checks":[{"q":"Cho \\(A = [m; m+2]\\) và \\(B = [1; 5]\\). Tìm m để \\(A \\subset B\\):","o":["\\(1 \\le m \\le 3\\)","\\(m \\ge 1\\)","\\(m \\le 3\\)","\\(1 \u003c m \u003c 3\\)"],"a":0,"e":"m \u003e= 1 và m+2 \u003c= 5 \u003c=\u003e 1 \u003c= m \u003c= 3."},{"q":"Cho \\(A = (-\\infty; m+1)\\) và \\(B = [2; +\\infty)\\). Tìm m để \\(A \\cap B = \\emptyset\\):","o":["\\(m \\le 1\\)","\\(m \u003c 1\\)","\\(m \\ge 1\\)","\\(m \u003e 1\\)"],"a":0,"e":"m+1 \u003c= 2 \u003c=\u003e m \u003c= 1."},{"q":"Cho \\(A = (m; m+3)\\) và \\(B = (2; 6)\\). Tìm m để \\(A \\cap B \\ne \\emptyset\\):","o":["\\(-1 \u003c m \u003c 6\\)","\\(2 \u003c m \u003c 3\\)","\\(m \u003e -1\\)","\\(m \u003c 6\\)"],"a":0,"e":"m \u003c 6 và m+3 \u003e 2 \u003c=\u003e -1 \u003c m \u003c 6."},{"q":"Tập hợp \\(A = [2m-1; m+3]\\) là một đoạn có độ dài lớn hơn 0 khi:","o":["\\(m \u003c 4\\)","\\(m \\le 4\\)","\\(m \u003e 4\\)","\\(m \\ge 4\\)"],"a":0,"e":"2m-1 \u003c m+3 \u003c=\u003e m \u003c 4."},{"q":"Cho \\(A = (-\\infty; 2m)\\) và \\(B = (m-1; +\\infty)\\). Để \\(A \\cup B = \\mathbb{R}\\) thì:","o":["\\(2m \u003e m - 1 \\Leftrightarrow m \u003e -1\\)","\\(m \\ge -1\\)","\\(m \u003c -1\\)","\\(m = -1\\)"],"a":0,"e":"Hai khoảng phải chồng lên nhau: 2m \u003e m - 1 \u003c=\u003e m \u003e -1."}]}];
+const PRACTICE = [{"tag":"Nhận biết","q":"Ký hiệu nào dùng để chỉ quan hệ phần tử thuộc tập hợp?","o":["\\(\\in\\)","\\(\\subset\\)","\\(\\cap\\)","\\(\\cup\\)"],"a":0,"e":"\\(x \\in A\\) chỉ quan hệ phần tử thuộc tập."},{"tag":"Nhận biết","q":"Tập hợp \\(A = \\{x \\in \\mathbb{N} \\mid x^2 \\le 9\\}\\) gồm các phần tử:","o":["\\(\\{0, 1, 2, 3\\}\\)","\\(\\{-3, -2, -1, 0, 1, 2, 3\\}\\)","\\(\\{1, 2, 3\\}\\)","\\(\\{0, 1, 2\\}\\)"],"a":0,"e":"Số tự nhiên thỏa x^2 \u003c= 9 là 0, 1, 2, 3."},{"tag":"Nhận biết","q":"Cho \\(A = \\{1, 2, 4\\}\\) và \\(B = \\{2, 3, 4\\}\\). Giao \\(A \\cap B\\) là:","o":["\\(\\{2, 4\\}\\)","\\(\\{1, 2, 3, 4\\}\\)","\\(\\{1\\}\\)","\\(\\{3\\}\\)"],"a":0,"e":"Phần tử chung là 2 và 4."},{"tag":"Nhận biết","q":"Số tập con của tập \\(S = \\{1, 2, 3, 4\\}\\) là:","o":["16","8","12","4"],"a":0,"e":"\\(2^4 = 16\\)."},{"tag":"Thông hiểu","q":"Cho \\(A = [-2; 4)\\) và \\(B = (1; 6]\\). Tìm \\(A \\cap B\\):","o":["\\((1; 4)\\)","\\([-2; 6]\\)","\\([-2; 1]\\)","\\([4; 6]\\)"],"a":0,"e":"Phần chung là 1 \u003c x \u003c 4 -\u003e (1; 4)."},{"tag":"Thông hiểu","q":"Cho \\(A = (-\\infty; 3]\\) và \\(B = (1; +\\infty)\\). Tìm \\(A \\cup B\\):","o":["\\(\\mathbb{R}\\)","\\((1; 3]\\)","\\(\\emptyset\\)","\\((-\\infty; 1]\\)"],"a":0,"e":"Hợp phủ toàn bộ trục số thực R."},{"tag":"Thông hiểu","q":"Cho \\(A = (-3; 5]\\). Phần bù \\(C_{\\mathbb{R}} A\\) là:","o":["\\((-\\infty; -3] \\cup (5; +\\infty)\\)","\\((-\\infty; -3) \\cup [5; +\\infty)\\)","\\([-3; 5)\\)","\\((-\\infty; -3]\\)"],"a":0,"e":"Đổi dấu ngoặc tròn thành vuông và ngược lại."},{"tag":"Thông hiểu","q":"Cho \\(A = \\{x \\in \\mathbb{R} \\mid (x-1)(x^2-4)=0\\}\\). Tập A có bao nhiêu phần tử?","o":["3","2","1","0"],"a":0,"e":"x = 1, x = 2, x = -2 có 3 phần tử."},{"tag":"Vận dụng","q":"Một lớp có 40 bạn: 22 bạn chơi cờ vua, 18 bạn chơi cờ tướng, 8 bạn chơi cả hai. Có bao nhiêu bạn không chơi môn nào?","o":["8","6","10","12"],"a":0,"e":"Tổng chơi ít nhất 1 môn = 22 + 18 - 8 = 32. Không chơi = 40 - 32 = 8."},{"tag":"Vận dụng","q":"Cho \\(A = [m-1; m+3]\\) và \\(B = [-2; 5]\\). Tìm m để \\(A \\subset B\\):","o":["\\(-1 \\le m \\le 2\\)","\\(m \\ge -1\\)","\\(m \\le 2\\)","\\(-2 \\le m \\le 5\\)"],"a":0,"e":"m-1 \u003e= -2 và m+3 \u003c= 5 \u003c=\u003e -1 \u003c= m \u003c= 2."},{"tag":"Vận dụng","q":"Cho \\(A = (-\\infty; 2m)\\) và \\(B = [m+2; +\\infty)\\). Tìm m để \\(A \\cap B = \\emptyset\\):","o":["\\(m \\le 2\\)","\\(m \u003c 2\\)","\\(m \\ge 2\\)","\\(m \u003e 2\\)"],"a":0,"e":"2m \u003c= m+2 \u003c=\u003e m \u003c= 2."},{"tag":"Vận dụng","q":"Cho \\(A = (1; 4)\\), \\(B = (m; m+2)\\). Tìm m để \\(A \\cap B\\) là một khoảng có độ dài bằng 1:","o":["\\(m = 0 \\text{ hoặc } m = 3\\)","\\(m = 1 \\text{ hoặc } m = 2\\)","\\(m = 0\\)","\\(m = 3\\)"],"a":0,"e":"Khi m=0: A giao B = (1; 2) dài 1. Khi m=3: A giao B = (3; 4) dài 1."}];
+const QUIZ_MC = [{"q":"Ký hiệu nào sau đây là ĐÚNG?","o":["\\(\\emptyset \\subset \\mathbb{N}\\)","\\(\\emptyset \\in \\mathbb{N}\\)","\\(\\{0\\} = \\emptyset\\)","\\(\\{1, 2\\} \\in \\mathbb{N}\\)"],"a":0,"e":"Tập rỗng là con của mọi tập hợp."},{"q":"Tập hợp \\(A = \\{x \\in \\mathbb{R} \\mid x^2 + 4 = 0\\}\\) là:","o":["\\(\\emptyset\\)","\\(\\{-2, 2\\}\\)","\\(\\{2\\}\\)","\\(\\{-2\\}\\)"],"a":0,"e":"Phương trình vô nghiệm trên R."},{"q":"Số tập con gồm 1 phần tử của tập \\(A = \\{a, b, c, d\\}\\) là:","o":["4","6","8","16"],"a":0,"e":"Gồm {a}, {b}, {c}, {d}."},{"q":"Cho \\(A = \\{0, 2, 4, 6\\}\\) và \\(B = \\{0, 3, 6\\}\\). Tìm \\(A \\setminus B\\):","o":["\\(\\{2, 4\\}\\)","\\(\\{3\\}\\)","\\(\\{0, 6\\}\\)","\\(\\{0, 2, 3, 4, 6\\}\\)"],"a":0,"e":"A bỏ các phần tử thuộc B -\u003e {2, 4}."},{"q":"Cho \\(A = [-3; 1]\\) và \\(B = (0; 4)\\). Khi đó \\(A \\cap B\\) là:","o":["\\((0; 1]\\)","\\([-3; 4)\\)","\\([-3; 0)\\)","\\((1; 4)\\)"],"a":0,"e":"Giao lấy 0 \u003c x \u003c= 1 -\u003e (0; 1]."},{"q":"Hợp của hai khoảng \\((-\\infty; 2)\\) và \\([2; 5)\\) là:","o":["\\((-\\infty; 5)\\)","\\((-\\infty; 2]\\)","\\([2; 5)\\)","\\((-\\infty; +\\infty)\\)"],"a":0,"e":"Nối liền tại 2 thành (-inf; 5)."},{"q":"Cho \\(A = (2; 7]\\). Phần bù \\(C_{\\mathbb{R}} A\\) là:","o":["\\((-\\infty; 2] \\cup (7; +\\infty)\\)","\\((-\\infty; 2) \\cup [7; +\\infty)\\)","\\([2; 7)\\)","\\((-\\infty; 2]\\)"],"a":0,"e":"(-inf; 2] hợp (7; +inf)."},{"q":"Số tập con của tập hợp có 5 phần tử là:","o":["32","10","25","64"],"a":0,"e":"2^5 = 32."},{"q":"Cho \\(A = \\{x \\in \\mathbb{Z} \\mid -2 \\le x \\le 2\\}\\). Số phần tử của A là:","o":["5","4","3","2"],"a":0,"e":"x in {-2, -1, 0, 1, 2} có 5 phần tử."},{"q":"Cho \\(A = [1; 5]\\) và \\(B = [m; m+2]\\). Để \\(B \\subset A\\) thì:","o":["\\(1 \\le m \\le 3\\)","\\(m \\ge 1\\)","\\(m \\le 3\\)","\\(1 \u003c m \u003c 3\\)"],"a":0,"e":"m \u003e= 1 và m+2 \u003c= 5 \u003c=\u003e 1 \u003c= m \u003c= 3."},{"q":"Lớp có 20 em thích Văn, 25 em thích Toán, 10 em thích cả hai. Có bao nhiêu em chỉ thích Toán?","o":["15","25","10","35"],"a":0,"e":"Chỉ thích Toán = 25 - 10 = 15."},{"q":"Tìm điều kiện để tập \\(A = (m-2; 2m+1)\\) là một khoảng (khác rỗng):","o":["\\(m \u003e -3\\)","\\(m \u003c -3\\)","\\(m \\ge -3\\)","\\(m = -3\\)"],"a":0,"e":"m-2 \u003c 2m+1 \u003c=\u003e m \u003e -3."}];
+const QUIZ_TF = [{"context":"Cho hai tập hợp \\(A = \\{x \\in \\mathbb{R} \\mid -2 \\le x \\le 3\\}\\) và \\(B = \\{x \\in \\mathbb{R} \\mid 0 \u003c x \u003c 5\\}\\).","items":[{"q":"Tập hợp A được viết dưới dạng đoạn là \\([-2; 3]\\).","a":true,"e":"Đúng theo định nghĩa đoạn."},{"q":"Tập hợp B được viết dưới dạng khoảng là \\((0; 5)\\).","a":true,"e":"Đúng theo định nghĩa khoảng."},{"q":"Giao của hai tập hợp là \\(A \\cap B = [0; 3]\\).","a":false,"e":"Sai vì tại 0 là ngoặc tròn (0; 3]."},{"q":"Hợp của hai tập hợp là \\(A \\cup B = [-2; 5)\\).","a":true,"e":"Đúng, hợp phủ kín từ -2 đến 5 (không lấy 5)."}]},{"context":"Cho tập hợp \\(E = \\{1, 2, 3, 4, 5, 6, 7, 8, 9\\}\\) và các tập con \\(A = \\{1, 3, 5, 7, 9\\}\\), \\(B = \\{2, 3, 5, 7\\}\\).","items":[{"q":"Giao \\(A \\cap B = \\{3, 5, 7\\}\\).","a":true,"e":"Các số chung là 3, 5, 7."},{"q":"Hiệu \\(A \\setminus B = \\{1, 9\\}\\).","a":true,"e":"A bỏ {3, 5, 7} còn {1, 9}."},{"q":"Hiệu \\(B \\setminus A = \\{2\\}\\).","a":true,"e":"B bỏ {3, 5, 7} còn {2}."},{"q":"Phần bù \\(C_E A = \\{2, 4, 6, 8, 9\\}\\).","a":false,"e":"Sai vì 9 thuộc A nên không thể thuộc C_E A. Đúng là {2, 4, 6, 8}."}]},{"context":"Xét tính đúng sai của các khẳng định về số tập con và quan hệ tập hợp:","items":[{"q":"Tập rỗng \\(\\emptyset\\) là tập con của mọi tập hợp.","a":true,"e":"Đúng theo quy ước toán học."},{"q":"Tập hợp có 4 phần tử có đúng 16 tập con.","a":true,"e":"Đúng vì 2^4 = 16."},{"q":"Nếu \\(A \\subset B\\) thì \\(A \\cap B = B\\).","a":false,"e":"Sai, A ∩ B = A."},{"q":"Nếu \\(A \\subset B\\) thì \\(A \\cup B = B\\).","a":true,"e":"Đúng theo định nghĩa hợp."}]},{"context":"Cho hai tập hợp chứa tham số \\(m\\): \\(A = [m; m+2]\\) và \\(B = [1; 4]\\).","items":[{"q":"Độ dài của đoạn A luôn bằng 2 với mọi giá trị m.","a":true,"e":"Độ dài = (m+2) - m = 2 không đổi."},{"q":"Để \\(A \\subset B\\) thì điều kiện cần và đủ là \\(1 \\le m \\le 2\\).","a":true,"e":"m \u003e= 1 và m+2 \u003c= 4 \u003c=\u003e 1 \u003c= m \u003c= 2."},{"q":"Khi \\(m = 0\\) thì \\(A \\cap B = [1; 2]\\).","a":true,"e":"A = [0; 2] giao [1; 4] = [1; 2]."},{"q":"Để \\(A \\cap B = \\emptyset\\) thì điều kiện là \\(m \u003c -1\\) hoặc \\(m \u003e 4\\).","a":true,"e":"Đúng vì khi -1 \u003c= m \u003c= 4 hai đoạn có điểm chung."}]}];
+const QUIZ_SA = [{"q":"Tập hợp \\(A = \\{x \\in \\mathbb{N} \\mid (x^2-9)(2x-1)=0\\}\\) có bao nhiêu phần tử?","accepted":["1","1 phần tử"],"exp":"x^2=9 \u003c=\u003e x=3 (vì x in N). 2x-1=0 \u003c=\u003e x=1/2 (không thuộc N). Vậy A = {3} có đúng 1 phần tử."},{"q":"Một tập hợp có tất cả 64 tập con. Hỏi tập hợp đó có bao nhiêu phần tử?","accepted":["6","6 phần tử"],"exp":"2^n = 64 = 2^6 =\u003e n = 6."},{"q":"Cho \\(A = [-3; 2]\\) và \\(B = (0; 5)\\). Số phần tử nguyên thuộc tập \\(A \\cap B\\) là bao nhiêu?","accepted":["2","2 phần tử"],"exp":"A giao B = (0; 2] chứa 2 số nguyên là 1 và 2."},{"q":"Một lớp có 42 học sinh, 25 em chơi cầu lông, 20 em chơi bóng bàn, 5 em không chơi môn nào. Hỏi có bao nhiêu em chơi cả hai môn?","accepted":["8","8 em","8 học sinh"],"exp":"Số em chơi ít nhất 1 môn = 42 - 5 = 37. Số em chơi cả hai = 25 + 20 - 37 = 8."},{"q":"Cho đoạn \\(A = [1; 6]\\) và \\(B = [m; m+3]\\). Tìm giá trị nguyên lớn nhất của m để \\(A \\cap B \\ne \\emptyset\\).","accepted":["6","m = 6"],"exp":"Để giao khác rỗng: m \u003c= 6 và m+3 \u003e= 1 \u003c=\u003e -2 \u003c= m \u003c= 6. Giá trị nguyên lớn nhất là 6."},{"q":"Tìm số tập con gồm đúng 3 phần tử của tập \\(X = \\{1, 2, 3, 4, 5\\}\\).","accepted":["10","10 tập"],"exp":"C_5^3 = 10 tập con."}];
+
+/* ==================== CONTROLLERS ==================== */
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = '#7eeeff';
+  } else {
+    st_profile.textContent = 'Chưa lưu';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  const p = getProfile();
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => {
+    const opts = w.o || w.options || w.opts || [];
+    return `<div class="card" style="margin:10px 0">
+      <b>Tình huống ${i+1}:</b> ${w.q || w.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => {
+          const isSel = saved[i] === oi;
+          return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+            <span class="letter">${String.fromCharCode(65+oi)}</span>
+            <span class="text">${opt}</span>
+          </label>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    const title = u.title || u.t || `Đơn vị kiến thức ${idx+1}`;
+    const src = u.src || "SGK Cánh Diều / KNTT / CTST";
+    const core = u.core || u.theory || "";
+    const formula = u.formula || "\\[\\text{Công thức cốt lõi}\\]";
+    const note = u.note || "Ghi nhớ phương pháp giải và các trường hợp đặc biệt.";
+    const exList = (u.ex || u.examples || []).map(e => Array.isArray(e) ? e : [e.title || "Ví dụ mẫu", (e.content ? `<b>Đề bài:</b> ${e.content}<br>` : "") + `<b>Lời giải:</b> ${e.solution || e.sol || ""}`]);
+    const checkList = (u.checks || u.qcs || []).map(c => ({
+      q: c.q || c.prompt || "",
+      o: c.o || c.options || c.opts || [],
+      a: (c.a !== undefined ? c.a : c.ans),
+      e: c.e || c.exp || c.explain || c.fb || ""
+    }));
+
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${title}</b>
+          <small>${src} • ${exList.length} Ví dụ • ${checkList.length} Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <div>${core}</div>
+        <div class="formula">${formula}</div>
+        <div class="callout warn">${note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 CÁC VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${exList.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${checkList.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  const checkList = (u.checks || u.qcs || []).map(c => ({
+    q: c.q || c.prompt || "",
+    o: c.o || c.options || c.opts || [],
+    a: (c.a !== undefined ? c.a : c.ans),
+    e: c.e || c.exp || c.explain || c.fb || ""
+  }));
+  let correct = 0;
+  checkList.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span class="qa-pass">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span class="qa-fail">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: checkList.length || 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/' + (checkList.length || 5) + ')';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/${checkList.length || 5}</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => {
+    const tag = p.tag || (i < 4 ? "Nhận biết" : (i < 8 ? "Thông hiểu" : "Vận dụng"));
+    const opts = p.o || p.options || p.opts || [];
+    const ans = (p.a !== undefined ? p.a : p.ans);
+    const exp = p.e || p.explain || p.exp || p.fb || "";
+    return `<div class="card" style="margin:10px 0" id="prCard${i}">
+      <b>Câu ${i+1} [${tag}]:</b> ${p.q || p.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === ans ? 'correct' : 'wrong') : ''}">
+          <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+      <div id="prFb${i}" style="margin-top:6px">
+        ${saved[i] ? `<div class="callout ${saved[i].sel === ans ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === ans ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+ans)})<br><small>${exp}</small></div>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  const ans = (p.a !== undefined ? p.a : p.ans);
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === ans };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => {
+    const opts = q.o || q.options || q.opts || [];
+    return `<div class="card" style="margin:8px 0">
+      <b>Câu ${i+1}:</b> ${q.q || q.prompt || ''}
+      <div style="margin-top:8px">
+        ${opts.map((opt, oi) => `<label class="option">
+          <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => {
+    const ctx = q.context || q.prompt || "";
+    const items = q.items || [];
+    return `<div class="card" style="margin:8px 0">
+      <p><b>Câu ${i+1}:</b> ${ctx}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+        ${items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+          <span style="font-size:14px">${it.text || it.t || ""}</span>
+          <div style="display:flex;gap:8px">
+            <label class="tf-pill tf-true ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> ✓ Đúng
+            </label>
+            <label class="tf-pill tf-false ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'selected' : ''}">
+              <input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> ✗ Sai
+            </label>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q || q.prompt || ""}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án số..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  // P1 Calculation
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const ans = (q.a !== undefined ? q.a : q.ans);
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === ans) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  // P2 Calculation
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    const items = q.items || [];
+    items.forEach((it, ii) => {
+      const expected = (it.ans === true || it.ans === 1 || it.ans === "1" ? 1 : 0);
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === expected) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  // P3 Calculation
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    const accepted = q.accepted || (Array.isArray(q.ans) ? q.ans : [String(q.ans)]);
+    if(accepted.some(acc => String(acc).trim().toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  
+  // ⚡ TỰ ĐỘNG ĐỒNG BỘ NGẦM VỀ GOOGLE SHEETS
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    code: p.code || '',
+    lesson: document.querySelector('.lesson-title-line') ? document.querySelector('.lesson-title-line').innerText : 'Toán E-Learning',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}. Hãy kiểm tra kết nối mạng.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU bài học này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại bài học thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+function autoFitGoals(){
+  const goalGrid = document.getElementById('goalGrid');
+  if(!goalGrid) return;
+  const cards = goalGrid.querySelectorAll('.goal-card');
+  const count = cards.length;
+  if(count === 0) return;
+  let maxLen = 0;
+  cards.forEach(c => {
+    const p = c.querySelector('.goal-text');
+    if(p && p.textContent.length > maxLen) maxLen = p.textContent.length;
+  });
+  let fontSize = '13px', lineHeight = '1.45', padding = '10px 12px';
+  if(count <= 4){
+    if(maxLen > 140){ fontSize = '12px'; lineHeight = '1.38'; padding = '8px 10px'; }
+    else if(maxLen > 90){ fontSize = '13px'; lineHeight = '1.45'; padding = '10px 12px'; }
+    else { fontSize = '14px'; lineHeight = '1.5'; padding = '12px 14px'; }
+  }
+  cards.forEach(c => {
+    c.style.padding = padding;
+    const p = c.querySelector('.goal-text');
+    if(p){ p.style.fontSize = fontSize; p.style.lineHeight = lineHeight; }
+  });
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  autoFitGoals();
+  setTimeout(() => {
+    // Math Lab ready
+    typeset();
+    autoFitGoals();
+  }, 120);
+});
+window.addEventListener('resize', autoFitGoals);
+</script>
+</body>
+</html>

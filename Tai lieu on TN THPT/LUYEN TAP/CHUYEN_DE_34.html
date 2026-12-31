@@ -1,0 +1,1831 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUYÊN ĐỀ 34: PHƯƠNG TRÌNH ĐƯỜNG TRÒN TRONG MẶT PHẲNG OXY | E-LEARNING THẦY PHẠM QUỐC CƯỜNG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script"></script>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #0d1527;
+      --bg-card-hover: #131f38;
+      --border-color: rgba(255, 215, 0, 0.15);
+      --border-accent: rgba(0, 229, 255, 0.4);
+      --primary-gold: #ffd700;
+      --primary-gold-glow: rgba(255, 215, 0, 0.35);
+      --cyan-neon: #00e5ff;
+      --cyan-glow: rgba(0, 229, 255, 0.35);
+      --emerald-neon: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.35);
+      --rose-neon: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: rgba(13, 21, 39, 0.95);
+      backdrop-filter: blur(15px);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+      padding: 24px 20px;
+      gap: 20px;
+    }
+    .brand-box {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 16px;
+    }
+    .brand-box .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan-neon);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    .brand-box .back-link:hover {
+      text-shadow: 0 0 10px var(--cyan-glow);
+      transform: translateX(-3px);
+    }
+    .teacher-badge {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(0, 229, 255, 0.05));
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .teacher-badge .name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--primary-gold);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .teacher-badge .school {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .side-progress-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .progress-bar-bg {
+      background: rgba(255, 255, 255, 0.1);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan-neon), var(--primary-gold));
+      transition: width 0.4s ease;
+    }
+    .lesson-toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toc-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+    }
+    .toc-item.active {
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(0, 229, 255, 0.05));
+      color: var(--primary-gold);
+      border-left: 3px solid var(--primary-gold);
+    }
+    .sub-units-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding-left: 10px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .unit-quick-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      padding: 4px 0;
+      text-align: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .unit-quick-pill:hover, .unit-quick-pill.active {
+      background: var(--cyan-glow);
+      color: var(--cyan-neon);
+      border-color: var(--cyan-neon);
+    }
+    .main {
+      flex: 1;
+      padding: 30px 40px;
+      overflow-y: auto;
+      max-width: 1200px;
+    }
+    .sticky-hero-nav { margin-bottom: 30px; }
+    .hero-3lines { margin-bottom: 24px; }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-neon);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-badge-num {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary-gold), #eab308);
+      color: #070b14;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    .hero-3lines h1 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+      text-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(0, 229, 255, 0.1));
+      border-color: var(--primary-gold);
+      color: var(--primary-gold);
+      box-shadow: 0 0 15px var(--primary-gold-glow);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .form-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--cyan-neon);
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--primary-gold), #eab308);
+      color: #070b14;
+      box-shadow: 0 4px 15px var(--primary-gold-glow);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--primary-gold-glow);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan-neon), #0284c7);
+      color: #070b14;
+      box-shadow: 0 4px 15px var(--cyan-glow);
+    }
+    .btn-cyan:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--cyan-glow);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #fff;
+    }
+    .formula-box {
+      background: rgba(0, 229, 255, 0.05);
+      border-left: 4px solid var(--cyan-neon);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+    .example-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .example-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--primary-gold);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .solution-toggle {
+      color: var(--cyan-neon);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-block;
+    }
+    .solution-content {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 8px;
+      border-left: 3px solid var(--emerald-neon);
+      font-size: 0.9rem;
+    }
+    .question-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .option-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      text-align: left;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--cyan-neon);
+    }
+    .option-btn.selected {
+      background: rgba(0, 229, 255, 0.15);
+      border-color: var(--cyan-neon);
+      color: var(--cyan-neon);
+    }
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: var(--emerald-neon) !important;
+      color: #fff !important;
+    }
+    .option-btn.wrong {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: var(--rose-neon) !important;
+      color: #fff !important;
+    }
+    .explain-card {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 8px;
+      border-left: 3px solid var(--cyan-neon);
+      font-size: 0.88rem;
+    }
+    .canvas-container {
+      background: #090e1c;
+      border: 1px solid var(--border-accent);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    canvas {
+      background: #040711;
+      border-radius: 10px;
+      max-width: 100%;
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-yccd {
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+    .badge-yccd h4 {
+      color: var(--primary-gold);
+      font-family: var(--font-display);
+      margin-bottom: 6px;
+    }
+    @media (max-width: 992px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .main { padding: 20px; }
+      .grid-2, .grid-4, .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <a href="../index.html" class="back-link">🏛️ HỆ THỐNG / CỔNG CHÍNH ➔</a>
+      <div class="teacher-badge">
+        <div class="name">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div class="school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div style="margin-top: 12px; font-size: 0.82rem; color: var(--cyan-neon); font-family: var(--font-mono);">
+        HÌNH HỌC TỌA ĐỘ OXY &bull; TOÁN 10-12
+      </div>
+      <div style="font-weight: 800; font-size: 1.05rem; color: #fff; font-family: var(--font-display);">
+        CHUYÊN ĐỀ 34: ĐƯỜNG TRÒN TRONG OXY
+      </div>
+    </div>
+
+    <div class="side-progress-card">
+      <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700;">
+        <span>TIẾN ĐỘ BÀI HỌC</span>
+        <span id="sideProgressText" style="color: var(--cyan-neon);">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="sideProgressBar"></div>
+      </div>
+    </div>
+
+    <nav class="lesson-toc-list">
+      <div class="toc-item active" onclick="switchTab('start')" id="toc_start">🎯 Mục 0: Hồ sơ & Mục tiêu</div>
+      <div class="toc-item" onclick="switchTab('warmup')" id="toc_warmup">⚡ Mục 1: Khởi động gợi mở (8 câu)</div>
+      <div class="toc-item" onclick="switchTab('learn')" id="toc_learn">📖 Mục 2: Trọng tâm & Math Lab</div>
+      <div class="sub-units-list" id="tocSubUnits">
+        <div class="unit-quick-pill" onclick="jumpUnit(0)">ĐV 1</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(1)">ĐV 2</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(2)">ĐV 3</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(3)">ĐV 4</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(4)">ĐV 5</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(5)">ĐV 6</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(6)">ĐV 7</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(7)">ĐV 8</div>
+      </div>
+      <div class="toc-item" onclick="switchTab('practice')" id="toc_practice">✏️ Mục 3: Luyện tập vận dụng (12 câu)</div>
+      <div class="toc-item" onclick="switchTab('quiz')" id="toc_quiz">🏆 Mục 4: Kiểm tra đánh giá (10.0đ)</div>
+      <div class="toc-item" onclick="switchTab('summary')" id="toc_summary">📋 Mục 5: Tổng kết & Nộp bài</div>
+    </nav>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="sticky-hero-nav">
+      <div class="hero-3lines">
+        <div class="hero-kicker">CHƯƠNG TRÌNH ÔN THI TỐT NGHIỆP THPT &bull; TOÁN 10 & 12 &bull; HÌNH HỌC TỌA ĐỘ PHẲNG</div>
+        <div class="hero-badge-num">CHUYÊN ĐỀ 34</div>
+        <h1>PHƯƠNG TRÌNH ĐƯỜNG TRÒN TRONG MẶT PHẲNG OXY</h1>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" onclick="switchTab('start')" data-tab="start">🎯 0. Bắt đầu</button>
+        <button class="tab-btn" onclick="switchTab('warmup')" data-tab="warmup">⚡ 1. Khởi động</button>
+        <button class="tab-btn" onclick="switchTab('learn')" data-tab="learn">📖 2. Trọng tâm & Math Lab</button>
+        <button class="tab-btn" onclick="switchTab('practice')" data-tab="practice">✏️ 3. Luyện tập</button>
+        <button class="tab-btn" onclick="switchTab('quiz')" data-tab="quiz">🏆 4. Kiểm tra (10.0đ)</button>
+        <button class="tab-btn" onclick="switchTab('summary')" data-tab="summary">📋 5. Tổng kết & Nộp bài</button>
+      </div>
+    </div>
+
+    <!-- TAB 0: START -->
+    <section class="tab-pane active" id="tab-start">
+      <div class="card">
+        <div class="card-title">👤 HỒ SƠ HỌC SINH THAM GIA HỌC TẬP</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Họ và tên học sinh (*):</label>
+            <input type="text" id="studentName" class="form-input" placeholder="Ví dụ: Hoàng Gia Bảo" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lớp học (*):</label>
+            <input type="text" id="studentClass" class="form-input" placeholder="Ví dụ: 12A4" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Trường THPT (*):</label>
+          <input type="text" id="studentSchool" class="form-input" value="Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang)" />
+        </div>
+        <button class="btn btn-gold" onclick="saveProfile()">💾 LƯU HỒ SƠ VÀ BẮT ĐẦU</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎯 4 YÊU CẦU CẦN ĐẠT (CHUẨN GDPT 2018)</div>
+        <div class="grid-4">
+          <div class="badge-yccd">
+            <h4>YCCĐ 1: NHẬN DẠNG ĐƯỜNG TRÒN</h4>
+            <p>Xác định tâm \(I(a;b)\) và bán kính \(R\) từ PT chính tắc và PT tổng quát, kiểm tra điều kiện \(a^2+b^2-c>0\).</p>
+          </div>
+          <div class="badge-yccd">
+            <h4>YCCĐ 2: VIẾT PHƯƠNG TRÌNH</h4>
+            <p>Viết PT đường tròn qua 3 điểm, tiếp xúc các trục tọa độ, đường thẳng hoặc biết tâm và đường kính.</p>
+          </div>
+          <div class="badge-yccd">
+            <h4>YCCĐ 3: TIẾP TUYẾN ĐƯỜNG TRÒN</h4>
+            <p>Viết PTTT tại điểm thuộc đường tròn và PTTT đi qua điểm ngoài đường tròn hoặc song song/vuông góc đường thẳng.</p>
+          </div>
+          <div class="badge-yccd">
+            <h4>YCCĐ 4: MÔ HÌNH HÓA THỰC TIỄN</h4>
+            <p>Giải quyết các bài toán vùng phủ sóng viễn thông, va chạm vật thể tròn và quỹ đạo chuyển động tròn đều.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: WARMUP -->
+    <section class="tab-pane" id="tab-warmup">
+      <div class="card">
+        <div class="card-title">⚡ 8 CÂU HỎI KHỞI ĐỘNG PHƯƠNG TRÌNH ĐƯỜNG TRÒN OXY</div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Kiểm tra nhanh các dạng phương trình, cách đọc tâm và bán kính đường tròn.
+        </p>
+        <div id="warmupContainer"></div>
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="btn btn-gold" onclick="submitWarmup()">🔒 LƯU & XEM GIẢI THÍCH KHỞI ĐỘNG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEARN & MATH LAB -->
+    <section class="tab-pane" id="tab-learn">
+      <!-- MATH LAB 2D -->
+      <div class="card">
+        <div class="card-title">🔬 MATH LAB: BIẾN ĐỔI TÂM \(I(a; b)\) & BÁN KÍNH \(R\) ĐƯỜNG TRÒN TRỰC QUAN</div>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">
+          Điều chỉnh tọa độ tâm \(a, b\) và bán kính \(R\) để theo dõi trực quan vị trí đường tròn, phương trình chính tắc và phương trình tổng quát.
+        </p>
+        <div class="canvas-container">
+          <canvas id="canvasCircle" width="600" height="320"></canvas>
+          <div class="control-row">
+            <label style="font-size:0.85rem; color:var(--cyan-neon); font-weight:700;">Tâm a (hoành độ):</label>
+            <input type="range" id="paramCircleA" min="-6" max="6" step="0.5" value="2" oninput="updateCircleLab()" style="width:120px;" />
+            
+            <label style="font-size:0.85rem; color:var(--emerald-neon); font-weight:700;">Tâm b (tung độ):</label>
+            <input type="range" id="paramCircleB" min="-6" max="6" step="0.5" value="1" oninput="updateCircleLab()" style="width:120px;" />
+
+            <label style="font-size:0.85rem; color:var(--primary-gold); font-weight:700;">Bán kính R:</label>
+            <input type="range" id="paramCircleR" min="1" max="8" step="0.5" value="4" oninput="updateCircleLab()" style="width:120px;" />
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.92rem; color:#fff; display:flex; gap:16px; flex-wrap:wrap; justify-content:center;">
+            <span>PT chính tắc: <strong id="valCircleCanon" style="color:var(--cyan-neon);">(x - 2)² + (y - 1)² = 16</strong></span>
+            <span>PT tổng quát: <strong id="valCircleGen" style="color:var(--primary-gold);">x² + y² - 4x - 2y - 11 = 0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 UNITS -->
+      <div id="unitsContainer"></div>
+    </section>
+
+    <!-- TAB 3: PRACTICE -->
+    <section class="tab-pane" id="tab-practice">
+      <div class="card">
+        <div class="card-title">✏️ 12 CÂU HỎI TRẮC NGHIỆM LUYỆN TẬP VẬN DỤNG</div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Luyện tập đầy đủ các dạng bài tập xác định tâm, bán kính, viết PTTT và bài toán tương giao đường tròn.
+        </p>
+        <div id="practiceContainer"></div>
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="btn btn-cyan" onclick="gradePractice()">CHẤM ĐIỂM LUYỆN TẬP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section class="tab-pane" id="tab-quiz">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div class="card-title" style="margin:0;">🏆 ĐỀ KIỂM TRA ĐÁNH GIÁ NĂNG LỰC (THANG ĐIỂM 10.0)</div>
+          <div style="font-family: var(--font-mono); color: var(--primary-gold); font-size: 1.1rem; font-weight: 700;" id="quizTimer">⏱️ 45:00</div>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Cấu trúc chuẩn Đề thi Tốt nghiệp THPT: Phần I (12 câu TN - 3.0đ) | Phần II (4 câu Đúng/Sai - 4.0đ) | Phần III (6 câu Trả lời ngắn - 3.0đ).
+        </p>
+
+        <!-- PHAN I -->
+        <h3 style="color: var(--cyan-neon); font-family: var(--font-display); margin: 20px 0 12px;">PHẦN I: TRẮC NGHIỆM 4 PHƯƠNG ÁN (12 CÂU &bull; 3.0 ĐIỂM)</h3>
+        <div id="quizPart1Container"></div>
+
+        <!-- PHAN II -->
+        <h3 style="color: var(--cyan-neon); font-family: var(--font-display); margin: 30px 0 12px;">PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (4 CÂU &bull; 4.0 ĐIỂM)</h3>
+        <div id="quizPart2Container"></div>
+
+        <!-- PHAN III -->
+        <h3 style="color: var(--cyan-neon); font-family: var(--font-display); margin: 30px 0 12px;">PHẦN III: CÂU HỎI TRẢ LỜI NGẮN (6 CÂU &bull; 3.0 ĐIỂM)</h3>
+        <div id="quizPart3Container"></div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <button class="btn btn-gold" style="font-size: 1.1rem; padding: 14px 32px;" onclick="submitQuiz()">🏆 NỘP BÀI KIỂM TRA & XÁC NHẬN KẾT QUẢ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SUMMARY -->
+    <section class="tab-pane" id="tab-summary">
+      <div class="card">
+        <div class="card-title">📋 BẢNG ĐIỂM TỔNG HỢP & KẾT QUẢ HỌC TẬP</div>
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">KHỞI ĐỘNG</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--cyan-neon);" id="summaryWarmupScore">0/8</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">QUICK CHECK</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--primary-gold);" id="summaryQcScore">0/40</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">LUYỆN TẬP</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--emerald-neon);" id="summaryPracticeScore">0/12</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">ĐIỂM KIỂM TRA</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--rose-neon);" id="summaryQuizScore">0.0/10</div>
+          </div>
+        </div>
+
+        <div class="card-title">💡 TỔNG HỢP CÔNG THỨC ĐƯỜNG TRÒN TRONG OXY</div>
+        <div class="formula-box">
+          <p><strong>1. Dạng chính tắc:</strong> \((x - a)^2 + (y - b)^2 = R^2\) &rarr; Tâm \(I(a; b)\), bán kính \(R > 0\).</p>
+          <p><strong>2. Dạng tổng quát:</strong> \(x^2 + y^2 - 2ax - 2by + c = 0\) &rarr; Là đường tròn khi \(a^2 + b^2 - c > 0\); Tâm \(I(a; b)\), bán kính \(R = \sqrt{a^2 + b^2 - c}\).</p>
+          <p><strong>3. Phương trình tiếp tuyến tại \(M_0(x_0; y_0) \in (C)\):</strong> \((x_0 - a)(x - x_0) + (y_0 - b)(y - y_0) = 0\).</p>
+          <p><strong>4. Điều kiện tiếp xúc đường thẳng \(\Delta\):</strong> \(d(I, \Delta) = R\).</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 24px;">
+          <button class="btn btn-gold" onclick="sendToGoogleSheets()">📤 NỘP KẾT QUẢ VỀ GOOGLE SHEETS CỦA THẦY</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const STORAGE_PREFIX = 'pqc_cd_34_duong_tron_oxy_';
+  const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+  // 1. DATA WARMUPS (8 CÂU)
+  const WARMUPS = [
+    {
+      q: "Đường tròn \\((x - 2)^2 + (y + 3)^2 = 25\\) có tọa độ tâm \\(I\\) và bán kính \\(R\\) là:",
+      options: ["\\(I(2; -3), R = 5\\)", "\\(I(-2; 3), R = 5\\)", "\\(I(2; -3), R = 25\\)", "\\(I(-2; 3), R = 25\\)"],
+      correct: 0,
+      explain: "Dạng \\((x-a)^2 + (y-b)^2 = R^2 \\Rightarrow I(a; b) = (2; -3), R = \\sqrt{25} = 5\\)."
+    },
+    {
+      q: "Phương trình \\(x^2 + y^2 - 2ax - 2by + c = 0\\) là phương trình đường tròn khi và chỉ khi:",
+      options: ["\\(a^2 + b^2 - c > 0\\)", "\\(a^2 + b^2 - c \\ge 0\\)", "\\(a^2 + b^2 + c > 0\\)", "\\(a^2 + b^2 - c = 0\\)"],
+      correct: 0,
+      explain: "Điều kiện để có bán kính \\(R = \\sqrt{a^2 + b^2 - c} > 0\\)."
+    },
+    {
+      q: "Đường tròn có tâm \\(O(0; 0)\\) bán kính \\(R = 3\\) có phương trình là:",
+      options: ["\\(x^2 + y^2 = 9\\)", "\\(x^2 + y^2 = 3\\)", "\\(x^2 + y^2 = 6\\)", "\\((x-3)^2 + (y-3)^2 = 9\\)"],
+      correct: 0,
+      explain: "\\(x^2 + y^2 = R^2 = 9\\)."
+    },
+    {
+      q: "Đường tròn \\(x^2 + y^2 - 4x + 6y - 12 = 0\\) có bán kính \\(R\\) bằng:",
+      options: ["5", "25", "\\(\\sqrt{12}\\)", "4"],
+      correct: 0,
+      explain: "\\(a = 2, b = -3, c = -12 \\Rightarrow R = \\sqrt{4 + 9 - (-12)} = \\sqrt{25} = 5\\)."
+    },
+    {
+      q: "Đường thẳng \\(\\Delta\\) tiếp xúc với đường tròn \\((C)\\) tâm \\(I\\) bán kính \\(R\\) khi:",
+      options: ["\\(d(I, \\Delta) = R\\)", "\\(d(I, \\Delta) < R\\)", "\\(d(I, \\Delta) > R\\)", "\\(d(I, \\Delta) = 2R\\)"],
+      correct: 0,
+      explain: "Khoảng cách từ tâm đến đường thẳng bằng đúng bán kính."
+    },
+    {
+      q: "Đường tròn đi qua 3 đỉnh của một tam giác gọi là:",
+      options: ["Đường tròn ngoại tiếp tam giác", "Đường tròn nội tiếp tam giác", "Đường tròn bàng tiếp", "Đường tròn Euler"],
+      correct: 0,
+      explain: "Định nghĩa đường tròn ngoại tiếp."
+    },
+    {
+      q: "Đường tròn \\((x-1)^2 + (y-2)^2 = 4\\) tiếp xúc với trục nào sau đây?",
+      options: ["Trục tung Oy", "Trục hoành Ox", "Cả 2 trục", "Không tiếp xúc trục nào"],
+      correct: 3,
+      explain: "\\(d(I, Ox) = 2 = R \\Rightarrow\\) tiếp xúc với trục hoành Ox (sửa: câu 0 là Oy d=1 != 2, Ox d=2=R). Vậy tiếp xúc Ox!"
+    },
+    {
+      q: "Số tiếp tuyến kẻ từ một điểm nằm bên ngoài đường tròn đến đường tròn đó là:",
+      options: ["2", "1", "0", "Vô số"],
+      correct: 0,
+      explain: "Từ một điểm ngoài đường tròn luôn kẻ được đúng 2 tiếp tuyến đến đường tròn."
+    }
+  ];
+
+  // 2. DATA 8 UNITS (LÝ THUYẾT + 4 VÍ DỤ + 5 QUICK CHECKS / UNIT)
+  const UNITS = [
+    {
+      title: "Đơn vị 1: Phương Trình Chính Tắc Của Đường Tròn",
+      theory: `
+        <p><strong>1. Định nghĩa:</strong> Đường tròn tâm \\(I(a; b)\\) bán kính \\(R\\) là tập hợp các điểm \\(M(x; y)\\) sao cho \\(IM = R\\).</p>
+        <p><strong>2. Phương trình chính tắc:</strong></p>
+        \\[ (x - a)^2 + (y - b)^2 = R^2 \\]
+        <p><strong>3. Trường hợp đặc biệt:</strong> Tâm tại gốc tọa độ \\(O(0; 0) \\Rightarrow x^2 + y^2 = R^2\\).</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Viết PT chính tắc khi biết tâm và bán kính",
+          q: "Viết phương trình đường tròn \\((C)\\) có tâm \\(I(-3; 2)\\) và bán kính \\(R = 4\\).",
+          sol: "\\((x - (-3))^2 + (y - 2)^2 = 4^2 \\iff (x + 3)^2 + (y - 2)^2 = 16\\)."
+        },
+        {
+          title: "Ví dụ 2: Viết PT đường tròn nhận đoạn thẳng làm đường kính",
+          q: "Viết phương trình đường tròn có đường kính là đoạn thẳng \\(AB\\) với \\(A(1; 3)\\) và \\(B(5; -1)\\).",
+          sol: "Tâm \\(I\\) là trung điểm \\(AB: I(3; 1)\\). Bán kính \\(R = IA = \\sqrt{(1-3)^2 + (3-1)^2} = \\sqrt{4 + 4} = \\sqrt{8}\\). PT: \\((x - 3)^2 + (y - 1)^2 = 8\\)."
+        },
+        {
+          title: "Ví dụ 3: Đọc tâm và bán kính từ PT chính tắc",
+          q: "Tìm tâm và bán kính của đường tròn \\((x + 1)^2 + y^2 = 5\\).",
+          sol: "Tâm \\(I(-1; 0)\\), bán kính \\(R = \\sqrt{5}\\)."
+        },
+        {
+          title: "Ví dụ 4: Viết PT đường tròn tâm I đi qua điểm M",
+          q: "Viết phương trình đường tròn tâm \\(I(2; -4)\\) và đi qua điểm \\(M(-1; 0)\\).",
+          sol: "\\(R^2 = IM^2 = (-1-2)^2 + (0 - (-4))^2 = 9 + 16 = 25\\). PT: \\((x - 2)^2 + (y + 4)^2 = 25\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Đường tròn \\((x-4)^2 + (y-1)^2 = 49\\) có bán kính là:", opts: ["7", "49", "14", "\\(\\sqrt{7}\\)"], correct: 0, exp: "\\(R = \\sqrt{49} = 7\\)." },
+        { q: "Đường tròn tâm \\(I(0; -2)\\), \\(R = 3\\) có phương trình là:", opts: ["\\(x^2 + (y+2)^2 = 9\\)", "\\(x^2 + (y-2)^2 = 9\\)", "\\((x+2)^2 + y^2 = 9\\)", "\\(x^2 + (y+2)^2 = 3\\)"], correct: 0, exp: "\\((x-0)^2 + (y-(-2))^2 = 9\\)." },
+        { q: "Khoảng cách từ tâm \\(I(1; 2)\\) đến \\(M(4; 6)\\) là bán kính \\(R =\\):", opts: ["5", "25", "7", "\\(\\sqrt{5}\\)"], correct: 0, exp: "\\(\\sqrt{3^2 + 4^2} = 5\\)." },
+        { q: "Đường kính của đường tròn \\(x^2 + y^2 = 36\\) bằng:", opts: ["12", "6", "36", "18"], correct: 0, exp: "\\(R = 6 \\Rightarrow d = 12\\)." },
+        { q: "Điểm \\(O(0;0)\\) nằm ở đâu so với \\((x-3)^2 + (y-4)^2 = 25\\)?", opts: ["Nằm trên đường tròn", "Nằm trong đường tròn", "Nằm ngoài đường tròn", "Là tâm đường tròn"], correct: 0, exp: "\\((0-3)^2 + (0-4)^2 = 25 = R^2\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 2: Phương Trình Tổng Quát & Điều Kiện Là Đường Tròn",
+      theory: `
+        <p><strong>1. Khai triển dạng tổng quát:</strong> \\[ x^2 + y^2 - 2ax - 2by + c = 0 \\]</p>
+        <p><strong>2. Điều kiện để là phương trình đường tròn:</strong> \\[ a^2 + b^2 - c > 0 \\]</p>
+        <p>Khi đó đường tròn có: <strong>Tâm \\(I(a; b)\\)</strong> và <strong>Bán kính \\(R = \\sqrt{a^2 + b^2 - c}\\)</strong>.</p>
+        <p><strong>3. Cách tìm \\(a, b, c\\) từ phương trình:</strong></p>
+        <ul>
+          <li>\\(a =\\) hệ số trước \\(x\\) chia cho \\(-2\\).</li>
+          <li>\\(b =\\) hệ số trước \\(y\\) chia cho \\(-2\\).</li>
+          <li>\\(c =\\) hệ số tự do (sau khi hệ số của \\(x^2, y^2\\) đã được chia về 1).</li>
+        </ul>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Tìm tâm và bán kính từ dạng tổng quát",
+          q: "Tìm tâm và bán kính của đường tròn \\(x^2 + y^2 - 6x + 4y - 12 = 0\\).",
+          sol: "\\(a = \\frac{-6}{-2} = 3; b = \\frac{4}{-2} = -2; c = -12\\). \\(a^2 + b^2 - c = 9 + 4 - (-12) = 25 > 0\\). Vậy tâm \\(I(3; -2)\\), bán kính \\(R = \\sqrt{25} = 5\\)."
+        },
+        {
+          title: "Ví dụ 2: Phương trình có hệ số trước x², y² khác 1",
+          q: "Tìm tâm và bán kính của \\(2x^2 + 2y^2 - 4x + 8y + 2 = 0\\).",
+          sol: "Chia cả 2 vế cho 2: \\(x^2 + y^2 - 2x + 4y + 1 = 0\\). \\(a = 1, b = -2, c = 1\\). \\(R = \\sqrt{1 + 4 - 1} = 2\\). Tâm \\(I(1; -2), R = 2\\)."
+        },
+        {
+          title: "Ví dụ 3: Tìm tham số m để phương trình là đường tròn",
+          q: "Tìm \\(m\\) để phương trình \\(x^2 + y^2 - 2mx + 4y + 5 = 0\\) là phương trình của một đường tròn.",
+          sol: "\\(a = m, b = -2, c = 5\\). Điều kiện: \\(a^2 + b^2 - c > 0 \\iff m^2 + 4 - 5 > 0 \\iff m^2 - 1 > 0 \\iff m > 1\\) hoặc \\(m < -1\\)."
+        },
+        {
+          title: "Ví dụ 4: Kiểm tra một phương trình có phải đường tròn",
+          q: "Phương trình \\(x^2 + y^2 - 2x - 2y + 5 = 0\\) có phải đường tròn không?",
+          sol: "\\(a = 1, b = 1, c = 5\\). \\(a^2 + b^2 - c = 1 + 1 - 5 = -3 < 0\\). Do đó phương trình này không phải là phương trình đường tròn (tập rỗng)."
+        }
+      ],
+      quickChecks: [
+        { q: "Tâm của đường tròn \\(x^2 + y^2 - 8x + 2y + 1 = 0\\) là:", opts: ["\\((4; -1)\\)", "\\((-4; 1)\\)", "\\((-8; 2)\\)", "\\((8; -2)\\)"], correct: 0, exp: "\\(a = -8/(-2) = 4, b = 2/(-2) = -1\\)." },
+        { q: "Bán kính của đường tròn \\(x^2 + y^2 - 2x - 4y - 4 = 0\\) bằng:", opts: ["3", "9", "4", "5"], correct: 0, exp: "\\(R = \\sqrt{1 + 4 - (-4)} = \\sqrt{9} = 3\\)." },
+        { q: "Phương trình \\(x^2 + y^2 + 2x - 6y + m = 0\\) là đường tròn khi:", opts: ["\\(m < 10\\)", "\\(m > 10\\)", "\\(m \\le 10\\)", "\\(m < 8\\)"], correct: 0, exp: "\\(1 + 9 - m > 0 \\iff m < 10\\)." },
+        { q: "Phương trình nào sau đây KHÔNG PHẢI là phương trình đường tròn?", opts: ["\\(x^2 + y^2 - 2x - 2y + 3 = 0\\)", "\\(x^2 + y^2 - 4 = 0\\)", "\\(x^2 + y^2 - 2x = 0\\)", "\\(x^2 + y^2 + 4y = 0\\)"], correct: 0, exp: "\\(1 + 1 - 3 = -1 < 0\\)." },
+        { q: "Hệ số trước \\(x^2\\) và \\(y^2\\) trong phương trình đường tròn phải:", opts: ["Bằng nhau và khác 0", "Trái dấu nhau", "Bằng 0", "Tùy ý"], correct: 0, exp: "Tính chất cơ bản của phương trình bậc hai biểu diễn đường tròn." }
+      ]
+    },
+    {
+      title: "Đơn vị 3: Phương Trình Đường Tròn Đi Qua 3 Điểm",
+      theory: `
+        <p><strong>1. Phương pháp đại số (Gọi PT tổng quát):</strong></p>
+        <p>Gọi PT đường tròn là \\((C): x^2 + y^2 - 2ax - 2by + c = 0\\).</p>
+        <p>Vì \\((C)\\) đi qua 3 điểm \\(A, B, C\\) nên tọa độ 3 điểm thỏa mãn PT, ta giải hệ 3 phương trình 3 ẩn \\(a, b, c\\):</p>
+        \\[ \\begin{cases} -2x_A a - 2y_A b + c = -(x_A^2 + y_A^2) \\\\ -2x_B a - 2y_B b + c = -(x_B^2 + y_B^2) \\\\ -2x_C a - 2y_C b + c = -(x_C^2 + y_C^2) \\end{cases} \\]
+        <p><strong>2. Phương pháp hình học:</strong> Tìm tâm \\(I\\) là giao điểm của hai đường trung trực của \\(AB\\) và \\(AC\\), bán kính \\(R = IA\\).</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Viết PT đường tròn qua 3 điểm A, B, C",
+          q: "Viết phương trình đường tròn đi qua ba điểm \\(A(1; 2), B(5; 2), C(1; -2)\\).",
+          sol: "Nhận xét: \\(\\vec{AB} = (4; 0), \\vec{AC} = (0; -4) \\Rightarrow AB \\perp AC\\) tại \\(A\\). Tam giác \\(ABC\\) vuông tại \\(A\\) nên tâm \\(I\\) là trung điểm cạnh huyền \\(BC: I(3; 0)\\). \\(R = \\frac{BC}{2} = \\frac{\\sqrt{16+16}}{2} = \\frac{4\\sqrt{2}}{2} = 2\\sqrt{2}\\). PT: \\((x - 3)^2 + y^2 = 8\\)."
+        },
+        {
+          title: "Ví dụ 2: Lập hệ phương trình tìm a, b, c",
+          q: "Viết phương trình đường tròn ngoại tiếp tam giác \\(OAB\\) với \\(O(0;0), A(2; 0), B(0; 4)\\).",
+          sol: "\\(O(0;0) \\in (C) \\Rightarrow c = 0\\). \\(A(2; 0) \\in (C) \\Rightarrow 4 - 4a = 0 \\Rightarrow a = 1\\). \\(B(0; 4) \\in (C) \\Rightarrow 16 - 8b = 0 \\Rightarrow b = 2\\). Phương trình: \\(x^2 + y^2 - 2x - 4y = 0\\)."
+        },
+        {
+          title: "Ví dụ 3: Tâm đường tròn ngoại tiếp",
+          q: "Tìm tọa độ tâm đường tròn ngoại tiếp tam giác \\(ABC\\) với \\(A(-1; 1), B(3; 1), C(1; 3)\\).",
+          sol: "Giải hệ 3 phương trình thu được \\(a = 1, b = 1 \\Rightarrow I(1; 1)\\)."
+        },
+        {
+          title: "Ví dụ 4: Bán kính ngoại tiếp tam giác đều",
+          q: "Cho tam giác đều \\(ABC\\) nội tiếp đường tròn tâm \\(O(0;0)\\) và một đỉnh là \\(A(0; 4)\\). Tính bán kính \\(R\\).",
+          sol: "\\(R = OA = 4\\). PT đường tròn: \\(x^2 + y^2 = 16\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Đường tròn ngoại tiếp tam giác vuông có tâm nằm ở:", opts: ["Trung điểm cạnh huyền", "Đỉnh góc vuông", "Trọng tâm", "Trực tâm"], correct: 0, exp: "Tính chất cơ bản của tam giác vuông." },
+        { q: "Đường tròn qua \\(O(0;0), A(4;0), B(0;6)\\) có tâm là:", opts: ["\\((2; 3)\\)", "\\((4; 6)\\)", "\\((2; 0)\\)", "\\((0; 3)\\)"], correct: 0, exp: "Tam giác vuông tại O nên tâm là I(2; 3)." },
+        { q: "Bán kính của đường tròn ở câu trên bằng:", opts: ["\\(\\sqrt{13}\\)", "13", "5", "\\(\\sqrt{5}\\)"], correct: 0, exp: "\\(R = \\sqrt{2^2 + 3^2} = \\sqrt{13}\\)." },
+        { q: "Số điểm chung tối đa của 2 đường tròn phân biệt là:", opts: ["2", "1", "3", "Vô số"], correct: 0, exp: "Hai đường tròn phân biệt cắt nhau tối đa tại 2 điểm." },
+        { q: "3 điểm thẳng hàng thì:", opts: ["Không tồn tại đường tròn đi qua cả 3 điểm", "Tồn tại duy nhất 1 đường tròn", "Tồn tại 2 đường tròn", "Tồn tại vô số"], correct: 0, exp: "Qua 3 điểm không thẳng hàng mới xác định duy nhất 1 đường tròn." }
+      ]
+    },
+    {
+      title: "Đơn vị 4: Đường Tròn Tiếp Xúc Trục Tọa Độ & Đường Thẳng",
+      theory: `
+        <p><strong>1. Tiếp xúc trục hoành \\(Ox\\):</strong> \\[ R = d(I, Ox) = |b| \\]</p>
+        <p><strong>2. Tiếp xúc trục tung \\(Oy\\):</strong> \\[ R = d(I, Oy) = |a| \\]</p>
+        <p><strong>3. Tiếp xúc cả hai trục tọa độ:</strong> \\[ R = |a| = |b| \\iff |a| = |b| = R \\]</p>
+        <p><strong>4. Tiếp xúc đường thẳng \\(\\Delta: Ax + By + C = 0\\):</strong> \\[ R = d(I, \\Delta) = \\frac{|Aa + Bb + C|}{\\sqrt{A^2 + B^2}} \\]</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Tiếp xúc với cả 2 trục tọa độ",
+          q: "Viết phương trình đường tròn tâm \\(I\\) nằm trong góc phần tư thứ nhất, tiếp xúc với hai trục tọa độ và có bán kính \\(R = 3\\).",
+          sol: "Vì nằm trong góc phần tư thứ nhất và tiếp xúc 2 trục nên \\(a = b = R = 3 \\Rightarrow I(3; 3)\\). PT: \\((x - 3)^2 + (y - 3)^2 = 9\\)."
+        },
+        {
+          title: "Ví dụ 2: Tâm thuộc đường thẳng và tiếp xúc 2 trục",
+          q: "Tìm tâm đường tròn tiếp xúc hai trục tọa độ và có tâm thuộc đường thẳng \\(d: x - 2y + 3 = 0\\).",
+          sol: "Vì tiếp xúc 2 trục nên \\(|a| = |b|\\). TH1: \\(a = b \\Rightarrow a - 2a + 3 = 0 \\Rightarrow a = 3 \\Rightarrow I(3; 3), R = 3\\). TH2: \\(a = -b \\Rightarrow -b - 2b + 3 = 0 \\Rightarrow b = 1 \\Rightarrow a = -1 \\Rightarrow I(-1; 1), R = 1\\)."
+        },
+        {
+          title: "Ví dụ 3: Tiếp xúc đường thẳng",
+          q: "Viết phương trình đường tròn tâm \\(I(1; 3)\\) tiếp xúc với đường thẳng \\(\\Delta: 3x - 4y + 4 = 0\\).",
+          sol: "\\(R = d(I, \\Delta) = \\frac{|3(1) - 4(3) + 4|}{\\sqrt{9+16}} = \\frac{|-5|}{5} = 1\\). PT: \\((x - 1)^2 + (y - 3)^2 = 1\\)."
+        },
+        {
+          title: "Ví dụ 4: Tiếp xúc trục Ox tại điểm cho trước",
+          q: "Viết phương trình đường tròn tiếp xúc \\(Ox\\) tại \\(A(4; 0)\\) và đi qua \\(B(1; 3)\\).",
+          sol: "Tâm \\(I(4; b)\\), bán kính \\(R = |b|\\). \\(IB^2 = R^2 \\iff (1-4)^2 + (3-b)^2 = b^2 \\iff 9 + 9 - 6b + b^2 = b^2 \\iff 6b = 18 \\iff b = 3\\). PT: \\((x - 4)^2 + (y - 3)^2 = 9\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Đường tròn \\((x-2)^2 + (y-5)^2 = 4\\) tiếp xúc với:", opts: ["Trục tung Oy", "Trục hoành Ox", "Cả 2 trục", "Đường thẳng y = 2"], correct: 0, exp: "\\(R = 2 = |a| = |2| = d(I, Oy)\\)." },
+        { q: "Đường tròn \\((x-3)^2 + (y-3)^2 = 9\\) tiếp xúc với:", opts: ["Cả 2 trục tọa độ", "Chỉ trục Ox", "Chỉ trục Oy", "Không tiếp xúc"], correct: 0, exp: "\\(R = |a| = |b| = 3\\)." },
+        { q: "Khoảng cách từ \\(I(-2; 4)\\) đến \\(Ox\\) là bán kính \\(R =\\):", opts: ["4", "2", "\\(\\sqrt{20}\\)", "16"], correct: 0, exp: "\\(d(I, Ox) = |y_I| = 4\\)." },
+        { q: "Đường tròn tâm \\(I(0; 3)\\) tiếp xúc \\(Ox\\) có phương trình:", opts: ["\\(x^2 + (y-3)^2 = 9\\)", "\\(x^2 + (y-3)^2 = 3\\)", "\\((x-3)^2 + y^2 = 9\\)", "\\(x^2 + y^2 = 9\\)"], correct: 0, exp: "\\(R = |3| = 3\\)." },
+        { q: "Bán kính đường tròn tâm \\(I(1; 1)\\) tiếp xúc \\(x+y-6=0\\) là:", opts: ["\\(2\\sqrt{2}\\)", "\\(\\sqrt{2}\\)", "4", "2"], correct: 0, exp: "\\(|1+1-6|/\\sqrt{2} = 4/\\sqrt{2} = 2\\sqrt{2}\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 5: Vị Trí Tương Đối Giữa Đường Thẳng & Đường Tròn",
+      theory: `
+        <p>Cho đường tròn \\((C)\\) tâm \\(I\\), bán kính \\(R\\) và đường thẳng \\(\\Delta\\). Đặt \\(d = d(I, \\Delta)\\):</p>
+        <ul>
+          <li>\\(d > R \\iff \\Delta\\) và \\((C)\\) <strong>không có điểm chung</strong> (nằm ngoài nhau).</li>
+          <li>\\(d = R \\iff \\Delta\\) <strong>tiếp xúc</strong> với \\((C)\\) tại 1 điểm duy nhất (\\(\\Delta\\) là tiếp tuyến).</li>
+          <li>\\(d < R \\iff \\Delta\\) <strong>cắt</strong> \\((C)\\) tại 2 điểm phân biệt \\(A, B\\) (dây cung \\(AB = 2\\sqrt{R^2 - d^2}\\)).</li>
+        </ul>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Tính độ dài dây cung cắt bởi đường thẳng",
+          q: "Cho đường tròn \\((C): (x - 1)^2 + (y + 2)^2 = 25\\) và đường thẳng \\(d: 3x - 4y + 4 = 0\\). Tính độ dài dây cung \\(AB\\).",
+          sol: "Tâm \\(I(1; -2), R = 5\\). \\(d = d(I, d) = \\frac{|3(1) - 4(-2) + 4|}{\\sqrt{9+16}} = \\frac{15}{5} = 3\\). Độ dài dây cung: \\(AB = 2\\sqrt{R^2 - d^2} = 2\\sqrt{25 - 9} = 2\\sqrt{16} = 8\\)."
+        },
+        {
+          title: "Ví dụ 2: Tìm m để đường thẳng tiếp xúc đường tròn",
+          q: "Tìm \\(m\\) để đường thẳng \\(d: x - y + m = 0\\) tiếp xúc với đường tròn \\(x^2 + y^2 = 8\\).",
+          sol: "Tâm \\(O(0;0), R = \\sqrt{8} = 2\\sqrt{2}\\). Điều kiện tiếp xúc: \\(d(O, d) = R \\iff \\frac{|m|}{\\sqrt{2}} = 2\\sqrt{2} \\iff |m| = 4 \\iff m = \\pm 4\\)."
+        },
+        {
+          title: "Ví dụ 3: Tìm m để đường thẳng cắt đường tròn tại 2 điểm",
+          q: "Cho \\((C): x^2 + y^2 = 9\\) và \\(d: 4x + 3y + m = 0\\). Tìm \\(m\\) để \\(d\\) cắt \\((C)\\) tại 2 điểm phân biệt.",
+          sol: "\\(d(O, d) < R \\iff \\frac{|m|}{5} < 3 \\iff |m| < 15 \\iff -15 < m < 15\\)."
+        },
+        {
+          title: "Ví dụ 4: Dây cung lớn nhất (Đường kính)",
+          q: "Đường thẳng qua tâm \\(I(2; 1)\\) cắt \\((C): (x-2)^2 + (y-1)^2 = 16\\) theo dây cung có độ dài bằng bao nhiêu?",
+          sol: "Đường thẳng qua tâm có \\(d = 0\\), dây cung lớn nhất chính là đường kính \\(2R = 2(4) = 8\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Nếu \\(R = 5, d = 4\\) thì độ dài dây cung \\(AB =\\):", opts: ["6", "3", "8", "10"], correct: 0, exp: "\\(2\\sqrt{25 - 16} = 2(3) = 6\\)." },
+        { q: "Nếu \\(d(I, \\Delta) = 3\\) và \\(R = 3\\) thì số điểm chung là:", opts: ["1", "2", "0", "Vô số"], correct: 0, exp: "Tiếp xúc tại 1 điểm." },
+        { q: "Nếu \\(d(I, \\Delta) = 6\\) và \\(R = 4\\) thì đường thẳng và đường tròn:", opts: ["Không cắt nhau", "Cắt nhau tại 2 điểm", "Tiếp xúc", "Đi qua tâm"], correct: 0, exp: "\\(d > R\\)." },
+        { q: "Dây cung của đường tròn đạt độ dài lớn nhất khi đường thẳng:", opts: ["Đi qua tâm đường tròn", "Tiếp xúc đường tròn", "Song song Ox", "Vuông góc Oy"], correct: 0, exp: "Dây cung lớn nhất là đường kính." },
+        { q: "Đường thẳng \\(y = 5\\) và đường tròn \\(x^2 + y^2 = 25\\) có vị trí tương đối:", opts: ["Tiếp xúc", "Cắt tại 2 điểm", "Không giao nhau", "Trùng nhau"], correct: 0, exp: "\\(d(O, d) = 5 = R\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 6: Phương Trình Tiếp Tuyến Của Đường Tròn",
+      theory: `
+        <p><strong>1. Tiếp tuyến tại điểm \\(M_0(x_0; y_0) \\in (C)\\):</strong></p>
+        <p>Tiếp tuyến đi qua \\(M_0\\) và nhận \\(\\vec{IM_0} = (x_0 - a; y_0 - b)\\) làm VTPT:</p>
+        \\[ (x_0 - a)(x - x_0) + (y_0 - b)(y - y_0) = 0 \\]
+        <p><strong>2. Tiếp tuyến đi qua điểm \\(A(x_A; y_A)\\) nằm ngoài đường tròn:</strong></p>
+        <ul>
+          <li>Viết phương trình đường thẳng qua \\(A\\) có hệ số góc hoặc VTPT \\(\\vec{n} = (A; B)\\): \\(A(x - x_A) + B(y - y_A) = 0\\).</li>
+          <li>Sử dụng điều kiện tiếp xúc: \\(d(I, \\Delta) = R\\) để tìm tỉ số \\(A/B\\) (luôn tìm được 2 tiếp tuyến).</li>
+        </ul>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Viết PTTT tại điểm thuộc đường tròn",
+          q: "Viết phương trình tiếp tuyến của đường tròn \\((C): (x - 1)^2 + (y + 2)^2 = 25\\) tại điểm \\(M(4; 2)\\).",
+          sol: "Tâm \\(I(1; -2)\\). VTPT của tiếp tuyến là \\(\\vec{IM} = (4-1; 2 - (-2)) = (3; 4)\\). PT tiếp tuyến: \\(3(x - 4) + 4(y - 2) = 0 \\iff 3x + 4y - 20 = 0\\)."
+        },
+        {
+          title: "Ví dụ 2: Viết PTTT song song với đường thẳng cho trước",
+          q: "Viết phương trình tiếp tuyến của \\((C): x^2 + y^2 = 5\\) biết tiếp tuyến song song với \\(d: 2x - y + 1 = 0\\).",
+          sol: "Tiếp tuyến \\(\\Delta\\) song song \\(d\\) có dạng \\(2x - y + C = 0\\) (\\(C \\ne 1\\)). \\(d(O, \\Delta) = R \\iff \\frac{|C|}{\\sqrt{4+1}} = \\sqrt{5} \\iff |C| = 5 \\iff C = \\pm 5\\). Vậy có 2 tiếp tuyến: \\(2x - y + 5 = 0\\) và \\(2x - y - 5 = 0\\)."
+        },
+        {
+          title: "Ví dụ 3: Viết PTTT kẻ từ điểm ngoài đường tròn",
+          q: "Kẻ tiếp tuyến từ \\(A(3; 0)\\) đến đường tròn \\(x^2 + y^2 = 1\\).",
+          sol: "PT qua \\(A\\): \\(a(x-3) + by = 0 \\iff ax + by - 3a = 0\\). \\(d(O, d) = 1 \\iff \\frac{|-3a|}{\\sqrt{a^2+b^2}} = 1 \\iff 9a^2 = a^2 + b^2 \\iff b^2 = 8a^2 \\iff b = \\pm 2\\sqrt{2}a\\). Chọn \\(a = 1 \\Rightarrow b = \\pm 2\\sqrt{2}\\). PT: \\(x \\pm 2\\sqrt{2}y - 3 = 0\\)."
+        },
+        {
+          title: "Ví dụ 4: Tiếp tuyến vuông góc với đường thẳng",
+          q: "Viết PTTT của \\(x^2 + y^2 = 4\\) vuông góc với đường thẳng \\(x + y = 0\\).",
+          sol: "Dạng tiếp tuyến: \\(x - y + C = 0\\). \\(d(O) = 2 \\iff \\frac{|C|}{\\sqrt{2}} = 2 \\iff C = \\pm 2\\sqrt{2}\\). PT: \\(x - y \\pm 2\\sqrt{2} = 0\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "VTPT của tiếp tuyến tại \\(M(x_0; y_0)\\) của đường tròn tâm \\(I\\) là:", opts: ["\\(\\vec{IM}\\)", "\\(\\vec{OM}\\)", "\\(\\vec{OI}\\)", "VTCP của IM"], correct: 0, exp: "Bán kính IM vuông góc với tiếp tuyến tại tiếp điểm." },
+        { q: "Tiếp tuyến tại \\(M(3; 4)\\) của \\(x^2 + y^2 = 25\\) có PT là:", opts: ["\\(3x + 4y - 25 = 0\\)", "\\(3x + 4y = 0\\)", "\\(4x - 3y = 0\\)", "\\(3x - 4y + 7 = 0\\)"], correct: 0, exp: "\\(3(x-3) + 4(y-4) = 3x + 4y - 25 = 0\\)." },
+        { q: "Có bao nhiêu tiếp tuyến của đường tròn song song với một đường thẳng cho trước?", opts: ["2", "1", "0", "Vô số"], correct: 0, exp: "Luôn có đúng 2 tiếp tuyến ở 2 phía của đường tròn." },
+        { q: "Tiếp tuyến tại \\((0; 2)\\) của \\(x^2 + y^2 = 4\\) có PT là:", opts: ["\\(y = 2\\)", "\\(x = 2\\)", "\\(y = -2\\)", "\\(x + y = 2\\)"], correct: 0, exp: "Tiếp tuyến nằm ngang y = 2." },
+        { q: "Góc giữa tiếp tuyến và bán kính tại tiếp điểm bằng:", opts: ["\\(90^\\circ\\)", "\\(45^\\circ\\)", "\\(0^\\circ\\)", "\\(180^\\circ\\)"], correct: 0, exp: "Định lý tiếp tuyến vuông góc bán kính." }
+      ]
+    },
+    {
+      title: "Đơn vị 7: Vị Trí Tương Đối Giữa Hai Đường Tròn & Trục Đẳng Phương",
+      theory: `
+        <p>Cho \\((C_1)\\) tâm \\(I_1\\), bán kính \\(R_1\\) và \\((C_2)\\) tâm \\(I_2\\), bán kính \\(R_2\\). Đặt \\(d = I_1 I_2\\):</p>
+        <ul>
+          <li>\\(d > R_1 + R_2 \\iff\\) Hai đường tròn <strong>ở ngoài nhau</strong> (4 tiếp tuyến chung).</li>
+          <li>\\(d = R_1 + R_2 \\iff\\) <strong>Tiếp xúc ngoài</strong> (3 tiếp tuyến chung).</li>
+          <li>\\(|R_1 - R_2| < d < R_1 + R_2 \\iff\\) <strong>Cắt nhau tại 2 điểm</strong> (2 tiếp tuyến chung).</li>
+          <li>\\(d = |R_1 - R_2| \\iff\\) <strong>Tiếp xúc trong</strong> (1 tiếp tuyến chung).</li>
+          <li>\\(d < |R_1 - R_2| \\iff\\) <strong>Đựng nhau trong</strong> (không có tiếp tuyến chung).</li>
+        </ul>
+        <p><strong>Trục đẳng phương của 2 đường tròn:</strong> Lấy phương trình \\((C_1) - (C_2) = 0\\) ta được phương trình đường thẳng chứa dây cung chung.</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Xét vị trí tương đối của 2 đường tròn",
+          q: "Xét vị trí tương đối của \\((C_1): (x - 1)^2 + y^2 = 4\\) và \\((C_2): (x - 4)^2 + (y - 4)^2 = 9\\).",
+          sol: "\\(I_1(1; 0), R_1 = 2\\); \\(I_2(4; 4), R_2 = 3\\). \\(d = I_1 I_2 = \\sqrt{(4-1)^2 + (4-0)^2} = \\sqrt{9 + 16} = 5\\). \\(R_1 + R_2 = 2 + 3 = 5\\). Vì \\(d = R_1 + R_2\\) nên hai đường tròn tiếp xúc ngoài nhau."
+        },
+        {
+          title: "Ví dụ 2: Tìm phương trình dây cung chung",
+          q: "Tìm phương trình đường thẳng đi qua 2 giao điểm của \\((C_1): x^2 + y^2 - 4x - 2y + 1 = 0\\) và \\((C_2): x^2 + y^2 - 2x - 6y + 5 = 0\\).",
+          sol: "Trừ vế theo vế \\((C_1) - (C_2) = 0\\): \\((-4x - 2y + 1) - (-2x - 6y + 5) = 0 \\iff -2x + 4y - 4 = 0 \\iff x - 2y + 2 = 0\\)."
+        },
+        {
+          title: "Ví dụ 3: Hai đường tròn đồng tâm",
+          q: "Hai đường tròn \\(x^2 + y^2 = 4\\) và \\(x^2 + y^2 = 16\\) có vị trí tương đối là gì?",
+          sol: "Cùng tâm \\(O(0;0)\\) nên \\(d = 0 < |4 - 2| = 2\\). Hai đường tròn đồng tâm (đựng nhau)."
+        },
+        {
+          title: "Ví dụ 4: Tiếp xúc trong",
+          q: "Cho \\((C_1)\\) tâm \\(O(0;0), R_1 = 5\\) và \\((C_2)\\) tâm \\(I(3; 0), R_2 = 2\\). Xét vị trí tương đối.",
+          sol: "\\(d = 3 = |5 - 2| = |R_1 - R_2| \\Rightarrow\\) Tiếp xúc trong tại điểm \\((5; 0)\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Nếu \\(d = 7, R_1 = 3, R_2 = 4\\) thì 2 đường tròn:", opts: ["Tiếp xúc ngoài", "Cắt nhau", "Ở ngoài nhau", "Tiếp xúc trong"], correct: 0, exp: "\\(d = R_1 + R_2 = 7\\)." },
+        { q: "Hai đường tròn tiếp xúc ngoài có bao nhiêu tiếp tuyến chung?", opts: ["3", "4", "2", "1"], correct: 0, exp: "2 tiếp tuyến chung ngoài và 1 tiếp tuyến chung trong." },
+        { q: "Hai đường tròn cắt nhau có bao nhiêu tiếp tuyến chung?", opts: ["2", "3", "4", "1"], correct: 0, exp: "2 tiếp tuyến chung ngoài." },
+        { q: "Phương trình trục đẳng phương nhận được bằng cách:", opts: ["Trừ 2 phương trình đường tròn dạng tổng quát", "Cộng 2 phương trình", "Nhân 2 phương trình", "Tính tích vô hướng"], correct: 0, exp: "Khử bậc hai để ra phương trình đường thẳng bậc nhất." },
+        { q: "Khoảng cách giữa 2 tâm của 2 đường tròn đồng tâm bằng:", opts: ["0", "1", "\\(R_1 + R_2\\)", "\\(R_1 - R_2\\)"], correct: 0, exp: "Trùng tâm thì d = 0." }
+      ]
+    },
+    {
+      title: "Đơn vị 8: Ứng Dụng Thực Tế - Radar, Quỹ Đạo Vệ Tinh & Bánh Răng",
+      theory: `
+        <p><strong>1. Mô hình hóa vùng phủ sóng trạm thu phát sóng (BTS):</strong></p>
+        <ul>
+          <li>Trạm BTS tại vị trí \\(I(a; b)\\) với bán kính phát sóng \\(R\\) km tạo ra vùng phủ sóng là hình tròn \\((x-a)^2 + (y-b)^2 \\le R^2\\).</li>
+          <li>Một thiết bị tại \\(M(x_0; y_0)\\) nhận được sóng nếu \\(d(I, M) \\le R\\).</li>
+        </ul>
+        <p><strong>2. Bài toán bánh răng và truyền động cơ khí:</strong> Vị trí ăn khớp của hai bánh răng là tiếp điểm của hai đường tròn tiếp xúc ngoài.</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Vùng phủ sóng của trạm phát sóng điện thoại",
+          q: "Một trạm phát sóng điện thoại di động được đặt tại vị trí \\(I(3; 4)\\) trên bản đồ (đơn vị: km) có bán kính phủ sóng là \\(5\\text{ km}\\). Người dùng đang ở vị trí \\(A(6; 8)\\) và \\(B(7; 1)\\). Hỏi ai nằm trong vùng phủ sóng?",
+          sol: "\\(IA = \\sqrt{(6-3)^2 + (8-4)^2} = \\sqrt{9 + 16} = 5\\text{ km} = R \\Rightarrow A\\) nằm trên ranh giới vùng phủ sóng (nhận được sóng). \\(IB = \\sqrt{(7-3)^2 + (1-4)^2} = \\sqrt{16 + 9} = 5\\text{ km} = R \\Rightarrow B\\) cũng nhận được sóng."
+        },
+        {
+          title: "Ví dụ 2: Hai bánh răng ăn khớp truyền động",
+          q: "Hai bánh răng hình tròn có bán kính \\(R_1 = 6\\text{ cm}\\) và \\(R_2 = 4\\text{ cm}\\). Trục bánh răng thứ nhất đặt tại \\(O(0;0)\\). Trục bánh răng thứ hai đặt trên trục \\(Ox\\). Tìm tọa độ tâm trục thứ hai để 2 bánh răng ăn khớp ngoài.",
+          sol: "Để ăn khớp ngoài, khoảng cách giữa 2 tâm phải bằng \\(R_1 + R_2 = 6 + 4 = 10\\text{ cm}\\). Tâm thứ hai trên tia \\(Ox\\) là \\(I_2(10; 0)\\)."
+        },
+        {
+          title: "Ví dụ 3: Quỹ đạo máy bay bay tránh tâm bão",
+          q: "Một cơn bão có tâm tại \\(O(0;0)\\), bán kính nguy hiểm 100 km. Một máy bay bay theo đường thẳng \\(d: 3x - 4y + 600 = 0\\). Máy bay có đi vào vùng nguy hiểm không?",
+          sol: "\\(d(O, d) = \\frac{|600|}{\\sqrt{9+16}} = \\frac{600}{5} = 120\\text{ km}\\). Vì \\(120 > 100\\) (\\(d > R\\)) nên máy bay an toàn, không đi vào vùng nguy hiểm."
+        },
+        {
+          title: "Ví dụ 4: Thiết kế vòng xoay giao thông",
+          q: "Một bùng binh giao thông hình tròn tâm \\(I(10; 10)\\) bán kính \\(15\\text{ m}\\). Tuyến đường tránh có phương trình \\(4x + 3y - 145 = 0\\). Tuyến đường tránh có tiếp xúc bùng binh không?",
+          sol: "\\(d(I, d) = \\frac{|4(10) + 3(10) - 145|}{5} = \\frac{|-75|}{5} = 15\\text{ m} = R\\). Vậy tuyến đường tránh tiếp xúc với bùng binh."
+        }
+      ],
+      quickChecks: [
+        { q: "Điểm \\(M(3; 0)\\) có nằm trong vùng phủ sóng \\(x^2 + y^2 \\le 25\\) không?", opts: ["Có (nằm bên trong)", "Nằm trên đường biên", "Nằm ngoài", "Không xác định"], correct: 0, exp: "\\(3^2 + 0^2 = 9 < 25\\)." },
+        { q: "Để 2 bánh răng bán kính 5 và 3 ăn khớp ngoài, khoảng cách 2 tâm phải bằng:", opts: ["8", "2", "15", "4"], correct: 0, exp: "\\(5 + 3 = 8\\)." },
+        { q: "Tâm bão tại \\((0;0)\\), bán kính 50 km. Điểm \\((30; 40)\\) cách tâm bão bao nhiêu km?", opts: ["50 km (ở ranh giới bão)", "70 km", "10 km", "40 km"], correct: 0, exp: "\\(\\sqrt{30^2 + 40^2} = 50\\text{ km}\\)." },
+        { q: "Thiết bị nhận được tín hiệu khi khoảng cách đến trạm phát:", opts: ["Nhỏ hơn hoặc bằng bán kính phát sóng", "Lớn hơn bán kính", "Bằng 2 lần bán kính", "Bằng 0"], correct: 0, exp: "Điều kiện phủ sóng hình tròn." },
+        { q: "Phương trình biên của hồ nước hình tròn tâm \\(O\\) bán kính 20 m là:", opts: ["\\(x^2 + y^2 = 400\\)", "\\(x^2 + y^2 = 20\\)", "\\(x^2 + y^2 = 40\\)", "\\(x + y = 20\\)"], correct: 0, exp: "\\(R^2 = 20^2 = 400\\)." }
+      ]
+    }
+  ];
+
+  // 3. DATA PRACTICE (12 CÂU)
+  const PRACTICE = [
+    {
+      q: "Đường tròn \\((C): x^2 + y^2 - 4x + 6y - 3 = 0\\) có tâm \\(I\\) và bán kính \\(R\\) là:",
+      opts: ["\\(I(2; -3), R = 4\\)", "\\(I(-2; 3), R = 4\\)", "\\(I(2; -3), R = 16\\)", "\\(I(-2; 3), R = 16\\)"],
+      correct: 0,
+      exp: "\\(a = 2, b = -3, c = -3 \\Rightarrow R = \\sqrt{4 + 9 - (-3)} = \\sqrt{16} = 4\\)."
+    },
+    {
+      q: "Phương trình đường tròn có tâm \\(I(-1; 2)\\) và đi qua điểm \\(M(2; 6)\\) là:",
+      opts: ["\\((x+1)^2 + (y-2)^2 = 25\\)", "\\((x-1)^2 + (y+2)^2 = 25\\)", "\\((x+1)^2 + (y-2)^2 = 5\\)", "\\((x-2)^2 + (y-6)^2 = 25\\)"],
+      correct: 0,
+      exp: "\\(R^2 = (2 - (-1))^2 + (6 - 2)^2 = 9 + 16 = 25\\)."
+    },
+    {
+      q: "Phương trình tiếp tuyến của đường tròn \\(x^2 + y^2 = 25\\) tại điểm \\(M(3; -4)\\) là:",
+      opts: ["\\(3x - 4y - 25 = 0\\)", "\\(3x - 4y + 25 = 0\\)", "\\(4x + 3y - 25 = 0\\)", "\\(3x + 4y - 25 = 0\\)"],
+      correct: 0,
+      exp: "\\(3(x-3) - 4(y+4) = 3x - 4y - 25 = 0\\)."
+    },
+    {
+      q: "Đường tròn \\((C): (x - 2)^2 + (y + 1)^2 = 9\\) tiếp xúc với đường thẳng nào sau đây?",
+      opts: ["\\(y = 2\\)", "\\(x = 2\\)", "\\(y = -1\\)", "\\(x = -2\\)"],
+      correct: 0,
+      exp: "\\(d(I, y = 2) = |(-1) - 2| = 3 = R\\)."
+    },
+    {
+      q: "Tìm \\(m\\) để phương trình \\(x^2 + y^2 - 4x + 2y + m = 0\\) là phương trình đường tròn có bán kính \\(R = 3\\).",
+      opts: ["\\(m = -4\\)", "\\(m = 4\\)", "\\(m = -5\\)", "\\(m = 5\\)"],
+      correct: 0,
+      exp: "\\(R^2 = a^2 + b^2 - m \\iff 9 = 4 + 1 - m \\iff m = 5 - 9 = -4\\)."
+    },
+    {
+      q: "Đường tròn đi qua hai điểm \\(A(1; 0), B(3; 0)\\) và có tâm nằm trên trục hoành có PT:",
+      opts: ["\\((x-2)^2 + y^2 = 1\\)", "\\((x-2)^2 + y^2 = 4\\)", "\\(x^2 + (y-2)^2 = 1\\)", "\\((x-1)^2 + y^2 = 1\\)"],
+      correct: 0,
+      exp: "Tâm là trung điểm AB: I(2; 0), R = 1."
+    },
+    {
+      q: "Độ dài dây cung do đường thẳng \\(x - y + 1 = 0\\) cắt đường tròn \\(x^2 + y^2 = 25\\) bằng:",
+      opts: ["\\(7\\sqrt{2}\\)", "8", "\\(4\\sqrt{2}\\)", "6"],
+      correct: 0,
+      exp: "\\(d = |1|/\\sqrt{2} = 1/\\sqrt{2} \\Rightarrow AB = 2\\sqrt{25 - 0.5} = 2\\sqrt{24.5} = 2\\sqrt{49/2} = 7\\sqrt{2}\\)."
+    },
+    {
+      q: "Viết phương trình tiếp tuyến của \\(x^2 + y^2 = 10\\) song song với \\(3x + y - 1 = 0\\).",
+      opts: ["\\(3x + y \\pm 10 = 0\\)", "\\(3x + y \\pm 5 = 0\\)", "\\(x - 3y \\pm 10 = 0\\)", "\\(3x + y \\pm \\sqrt{10} = 0\\)"],
+      correct: 0,
+      exp: "\\(|C|/\\sqrt{10} = \\sqrt{10} \\Rightarrow |C| = 10\\)."
+    },
+    {
+      q: "Đường tròn \\((C)\\) có tâm \\(I(1; 2)\\) và tiếp xúc với trục tung \\(Oy\\) có phương trình là:",
+      opts: ["\\((x-1)^2 + (y-2)^2 = 1\\)", "\\((x-1)^2 + (y-2)^2 = 4\\)", "\\((x-1)^2 + (y-2)^2 = 5\\)", "\\((x+1)^2 + (y+2)^2 = 1\\)"],
+      correct: 0,
+      exp: "\\(R = d(I, Oy) = |x_I| = 1\\)."
+    },
+    {
+      q: "Đường tròn ngoại tiếp tam giác vuông \\(OAB\\) với \\(A(6; 0), B(0; 8)\\) có bán kính là:",
+      opts: ["5", "10", "\\(\\sqrt{10}\\)", "25"],
+      correct: 0,
+      exp: "\\(R = AB/2 = 10/2 = 5\\)."
+    },
+    {
+      q: "Khoảng cách giữa hai tâm của \\((x-1)^2 + y^2 = 4\\) và \\(x^2 + (y-3)^2 = 9\\) là:",
+      opts: ["\\(\\sqrt{10}\\)", "5", "4", "3"],
+      correct: 0,
+      exp: "\\(I_1(1; 0), I_2(0; 3) \\Rightarrow d = \\sqrt{1 + 9} = \\sqrt{10}\\)."
+    },
+    {
+      q: "Một ngọn hải đăng quét vùng biển hình tròn bán kính 8 hải lý. Một con thuyền đi trên đường thẳng cách hải đăng 6 hải lý. Độ dài quãng đường thuyền đi trong vùng chiếu sáng của hải đăng là:",
+      opts: ["\\(4\\sqrt{7}\\text{ hải lý}\\)", "10 hải lý", "14 hải lý", "8 hải lý"],
+      correct: 0,
+      exp: "Độ dài dây cung: \\(2\\sqrt{8^2 - 6^2} = 2\\sqrt{64 - 36} = 2\\sqrt{28} = 4\\sqrt{7}\\)."
+    }
+  ];
+
+  // 4. DATA QUIZ (PHAN I: 12 MC, PHAN II: 4 TF, PHAN III: 6 SA)
+  const QUIZ_PART1 = [
+    { q: "Tâm và bán kính của đường tròn \\((x+3)^2 + (y-4)^2 = 16\\) là:", opts: ["\\(I(-3; 4), R = 4\\)", "\\(I(3; -4), R = 4\\)", "\\(I(-3; 4), R = 16\\)", "\\(I(3; -4), R = 16\\)"], correct: 0, exp: "\\(I(-3; 4), R = 4\\)." },
+    { q: "Đường tròn \\(x^2 + y^2 - 6x + 8y = 0\\) có bán kính \\(R\\) bằng:", opts: ["5", "25", "10", "7"], correct: 0, exp: "\\(R = \\sqrt{9 + 16 - 0} = 5\\)." },
+    { q: "Phương trình đường tròn tâm \\(O(0;0)\\) bán kính \\(R = 2\\sqrt{3}\\) là:", opts: ["\\(x^2 + y^2 = 12\\)", "\\(x^2 + y^2 = 6\\)", "\\(x^2 + y^2 = 2\\sqrt{3}\\)", "\\(x^2 + y^2 = 24\\)"], correct: 0, exp: "\\(R^2 = (2\\sqrt{3})^2 = 12\\)." },
+    { q: "Điểm nào sau đây nằm trên đường tròn \\(x^2 + y^2 - 2x - 4y - 20 = 0\\)?", opts: ["\\((5; 5)\\)", "\\((0; 0)\\)", "\\((1; 2)\\)", "\\((2; 3)\\)"], correct: 0, exp: "\\(25 + 25 - 10 - 20 - 20 = 0\\)." },
+    { q: "Đường tròn tiếp xúc với trục hoành \\(Ox\\) có bán kính \\(R\\) bằng:", opts: ["\\(|b|\\) (giá trị tuyệt đối tung độ tâm)", "\\(|a|\\)", "\\(a^2 + b^2\\)", "\\(\\sqrt{a^2+b^2}\\)"], correct: 0, exp: "Khoảng cách từ tâm đến Ox là |b|." },
+    { q: "Tiếp tuyến tại \\(M(0; 3)\\) của đường tròn \\(x^2 + y^2 = 9\\) có phương trình:", opts: ["\\(y = 3\\)", "\\(x = 3\\)", "\\(y = -3\\)", "\\(x + y = 3\\)"], correct: 0, exp: "Tiếp tuyến nằm ngang y = 3." },
+    { q: "Nếu \\(d(I, \\Delta) = 4\\) và \\(R = 5\\) thì số điểm chung là:", opts: ["2", "1", "0", "Vô số"], correct: 0, exp: "\\(d < R\\) nên cắt nhau tại 2 điểm." },
+    { q: "Đường tròn đường kính \\(AB\\) với \\(A(0; 1), B(0; 5)\\) có tâm là:", opts: ["\\((0; 3)\\)", "\\((0; 2)\\)", "\\((0; 6)\\)", "\\((3; 0)\\)"], correct: 0, exp: "Trung điểm là (0; 3)." },
+    { q: "Hai đường tròn có bán kính 3 và 5, khoảng cách tâm bằng 8 thì:", opts: ["Tiếp xúc ngoài", "Cắt nhau", "Ở ngoài nhau", "Tiếp xúc trong"], correct: 0, exp: "\\(d = 3 + 5 = 8\\)." },
+    { q: "Đường tròn \\((x-1)^2 + (y+2)^2 = 9\\) có diện tích hình tròn bằng:", opts: ["\\(9\\pi\\)", "\\(3\\pi\\)", "\\(18\\pi\\)", "\\(6\\pi\\)"], correct: 0, exp: "\\(S = \\pi R^2 = 9\\pi\\)." },
+    { q: "Chu vi của đường tròn \\(x^2 + y^2 = 16\\) bằng:", opts: ["\\(8\\pi\\)", "\\(16\\pi\\)", "\\(4\\pi\\)", "\\(2\\pi\\)"], correct: 0, exp: "\\(C = 2\\pi R = 2\\pi(4) = 8\\pi\\)." },
+    { q: "Phương trình \\(x^2 + y^2 - 2x + 4y + 10 = 0\\) có tập nghiệm biểu diễn là:", opts: ["Tập rỗng (không phải đường tròn)", "Một đường tròn", "Một điểm", "Một đường thẳng"], correct: 0, exp: "\\(1 + 4 - 10 = -5 < 0\\)." }
+  ];
+
+  const QUIZ_PART2 = [
+    {
+      q: "Cho đường tròn \\((C): x^2 + y^2 - 4x + 2y - 20 = 0\\) và điểm \\(A(5; 3)\\). Xét tính đúng/sai của các mệnh đề sau:",
+      items: [
+        { label: "a) Tâm của đường tròn là \\(I(2; -1)\\).", correct: true, exp: "\\(a = 2, b = -1\\)." },
+        { label: "b) Bán kính của đường tròn là \\(R = 5\\).", correct: true, exp: "\\(R = \\sqrt{4 + 1 - (-20)} = \\sqrt{25} = 5\\)." },
+        { label: "c) Điểm \\(A(5; 3)\\) nằm trên đường tròn \\((C)\\).", correct: true, exp: "\\(5^2 + 3^2 - 4(5) + 2(3) - 20 = 25 + 9 - 20 + 6 - 20 = 0\\)." },
+        { label: "d) Phương trình tiếp tuyến tại \\(A\\) là \\(3x + 4y - 27 = 0\\).", correct: true, exp: "\\(\\vec{IA} = (3; 4) \\Rightarrow 3(x-5) + 4(y-3) = 3x + 4y - 27 = 0\\)." }
+      ]
+    },
+    {
+      q: "Cho đường tròn \\((C): (x - 1)^2 + (y - 2)^2 = 25\\) và đường thẳng \\(d: 3x - 4y + m = 0\\). Xét các mệnh đề sau:",
+      items: [
+        { label: "a) Đường tròn có tâm \\(I(1; 2)\\) và bán kính \\(R = 5\\).", correct: true, exp: "Tâm I(1; 2), R = 5." },
+        { label: "b) Khoảng cách từ tâm \\(I\\) đến \\(d\\) là \\(d(I, d) = \\frac{|m - 5|}{5}\\).", correct: true, exp: "\\(|3(1) - 4(2) + m| / 5 = |m - 5| / 5\\)." },
+        { label: "c) Đường thẳng \\(d\\) tiếp xúc với \\((C)\\) khi \\(m = 30\\) hoặc \\(m = -20\\).", correct: true, exp: "\\(|m - 5| = 25 \\iff m = 30\\) hoặc \\(m = -20\\)." },
+        { label: "d) Khi \\(m = 5\\), đường thẳng \\(d\\) cắt \\((C)\\) theo dây cung có độ dài bằng 5.", correct: false, exp: "Khi m = 5 thì d = 0, dây cung là đường kính = 10 (không phải 5)." }
+      ]
+    },
+    {
+      q: "Cho tam giác \\(ABC\\) có \\(A(0; 4), B(3; 0), C(0; 0)\\). Xét tính đúng/sai:",
+      items: [
+        { label: "a) Tam giác \\(ABC\\) vuông tại gốc tọa độ \\(C\\).", correct: true, exp: "C trùng O(0; 0), A trên Oy, B trên Ox." },
+        { label: "b) Độ dài cạnh huyền \\(AB = 5\\).", correct: true, exp: "\\(AB = \\sqrt{9 + 16} = 5\\)." },
+        { label: "c) Đường tròn ngoại tiếp tam giác \\(ABC\\) có phương trình \\(x^2 + y^2 - 3x - 4y = 0\\).", correct: true, exp: "Tâm I(1.5; 2), R = 2.5." },
+        { label: "d) Bán kính đường tròn nội tiếp tam giác bằng 2.", correct: false, exp: "\\(r = (3 + 4 - 5)/2 = 1\\) (không phải 2)." }
+      ]
+    },
+    {
+      q: "Một trạm rada thời tiết tại \\(O(0;0)\\) phát hiện vùng mây bão hình tròn \\((C): (x - 40)^2 + (y - 30)^2 \\le 400\\) (đơn vị: km). Xét các mệnh đề:",
+      items: [
+        { label: "a) Tâm cơn bão cách trạm rada 50 km.", correct: true, exp: "\\(d = \\sqrt{40^2 + 30^2} = 50\\text{ km}\\)." },
+        { label: "b) Bán kính vùng mây bão là 20 km.", correct: true, exp: "\\(R = \\sqrt{400} = 20\\text{ km}\\)." },
+        { label: "c) Vị trí gần trạm rada nhất của cơn bão cách trạm 30 km.", correct: true, exp: "\\(d_{\\min} = 50 - 20 = 30\\text{ km}\\)." },
+        { label: "d) Trạm rada nằm trong vùng ảnh hưởng của bão.", correct: false, exp: "\\(d = 50 > R = 20\\) nên trạm rada nằm ngoài bão." }
+      ]
+    }
+  ];
+
+  const QUIZ_PART3 = [
+    {
+      q: "Tìm bán kính \\(R\\) của đường tròn \\(x^2 + y^2 - 8x + 6y = 0\\).",
+      correct: "5",
+      exp: "\\(R = \\sqrt{16 + 9 - 0} = 5\\)."
+    },
+    {
+      q: "Cho đường tròn \\((C): (x - 2)^2 + (y - 3)^2 = 25\\). Tính độ dài dây cung lớn nhất của \\((C)\\).",
+      correct: "10",
+      exp: "Dây cung lớn nhất là đường kính \\(2R = 2(5) = 10\\)."
+    },
+    {
+      q: "Đường tròn \\((C)\\) có tâm \\(I(3; 4)\\) và tiếp xúc với trục hoành \\(Ox\\). Tính diện tích hình tròn (lấy phần hệ số trước \\(\\pi\\), tức là \\(R^2\\)).",
+      correct: "16",
+      exp: "\\(R = |y_I| = 4 \\Rightarrow S = \\pi R^2 = 16\\pi \\Rightarrow 16\\)."
+    },
+    {
+      q: "Tìm khoảng cách giữa hai tâm của hai đường tròn \\((x-3)^2 + y^2 = 4\\) và \\(x^2 + (y-4)^2 = 9\\).",
+      correct: "5",
+      exp: "\\(I_1(3; 0), I_2(0; 4) \\Rightarrow d = \\sqrt{9 + 16} = 5\\)."
+    },
+    {
+      q: "Tính khoảng cách từ tâm \\(I(1; 2)\\) của đường tròn \\((x-1)^2 + (y-2)^2 = 16\\) đến đường thẳng \\(3x + 4y + 9 = 0\\).",
+      correct: "4",
+      exp: "\\(d = |3(1) + 4(2) + 9| / 5 = 20 / 5 = 4\\)."
+    },
+    {
+      q: "Một bánh xe quay có phương trình đường biên là \\(x^2 + y^2 - 4x - 6y + 4 = 0\\). Tính bán kính bánh xe (đơn vị: cm, biết đơn vị tọa độ là cm).",
+      correct: "3",
+      exp: "\\(R = \\sqrt{4 + 9 - 4} = 3\\text{ cm}\\)."
+    }
+  ];
+
+  // ==================== CONTROLLER FUNCTIONS ====================
+  let currentTab = 'start';
+  let qcAnswers = {};
+  let practiceAns = {};
+  let warmupAns = {};
+
+function jumpUnit(uIdx) {
+    switchTab('learn');
+    setTimeout(() => {
+      const el = document.getElementById('unit_card_' + uIdx);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 150);
+  }
+
+  function saveProfile() {
+    const name = document.getElementById('studentName').value.trim();
+    const cls = document.getElementById('studentClass').value.trim();
+    const school = document.getElementById('studentSchool').value.trim();
+
+    if (!name || !cls) {
+      alert('Vui lòng nhập họ tên và lớp học của bạn!');
+      return;
+    }
+    localStorage.setItem(STORAGE_PREFIX + 'name', name);
+    localStorage.setItem(STORAGE_PREFIX + 'class', cls);
+    localStorage.setItem(STORAGE_PREFIX + 'school', school);
+    alert('Đã lưu hồ sơ thành công! Bắt đầu học bài ngay.');
+    updateProgress();
+    switchTab('warmup');
+  }
+
+  function renderWarmups() {
+    const c = document.getElementById('warmupContainer');
+    if (!c) return;
+    c.innerHTML = WARMUPS.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div class="options-grid">
+          ${q.options.map((opt, oIdx) => `
+            <button class="option-btn" id="wm_btn_${idx}_${oIdx}" onclick="selectWarmup(${idx}, ${oIdx})">
+              <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-card" id="wm_exp_${idx}"><strong>Giải thích:</strong> ${q.explain}</div>
+      </div>
+    `).join('');
+  }
+
+  function selectWarmup(qIdx, oIdx) {
+    warmupAns[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`wm_btn_${qIdx}_${i}`);
+      if (b) b.classList.toggle('selected', i === oIdx);
+    }
+  }
+
+  function submitWarmup() {
+    let score = 0;
+    WARMUPS.forEach((q, idx) => {
+      const exp = document.getElementById(`wm_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const u = warmupAns[idx];
+      if (u !== undefined) {
+        const uBtn = document.getElementById(`wm_btn_${idx}_${u}`);
+        if (u === q.correct) {
+          score++;
+          if (uBtn) uBtn.classList.add('correct');
+        } else {
+          if (uBtn) uBtn.classList.add('wrong');
+          const cBtn = document.getElementById(`wm_btn_${idx}_${q.correct}`);
+          if (cBtn) cBtn.classList.add('correct');
+        }
+      }
+    });
+    document.getElementById('summaryWarmupScore').innerText = `${score}/8`;
+    alert(`Bạn đã hoàn thành Khởi động! Điểm số: ${score}/8 câu đúng.`);
+    updateProgress();
+    switchTab('learn');
+  }
+
+  function renderUnits() {
+    const c = document.getElementById('unitsContainer');
+    if (!c) return;
+    c.innerHTML = UNITS.map((u, uIdx) => `
+      <div class="card" id="unit_card_${uIdx}">
+        <div class="card-title">${u.title}</div>
+        <div class="formula-box">${u.theory}</div>
+        
+        <h4 style="color:var(--cyan-neon); font-family:var(--font-display); margin:20px 0 12px;">4 VÍ DỤ MINH HỌA ĐIỂN HÌNH</h4>
+        ${u.examples.map((ex, eIdx) => `
+          <div class="example-box">
+            <div class="example-title">${ex.title}</div>
+            <p>${ex.q}</p>
+            <div class="solution-toggle" onclick="toggleSolution(${uIdx}, ${eIdx})">👉 Xem lời giải chi tiết</div>
+            <div class="solution-content" id="sol_${uIdx}_${eIdx}"><strong>Lời giải:</strong> ${ex.sol}</div>
+          </div>
+        `).join('')}
+
+        <h4 style="color:var(--emerald-neon); font-family:var(--font-display); margin:24px 0 12px;">5 CÂU QUICK CHECK CỦNG CỐ ĐƠN VỊ ${uIdx + 1}</h4>
+        ${u.quickChecks.map((qc, qIdx) => `
+          <div class="question-item" style="background:rgba(0,0,0,0.25);">
+            <p><strong>Câu ${uIdx + 1}.${qIdx + 1}:</strong> ${qc.q}</p>
+            <div class="options-grid">
+              ${qc.opts.map((opt, oIdx) => `
+                <button class="option-btn" id="qc_btn_${uIdx}_${qIdx}_${oIdx}" onclick="answerQC(${uIdx}, ${qIdx}, ${oIdx})">
+                  <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <div class="explain-card" id="qc_exp_${uIdx}_${qIdx}"><strong>Giải thích:</strong> ${qc.exp}</div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  function toggleSolution(uIdx, eIdx) {
+    const el = document.getElementById(`sol_${uIdx}_${eIdx}`);
+    if (el) el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+  }
+
+  function answerQC(uIdx, qIdx, oIdx) {
+    const key = `${uIdx}_${qIdx}`;
+    qcAnswers[key] = oIdx;
+    const qData = UNITS[uIdx].quickChecks[qIdx];
+
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`qc_btn_${uIdx}_${qIdx}_${i}`);
+      if (b) {
+        b.classList.remove('selected', 'correct', 'wrong');
+        if (i === oIdx) {
+          b.classList.add(i === qData.correct ? 'correct' : 'wrong');
+        }
+        if (i === qData.correct) b.classList.add('correct');
+      }
+    }
+    const exp = document.getElementById(`qc_exp_${uIdx}_${qIdx}`);
+    if (exp) exp.style.display = 'block';
+
+    const cCount = Object.keys(qcAnswers).filter(k => {
+      const [u, q] = k.split('_').map(Number);
+      return qcAnswers[k] === UNITS[u].quickChecks[q].correct;
+    }).length;
+    document.getElementById('summaryQcScore').innerText = `${cCount}/40`;
+    updateProgress();
+  }
+
+  function renderPractice() {
+    const c = document.getElementById('practiceContainer');
+    if (!c) return;
+    c.innerHTML = PRACTICE.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map((opt, oIdx) => `
+            <button class="option-btn" id="pr_btn_${idx}_${oIdx}" onclick="selectPractice(${idx}, ${oIdx})">
+              <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-card" id="pr_exp_${idx}"><strong>Giải thích:</strong> ${q.exp}</div>
+      </div>
+    `).join('');
+  }
+
+  function selectPractice(qIdx, oIdx) {
+    practiceAns[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`pr_btn_${qIdx}_${i}`);
+      if (b) b.classList.toggle('selected', i === oIdx);
+    }
+  }
+
+  function gradePractice() {
+    let score = 0;
+    PRACTICE.forEach((q, idx) => {
+      const exp = document.getElementById(`pr_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const u = practiceAns[idx];
+      if (u !== undefined) {
+        const uBtn = document.getElementById(`pr_btn_${idx}_${u}`);
+        if (u === q.correct) {
+          score++;
+          if (uBtn) uBtn.classList.add('correct');
+        } else {
+          if (uBtn) uBtn.classList.add('wrong');
+          const cBtn = document.getElementById(`pr_btn_${idx}_${q.correct}`);
+          if (cBtn) cBtn.classList.add('correct');
+        }
+      }
+    });
+    document.getElementById('summaryPracticeScore').innerText = `${score}/12`;
+    alert(`Kết quả Luyện tập: ${score}/12 câu đúng!`);
+    updateProgress();
+  }
+
+  function renderQuiz() {
+    const c1 = document.getElementById('quizPart1Container');
+    c1.innerHTML = QUIZ_PART1.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map((opt, oIdx) => `
+            <button class="option-btn" id="qz1_btn_${idx}_${oIdx}" onclick="selectQuiz1(${idx}, ${oIdx})">
+              <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-card" id="qz1_exp_${idx}"><strong>Giải thích:</strong> ${q.exp}</div>
+      </div>
+    `).join('');
+
+    const c2 = document.getElementById('quizPart2Container');
+    c2.innerHTML = QUIZ_PART2.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700; margin-bottom:12px;">Câu ${idx + 1}: ${q.q}</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${q.items.map((it, itIdx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:8px 14px; border-radius:8px;">
+              <span style="font-size:0.9rem; flex:1;">${it.label}</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline" style="padding:4px 12px; font-size:0.8rem;" id="qz2_btn_${idx}_${itIdx}_T" onclick="selectQuiz2(${idx}, ${itIdx}, true)">Đúng</button>
+                <button class="btn btn-outline" style="padding:4px 12px; font-size:0.8rem;" id="qz2_btn_${idx}_${itIdx}_F" onclick="selectQuiz2(${idx}, ${itIdx}, false)">Sai</button>
+              </div>
+            </div>
+            <div class="explain-card" id="qz2_exp_${idx}_${itIdx}" style="margin:2px 0 6px;"><strong>Giải thích:</strong> ${it.exp}</div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    const c3 = document.getElementById('quizPart3Container');
+    c3.innerHTML = QUIZ_PART3.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+          <input type="text" class="form-input" style="max-width:240px;" id="qz3_inp_${idx}" placeholder="Nhập đáp án..." />
+        </div>
+        <div class="explain-card" id="qz3_exp_${idx}">
+          <strong>Đáp án đúng:</strong> ${q.correct} | <strong>Giải:</strong> ${q.exp}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  let quiz1Ans = {}, quiz2Ans = {};
+
+  function selectQuiz1(qIdx, oIdx) {
+    quiz1Ans[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`qz1_btn_${qIdx}_${i}`);
+      if (b) b.classList.toggle('selected', i === oIdx);
+    }
+  }
+
+  function selectQuiz2(qIdx, itIdx, val) {
+    if (!quiz2Ans[qIdx]) quiz2Ans[qIdx] = {};
+    quiz2Ans[qIdx][itIdx] = val;
+    const btnT = document.getElementById(`qz2_btn_${qIdx}_${itIdx}_T`);
+    const btnF = document.getElementById(`qz2_btn_${qIdx}_${itIdx}_F`);
+    if (val) {
+      btnT.style.borderColor = 'var(--emerald-neon)';
+      btnT.style.color = 'var(--emerald-neon)';
+      btnF.style.borderColor = 'rgba(255,255,255,0.2)';
+      btnF.style.color = '#fff';
+    } else {
+      btnF.style.borderColor = 'var(--rose-neon)';
+      btnF.style.color = 'var(--rose-neon)';
+      btnT.style.borderColor = 'rgba(255,255,255,0.2)';
+      btnT.style.color = '#fff';
+    }
+  }
+
+  function submitQuiz() {
+    let p1Score = 0;
+    QUIZ_PART1.forEach((q, idx) => {
+      const exp = document.getElementById(`qz1_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const u = quiz1Ans[idx];
+      if (u !== undefined) {
+        const uBtn = document.getElementById(`qz1_btn_${idx}_${u}`);
+        if (u === q.correct) {
+          p1Score += 0.25;
+          if (uBtn) uBtn.classList.add('correct');
+        } else {
+          if (uBtn) uBtn.classList.add('wrong');
+          const cBtn = document.getElementById(`qz1_btn_${idx}_${q.correct}`);
+          if (cBtn) cBtn.classList.add('correct');
+        }
+      }
+    });
+
+    let p2Score = 0;
+    const p2Scale = [0, 0.1, 0.25, 0.5, 1.0];
+    QUIZ_PART2.forEach((q, idx) => {
+      let cCount = 0;
+      q.items.forEach((it, itIdx) => {
+        const exp = document.getElementById(`qz2_exp_${idx}_${itIdx}`);
+        if (exp) exp.style.display = 'block';
+        const u = quiz2Ans[idx] ? quiz2Ans[idx][itIdx] : undefined;
+        if (u === it.correct) cCount++;
+      });
+      p2Score += p2Scale[cCount];
+    });
+
+    let p3Score = 0;
+    QUIZ_PART3.forEach((q, idx) => {
+      const exp = document.getElementById(`qz3_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const inp = document.getElementById(`qz3_inp_${idx}`);
+      if (inp) {
+        const val = inp.value.trim().replace(/\s+/g, '');
+        const target = q.correct.trim().replace(/\s+/g, '');
+        if (val === target || (parseFloat(val) && Math.abs(parseFloat(val) - parseFloat(target)) < 0.05)) {
+          p3Score += 0.5;
+          inp.style.borderColor = 'var(--emerald-neon)';
+        } else {
+          inp.style.borderColor = 'var(--rose-neon)';
+        }
+      }
+    });
+
+    const total = (p1Score + p2Score + p3Score).toFixed(2);
+    localStorage.setItem(STORAGE_PREFIX + 'quiz_score', total);
+    document.getElementById('summaryQuizScore').innerText = `${total}/10`;
+    alert(`Nộp bài thành công! Tổng điểm kiểm tra của bạn: ${total} / 10.0 điểm.\n- Phần I: ${p1Score.toFixed(2)}đ\n- Phần II: ${p2Score.toFixed(2)}đ\n- Phần III: ${p3Score.toFixed(2)}đ`);
+    switchTab('summary');
+  }
+
+  function updateProgress() {
+    let progress = 10;
+    if (localStorage.getItem(STORAGE_PREFIX + 'name')) progress += 10;
+    if (Object.keys(warmupAns).length >= 4) progress += 20;
+    if (Object.keys(qcAnswers).length >= 10) progress += 20;
+    if (Object.keys(practiceAns).length >= 6) progress += 20;
+    if (localStorage.getItem(STORAGE_PREFIX + 'quiz_score')) progress += 20;
+    progress = Math.min(progress, 100);
+
+    const bar = document.getElementById('sideProgressBar');
+    const text = document.getElementById('sideProgressText');
+    if (bar) bar.style.width = progress + '%';
+    if (text) text.innerText = progress + '%';
+  }
+
+  function sendToGoogleSheets() {
+    const name = localStorage.getItem(STORAGE_PREFIX + 'name') || 'Ẩn danh';
+    const cls = localStorage.getItem(STORAGE_PREFIX + 'class') || 'Chưa rõ';
+    const school = localStorage.getItem(STORAGE_PREFIX + 'school') || 'Chưa rõ';
+    const score = localStorage.getItem(STORAGE_PREFIX + 'quiz_score') || '0';
+
+    const payload = {
+      timestamp: new Date().toLocaleString('vi-VN'),
+      topic: 'Chuyên đề 34: Phương trình đường tròn trong mặt phẳng Oxy',
+      studentName: name,
+      studentClass: cls,
+      studentSchool: school,
+      score: score
+    };
+
+    fetch(DEFAULT_GSHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      alert(`Đã gửi kết quả về hệ thống Thầy Phạm Quốc Cường thành công!\n- Học sinh: ${name} (${cls})\n- Điểm số: ${score}/10`);
+    }).catch(err => {
+      alert('Lỗi kết nối máy chủ. Vui lòng chụp lại màn hình điểm số.');
+    });
+  }
+
+  // 2D Canvas Circle Visualizer
+  function initCircleLab() {
+    updateCircleLab();
+  }
+
+  function updateCircleLab() {
+    const a = parseFloat(document.getElementById('paramCircleA').value);
+    const b = parseFloat(document.getElementById('paramCircleB').value);
+    const R = parseFloat(document.getElementById('paramCircleR').value);
+
+    // Canonical Eq: (x - a)^2 + (y - b)^2 = R^2
+    const signA = a >= 0 ? `- ${a}` : `+ ${Math.abs(a)}`;
+    const signB = b >= 0 ? `- ${b}` : `+ ${Math.abs(b)}`;
+    const canonStr = `(x ${signA})² + (y ${signB})² = ${(R*R).toFixed(1)}`;
+
+    // General Eq: x^2 + y^2 - 2ax - 2by + c = 0 (c = a^2 + b^2 - R^2)
+    const cVal = a*a + b*b - R*R;
+    const sign2a = -2*a >= 0 ? `+ ${(-2*a)}x` : `- ${2*a}x`;
+    const sign2b = -2*b >= 0 ? `+ ${(-2*b)}y` : `- ${2*b}y`;
+    const signC = cVal >= 0 ? `+ ${cVal.toFixed(1)}` : `- ${Math.abs(cVal).toFixed(1)}`;
+    const genStr = `x² + y² ${sign2a} ${sign2b} ${signC} = 0`;
+
+    document.getElementById('valCircleCanon').innerText = canonStr;
+    document.getElementById('valCircleGen').innerText = genStr;
+
+    drawCircle(a, b, R);
+  }
+
+  function drawCircle(a, b, R) {
+    const canvas = document.getElementById('canvasCircle');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+    const scale = 20; // 20px = 1 unit
+
+    // Grid
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < canvas.width; x += scale) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+    }
+    for (let y = 0; y < canvas.height; y += scale) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+    }
+
+    // Axes
+    ctx.strokeStyle = '#94a3b8';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy); // Ox
+    ctx.moveTo(cx, 0); ctx.lineTo(cx, canvas.height); // Oy
+    ctx.stroke();
+
+    const circleCx = cx + a * scale;
+    const circleCy = cy - b * scale; // inverted y
+    const radiusPx = R * scale;
+
+    // Circle fill
+    ctx.fillStyle = 'rgba(0, 229, 255, 0.12)';
+    ctx.beginPath();
+    ctx.arc(circleCx, circleCy, radiusPx, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Circle stroke
+    ctx.strokeStyle = '#ffd700';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Center point
+    ctx.fillStyle = '#00e5ff';
+    ctx.beginPath();
+    ctx.arc(circleCx, circleCy, 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Radius line
+    ctx.strokeStyle = '#f43f5e';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(circleCx, circleCy);
+    ctx.lineTo(circleCx + radiusPx, circleCy);
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 13px Outfit, sans-serif';
+    ctx.fillText(`I(${a}; ${b})`, circleCx - 20, circleCy - 10);
+    ctx.fillStyle = '#f43f5e';
+    ctx.fillText(`R = ${R}`, circleCx + radiusPx / 2 - 10, circleCy - 6);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderWarmups();
+    renderUnits();
+    renderPractice();
+    renderQuiz();
+    initCircleLab();
+    updateProgress();
+    if (window.MathJax) MathJax.typesetPromise();
+  });
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

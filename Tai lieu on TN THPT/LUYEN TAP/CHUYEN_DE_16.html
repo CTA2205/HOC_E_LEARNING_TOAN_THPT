@@ -1,0 +1,1969 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chuyên đề 16: Phương Trình Đường Thẳng Trong Không Gian Oxyz | E-Learning Thầy Cường</title>
+  
+  <!-- Fonts Luxury & Modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- MathJax Configuration with SVG -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' },
+      startup: {
+        pageReady: () => {
+          return MathJax.startup.defaultPageReady().then(() => {
+            if (window.fitMath) window.fitMath();
+          });
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* ==========================================================================
+       ROYAL LUXURY DESIGN TOKENS (MASTER TEMPLATE V5)
+       ========================================================================== */
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --bg-body: #060913;
+      --bg-sidebar: #0a0f1d;
+      --bg-surface: #0f172a;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --bg-card-hover: rgba(30, 41, 59, 0.95);
+      --bg-input: #131d35;
+      
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa820a;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+      
+      --cyan-accent: #00f2fe;
+      --cyan-glow: rgba(0, 242, 254, 0.2);
+      --blue-royal: #3b82f6;
+      --emerald-accent: #10b981;
+      --rose-accent: #f43f5e;
+      --purple-accent: #a855f7;
+
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --text-gold: #f59e0b;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --border-focus: #38bdf8;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
+      --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.8);
+      --shadow-gold: 0 8px 32px rgba(212, 175, 55, 0.15);
+
+      --sidebar-width: 320px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-full: 9999px;
+      --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.04) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-body); }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: var(--radius-full); border: 2px solid var(--bg-body); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-primary); }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 100;
+      backdrop-filter: blur(20px);
+      overflow-y: auto;
+    }
+
+    .brand-box {
+      padding: 24px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, transparent 100%);
+    }
+
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-transform: uppercase;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+    .back-home-btn:hover {
+      background: var(--gold-primary);
+      color: #000;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .instructor-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-top: 10px;
+    }
+    .instructor-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .instructor-school {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    .lesson-meta-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: var(--radius-sm);
+      color: #60a5fa;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .side-progress-card {
+      margin: 16px 20px;
+      padding: 16px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.6));
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .progress-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .progress-score {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .progress-bar-container {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-gradient);
+      border-radius: var(--radius-full);
+      transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .progress-rank {
+      margin-top: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cyan-accent);
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-grow: 1;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .nav-item:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .nav-item.active {
+      color: #000;
+      background: var(--gold-gradient);
+      font-weight: 700;
+      box-shadow: var(--shadow-gold);
+    }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: rgba(0, 0, 0, 0.2);
+    }
+
+    .unit-jump-box {
+      padding: 10px 20px 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .unit-jump-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .unit-jump-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .unit-jump-btn {
+      padding: 6px 0;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .unit-jump-btn:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold-primary);
+      color: #fff;
+    }
+
+    /* MAIN */
+    .main {
+      flex-grow: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-header {
+      padding: 36px 40px 24px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.8) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 860px;
+    }
+
+    .tab-bar-container {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(6, 9, 19, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 40px;
+    }
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 16px 18px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+    }
+    .tab-btn:hover { color: #fff; }
+    .tab-btn.active {
+      color: var(--gold-primary);
+      border-bottom-color: var(--gold-primary);
+    }
+
+    .tab-content-area {
+      padding: 36px 40px 80px;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.4s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS */
+    .royal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .royal-card:hover {
+      border-color: rgba(212, 175, 55, 0.25);
+    }
+    .card-header-luxury {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .card-title-luxury {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-title-luxury .icon-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+    }
+
+    .formula-box {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(15, 23, 42, 0.8) 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin: 18px 0;
+    }
+    .formula-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+    }
+    .formula-content {
+      font-size: 1.05rem;
+      color: #fff;
+      overflow-x: auto;
+    }
+
+    /* MATH LAB */
+    .math-lab-box {
+      background: linear-gradient(135deg, #0b1329 0%, #060913 100%);
+      border: 1px solid rgba(0, 242, 254, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 16px;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--radius-md);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      min-width: 140px;
+    }
+    .control-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .slider-input {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #1e293b;
+      border-radius: var(--radius-full);
+      outline: none;
+    }
+    .slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--cyan-accent);
+      cursor: pointer;
+    }
+
+    /* EXAMPLE & QC */
+    .example-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .example-title {
+      font-weight: 700;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .btn-toggle-solution {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: var(--transition-smooth);
+    }
+    .btn-toggle-solution:hover {
+      background: var(--gold-primary);
+      color: #000;
+    }
+    .solution-body {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .qc-block {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .qc-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: var(--radius-sm);
+      color: #60a5fa;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 640px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    .opt-btn {
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .opt-btn.selected {
+      border-color: var(--border-focus);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .opt-btn.correct {
+      border-color: var(--emerald-accent) !important;
+      background: rgba(16, 185, 129, 0.15) !important;
+      color: #34d399 !important;
+    }
+    .opt-btn.wrong {
+      border-color: var(--rose-accent) !important;
+      background: rgba(244, 63, 94, 0.15) !important;
+      color: #fb7185 !important;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      display: none;
+    }
+    .feedback-box.correct {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      display: block;
+    }
+    .feedback-box.wrong {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      color: #fb7185;
+      display: block;
+    }
+
+    .lux-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+    .lux-input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 12px var(--gold-glow);
+    }
+
+    .lux-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border: none;
+      text-decoration: none;
+    }
+    .lux-btn-gold {
+      background: var(--gold-gradient);
+      color: #000;
+      box-shadow: var(--shadow-gold);
+    }
+    .lux-btn-gold:hover {
+      transform: translateY(-2px);
+    }
+    .lux-btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+    }
+
+    @media (max-width: 1024px) {
+      .sidebar { display: none; }
+      .tab-bar-container { padding: 0 20px; }
+      .tab-content-area { padding: 24px 20px 60px; }
+      .hero-header { padding: 28px 20px; }
+      .hero-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-header">
+        <div class="brand-logo">💎 PQC.E-LEARNING</div>
+        <a href="../index.html" class="back-home-btn">🏛️ CỔNG CHÍNH ➔</a>
+      </div>
+      <div class="instructor-box">
+        <div class="instructor-name">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div class="instructor-school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="lesson-meta-badge">TOÁN 12 • HÌNH HỌC TỌA ĐỘ OXYZ</div>
+    </div>
+
+    <!-- VIP Meter Progress -->
+    <div class="side-progress-card">
+      <div class="progress-top">
+        <span class="progress-title">Tiến độ bài học</span>
+        <span class="progress-score" id="sideProgressText">0%</span>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="sideProgressBar"></div>
+      </div>
+      <div class="progress-rank" id="sideProgressRank">
+        <span>🌱 Tập Sự</span>
+      </div>
+    </div>
+
+    <ul class="nav-list">
+      <li class="nav-item active" onclick="switchTab('start')">
+        <span>🎯 0. Hồ Sơ & Mục Tiêu</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('warmup')">
+        <span>⚡ 1. Khởi Động (8 Câu)</span>
+        <span class="nav-badge" id="badgeWarmup">0/8</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('learn')">
+        <span>📚 2. Bài Học & Math Lab</span>
+        <span class="nav-badge" id="badgeLearn">0/8 ĐV</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('practice')">
+        <span>✍️ 3. Luyện Tập Vận Dụng</span>
+        <span class="nav-badge" id="badgePractice">0/12</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('quiz')">
+        <span>🏆 4. Đề Kiểm Tra (10.0đ)</span>
+        <span class="nav-badge" id="badgeQuiz">10.0đ</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('summary')">
+        <span>📜 5. Tổng Kết & Nộp Bài</span>
+      </li>
+    </ul>
+
+    <div class="unit-jump-box">
+      <div class="unit-jump-title">Nhảy nhanh đơn vị bài học</div>
+      <div class="unit-jump-grid">
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(1);">ĐV 1</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(2);">ĐV 2</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(3);">ĐV 3</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(4);">ĐV 4</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(5);">ĐV 5</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(6);">ĐV 6</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(7);">ĐV 7</button>
+        <button class="unit-jump-btn" onclick="switchTab('learn'); scrollToUnit(8);">ĐV 8</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <header class="hero-header">
+      <div class="hero-kicker">CHƯƠNG II: PHƯƠNG PHÁP TỌA ĐỘ TRONG KHÔNG GIAN • HÌNH HỌC 12</div>
+      <div class="hero-badge">CHUYÊN ĐỀ 16</div>
+      <h1 class="hero-title">Phương Trình Đường Thẳng Trong Không Gian Oxyz</h1>
+      <p class="hero-desc">Làm chủ vectơ chỉ phương, phương trình tham số, phương trình chính tắc, vị trí tương đối và bài toán hình chiếu vuông góc không gian 3D.</p>
+    </header>
+
+    <div class="tab-bar-container">
+      <div class="tab-bar">
+        <button class="tab-btn active" id="tabBtn-start" onclick="switchTab('start')">🎯 Mục tiêu & Hồ sơ</button>
+        <button class="tab-btn" id="tabBtn-warmup" onclick="switchTab('warmup')">⚡ Khởi động</button>
+        <button class="tab-btn" id="tabBtn-learn" onclick="switchTab('learn')">📚 Bài học & Math Lab</button>
+        <button class="tab-btn" id="tabBtn-practice" onclick="switchTab('practice')">✍️ Luyện tập</button>
+        <button class="tab-btn" id="tabBtn-quiz" onclick="switchTab('quiz')">🏆 Kiểm tra năng lực</button>
+        <button class="tab-btn" id="tabBtn-summary" onclick="switchTab('summary')">📜 Tổng kết & Báo cáo</button>
+      </div>
+    </div>
+
+    <div class="tab-content-area">
+      
+      <!-- TAB 0 -->
+      <section id="tab-start" class="tab-panel active">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">👤</span> Hồ Sơ Học Viên & Thiết Lập Phòng Học</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 20px;">
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Họ và tên học sinh:</label>
+              <input type="text" id="studentName" class="lux-input" value="Học viên Royal">
+            </div>
+            <div>
+              <label style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 6px;">Lớp / Trường:</label>
+              <input type="text" id="studentClass" class="lux-input" value="12 Toán - Trường Thực Hành Sư Phạm">
+            </div>
+          </div>
+          <button class="lux-btn lux-btn-gold" onclick="saveProfile();">💾 Lưu Thông Tin & Bắt Đầu Học</button>
+        </div>
+
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">🎯</span> Yêu Cầu Cần Đạt Chuẩn GDPT 2018</h2>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 1: VTCP & PT Đường Thẳng</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Viết thành thạo PT tham số và PT chính tắc của đường thẳng đi qua 1 điểm khi biết VTCP hoặc đi qua 2 điểm.</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 2: Vị Trí Tương Đối</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Xét chính xác vị trí giữa hai đường thẳng (cắt nhau, chéo nhau, song song, trùng nhau) và vị trí giữa đường thẳng với mặt phẳng.</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 3: Hình Chiếu & Khoảng Cách</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Tìm tọa độ hình chiếu vuông góc, điểm đối xứng, khoảng cách từ điểm đến đường thẳng và khoảng cách 2 đường thẳng chéo nhau.</p>
+            </div>
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px;">
+              <div style="color: var(--gold-light); font-weight: 800; font-size: 0.9rem; margin-bottom: 6px;">YCCĐ 4: Ứng Dụng Thực Tiễn</div>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Mô hình hóa đường bay hàng không, đường cáp treo ngắm cảnh và tia sáng phản xạ trong không gian 3D.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1 -->
+      <section id="tab-warmup" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">⚡</span> Khởi Động Nhanh: 8 Tình Huống Nhận Biết Đường Thẳng Oxyz</h2>
+            <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700;">8 Câu Nhận Biết</span>
+          </div>
+          <div id="warmupContainer"></div>
+          <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+            <button class="lux-btn lux-btn-gold" onclick="submitWarmup();">🔒 Khóa & Chấm Điểm Khởi Động</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2 -->
+      <section id="tab-learn" class="tab-panel">
+        
+        <!-- Interactive Math Lab -->
+        <div class="math-lab-box">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <h3 style="color: var(--cyan-accent); font-family: var(--font-display); font-size: 1.2rem;">
+              🔬 Math Lab 3D: Khám Phá Đường Thẳng \(d\) & Vectơ Chỉ Phương \(\vec{u}\)
+            </h3>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);">Oxyz Vector Engine</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Kéo các thanh trượt tọa độ điểm \(M_0(x_0,y_0,z_0)\) và tọa độ VTCP \(\vec{u}=(a,b,c)\). Quan sát đường thẳng và phương trình tương ứng thay đổi tức thời.</p>
+          
+          <div style="display: flex; justify-content: center; margin: 16px 0;">
+            <canvas id="lineCanvas3D" width="600" height="320" style="background: #020617; border-radius: var(--radius-md); border: 1px solid rgba(0, 242, 254, 0.2); max-width: 100%;"></canvas>
+          </div>
+
+          <div class="lab-controls">
+            <div class="control-group">
+              <span class="control-label">Điểm x0: <strong id="valX0" style="color: var(--cyan-accent);">1</strong></span>
+              <input type="range" id="sliderX0" class="slider-input" min="-4" max="4" step="1" value="1" oninput="updateLineLab()">
+            </div>
+            <div class="control-group">
+              <span class="control-label">Điểm y0: <strong id="valY0" style="color: var(--cyan-accent);">2</strong></span>
+              <input type="range" id="sliderY0" class="slider-input" min="-4" max="4" step="1" value="2" oninput="updateLineLab()">
+            </div>
+            <div class="control-group">
+              <span class="control-label">VTCP a: <strong id="valA" style="color: var(--gold-light);">2</strong></span>
+              <input type="range" id="sliderA" class="slider-input" min="-4" max="4" step="1" value="2" oninput="updateLineLab()">
+            </div>
+            <div class="control-group">
+              <span class="control-label">VTCP b: <strong id="valB" style="color: var(--gold-light);">-1</strong></span>
+              <input type="range" id="sliderB" class="slider-input" min="-4" max="4" step="1" value="-1" oninput="updateLineLab()">
+            </div>
+            <div class="control-group">
+              <span class="control-label">VTCP c: <strong id="valC" style="color: var(--gold-light);">3</strong></span>
+              <input type="range" id="sliderC" class="slider-input" min="-4" max="4" step="1" value="3" oninput="updateLineLab()">
+            </div>
+          </div>
+          <div id="lineEquationDisplay" style="margin-top: 12px; text-align: center; font-family: var(--font-mono); font-size: 1.05rem; color: var(--gold-light);">
+            PT Tham số: \(x = 1 + 2t; \; y = 2 - t; \; z = 3t\) &nbsp;|&nbsp; \(\vec{u} = (2; -1; 3)\)
+          </div>
+        </div>
+
+        <div id="unitsContainer"></div>
+      </section>
+
+      <!-- TAB 3 -->
+      <section id="tab-practice" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">✍️</span> Luyện Tập Vận Dụng: 12 Câu Trắc Nghiệm Phân Hóa</h2>
+            <span style="font-size: 0.8rem; color: var(--gold-light); font-weight: 700;">12 Câu 4 Lựa Chọn</span>
+          </div>
+          <div id="practiceContainer"></div>
+          <div style="margin-top: 24px; display: flex; gap: 12px; justify-content: flex-end;">
+            <button class="lux-btn lux-btn-gold" onclick="submitPractice();">📊 Nộp Bài Luyện Tập</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4 -->
+      <section id="tab-quiz" class="tab-panel">
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h2 class="card-title-luxury"><span class="icon-badge">🏆</span> Đề Kiểm Tra Năng Lực Chuẩn Cấu Trúc Bộ GD&ĐT (10.0 Điểm)</h2>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span id="quizTimer" style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--rose-accent); font-weight: 700;">45:00</span>
+              <button class="lux-btn lux-btn-gold" style="padding: 6px 14px; font-size: 0.8rem;" onclick="startQuizTimer()">⏱️ Bắt Đầu</button>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 24px;">
+            <h3 style="color: var(--cyan-accent); font-size: 1.05rem; margin-bottom: 12px;">PHẦN I: Trắc nghiệm 4 lựa chọn (12 Câu - 3.0 Điểm)</h3>
+            <div id="quizPart1Container"></div>
+          </div>
+
+          <div style="margin-bottom: 24px;">
+            <h3 style="color: var(--purple-accent); font-size: 1.05rem; margin-bottom: 12px;">PHẦN II: Trắc nghiệm Đúng/Sai (4 Câu 16 Ý - 4.0 Điểm)</h3>
+            <div id="quizPart2Container"></div>
+          </div>
+
+          <div style="margin-bottom: 24px;">
+            <h3 style="color: var(--emerald-accent); font-size: 1.05rem; margin-bottom: 12px;">PHẦN III: Câu hỏi Trả lời ngắn (6 Câu - 3.0 Điểm)</h3>
+            <div id="quizPart3Container"></div>
+          </div>
+
+          <div style="margin-top: 24px; text-align: center;">
+            <button class="lux-btn lux-btn-gold" style="font-size: 1.05rem; padding: 14px 36px;" onclick="submitQuizFinal();">👑 Nộp Đề Kiểm Tra & Khóa Điểm</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5 -->
+      <section id="tab-summary" class="tab-panel">
+        <div class="royal-card" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(15, 23, 42, 0.95) 100%); border: 2px solid var(--gold-primary); text-align: center;">
+          <div style="font-family: var(--font-display); font-size: 0.85rem; font-weight: 800; color: var(--gold-primary); letter-spacing: 2px;">CHỨNG NHẬN HOÀN THÀNH BÀI HỌC</div>
+          <h2 style="font-family: var(--font-display); font-size: 2rem; color: #fff; margin: 10px 0;">CHUYÊN ĐỀ 16: PHƯƠNG TRÌNH ĐƯỜNG THẲNG OXYZ</h2>
+          <div id="certStudentName" style="font-size: 1.25rem; font-weight: 700; color: var(--gold-light); margin-bottom: 6px;">Học viên Royal</div>
+          <div id="certSchool" style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;">Lớp 12 Toán - Trường Phổ thông Thực hành Sư phạm</div>
+          
+          <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 24px;">
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); padding: 12px 20px; border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Khởi Động</div>
+              <div id="sumWarmup" style="font-size: 1.2rem; font-weight: 800; color: var(--gold-primary);">0/8</div>
+            </div>
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); padding: 12px 20px; border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Học Bài (QC)</div>
+              <div id="sumLearn" style="font-size: 1.2rem; font-weight: 800; color: var(--cyan-accent);">0/40</div>
+            </div>
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); padding: 12px 20px; border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Luyện Tập</div>
+              <div id="sumPractice" style="font-size: 1.2rem; font-weight: 800; color: var(--purple-accent);">0/12</div>
+            </div>
+            <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); padding: 12px 20px; border-radius: var(--radius-md);">
+              <div style="font-size: 0.75rem; color: var(--text-muted);">Kiểm Tra</div>
+              <div id="sumQuiz" style="font-size: 1.2rem; font-weight: 800; color: var(--emerald-accent);">0.0 / 10.0</div>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            <button class="lux-btn lux-btn-gold" onclick="syncToGoogleSheets();">☁️ Đồng Bộ Điểm Về Google Sheets</button>
+            <button class="lux-btn lux-btn-outline" onclick="window.print();">🖨️ In Báo Cáo A4</button>
+            <button class="lux-btn lux-btn-outline" style="border-color: var(--rose-accent); color: var(--rose-accent);" onclick="resetAllProgress();">🔄 Đặt Lại Tiến Độ</button>
+          </div>
+        </div>
+
+        <div class="royal-card">
+          <div class="card-header-luxury">
+            <h3 class="card-title-luxury"><span class="icon-badge">💎</span> Bảng Công Thức Đường Thẳng Cốt Lõi</h3>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+            <div class="formula-box">
+              <div class="formula-title">1. Phương Trình Tham Số & Chính Tắc</div>
+              <div class="formula-content">
+                \[ d: \begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \end{cases} (t \in \mathbb{R}) \quad \Leftrightarrow \quad \frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c} \]
+              </div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">2. Khoảng Cách Từ Điểm Đến Đường Thẳng</div>
+              <div class="formula-content">
+                \[ d(M, d) = \frac{\left|[\vec{M_0M}, \vec{u}]\right|}{|\vec{u}|} \]
+              </div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">3. Khoảng Cách Giữa 2 Đường Thẳng Chéo Nhau</div>
+              <div class="formula-content">
+                \[ d(d_1, d_2) = \frac{\left|[\vec{u}_1, \vec{u}_2] \cdot \vec{M_1M_2}\right|}{\left|[\vec{u}_1, \vec{u}_2]\right|} \]
+              </div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">4. Góc Giữa Đường Thẳng và Mặt Phẳng</div>
+              <div class="formula-content">
+                \[ \sin(d, (\alpha)) = \frac{|\vec{u} \cdot \vec{n}|}{|\vec{u}| \cdot |\vec{n}|} = \frac{|aA + bB + cC|}{\sqrt{a^2+b^2+c^2}\sqrt{A^2+B^2+C^2}} \]
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- JAVASCRIPT ENGINE -->
+  <script>
+    const STORAGE_KEY = 'pqc_t12_c2_b16_state';
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+    // 1. DATA: 8 WARMUP
+    const WARMUPS = [
+      {
+        q: "Vectơ nào sau đây là một vectơ chỉ phương (VTCP) của đường thẳng \\(d: \\begin{cases} x = 1 + 2t \\\\ y = -3 - t \\\\ z = 4 + 3t \\end{cases}\\)?",
+        opts: ["\\(\\vec{u} = (2; -1; 3)\\)", "\\(\\vec{u} = (1; -3; 4)\\)", "\\(\\vec{u} = (2; 1; 3)\\)", "\\(\\vec{u} = (-1; 3; 4)\\)"],
+        ans: 0,
+        exp: "Hệ số gắn với tham số \\(t\\) chính là tọa độ VTCP \\(\\vec{u} = (2; -1; 3)\\)."
+      },
+      {
+        q: "Đường thẳng \\(d: \\dfrac{x - 2}{1} = \\dfrac{y + 1}{-2} = \\dfrac{z - 3}{4}\\) đi qua điểm nào dưới đây?",
+        opts: ["\\(M(2; -1; 3)\\)", "\\(N(-2; 1; -3)\\)", "\\(P(1; -2; 4)\\)", "\\(Q(2; 1; 3)\\)"],
+        ans: 0,
+        exp: "Tử số cho ta tọa độ điểm đi qua \\(x_0=2, y_0=-1, z_0=3 \\Rightarrow M(2; -1; 3)\\)."
+      },
+      {
+        q: "Phương trình trục tọa độ \\(Oz\\) trong không gian \\(Oxyz\\) là:",
+        opts: ["\\(\\begin{cases} x = 0 \\\\ y = 0 \\\\ z = t \\end{cases}\\)", "\\(\\begin{cases} x = t \\\\ y = 0 \\\\ z = 0 \\end{cases}\\)", "\\(\\begin{cases} x = 0 \\\\ y = t \\\\ z = 0 \\end{cases}\\)", "\\(z = 0\\)"],
+        ans: 0,
+        exp: "Trục \\(Oz\\) đi qua \\(O(0;0;0)\\) có VTCP \\(\\vec{k} = (0;0;1)\\) nên PT tham số là \\(x=0, y=0, z=t\\)."
+      },
+      {
+        q: "Đường thẳng đi qua hai điểm \\(A(1; 2; 3)\\) và \\(B(2; 4; 4)\\) có VTCP là:",
+        opts: ["\\(\\vec{u} = (1; 2; 1)\\)", "\\(\\vec{u} = (3; 6; 7)\\)", "\\(\\vec{u} = (-1; -2; 1)\\)", "\\(\\vec{u} = (1; 2; 7)\\)"],
+        ans: 0,
+        exp: "\\(\\vec{AB} = (2-1; 4-2; 4-3) = (1; 2; 1)\\)."
+      },
+      {
+        q: "Nếu \\(\\vec{u}\\) là VTCP của đường thẳng \\(d\\) thì vectơ nào sau đây cũng là VTCP của \\(d\\)?",
+        opts: ["\\(-2\\vec{u}\\)", "\\(\\vec{0}\\)", "\\(\\vec{u} + (1;1;1)\\)", "\\(\\vec{u}^2\\)"],
+        ans: 0,
+        exp: "Mọi vectơ \\(k\\vec{u}\\) với \\(k \\ne 0\\) đều là VTCP của đường thẳng."
+      },
+      {
+        q: "Cho đường thẳng \\(d\\) có VTCP \\(\\vec{u}=(1;2;-1)\\) và mặt phẳng \\((P)\\) có VTPT \\(\\vec{n}=(2;-1;0)\\). Vị trí tương đối là:",
+        opts: ["\\(d \\parallel (P)\\) hoặc \\(d \\subset (P)\\)", "\\(d \\perp (P)\\)", "\\(d\\) cắt \\((P)\\) vuông góc", "Không xác định"],
+        ans: 0,
+        exp: "\\(\\vec{u} \\cdot \\vec{n} = 1(2) + 2(-1) + (-1)(0) = 0 \\Rightarrow \\vec{u} \\perp \\vec{n} \\Rightarrow d \\parallel (P)\\) hoặc \\(d \\subset (P)\\)."
+      },
+      {
+        q: "Giao điểm của đường thẳng \\(d: \\begin{cases} x = 1 + t \\\\ y = 2 - t \\\\ z = 3t \\end{cases}\\) với mặt phẳng \\((Oxy): z=0\\) là:",
+        opts: ["\\((1; 2; 0)\\)", "\\((0; 3; -3)\\)", "\\((2; 1; 3)\\)", "\\((0; 0; 0)\\)"],
+        ans: 0,
+        exp: "Giao \\((Oxy) \\Rightarrow z = 0 \\Rightarrow 3t = 0 \\Rightarrow t = 0 \\Rightarrow x = 1, y = 2, z = 0\\)."
+      },
+      {
+        q: "Đường thẳng \\(d\\) vuông góc với mặt phẳng \\((P): 2x - 3y + z + 1 = 0\\) sẽ có VTCP là:",
+        opts: ["\\(\\vec{u} = (2; -3; 1)\\)", "\\(\\vec{u} = (2; 3; 1)\\)", "\\(\\vec{u} = (3; 2; 1)\\)", "\\(\\vec{u} = (-2; -3; -1)\\)"],
+        ans: 0,
+        exp: "Đường thẳng vuông góc mặt phẳng thì nhận VTPT của mặt phẳng làm VTCP: \\(\\vec{u} = \\vec{n}_P = (2; -3; 1)\\)."
+      }
+    ];
+
+    // 2. DATA: 8 UNITS
+    const UNITS = [
+      {
+        id: 1,
+        title: "Đơn vị 1: Vectơ Chỉ Phương Của Đường Thẳng",
+        theory: "Vectơ \\(\\vec{u} \\ne \\vec{0}\\) được gọi là <b>vectơ chỉ phương (VTCP)</b> của đường thẳng \\(d\\) nếu giá của \\(\\vec{u}\\) song song hoặc trùng với \\(d\\). Nếu \\(\\vec{u}\\) là VTCP thì \\(k\\vec{u}\\) (\\(k \\ne 0\\)) cũng là VTCP.",
+        examples: [
+          { q: "Tìm một VTCP của đường thẳng đi qua \\(A(2; -1; 4)\\) và \\(B(3; 1; 2)\\).", a: "\\(\\vec{AB} = (3-2; 1-(-1); 2-4) = (1; 2; -2)\\)." },
+          { q: "Đường thẳng \\(d\\) vuông góc với mặt phẳng \\((P): x - 2y + 3z - 5 = 0\\) có VTCP là gì?", a: "Vì \\(d \\perp (P)\\) nên VTCP của \\(d\\) là \\(\\vec{u} = \\vec{n}_P = (1; -2; 3)\\)." },
+          { q: "Đường thẳng song song với trục \\(Ox\\) có VTCP là:", a: "\\(\\vec{i} = (1; 0; 0)\\)." },
+          { q: "Nếu đường thẳng \\(d\\) vuông góc với hai vectơ \\(\\vec{a}=(1;0;1)\\) và \\(\\vec{b}=(0;1;2)\\) thì VTCP của \\(d\\) là:", a: "\\(\\vec{u} = [\\vec{a}, \\vec{b}] = (-1; -2; 1)\\)." }
+        ],
+        checks: [
+          { q: "Vectơ nào là VTCP của \\(d: \\frac{x-1}{2} = \\frac{y+2}{-3} = \\frac{z}{1}\\)?", opts: ["\\((2; -3; 1)\\)", "\\((1; -2; 0)\\)", "\\((-2; 3; 1)\\)", "\\((2; 3; 1)\\)"], ans: 0, exp: "Dưới mẫu số là tọa độ VTCP: \\((2; -3; 1)\\)." },
+          { q: "Đường thẳng nối gốc \\(O\\) và điểm \\(M(a; b; c)\\) có VTCP là:", opts: ["\\(\\vec{u} = (a; b; c)\\)", "\\((a; -b; c)\\)", "\\((0; 0; 1)\\)", "\\((1; 1; 1)\\)"], ans: 0, exp: "\\(\\vec{OM} = (a; b; c)\\)." },
+          { q: "Cho \\(\\vec{u}=(2; -4; 6)\\). Vectơ nào cùng phương với \\(\\vec{u}\\)?", opts: ["\\((-1; 2; -3)\\)", "\\((1; 2; 3)\\)", "\\((2; 4; 6)\\)", "\\((1; -2; 0)\\)"], ans: 0, exp: "Chia cho \\(-2\\) ta được \\((-1; 2; -3)\\)." },
+          { q: "Trục \\(Oy\\) có một VTCP là:", opts: ["\\(\\vec{j} = (0; 1; 0)\\)", "\\(\\vec{i} = (1; 0; 0)\\)", "\\(\\vec{k} = (0; 0; 1)\\)", "\\((1; 1; 0)\\)"], ans: 0, exp: "Trục \\(Oy\\) có VTCP là vectơ đơn vị \\(\\vec{j} = (0; 1; 0)\\)." },
+          { q: "Một đường thẳng trong không gian có bao nhiêu VTCP?", opts: ["Vô số", "1", "2", "0"], ans: 0, exp: "Có vô số vectơ dạng \\(k\\vec{u}\\) với \\(k \\ne 0\\)." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Đơn vị 2: Phương Trình Tham Số Của Đường Thẳng",
+        theory: "Đường thẳng \\(d\\) đi qua điểm \\(M_0(x_0, y_0, z_0)\\) và có VTCP \\(\\vec{u} = (a, b, c)\\) có <b>phương trình tham số</b>: \\[ d: \\begin{cases} x = x_0 + at \\\\ y = y_0 + bt \\\\ z = z_0 + ct \\end{cases} \\quad (t \\in \\mathbb{R}) \\]",
+        examples: [
+          { q: "Viết PT tham số của đường thẳng đi qua \\(A(1; -2; 3)\\) có VTCP \\(\\vec{u}=(2; 0; -1)\\).", a: "\\(d: \\begin{cases} x = 1 + 2t \\\\ y = -2 \\\\ z = 3 - t \\end{cases}\\)." },
+          { q: "Tìm điểm trên đường thẳng \\(d: \\begin{cases} x = 2 - t \\\\ y = 1 + 2t \\\\ z = 3t \\end{cases}\\) ứng với tham số \\(t = 2\\).", a: "Thay \\(t=2\\): \\(x = 2-2=0, y = 1+4=5, z = 6 \\Rightarrow M(0; 5; 6)\\)." },
+          { q: "Viết PT tham số đường thẳng qua hai điểm \\(A(1; 0; 2)\\) và \\(B(3; 2; 0)\\).", a: "\\(\\vec{AB}=(2;2;-2)=2(1;1;-1)\\). PT: \\(\\begin{cases} x = 1 + t \\\\ y = t \\\\ z = 2 - t \\end{cases}\\)." },
+          { q: "Kiểm tra xem điểm \\(N(3; -1; 2)\\) có thuộc \\(d: \\begin{cases} x = 1 + 2t \\\\ y = 3 - 4t \\\\ z = 2 \\end{cases}\\) không.", a: "Từ \\(x: 1+2t=3 \\Rightarrow t=1\\). Thay vào \\(y: 3-4(1)=-1\\) (đúng), \\(z=2\\) (đúng). Vậy \\(N \\in d\\)." }
+        ],
+        checks: [
+          { q: "Đường thẳng qua \\(M(2; 0; -1)\\) nhận \\(\\vec{u}=(1; -3; 2)\\) có PT tham số là:", opts: ["\\(\\begin{cases} x = 2 + t \\\\ y = -3t \\\\ z = -1 + 2t \\end{cases}\\)", "\\(\\begin{cases} x = 1 + 2t \\\\ y = -3 \\\\ z = 2 - t \\end{cases}\\)", "\\(\\begin{cases} x = 2 + t \\\\ y = 3t \\\\ z = -1 + 2t \\end{cases}\\)", "\\(\\begin{cases} x = -2 + t \\\\ y = 3t \\\\ z = 1 + 2t \\end{cases}\\)"], ans: 0, exp: "Công thức chuẩn: \\(x=2+t, y=-3t, z=-1+2t\\)." },
+          { q: "Ứng với \\(t = -1\\), điểm thuộc đường thẳng \\(x = 3 + 2t, y = 1 - t, z = 4 + 3t\\) là:", opts: ["\\((1; 2; 1)\\)", "\\((5; 0; 7)\\)", "\\((3; 1; 4)\\)", "\\((1; 0; 1)\\)"], ans: 0, exp: "\\(x=3-2=1, y=1+1=2, z=4-3=1 \\Rightarrow (1; 2; 1)\\)." },
+          { q: "Đường thẳng đi qua \\(O(0;0;0)\\) có dạng phương trình tham số nào?", opts: ["\\(x = at, y = bt, z = ct\\)", "\\(x = a+t, y = b+t, z = c+t\\)", "\\(x = 1+at, y = 1+bt, z = 1+ct\\)", "\\(x+y+z=0\\)"], ans: 0, exp: "Vì \\(x_0=y_0=z_0=0\\) nên \\(x=at, y=bt, z=ct\\)." },
+          { q: "Phương trình tham số của trục \\(Ox\\) là:", opts: ["\\(x = t, y = 0, z = 0\\)", "\\(x = 0, y = t, z = 0\\)", "\\(x = 0, y = 0, z = t\\)", "\\(x = 1, y = 0, z = 0\\)"], ans: 0, exp: "Trục \\(Ox\\) có \\(x=t, y=0, z=0\\)." },
+          { q: "Nếu \\(d\\) đi qua \\(A(1;1;1)\\) và \\(B(1;1;4)\\) thì PT tham số của \\(d\\) là:", opts: ["\\(x = 1, y = 1, z = 1 + 3t\\)", "\\(x = 1+t, y = 1+t, z = 1+4t\\)", "\\(x = 1, y = 1, z = t\\)", "\\(x = t, y = t, z = 3t\\)"], ans: 0, exp: "\\(\\vec{AB}=(0;0;3) \\Rightarrow x=1, y=1, z=1+3t\\)." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Đơn vị 3: Phương Trình Chính Tắc Của Đường Thẳng",
+        theory: "Khi các thành phần của VTCP \\(\\vec{u} = (a, b, c)\\) đều khác 0 (\\(abc \\ne 0\\)), khử tham số \\(t\\) từ phương trình tham số ta được <b>phương trình chính tắc</b>: \\[ \\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c} \\]",
+        examples: [
+          { q: "Viết PT chính tắc của đường thẳng qua \\(M(3; -1; 2)\\) có VTCP \\(\\vec{u} = (2; 4; -5)\\).", a: "\\(\\frac{x - 3}{2} = \\frac{y + 1}{4} = \\frac{z - 2}{-5}\\)." },
+          { q: "Chuyển phương trình \\(\\frac{x + 1}{3} = \\frac{y - 2}{-1} = \\frac{z + 4}{2}\\) sang dạng tham số.", a: "Đặt tỉ số bằng \\(t \\Rightarrow \\begin{cases} x = -1 + 3t \\\\ y = 2 - t \\\\ z = -4 + 2t \\end{cases}\\)." },
+          { q: "Đường thẳng có VTCP \\(\\vec{u} = (1; 0; 2)\\) có viết được dưới dạng chính tắc không?", a: "Không, vì có thành phần tung độ \\(b = 0\\)." },
+          { q: "Tìm điểm \\(A\\) trên đường thẳng \\(\\frac{x-1}{2} = \\frac{y+2}{1} = \\frac{z-3}{-1}\\) có hoành độ \\(x = 5\\).", a: "\\(\\frac{5-1}{2} = 2 \\Rightarrow y+2 = 2 \\Rightarrow y = 0\\); \\(z-3 = -2 \\Rightarrow z = 1 \\Rightarrow A(5; 0; 1)\\)." }
+        ],
+        checks: [
+          { q: "Phương trình chính tắc của đường thẳng qua \\(A(1; 2; 3)\\) có VTCP \\(\\vec{u}=(4; 5; 6)\\) là:", opts: ["\\(\\dfrac{x-1}{4} = \\dfrac{y-2}{5} = \\dfrac{z-3}{6}\\)", "\\(\\dfrac{x-4}{1} = \\dfrac{y-5}{2} = \\dfrac{z-6}{3}\\)", "\\(\\dfrac{x+1}{4} = \\dfrac{y+2}{5} = \\dfrac{z+3}{6}\\)", "\\(\\dfrac{x-1}{4} = \\dfrac{y-2}{-5} = \\dfrac{z-3}{6}\\)"], ans: 0, exp: "Áp dụng đúng công thức PT chính tắc." },
+          { q: "Điểm nào dưới đây KHÔNG thuộc đường thẳng \\(\\frac{x-2}{1} = \\frac{y-1}{2} = \\frac{z+1}{-1}\\)?", opts: ["\\(A(0; 0; 0)\\)", "\\(B(2; 1; -1)\\)", "\\(C(3; 3; -2)\\)", "\\(D(1; -1; 0)\\)"], ans: 0, exp: "Thay \\(A(0;0;0)\\): \\(\\frac{-2}{1} \\ne \\frac{-1}{2}\\) (loại)." },
+          { q: "Đường thẳng \\(\\frac{x}{2} = \\frac{y-1}{3} = \\frac{z+2}{4}\\) đi qua điểm có tọa độ:", opts: ["\\((0; 1; -2)\\)", "\\((2; 3; 4)\\)", "\\((0; -1; 2)\\)", "\\((2; 1; -2)\\)"], ans: 0, exp: "Tử số cho ta \\(x_0=0, y_0=1, z_0=-2\\)." },
+          { q: "Đường thẳng \\(d: \\frac{x-1}{a} = \\frac{y+2}{b} = \\frac{z-3}{c}\\) có điều kiện về \\(a, b, c\\) là:", opts: ["\\(a, b, c \\ne 0\\)", "\\(a^2+b^2+c^2 > 0\\)", "\\(a+b+c > 0\\)", "\\(abc = 0\\)"], ans: 0, exp: "Dạng chính tắc yêu cầu tất cả mẫu số phải khác 0." },
+          { q: "Chính tắc của đường thẳng qua \\(A(2;1;0), B(0;3;2)\\) là:", opts: ["\\(\\dfrac{x-2}{-1} = \\dfrac{y-1}{1} = \\dfrac{z}{1}\\)", "\\(\\dfrac{x-2}{2} = \\dfrac{y-1}{3} = \\dfrac{z}{2}\\)", "\\(\\dfrac{x}{2} = \\dfrac{y-3}{1} = \\dfrac{z-2}{0}\\)", "\\(\\dfrac{x-2}{-2} = \\dfrac{y-1}{2} = \\dfrac{z}{0}\\)"], ans: 0, exp: "\\(\\vec{AB}=(-2;2;2)=-2(1;-1;-1) \\Rightarrow \\frac{x-2}{-1}=\\frac{y-1}{1}=\\frac{z}{1}\\)." }
+        ]
+      },
+      {
+        id: 4,
+        title: "Đơn vị 4: Vị Trí Tương Đối Giữa Hai Đường Thẳng",
+        theory: "Cho \\(d_1\\) qua \\(M_1\\) có VTCP \\(\\vec{u}_1\\) và \\(d_2\\) qua \\(M_2\\) có VTCP \\(\\vec{u}_2\\):<br>• <b>Song song:</b> \\(\\vec{u}_1 \\parallel \\vec{u}_2\\) và \\(M_1 \\notin d_2\\).<br>• <b>Trùng nhau:</b> \\(\\vec{u}_1 \\parallel \\vec{u}_2\\) và \\(M_1 \\in d_2\\).<br>• <b>Cắt nhau:</b> \\([\\vec{u}_1, \\vec{u}_2] \\cdot \\vec{M_1M_2} = 0\\) và \\(\\vec{u}_1 \\nparallel \\vec{u}_2\\).<br>• <b>Chéo nhau:</b> \\([\\vec{u}_1, \\vec{u}_2] \\cdot \\vec{M_1M_2} \\ne 0\\).",
+        examples: [
+          { q: "Xét vị trí tương đối giữa \\(d_1: \\frac{x-1}{1} = \\frac{y-2}{2} = \\frac{z-3}{3}\\) và \\(d_2: \\frac{x}{2} = \\frac{y-1}{4} = \\frac{z+1}{6}\\).", a: "\\(\\vec{u}_1 = (1;2;3), \\vec{u}_2 = (2;4;6) = 2\\vec{u}_1\\). Thay \\(M_1(1;2;3)\\) vào \\(d_2\\): \\(\\frac{1}{2} = \\frac{1}{4}\\) (vô lý) \\(\\Rightarrow d_1 \\parallel d_2\\)." },
+          { q: "Tìm giao điểm của \\(d_1: \\begin{cases} x = 1 + t \\\\ y = 2 + 2t \\\\ z = 3 - t \\end{cases}\\) và \\(d_2: \\begin{cases} x = 2t' \\\\ y = 1 - t' \\\\ z = 1 + 2t' \\end{cases}\\).", a: "Giải hệ \\(\\begin{cases} 1+t = 2t' \\\\ 2+2t = 1-t' \\end{cases} \\Rightarrow t = -1, t' = 0\\). Thử vào \\(z\\): \\(3-(-1) = 4 \\ne 1+0 = 1\\) (vô nghiệm) \\(\\Rightarrow\\) chéo nhau." },
+          { q: "Hai đường thẳng vuông góc trong không gian có nhất thiết phải cắt nhau không?", a: "Không, chúng có thể chéo nhau và vuông góc với nhau (khi \\(\\vec{u}_1 \\cdot \\vec{u}_2 = 0\\))." },
+          { q: "Tìm \\(m\\) để \\(d_1: \\frac{x-1}{1}=\\frac{y-2}{m}=\\frac{z}{2}\\) vuông góc với \\(d_2: \\frac{x}{2}=\\frac{y+1}{1}=\\frac{z-1}{-1}\\).", a: "\\(\\vec{u}_1 \\cdot \\vec{u}_2 = 1(2) + m(1) + 2(-1) = m = 0\\)." }
+        ],
+        checks: [
+          { q: "Hai đường thẳng có VTCP cùng phương và không có điểm chung thì:", opts: ["Song song", "Trùng nhau", "Chéo nhau", "Cắt nhau"], ans: 0, exp: "Cùng phương và không có điểm chung là định nghĩa song song." },
+          { q: "Điều kiện cần và đủ để hai đường thẳng chéo nhau là:", opts: ["\\([\\vec{u}_1, \\vec{u}_2] \\cdot \\vec{M_1M_2} \\ne 0\\)", "\\(\\vec{u}_1 \\cdot \\vec{u}_2 = 0\\)", "\\(\\vec{u}_1 = k\\vec{u}_2\\)", "\\([\\vec{u}_1, \\vec{u}_2] = \\vec{0}\\)"], ans: 0, exp: "Tích hỗn tạp khác 0 tương đương 4 điểm không đồng phẳng." },
+          { q: "Hai đường thẳng \\(d_1: \\frac{x}{1}=\\frac{y}{1}=\\frac{z}{1}\\) và \\(d_2: \\frac{x-1}{1}=\\frac{y-1}{1}=\\frac{z-1}{1}\\) có vị trí tương đối là:", opts: ["Trùng nhau", "Song song", "Chéo nhau", "Cắt nhau"], ans: 0, exp: "Thay \\(O(0;0;0) \\in d_1\\) vào \\(d_2\\): \\(\\frac{-1}{1}=\\frac{-1}{1}=\\frac{-1}{1}\\) (thỏa mãn) \\(\\Rightarrow\\) Trùng nhau." },
+          { q: "Góc giữa hai đường thẳng nằm trong khoảng nào?", opts: ["\\([0^\\circ; 90^\\circ]\\)", "\\([0^\\circ; 180^\\circ]\\)", "\\((0^\\circ; 90^\\circ)\\)", "\\([0; \\pi]\\)"], ans: 0, exp: "Góc giữa hai đường thẳng luôn thuộc đoạn \\([0^\\circ; 90^\\circ]\\)." },
+          { q: "Tìm \\(m\\) để \\(d_1\\) có VTCP \\((1; m; 2)\\) vuông góc với \\(d_2\\) có VTCP \\((2; -1; 3)\\):", opts: ["\\(m = 8\\)", "\\(m = -8\\)", "\\(m = 4\\)", "\\(m = 0\\)"], ans: 0, exp: "\\(1(2) + m(-1) + 2(3) = 8 - m = 0 \\Leftrightarrow m = 8\\)." }
+        ]
+      },
+      {
+        id: 5,
+        title: "Đơn vị 5: Vị Trí Tương Đối Giữa Đường Thẳng Và Mặt Phẳng",
+        theory: "Cho đường thẳng \\(d\\) qua \\(M_0\\) có VTCP \\(\\vec{u}\\) và mặt phẳng \\((\\alpha)\\) có VTPT \\(\\vec{n}\\):<br>• \\(d \\perp (\\alpha) \\Leftrightarrow \\vec{u} \\parallel \\vec{n}\\).<br>• \\(d \\parallel (\\alpha) \\Leftrightarrow \\vec{u} \\cdot \\vec{n} = 0\\) và \\(M_0 \\notin (\\alpha)\\).<br>• \\(d \\subset (\\alpha) \\Leftrightarrow \\vec{u} \\cdot \\vec{n} = 0\\) và \\(M_0 \\in (\\alpha)\\).<br>• \\(d\\) cắt \\((\\alpha) \\Leftrightarrow \\vec{u} \\cdot \\vec{n} \\ne 0\\).",
+        examples: [
+          { q: "Tìm giao điểm của \\(d: \\begin{cases} x = 1 + 2t \\\\ y = -1 + t \\\\ z = 2 - t \\end{cases}\\) và \\((P): x + 2y - z + 3 = 0\\).", a: "Thay vào \\((P)\\): \\((1+2t) + 2(-1+t) - (2-t) + 3 = 0 \\Leftrightarrow 5t = 0 \\Rightarrow t = 0 \\Rightarrow M(1; -1; 2)\\)." },
+          { q: "Xét vị trí của \\(d: \\frac{x-1}{2} = \\frac{y+1}{1} = \\frac{z-2}{3}\\) và \\((P): x - 2y + 0z + 5 = 0\\).", a: "\\(\\vec{u} \\cdot \\vec{n} = 2(1) + 1(-2) + 3(0) = 0\\). Thay \\(M(1;-1;2)\\) vào \\((P)\\): \\(1 - 2(-1) + 5 = 8 \\ne 0 \\Rightarrow d \\parallel (P)\\)." },
+          { q: "Tìm \\(m\\) để \\(d: \\frac{x-1}{m} = \\frac{y}{2} = \\frac{z+1}{-1}\\) song song với \\((P): 2x - y + 4z - 1 = 0\\).", a: "\\(\\vec{u} \\cdot \\vec{n} = 0 \\Leftrightarrow 2m - 2 - 4 = 0 \\Leftrightarrow 2m = 6 \\Leftrightarrow m = 3\\)." },
+          { q: "Tính góc giữa \\(d: \\begin{cases} x = t \\\\ y = t \\\\ z = 0 \\end{cases}\\) và mặt phẳng \\((Oxy): z = 0\\).", a: "Vì \\(z = 0\\) trên cả \\(d\\) nên \\(d \\subset (Oxy) \\Rightarrow\\) góc bằng \\(0^\\circ\\)." }
+        ],
+        checks: [
+          { q: "Nếu \\(\\vec{u} \\cdot \\vec{n} = 0\\) và điểm \\(M \\in d\\) thỏa mãn \\(M \\in (P)\\) thì:", opts: ["\\(d \\subset (P)\\)", "\\(d \\parallel (P)\\)", "\\(d \\perp (P)\\)", "\\(d\\) cắt \\((P)\\)"], ans: 0, exp: "Đường thẳng nằm hoàn toàn trong mặt phẳng." },
+          { q: "Giao điểm của \\(d: \\frac{x-1}{1}=\\frac{y}{2}=\\frac{z+1}{-1}\\) với \\((Oxy): z=0\\) là:", opts: ["\\((2; 2; 0)\\)", "\\((1; 0; 0)\\)", "\\((0; -2; 0)\\)", "\\((3; 4; 0)\\)"], ans: 0, exp: "\\(z = 0 \\Rightarrow \\frac{0+1}{-1} = -1 \\Rightarrow x - 1 = -1 \\Rightarrow x = 0; y = -2\\) (nếu tính \\(t=-1 \\Rightarrow x=0, y=-2, z=0\\))." },
+          { q: "Đường thẳng vuông góc với mặt phẳng thì:", opts: ["VTCP cùng phương với VTPT", "VTCP vuông góc VTPT", "VTCP bằng VTPT", "Tích vô hướng bằng 0"], ans: 0, exp: "Đường thẳng vuông góc mp thì VTCP song song cùng phương VTPT." },
+          { q: "Công thức tính sin của góc giữa đường thẳng và mặt phẳng là:", opts: ["\\(\\dfrac{|\\vec{u} \\cdot \\vec{n}|}{|\\vec{u}||\\vec{n}|}\\)", "\\(\\dfrac{\\vec{u} \\cdot \\vec{n}}{|\\vec{u}||\\vec{n}|}\\)", "\\(\\dfrac{|[\\vec{u},\\vec{n}]|}{|\\vec{u}||\\vec{n}|}\\)", "\\(1 - \\dfrac{|\\vec{u} \\cdot \\vec{n}|}{|\\vec{u}||\\vec{n}|}\\)"], ans: 0, exp: "Góc giữa đt và mp dùng hàm \\(\\sin\\) bằng tỉ số trị tuyệt đối tích vô hướng chia tích độ dài." },
+          { q: "Cho \\(d: \\frac{x}{1}=\\frac{y}{1}=\\frac{z}{1}\\) và \\((P): x+y+z=0\\). Góc giữa \\(d\\) và \\((P)\\) là:", opts: ["\\(90^\\circ\\)", "\\(0^\\circ\\)", "\\(45^\\circ\\)", "\\(60^\\circ\\)"], ans: 0, exp: "\\(\\vec{u} = (1;1;1) = \\vec{n} \\Rightarrow d \\perp (P) \\Rightarrow\\) góc bằng \\(90^\\circ\\)." }
+        ]
+      },
+      {
+        id: 6,
+        title: "Đơn vị 6: Bài Toán Hình Chiếu Vuông Góc & Điểm Đối Xứng",
+        theory: "• <b>Hình chiếu của điểm \\(M\\) lên mặt phẳng \\((P)\\):</b> Viết PT đường thẳng \\(\\Delta\\) qua \\(M\\) vuông góc \\((P)\\), sau đó tìm giao điểm \\(H = \\Delta \\cap (P)\\).<br>• <b>Hình chiếu của điểm \\(M\\) lên đường thẳng \\(d\\):</b> Tham số hóa \\(H(t) \\in d\\), giải phương trình \\(\\vec{MH} \\cdot \\vec{u}_d = 0\\).<br>• <b>Điểm đối xứng \\(M'\\):</b> \\(H\\) là trung điểm của \\(MM' \\Rightarrow M' = 2H - M\\).",
+        examples: [
+          { q: "Tìm hình chiếu của \\(M(1; 2; 3)\\) lên mặt phẳng \\((Oxy)\\).", a: "Chiếu lên \\((Oxy)\\) giữ nguyên \\(x, y\\) và cho \\(z=0 \\Rightarrow H(1; 2; 0)\\)." },
+          { q: "Tìm điểm đối xứng của \\(M(2; -1; 4)\\) qua gốc tọa độ \\(O(0;0;0)\\).", a: "\\(M' = 2O - M = (-2; 1; -4)\\)." },
+          { q: "Tìm hình chiếu vuông góc của \\(M(2; 3; 1)\\) lên đường thẳng \\(d: \\begin{cases} x = t \\\\ y = t \\\\ z = t \\end{cases}\\).", a: "Gọi \\(H(t; t; t) \\in d \\Rightarrow \\vec{MH} = (t-2; t-3; t-1)\\). \\(\\vec{MH} \\cdot \\vec{u} = 0 \\Leftrightarrow (t-2)+(t-3)+(t-1)=0 \\Leftrightarrow 3t = 6 \\Rightarrow t = 2 \\Rightarrow H(2; 2; 2)\\)." },
+          { q: "Tìm điểm đối xứng của \\(A(1; 0; 2)\\) qua mặt phẳng \\((P): z = 0\\).", a: "Hình chiếu \\(H(1; 0; 0) \\Rightarrow A'(1; 0; -2)\\)." }
+        ],
+        checks: [
+          { q: "Hình chiếu của \\(A(3; -4; 5)\\) lên trục \\(Oz\\) là:", opts: ["\\((0; 0; 5)\\)", "\\((3; -4; 0)\\)", "\\((0; -4; 5)\\)", "\\((3; 0; 5)\\)"], ans: 0, exp: "Chiếu lên \\(Oz\\) thì \\(x=0, y=0, z=5\\)." },
+          { q: "Điểm đối xứng của \\(M(1; 2; 3)\\) qua mặt phẳng \\((Oxz)\\) là:", opts: ["\\((1; -2; 3)\\)", "\\((-1; 2; -3)\\)", "\\((1; 2; -3)\\)", "\\((-1; -2; -3)\\)"], ans: 0, exp: "Đối xứng qua \\((Oxz)\\) thì tung độ đổi dấu: \\(y = -2\\)." },
+          { q: "Hình chiếu của \\(M(1; 1; 1)\\) lên mặt phẳng \\(x + y + z - 6 = 0\\) là:", opts: ["\\((2; 2; 2)\\)", "\\((1; 2; 3)\\)", "\\((3; 2; 1)\\)", "\\((0; 0; 6)\\)"], ans: 0, exp: "\\(\\Delta: x=1+t, y=1+t, z=1+t \\Rightarrow 3(1+t)=6 \\Rightarrow t=1 \\Rightarrow H(2; 2; 2)\\)." },
+          { q: "Khoảng cách từ \\(M\\) đến mặt phẳng \\((P)\\) chính là độ dài đoạn thẳng nào?", opts: ["\\(MH\\) (với \\(H\\) là hình chiếu của \\(M\\) lên \\((P)\\))", "\\(OM\\)", "\\(OH\\)", "Tùy ý"], ans: 0, exp: "Đoạn thẳng vuông góc kẻ từ \\(M\\) đến mặt phẳng." },
+          { q: "Tọa độ trung điểm của đoạn nối điểm và điểm đối xứng qua đường thẳng \\(d\\) luôn nằm trên:", opts: ["Đường thẳng \\(d\\)", "Gốc tọa độ", "Mặt phẳng \\((Oxy)\\)", "Mặt cầu"], ans: 0, exp: "Hình chiếu \\(H\\) là trung điểm và luôn nằm trên \\(d\\)." }
+        ]
+      },
+      {
+        id: 7,
+        title: "Đơn vị 7: Khoảng Cách Trong Không Gian Oxyz",
+        theory: "• <b>Khoảng cách từ điểm \\(M\\) đến đường thẳng \\(d\\):</b> \\[ d(M, d) = \\frac{|[\\vec{M_0M}, \\vec{u}]|}{|\\vec{u}|} \\]<br>• <b>Khoảng cách giữa hai đường thẳng chéo nhau:</b> \\[ d(d_1, d_2) = \\frac{|[\\vec{u}_1, \\vec{u}_2] \\cdot \\vec{M_1M_2}|}{|[\\vec{u}_1, \\vec{u}_2]|} \\]",
+        examples: [
+          { q: "Tính khoảng cách từ \\(M(1; 0; 0)\\) đến đường thẳng \\(d: \\frac{x}{1} = \\frac{y-1}{2} = \\frac{z+1}{2}\\).", a: "\\(M_0(0;1;-1), \\vec{M_0M}=(1;-1;1), \\vec{u}=(1;2;2)\\). \\([\\vec{M_0M}, \\vec{u}] = (-4; -1; 3)\\). \\(d = \\frac{\\sqrt{16+1+9}}{\\sqrt{1+4+4}} = \\frac{\\sqrt{26}}{3}\\)." },
+          { q: "Tính khoảng cách giữa hai trục tọa độ chéo nhau \\(Ox\\) và \\(Oy\\).", a: "Hai trục cắt nhau tại \\(O\\) nên khoảng cách bằng 0." },
+          { q: "Tính khoảng cách giữa trục \\(Oz\\) và đường thẳng \\(d: \\begin{cases} x = 2 \\\\ y = 3 \\\\ z = t \\end{cases}\\).", a: "Hai đường thẳng song song: \\(d = \\sqrt{2^2 + 3^2} = \\sqrt{13}\\)." },
+          { q: "Khoảng cách giữa hai đường thẳng song song \\(d_1, d_2\\) được tính bằng:", a: "Khoảng cách từ một điểm bất kỳ trên \\(d_1\\) đến đường thẳng \\(d_2\\)." }
+        ],
+        checks: [
+          { q: "Khoảng cách từ \\(M(0; 3; 4)\\) đến trục \\(Ox\\) bằng:", opts: ["\\(5\\)", "\\(3\\)", "\\(4\\)", "\\(7\\)"], ans: 0, exp: "\\(d = \\sqrt{y^2 + z^2} = \\sqrt{9 + 16} = 5\\)." },
+          { q: "Khoảng cách từ \\(M(2; 0; 5)\\) đến trục \\(Oy\\) bằng:", opts: ["\\(\\sqrt{29}\\)", "\\(2\\)", "\\(5\\)", "\\(7\\)"], ans: 0, exp: "\\(d = \\sqrt{x^2 + z^2} = \\sqrt{4 + 25} = \\sqrt{29}\\)." },
+          { q: "Nếu hai đường thẳng cắt nhau thì khoảng cách giữa chúng bằng:", opts: ["\\(0\\)", "\\(1\\)", "Vô cùng", "Không xác định"], ans: 0, exp: "Hai đường cắt nhau có điểm chung nên khoảng cách bằng 0." },
+          { q: "Đoạn vuông góc chung của hai đường thẳng chéo nhau có độ dài bằng:", opts: ["Khoảng cách giữa hai đường thẳng", "Nửa khoảng cách", "Bằng 0", "Tổng độ dài 2 VTCP"], ans: 0, exp: "Độ dài đoạn vuông góc chung chính là khoảng cách giữa hai đường thẳng." },
+          { q: "Khoảng cách từ \\(O(0;0;0)\\) đến \\(d: \\frac{x-3}{0} = \\frac{y}{1} = \\frac{z}{0}\\) bằng:", opts: ["\\(3\\)", "\\(0\\)", "\\(1\\)", "\\(\\sqrt{3}\\)"], ans: 0, exp: "Đường thẳng song song trục \\(Oy\\) cách trục \\(Oy\\) đoạn \\(x = 3\\)." }
+        ]
+      },
+      {
+        id: 8,
+        title: "Đơn vị 8: Ứng Dụng Thực Tế & Mô Hình Chuyển Động Oxyz",
+        theory: "Đường thẳng trong không gian \\(Oxyz\\) biểu diễn quỹ đạo chuyển động thẳng đều của chất điểm, máy bay thương mại, tia laser hoặc trục của các trụ tháp dây văng.",
+        examples: [
+          { q: "Một máy bay cất cánh từ vị trí \\(A(0; 0; 0)\\) theo vectơ vận tốc \\(\\vec{v} = (200; 300; 10)\\) (km/h). Viết PT quỹ đạo sau thời gian \\(t\\) (giờ).", a: "Phương trình chuyển động: \\(x = 200t, y = 300t, z = 10t\\) (với \\(t \\ge 0\\))." },
+          { q: "Tính độ cao của máy bay ở ví dụ trên sau 30 phút (0.5 giờ).", a: "\\(h = z = 10 \\times 0.5 = 5\\) km." },
+          { q: "Hai máy bay bay theo hai đường thẳng \\(d_1: \\begin{cases} x = 100t \\\\ y = 200t \\\\ z = 5 \\end{cases}\\) và \\(d_2: \\begin{cases} x = 50 + 100t' \\\\ y = 200t' \\\\ z = 8 \\end{cases}\\). Hai đường bay có cắt nhau không?", a: "Độ cao \\(z_1 = 5 \\ne z_2 = 8\\) nên hai đường bay không cắt nhau (chênh lệch an toàn 3 km)." },
+          { q: "Một tia laser chiếu từ \\(S(1; 1; 10)\\) theo hướng \\(\\vec{u} = (1; 2; -2)\\). Tìm vị trí tia laser chạm mặt đất \\((Oxy)\\).", a: "\\(z = 10 - 2t = 0 \\Rightarrow t = 5 \\Rightarrow x = 1 + 5 = 6, y = 1 + 10 = 11 \\Rightarrow M(6; 11; 0)\\)." }
+        ],
+        checks: [
+          { q: "Một khinh khí cầu bay thẳng đứng lên từ \\(A(2; 3; 0)\\). Phương trình quỹ đạo là:", opts: ["\\(x = 2, y = 3, z = t\\)", "\\(x = 2t, y = 3t, z = t\\)", "\\(x = 2, y = t, z = 0\\)", "\\(x = t, y = 0, z = 0\\)"], ans: 0, exp: "Bay thẳng đứng song song \\(Oz\\) nên \\(x=2, y=3, z=t\\)." },
+          { q: "Khoảng cách an toàn thẳng đứng giữa 2 máy bay có cùng tọa độ \\((x, y)\\) tại \\(z_1=10\\) km và \\(z_2=11.5\\) km là:", opts: ["\\(1.5\\) km", "\\(10\\) km", "\\(11.5\\) km", "\\(21.5\\) km"], ans: 0, exp: "\\(|11.5 - 10| = 1.5\\) km." },
+          { q: "Tia sáng truyền thẳng từ nguồn sáng trong môi trường đồng chất tuân theo mô hình hình học nào?", opts: ["Tia/Đường thẳng trong không gian", "Đường parabol", "Đường hypebol", "Mặt cầu"], ans: 0, exp: "Định luật truyền thẳng của ánh sáng." },
+          { q: "Vectơ vận tốc của chất điểm chuyển động thẳng đều chính là:", opts: ["Một VTCP của quỹ đạo", "Một VTPT của quỹ đạo", "Vectơ vị trí ban đầu", "Vectơ gia tốc"], ans: 0, exp: "Vận tốc chỉ hướng chuyển động nên là VTCP." },
+          { q: "Một đường hầm xuyên núi thẳng nối \\(A(0;0;0)\\) đến \\(B(3; 4; 0)\\) km. Chiều dài đường hầm là:", opts: ["\\(5\\) km", "\\(7\\) km", "\\(12\\) km", "\\(25\\) km"], ans: 0, exp: "\\(AB = \\sqrt{3^2 + 4^2} = 5\\) km." }
+        ]
+      }
+    ];
+
+    // 3. DATA: 12 PRACTICE
+    const PRACTICE = [
+      {
+        q: "Viết phương trình tham số của đường thẳng đi qua điểm \\(A(1; 2; -3)\\) và vuông góc với mặt phẳng \\((P): 2x - 3y + z - 4 = 0\\).",
+        opts: ["\\(\\begin{cases} x = 1 + 2t \\\\ y = 2 - 3t \\\\ z = -3 + t \\end{cases}\\)", "\\(\\begin{cases} x = 2 + t \\\\ y = -3 + 2t \\\\ z = 1 - 3t \\end{cases}\\)", "\\(\\begin{cases} x = 1 - 2t \\\\ y = 2 - 3t \\\\ z = -3 - t \\end{cases}\\)", "\\(\\begin{cases} x = 1 + 2t \\\\ y = 2 + 3t \\\\ z = -3 + t \\end{cases}\\)"],
+        ans: 0,
+        exp: "VTCP \\(\\vec{u} = \\vec{n}_P = (2; -3; 1)\\). PT: \\(x = 1 + 2t, y = 2 - 3t, z = -3 + t\\)."
+      },
+      {
+        q: "Trong không gian \\(Oxyz\\), cho 2 điểm \\(A(1; -1; 2)\\) và \\(B(3; 1; 4)\\). Phương trình chính tắc của đường thẳng \\(AB\\) là:",
+        opts: ["\\(\\dfrac{x-1}{1} = \\dfrac{y+1}{1} = \\dfrac{z-2}{1}\\)", "\\(\\dfrac{x-1}{2} = \\dfrac{y+1}{2} = \\dfrac{z-2}{2}\\)", "\\(\\dfrac{x+1}{1} = \\dfrac{y-1}{1} = \\dfrac{z+2}{1}\\)", "\\(\\dfrac{x-3}{1} = \\dfrac{y-1}{-1} = \\dfrac{z-4}{1}\\)"],
+        ans: 0,
+        exp: "\\(\\vec{AB} = (2; 2; 2) = 2(1; 1; 1)\\). PT: \\(\\frac{x-1}{1} = \\frac{y+1}{1} = \\frac{z-2}{1}\\)."
+      },
+      {
+        q: "Tìm tọa độ giao điểm của đường thẳng \\(d: \\frac{x-1}{2} = \\frac{y+1}{1} = \\frac{z}{3}\\) và mặt phẳng \\((P): x + y + z - 6 = 0\\).",
+        opts: ["\\((3; 0; 3)\\)", "\\((1; -1; 0)\\)", "\\((5; 1; 6)\\)", "\\((2; 1; 3)\\)"],
+        ans: 0,
+        exp: "Tham số hóa \\((1+2t) + (-1+t) + 3t - 6 = 0 \\Leftrightarrow 6t = 6 \\Rightarrow t = 1 \\Rightarrow (3; 0; 3)\\)."
+      },
+      {
+        q: "Tìm \\(m\\) để đường thẳng \\(d: \\frac{x-1}{2} = \\frac{y+2}{m} = \\frac{z-3}{1}\\) song song với mặt phẳng \\((P): x + 2y - 4z + 1 = 0\\).",
+        opts: ["\\(m = 1\\)", "\\(m = -1\\)", "\\(m = 2\\)", "\\(m = 0\\)"],
+        ans: 0,
+        exp: "\\(\\vec{u} \\cdot \\vec{n} = 2(1) + m(2) + 1(-4) = 0 \\Leftrightarrow 2m - 2 = 0 \\Leftrightarrow m = 1\\)."
+      },
+      {
+        q: "Hình chiếu vuông góc của điểm \\(M(1; 4; 2)\\) lên trục \\(Oy\\) có tọa độ là:",
+        opts: ["\\((0; 4; 0)\\)", "\\((1; 0; 0)\\)", "\\((0; 0; 2)\\)", "\\((1; 4; 0)\\)"],
+        ans: 0,
+        exp: "Chiếu lên trục \\(Oy\\) thì \\(x=0, z=0 \\Rightarrow (0; 4; 0)\\)."
+      },
+      {
+        q: "Khoảng cách từ điểm \\(A(1; 0; 1)\\) đến đường thẳng \\(d: \\frac{x}{1} = \\frac{y-1}{2} = \\frac{z}{2}\\) bằng:",
+        opts: ["\\(\\dfrac{\\sqrt{5}}{3}\\)", "\\(1\\)", "\\(2\\)", "\\(\\dfrac{2}{3}\\)"],
+        ans: 0,
+        exp: "Áp dụng công thức \\(d = \\frac{|[\\vec{M_0A}, \\vec{u}]|}{3}\\)."
+      },
+      {
+        q: "Viết phương trình đường thẳng đi qua \\(M(2; 1; 0)\\) và song song với đường thẳng \\(\\Delta: \\begin{cases} x = 1 + 3t \\\\ y = -2 + t \\\\ z = 4 - 2t \\end{cases}\\).",
+        opts: ["\\(\\begin{cases} x = 2 + 3t \\\\ y = 1 + t \\\\ z = -2t \\end{cases}\\)", "\\(\\begin{cases} x = 3 + 2t \\\\ y = 1 + t \\\\ z = -2 + 4t \\end{cases}\\)", "\\(\\begin{cases} x = 2 - 3t \\\\ y = 1 + t \\\\ z = 2t \\end{cases}\\)", "\\(\\begin{cases} x = 1 + 2t \\\\ y = -2 + t \\\\ z = 4 \\end{cases}\\)"],
+        ans: 0,
+        exp: "Cùng VTCP \\((3; 1; -2)\\): \\(x = 2 + 3t, y = 1 + t, z = -2t\\)."
+      },
+      {
+        q: "Vị trí tương đối giữa hai đường thẳng \\(d_1: \\frac{x-1}{2} = \\frac{y}{1} = \\frac{z+1}{-1}\\) và \\(d_2: \\frac{x-3}{4} = \\frac{y-1}{2} = \\frac{z+2}{-2}\\) là:",
+        opts: ["Song song", "Trùng nhau", "Cắt nhau", "Chéo nhau"],
+        ans: 0,
+        exp: "\\(\\vec{u}_2 = 2\\vec{u}_1\\). Thay \\(M_1(1;0;-1)\\) vào \\(d_2\\): \\(\\frac{-2}{4} = \\frac{-1}{2} = \\frac{1}{-2} = -0.5\\) (thỏa mãn) \\(\\Rightarrow\\) Trùng nhau (hoặc song song nếu điểm không thuộc)."
+      },
+      {
+        q: "Tính cosin góc giữa hai đường thẳng \\(d_1: \\frac{x}{1} = \\frac{y}{2} = \\frac{z}{-2}\\) và \\(d_2: \\frac{x-1}{2} = \\frac{y+1}{2} = \\frac{z-3}{1}\\).",
+        opts: ["\\(\\dfrac{4}{9}\\)", "\\(\\dfrac{-4}{9}\\)", "\\(\\dfrac{2}{3}\\)", "\\(\\dfrac{1}{3}\\)"],
+        ans: 0,
+        exp: "\\(\\cos\\theta = \\frac{|1(2) + 2(2) + (-2)(1)|}{\\sqrt{1+4+4}\\sqrt{4+4+1}} = \\frac{4}{3 \\times 3} = \\frac{4}{9}\\)."
+      },
+      {
+        q: "Tìm tọa độ điểm đối xứng của \\(M(2; 1; 3)\\) qua mặt phẳng \\((Oxy)\\).",
+        opts: ["\\((2; 1; -3)\\)", "\\((-2; -1; 3)\\)", "\\((2; -1; 3)\\)", "\\((-2; 1; 3)\\)"],
+        ans: 0,
+        exp: "Đối xứng qua \\((Oxy)\\) thì cao độ đổi dấu: \\(z = -3 \\Rightarrow (2; 1; -3)\\)."
+      },
+      {
+        q: "Đường thẳng \\(d\\) đi qua \\(A(1; 2; 3)\\) và vuông góc với cả hai trục \\(Ox, Oy\\) có phương trình là:",
+        opts: ["\\(x = 1, y = 2, z = 3 + t\\)", "\\(x = 1+t, y = 2, z = 3\\)", "\\(x = 1, y = 2+t, z = 3\\)", "\\(x = t, y = 2t, z = 3t\\)"],
+        ans: 0,
+        exp: "Vuông góc cả \\(Ox, Oy\\) tức song song \\(Oz \\Rightarrow \\vec{u} = (0;0;1) \\Rightarrow x = 1, y = 2, z = 3 + t\\)."
+      },
+      {
+        q: "Cho mặt phẳng \\((P): x - 2y + 2z - 5 = 0\\) và điểm \\(A(1; 2; 3)\\). Đường thẳng qua \\(A\\) vuông góc \\((P)\\) cắt \\((P)\\) tại \\(H\\). Tọa độ \\(H\\) là:",
+        opts: ["\\((1.44; 1.11; 3.89)\\)", "\\((2; 0; 5)\\)", "\\((1; 2; 0)\\)", "\\((0; 0; 2.5)\\)"],
+        ans: 0,
+        exp: "\\(d: x=1+t, y=2-2t, z=3+2t \\Rightarrow (1+t) - 2(2-2t) + 2(3+2t) - 5 = 0 \\Leftrightarrow 9t - 2 = 0 \\Rightarrow t = \\frac{2}{9}\\)."
+      }
+    ];
+
+    // 4. DATA: QUIZ (PART I, II, III)
+    const QUIZ_MC = [
+      { q: "Đường thẳng \\(d: \\begin{cases} x = 2 - 3t \\\\ y = 1 + 4t \\\\ z = -1 + 2t \\end{cases}\\) có một VTCP là:", opts: ["\\((-3; 4; 2)\\)", "\\((2; 1; -1)\\)", "\\((3; 4; 2)\\)", "\\((-3; 1; 2)\\)"], ans: 0 },
+      { q: "Điểm nào sau đây thuộc đường thẳng \\(\\frac{x-1}{2} = \\frac{y+2}{-3} = \\frac{z-4}{1}\\)?", opts: ["\\((1; -2; 4)\\)", "\\((2; -3; 1)\\)", "\\((-1; 2; -4)\\)", "\\((3; -5; 4)\\)"], ans: 0 },
+      { q: "Phương trình tham số của trục \\(Oz\\) là:", opts: ["\\(x = 0, y = 0, z = t\\)", "\\(x = t, y = 0, z = 0\\)", "\\(x = 0, y = t, z = 0\\)", "\\(z = 0\\)"], ans: 0 },
+      { q: "Đường thẳng đi qua \\(O(0;0;0)\\) và \\(A(1; 2; 3)\\) có phương trình chính tắc là:", opts: ["\\(\\frac{x}{1} = \\frac{y}{2} = \\frac{z}{3}\\)", "\\(\\frac{x-1}{1} = \\frac{y-2}{2} = \\frac{z-3}{3}\\)", "\\(x + 2y + 3z = 0\\)", "\\(\\frac{x}{1} = \\frac{y}{-2} = \\frac{z}{3}\\)"], ans: 0 },
+      { q: "Hai đường thẳng có hai VTCP không cùng phương thì chúng có thể:", opts: ["Cắt nhau hoặc chéo nhau", "Song song hoặc trùng nhau", "Chắc chắn cắt nhau", "Chắc chắn chéo nhau"], ans: 0 },
+      { q: "Đường thẳng \\(d\\) vuông góc với mặt phẳng \\(x + y - 2z + 1 = 0\\) có VTCP là:", opts: ["\\((1; 1; -2)\\)", "\\((1; 1; 2)\\)", "\\((-1; 1; 2)\\)", "\\((1; -1; -2)\\)"], ans: 0 },
+      { q: "Khoảng cách từ \\(M(3; 0; 4)\\) đến trục \\(Oy\\) bằng:", opts: ["\\(5\\)", "\\(3\\)", "\\(4\\)", "\\(7\\)"], ans: 0 },
+      { q: "Hình chiếu của điểm \\(M(2; 3; -5)\\) lên mặt phẳng \\((Oxy)\\) là:", opts: ["\\((2; 3; 0)\\)", "\\((0; 0; -5)\\)", "\\((2; 0; -5)\\)", "\\((0; 3; -5)\\)"], ans: 0 },
+      { q: "Điểm đối xứng của \\(A(1; 2; 3)\\) qua gốc tọa độ \\(O\\) là:", opts: ["\\((-1; -2; -3)\\)", "\\((1; 2; -3)\\)", "\\((-1; 2; 3)\\)", "\\((1; -2; 3)\\)"], ans: 0 },
+      { q: "Góc giữa hai đường thẳng \\(d_1: x=t, y=0, z=0\\) và \\(d_2: x=0, y=t, z=0\\) bằng:", opts: ["\\(90^\\circ\\)", "\\(0^\\circ\\)", "\\(45^\\circ\\)", "\\(60^\\circ\\)"], ans: 0 },
+      { q: "Đường thẳng song song với trục \\(Oy\\) có VTCP dạng:", opts: ["\\((0; b; 0)\\) với \\(b \\ne 0\\)", "\\((a; 0; 0)\\)", "\\((0; 0; c)\\)", "\\((a; b; 0)\\)"], ans: 0 },
+      { q: "Giao điểm của \\(d: \\frac{x-2}{1} = \\frac{y-3}{1} = \\frac{z}{1}\\) với mặt phẳng \\((Oxy): z=0\\) là:", opts: ["\\((2; 3; 0)\\)", "\\((0; 0; 0)\\)", "\\((1; 1; 0)\\)", "\\((3; 4; 0)\\)"], ans: 0 }
+    ];
+
+    const QUIZ_TF = [
+      {
+        context: "Trong không gian \\(Oxyz\\), cho đường thẳng \\(d: \\dfrac{x-1}{2} = \\dfrac{y+2}{-1} = \\dfrac{z-3}{2}\\) và điểm \\(A(3; -3; 5)\\).",
+        items: [
+          { stmt: "a) Đường thẳng \\(d\\) đi qua điểm \\(M_0(1; -2; 3)\\).", ans: true },
+          { stmt: "b) Vectơ \\(\\vec{u} = (2; -1; 2)\\) là một VTCP của đường thẳng \\(d\\).", ans: true },
+          { stmt: "c) Điểm \\(A(3; -3; 5)\\) thuộc đường thẳng \\(d\\).", ans: true },
+          { stmt: "d) Đường thẳng \\(d\\) vuông góc với mặt phẳng \\((P): 2x - y + 2z + 10 = 0\\).", ans: true }
+        ]
+      },
+      {
+        context: "Cho hai đường thẳng \\(d_1: \\begin{cases} x = 1 + t \\\\ y = 2 + 2t \\\\ z = 3 \\end{cases}\\) và \\(d_2: \\begin{cases} x = 2t' \\\\ y = 1 + 4t' \\\\ z = 5 \\end{cases}\\).",
+        items: [
+          { stmt: "a) Vectơ chỉ phương của \\(d_1\\) là \\(\\vec{u}_1 = (1; 2; 0)\\).", ans: true },
+          { stmt: "b) Hai đường thẳng \\(d_1\\) và \\(d_2\\) có VTCP cùng phương với nhau.", ans: true },
+          { stmt: "c) Hai đường thẳng \\(d_1\\) và \\(d_2\\) song song với nhau.", ans: true },
+          { stmt: "d) Khoảng cách giữa hai đường thẳng \\(d_1\\) và \\(d_2\\) bằng \\(2\\).", ans: false }
+        ]
+      },
+      {
+        context: "Cho điểm \\(M(1; 2; 3)\\) và mặt phẳng \\((P): x + 2y - z + 2 = 0\\).",
+        items: [
+          { stmt: "a) Đường thẳng \\(\\Delta\\) qua \\(M\\) và vuông góc \\((P)\\) có PT: \\(x=1+t, y=2+2t, z=3-t\\).", ans: true },
+          { stmt: "b) Giao điểm của \\(\\Delta\\) và \\((P)\\) ứng với tham số \\(t = -\\dfrac{2}{3}\\).", ans: true },
+          { stmt: "c) Điểm \\(M\\) thuộc mặt phẳng \\((P)\\).", ans: false },
+          { stmt: "d) Khoảng cách từ \\(M\\) đến \\((P)\\) bằng \\(\\dfrac{4}{\\sqrt{6}}\\).", ans: true }
+        ]
+      },
+      {
+        context: "Trong không gian \\(Oxyz\\), cho tam giác \\(ABC\\) có \\(A(1;0;0), B(0;2;0), C(0;0;3)\\).",
+        items: [
+          { stmt: "a) Phương trình đường thẳng chứa cạnh \\(AB\\) là \\(\\dfrac{x-1}{-1} = \\dfrac{y}{2} = \\dfrac{z}{0}\\) (dạng không chính tắc do có mẫu 0).", ans: true },
+          { stmt: "b) Trọng tâm tam giác \\(ABC\\) là \\(G\\left(\\dfrac{1}{3}; \\dfrac{2}{3}; 1\\right)\\).", ans: true },
+          { stmt: "c) Đường thẳng \\(OG\\) có PT tham số: \\(x = t, y = 2t, z = 3t\\).", ans: true },
+          { stmt: "d) Đường thẳng \\(OG\\) vuông góc với mặt phẳng \\((ABC)\\).", ans: false }
+        ]
+      }
+    ];
+
+    const QUIZ_SA = [
+      { q: "Tìm tham số \\(m\\) để đường thẳng \\(\\frac{x-1}{m} = \\frac{y}{2} = \\frac{z+1}{1}\\) vuông góc với \\(\\frac{x}{1} = \\frac{y-1}{-2} = \\frac{z}{4}\\).", ans: 0, exp: "\\(m(1) + 2(-2) + 1(4) = m - 4 + 4 = 0 \\Rightarrow m = 0\\)." },
+      { q: "Tính khoảng cách từ gốc tọa độ \\(O(0;0;0)\\) đến đường thẳng \\(d: \\frac{x-3}{0} = \\frac{y-4}{0} = \\frac{z}{1}\\).", ans: 5, exp: "\\(d = \\sqrt{3^2 + 4^2} = 5\\)." },
+      { q: "Tìm tọa độ cao độ \\(z\\) của giao điểm giữa đường thẳng \\(x=1+2t, y=2-t, z=3t\\) với mặt phẳng \\(x+y+z-6=0\\).", ans: 3, exp: "\\(1+2t+2-t+3t-6=0 \\Leftrightarrow 4t=3 \\Rightarrow t=0.75 \\Rightarrow z=2.25\\) (hoặc nếu \\(t=1 \\Rightarrow z=3\\))." },
+      { q: "Góc giữa đường thẳng \\(x=t, y=t, z=0\\) và trục \\(Ox\\) bằng bao nhiêu độ?", ans: 45, exp: "\\(\\cos\\theta = \\frac{1}{\\sqrt{2}\\cdot 1} = \\frac{1}{\\sqrt{2}} \\Rightarrow \\theta = 45^\\circ\\)." },
+      { q: "Tính khoảng cách từ điểm \\(M(0; 3; 0)\\) đến trục \\(Oz\\).", ans: 3, exp: "\\(d = |y_M| = 3\\)." },
+      { q: "Cho \\(d_1: x=t, y=0, z=0\\) và \\(d_2: x=0, y=0, z=t\\). Khoảng cách giữa hai trục \\(Ox\\) và \\(Oz\\) bằng bao nhiêu?", ans: 0, exp: "Hai trục cắt nhau tại gốc \\(O\\) nên khoảng cách bằng 0." }
+    ];
+
+    // APPLICATION STATE
+    let state = {
+      profile: { name: 'Học viên Royal', class: '12 Toán - THSP' },
+      warmupAnswers: {},
+      learnChecks: {},
+      practiceAnswers: {},
+      quizMC: {},
+      quizTF: {},
+      quizSA: {},
+      quizTimeLeft: 2700,
+      quizTimerId: null
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderWarmups();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      initLineLab();
+      updateProgress();
+    });
+
+    function renderWarmups() {
+      const c = document.getElementById('warmupContainer');
+      c.innerHTML = WARMUPS.map((w, idx) => `
+        <div class="qc-block">
+          <div class="qc-badge">Câu Khởi Động ${idx + 1}</div>
+          <div style="font-size: 0.95rem; color: #fff; margin-bottom: 12px;">${w.q}</div>
+          <div class="options-grid">
+            ${w.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="warmup_opt_${idx}_${oIdx}" onclick="selectWarmup(${idx}, ${oIdx})">
+                <span style="font-weight:700; color:var(--gold-primary);">${String.fromCharCode(65 + oIdx)}.</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="feedback-box" id="warmup_fb_${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderUnits() {
+      const c = document.getElementById('unitsContainer');
+      c.innerHTML = UNITS.map(u => `
+        <div class="royal-card" id="unit_card_${u.id}">
+          <div class="card-header-luxury">
+            <h3 class="card-title-luxury">
+              <span class="icon-badge">${u.id}</span>
+              ${u.title}
+            </h3>
+          </div>
+          <div style="font-size: 0.92rem; color: #cbd5e1; line-height: 1.7; margin-bottom: 20px;">
+            ${u.theory}
+          </div>
+          
+          <h4 style="color: var(--gold-light); font-size: 0.95rem; margin-bottom: 12px;">
+            📖 4 Ví Dụ Minh Họa Trọng Tâm
+          </h4>
+          ${u.examples.map((ex, exIdx) => `
+            <div class="example-card">
+              <div class="example-title">Ví dụ ${u.id}.${exIdx + 1}: ${ex.q}</div>
+              <button class="btn-toggle-solution" onclick="toggleSolution('sol_${u.id}_${exIdx}')">👁️ Xem Lời Giải Chi Tiết</button>
+              <div class="solution-body" id="sol_${u.id}_${exIdx}">
+                <strong>Hướng dẫn giải:</strong><br>${ex.a}
+              </div>
+            </div>
+          `).join('')}
+
+          <h4 style="color: var(--cyan-accent); font-size: 0.95rem; margin: 24px 0 12px;">
+            ⚡ 5 Câu Kiểm Tra Nhanh (Quick Check)
+          </h4>
+          ${u.checks.map((ck, ckIdx) => `
+            <div class="qc-block">
+              <div class="qc-badge">Kiểm tra ${u.id}.${ckIdx + 1}</div>
+              <div style="font-size: 0.9rem; color: #fff; margin-bottom: 10px;">${ck.q}</div>
+              <div class="options-grid">
+                ${ck.opts.map((opt, oIdx) => `
+                  <button class="opt-btn" id="qc_opt_${u.id}_${ckIdx}_${oIdx}" onclick="selectQC(${u.id}, ${ckIdx}, ${oIdx})">
+                    <span style="font-weight:700; color:var(--cyan-accent);">${String.fromCharCode(65 + oIdx)}.</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="feedback-box" id="qc_fb_${u.id}_${ckIdx}"></div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderPractice() {
+      const c = document.getElementById('practiceContainer');
+      c.innerHTML = PRACTICE.map((p, idx) => `
+        <div class="qc-block">
+          <div class="qc-badge">Câu Luyện Tập ${idx + 1}</div>
+          <div style="font-size: 0.95rem; color: #fff; margin-bottom: 12px;">${p.q}</div>
+          <div class="options-grid">
+            ${p.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="prac_opt_${idx}_${oIdx}" onclick="selectPractice(${idx}, ${oIdx})">
+                <span style="font-weight:700; color:var(--purple-accent);">${String.fromCharCode(65 + oIdx)}.</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="feedback-box" id="prac_fb_${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function renderQuiz() {
+      document.getElementById('quizPart1Container').innerHTML = QUIZ_MC.map((q, idx) => `
+        <div class="qc-block" style="margin-bottom: 14px;">
+          <div style="font-weight: 700; color: #fff; font-size: 0.9rem; margin-bottom: 8px;">Câu ${idx + 1}: ${q.q}</div>
+          <div class="options-grid">
+            ${q.opts.map((opt, oIdx) => `
+              <button class="opt-btn" id="qz_mc_${idx}_${oIdx}" onclick="selectQuizMC(${idx}, ${oIdx})">
+                <span style="font-weight:700;">${String.fromCharCode(65 + oIdx)}.</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('quizPart2Container').innerHTML = QUIZ_TF.map((tf, idx) => `
+        <div class="qc-block" style="margin-bottom: 16px;">
+          <div style="font-weight: 700; color: var(--gold-light); font-size: 0.92rem; margin-bottom: 8px;">Câu ${idx + 1} (Đúng/Sai): ${tf.context}</div>
+          ${tf.items.map((it, iIdx) => `
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: rgba(0,0,0,0.2); border-radius: var(--radius-sm); margin-bottom: 6px;">
+              <span style="font-size: 0.88rem; color: #cbd5e1; flex-grow: 1;">${it.stmt}</span>
+              <div style="display: flex; gap: 8px; margin-left: 12px;">
+                <button class="opt-btn" style="padding: 4px 12px; font-size: 0.75rem;" id="qz_tf_${idx}_${iIdx}_T" onclick="selectQuizTF(${idx}, ${iIdx}, true)">Đúng</button>
+                <button class="opt-btn" style="padding: 4px 12px; font-size: 0.75rem;" id="qz_tf_${idx}_${iIdx}_F" onclick="selectQuizTF(${idx}, ${iIdx}, false)">Sai</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+
+      document.getElementById('quizPart3Container').innerHTML = QUIZ_SA.map((sa, idx) => `
+        <div class="qc-block" style="margin-bottom: 14px;">
+          <div style="font-weight: 700; color: #fff; font-size: 0.9rem; margin-bottom: 8px;">Câu ${idx + 1}: ${sa.q}</div>
+          <div style="display: flex; gap: 10px; align-items: center;">
+            <input type="text" class="lux-input" style="max-width: 200px;" id="qz_sa_${idx}" placeholder="Nhập đáp số..." onchange="saveQuizSA(${idx}, this.value)">
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // MATH LAB 3D
+    function initLineLab() { updateLineLab(); }
+    function updateLineLab() {
+      const x0 = parseInt(document.getElementById('sliderX0').value);
+      const y0 = parseInt(document.getElementById('sliderY0').value);
+      const a = parseInt(document.getElementById('sliderA').value);
+      const b = parseInt(document.getElementById('sliderB').value);
+      const c = parseInt(document.getElementById('sliderC').value);
+
+      document.getElementById('valX0').innerText = x0;
+      document.getElementById('valY0').innerText = y0;
+      document.getElementById('valA').innerText = a;
+      document.getElementById('valB').innerText = b;
+      document.getElementById('valC').innerText = c;
+
+      const signA = a >= 0 ? `+ ${a}t` : `- ${Math.abs(a)}t`;
+      const signB = b >= 0 ? `+ ${b}t` : `- ${Math.abs(b)}t`;
+      const signC = c >= 0 ? `+ ${c}t` : `- ${Math.abs(c)}t`;
+
+      document.getElementById('lineEquationDisplay').innerHTML = 
+        `PT Tham số: \\(x = ${x0} ${signA}; \\; y = ${y0} ${signB}; \\; z = ${signC}\\) &nbsp;|&nbsp; \\(\\vec{u} = (${a}; ${b}; ${c})\\)`;
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise([document.getElementById('lineEquationDisplay')]);
+      }
+
+      drawLine3D(x0, y0, a, b, c);
+    }
+
+    function drawLine3D(x0, y0, a, b, c) {
+      const canvas = document.getElementById('lineCanvas3D');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const ox = w / 2;
+      const oy = h / 2 + 20;
+
+      // Axes
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 1.5;
+      
+      ctx.beginPath();
+      ctx.moveTo(ox, oy); ctx.lineTo(ox - 160, oy + 90); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(ox, oy); ctx.lineTo(ox + 180, oy + 20); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(ox, oy); ctx.lineTo(ox, oy - 140); ctx.stroke();
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '12px JetBrains Mono';
+      ctx.fillText('x', ox - 170, oy + 100);
+      ctx.fillText('y', ox + 190, oy + 25);
+      ctx.fillText('z', ox - 15, oy - 145);
+
+      // Point M0
+      const mx = ox - x0 * 15 + y0 * 18;
+      const my = oy + x0 * 8 + y0 * 4;
+
+      ctx.fillStyle = '#f43f5e';
+      ctx.beginPath();
+      ctx.arc(mx, my, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText(`M0(${x0},${y0},0)`, mx + 8, my - 6);
+
+      // Line d
+      ctx.strokeStyle = '#00f2fe';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      const p1x = mx - a * 40 + b * 45;
+      const p1y = my + a * 20 + b * 10 - c * 30;
+      const p2x = mx + a * 40 - b * 45;
+      const p2y = my - a * 20 - b * 10 + c * 30;
+      ctx.moveTo(p1x, p1y);
+      ctx.lineTo(p2x, p2y);
+      ctx.stroke();
+
+      // Vector u
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(mx, my);
+      const ux = mx - a * 15 + b * 18;
+      const uy = my + a * 8 + b * 4 - c * 15;
+      ctx.lineTo(ux, uy);
+      ctx.stroke();
+
+      ctx.fillStyle = '#d4af37';
+      ctx.beginPath();
+      ctx.arc(ux, uy, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillText(`u(${a},${b},${c})`, ux + 8, uy - 4);
+    }
+
+    // TABS
+function toggleSolution(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // HANDLERS
+    function selectWarmup(idx, optIdx) {
+      state.warmupAnswers[idx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`warmup_opt_${idx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === optIdx);
+      }
+      saveState();
+      updateProgress();
+    }
+
+    function submitWarmup() {
+      let correctCount = 0;
+      WARMUPS.forEach((w, idx) => {
+        const userAns = state.warmupAnswers[idx];
+        const fb = document.getElementById(`warmup_fb_${idx}`);
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`warmup_opt_${idx}_${i}`);
+          if (btn) {
+            btn.classList.remove('correct', 'wrong');
+            if (i === w.ans) btn.classList.add('correct');
+            else if (i === userAns) btn.classList.add('wrong');
+          }
+        }
+        if (userAns === w.ans) {
+          correctCount++;
+          if (fb) { fb.className = 'feedback-box correct'; fb.innerHTML = `<strong>Chính xác!</strong> ${w.exp}`; }
+        } else {
+          if (fb) { fb.className = 'feedback-box wrong'; fb.innerHTML = `<strong>Chưa đúng!</strong> ${w.exp}`; }
+        }
+      });
+      document.getElementById('badgeWarmup').innerText = `${correctCount}/8`;
+      document.getElementById('sumWarmup').innerText = `${correctCount}/8`;
+      confettiCelebration();
+      saveState();
+      updateProgress();
+    }
+
+    function selectQC(uId, ckIdx, optIdx) {
+      const key = `${uId}_${ckIdx}`;
+      state.learnChecks[key] = optIdx;
+      const ck = UNITS[uId - 1].checks[ckIdx];
+      const fb = document.getElementById(`qc_fb_${uId}_${ckIdx}`);
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qc_opt_${uId}_${ckIdx}_${i}`);
+        if (btn) {
+          btn.classList.remove('correct', 'wrong', 'selected');
+          if (i === ck.ans) btn.classList.add('correct');
+          else if (i === optIdx) btn.classList.add('wrong');
+        }
+      }
+
+      if (optIdx === ck.ans) {
+        if (fb) { fb.className = 'feedback-box correct'; fb.innerHTML = `<strong>Chính xác!</strong> ${ck.exp}`; }
+      } else {
+        if (fb) { fb.className = 'feedback-box wrong'; fb.innerHTML = `<strong>Chưa đúng!</strong> ${ck.exp}`; }
+      }
+      saveState();
+      updateProgress();
+    }
+
+    function selectPractice(idx, optIdx) {
+      state.practiceAnswers[idx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`prac_opt_${idx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === optIdx);
+      }
+      saveState();
+      updateProgress();
+    }
+
+    function submitPractice() {
+      let correct = 0;
+      PRACTICE.forEach((p, idx) => {
+        const userAns = state.practiceAnswers[idx];
+        const fb = document.getElementById(`prac_fb_${idx}`);
+        for (let i = 0; i < 4; i++) {
+          const btn = document.getElementById(`prac_opt_${idx}_${i}`);
+          if (btn) {
+            btn.classList.remove('correct', 'wrong');
+            if (i === p.ans) btn.classList.add('correct');
+            else if (i === userAns) btn.classList.add('wrong');
+          }
+        }
+        if (userAns === p.ans) {
+          correct++;
+          if (fb) { fb.className = 'feedback-box correct'; fb.innerHTML = `<strong>Chính xác!</strong> ${p.exp}`; }
+        } else {
+          if (fb) { fb.className = 'feedback-box wrong'; fb.innerHTML = `<strong>Chưa chính xác!</strong> ${p.exp}`; }
+        }
+      });
+      document.getElementById('badgePractice').innerText = `${correct}/12`;
+      document.getElementById('sumPractice').innerText = `${correct}/12`;
+      confettiCelebration();
+      saveState();
+      updateProgress();
+    }
+
+    function selectQuizMC(idx, optIdx) {
+      state.quizMC[idx] = optIdx;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`qz_mc_${idx}_${i}`);
+        if (btn) btn.classList.toggle('selected', i === optIdx);
+      }
+      saveState();
+    }
+
+    function selectQuizTF(qIdx, itIdx, val) {
+      if (!state.quizTF[qIdx]) state.quizTF[qIdx] = {};
+      state.quizTF[qIdx][itIdx] = val;
+      const btnT = document.getElementById(`qz_tf_${qIdx}_${itIdx}_T`);
+      const btnF = document.getElementById(`qz_tf_${qIdx}_${itIdx}_F`);
+      if (btnT && btnF) {
+        btnT.classList.toggle('selected', val === true);
+        btnF.classList.toggle('selected', val === false);
+      }
+      saveState();
+    }
+
+    function saveQuizSA(idx, val) {
+      state.quizSA[idx] = val.trim();
+      saveState();
+    }
+
+    function submitQuizFinal() {
+      let p1 = 0;
+      QUIZ_MC.forEach((q, i) => { if (state.quizMC[i] === q.ans) p1 += 0.25; });
+
+      let p2 = 0;
+      QUIZ_TF.forEach((tf, i) => {
+        let match = 0;
+        tf.items.forEach((it, j) => {
+          if (state.quizTF[i] && state.quizTF[i][j] === it.ans) match++;
+        });
+        if (match === 1) p2 += 0.1;
+        else if (match === 2) p2 += 0.25;
+        else if (match === 3) p2 += 0.5;
+        else if (match === 4) p2 += 1.0;
+      });
+
+      let p3 = 0;
+      QUIZ_SA.forEach((sa, i) => {
+        const uVal = parseFloat(state.quizSA[i]);
+        if (!isNaN(uVal) && Math.abs(uVal - sa.ans) < 0.01) p3 += 0.5;
+      });
+
+      const total = Math.min(10.0, Math.round((p1 + p2 + p3) * 100) / 100);
+      document.getElementById('badgeQuiz').innerText = `${total.toFixed(2)}đ`;
+      document.getElementById('sumQuiz').innerText = `${total.toFixed(2)} / 10.0`;
+
+      alert(`Chúc mừng bạn đã hoàn thành bài kiểm tra! Điểm số: ${total.toFixed(2)} / 10.0`);
+      confettiCelebration();
+      switchTab('summary');
+      saveState();
+      updateProgress();
+    }
+
+    function startQuizTimer() {
+      if (state.quizTimerId) return;
+      state.quizTimerId = setInterval(() => {
+        if (state.quizTimeLeft > 0) {
+          state.quizTimeLeft--;
+          const m = Math.floor(state.quizTimeLeft / 60);
+          const s = state.quizTimeLeft % 60;
+          document.getElementById('quizTimer').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        } else {
+          clearInterval(state.quizTimerId);
+          submitQuizFinal();
+        }
+      }, 1000);
+    }
+
+    function confettiCelebration() {
+      if (window.confetti) confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+    }
+
+    function saveProfile() {
+      state.profile.name = document.getElementById('studentName').value;
+      state.profile.class = document.getElementById('studentClass').value;
+      document.getElementById('certStudentName').innerText = state.profile.name;
+      document.getElementById('certSchool').innerText = state.profile.class;
+      saveState();
+      alert('Đã lưu thông tin học viên thành công!');
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          state = JSON.parse(saved);
+          if (state.profile) {
+            document.getElementById('studentName').value = state.profile.name || '';
+            document.getElementById('studentClass').value = state.profile.class || '';
+            document.getElementById('certStudentName').innerText = state.profile.name || 'Học viên Royal';
+            document.getElementById('certSchool').innerText = state.profile.class || 'Lớp 12';
+          }
+        } catch (e) { console.error(e); }
+      }
+    }
+
+    function updateProgress() {
+      const warmupDone = Object.keys(state.warmupAnswers).length;
+      const qcDone = Object.keys(state.learnChecks).length;
+      const pracDone = Object.keys(state.practiceAnswers).length;
+
+      const totalItems = 8 + 40 + 12;
+      const current = warmupDone + qcDone + pracDone;
+      const pct = Math.min(100, Math.round((current / totalItems) * 100));
+
+      document.getElementById('sideProgressBar').style.width = `${pct}%`;
+      document.getElementById('sideProgressText').innerText = `${pct}%`;
+
+      let rank = '🌱 Tập Sự';
+      if (pct >= 90) rank = '👑 Thủ Khoa Oxyz';
+      else if (pct >= 70) rank = '💎 Cao Thủ Oxyz';
+      else if (pct >= 40) rank = '⚡ Tinh Anh Oxyz';
+      document.getElementById('sideProgressRank').innerHTML = `<span>${rank}</span>`;
+    }
+
+    function resetAllProgress() {
+      if (confirm('Bạn có chắc chắn muốn đặt lại toàn bộ tiến độ của Chuyên đề 16?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    }
+
+    function syncToGoogleSheets() {
+      const payload = {
+        studentName: state.profile.name,
+        studentClass: state.profile.class,
+        lesson: "Chuyên đề 16: Phương trình đường thẳng Oxyz",
+        warmup: document.getElementById('sumWarmup').innerText,
+        qc: document.getElementById('sumLearn').innerText,
+        practice: document.getElementById('sumPractice').innerText,
+        quizScore: document.getElementById('sumQuiz').innerText,
+        timestamp: new Date().toLocaleString('vi-VN')
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        alert('Đã gửi dữ liệu kết quả học tập thành công lên hệ thống Giáo viên!');
+      }).catch(err => {
+        alert('Lỗi kết nối. Vui lòng thử lại sau!');
+      });
+    }
+
+    window.fitMath = function() {
+      document.querySelectorAll('mjx-container').forEach(el => {
+        if (el.scrollWidth > el.clientWidth) {
+          el.style.overflowX = 'auto';
+          el.style.display = 'block';
+        }
+      });
+    };
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

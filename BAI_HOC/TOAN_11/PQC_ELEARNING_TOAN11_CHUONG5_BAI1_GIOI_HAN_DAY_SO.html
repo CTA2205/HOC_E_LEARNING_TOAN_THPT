@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>E-LEARNING TOÁN 11 - HỌC KỲ I • Thầy Phạm Quốc Cường • Chương V - Bài 1: Giới hạn của dãy số • Master V4</title>
+<script>
+window.MathJax={
+  tex:{
+    inlineMath:[['\\(','\\)']],
+    displayMath:[['\\[','\\]']],
+    processEscapes:true
+  },
+  svg:{fontCache:'global'},
+  startup:{typeset:true}
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:17px
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.side-footer-tools{margin-top:auto;padding-top:8px;border-top:1px solid #1c3a52}
+.side-tool-btn{
+  width:100%;border:1px solid #2f546e;background:#092036;color:#d7e9f7;border-radius:10px;
+  padding:7px 8px;font-size:11px;font-weight:850;cursor:pointer;transition:.15s
+}
+.side-tool-btn:hover{background:#0e2d4a;border-color:#4881a8}
+.main{margin-left:var(--sidebar);min-height:100vh}
+.studentbar{
+  position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;gap:12px;align-items:center;
+  padding:9px 18px;background:rgba(5,17,30,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid #29485f;font-size:13px
+}
+.studentbar .dot{width:9px;height:9px;border-radius:50%;background:var(--green);display:inline-block;margin-right:7px}
+.studentbar button{border:1px solid #345a74;background:#0c2238;color:#dff5ff;border-radius:9px;padding:7px 10px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,20px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.wrap{max-width:1160px;margin:0 auto;padding:18px 24px 80px}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{
+  background:#0c253f;color:#cce6fa;border:1px solid #285477
+}
+.btn-compact.secondary:hover{
+  background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)
+}
+.btn-compact.danger{
+  background:#28111d;color:#ff9bb0;border:1px solid #6c2334
+}
+.btn-compact.danger:hover{
+  background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)
+}
+
+.goal-panel{
+  display:flex;flex-direction:column;justify-content:space-between;
+  height:100%;min-height:360px
+}
+.goal-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1;
+  margin:10px 0 10px;align-content:stretch
+}
+.goal-card{
+  background:linear-gradient(145deg,#0a233b,#07192b);
+  border:1px solid #265073;border-radius:14px;padding:12px 14px;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  transition:all .2s ease;box-shadow:0 4px 15px rgba(0,0,0,.15);
+  position:relative;overflow:hidden
+}
+.goal-card:hover{
+  border-color:#48a3cc;background:linear-gradient(145deg,#0e2f4e,#092138);
+  transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.25)
+}
+.goal-card:before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,#55e6ff,#24cdb9);opacity:.85
+}
+.goal-header{
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:6px
+}
+.goal-tag{
+  font-size:11px;font-weight:950;color:#55e6ff;letter-spacing:.5px;
+  background:#092a3d;border:1px solid #256080;padding:2px 8px;border-radius:6px;
+  text-transform:uppercase
+}
+.goal-text{
+  margin:4px 0 0;font-size:13px;line-height:1.5;color:#e1f0fc;font-weight:550;
+  display:block!important;word-wrap:break-word
+}
+
+.section{display:none}
+.section.active{display:block}
+.panel{
+  background:linear-gradient(145deg,rgba(14,33,55,.97),rgba(8,24,41,.97));
+  border:1px solid #294c67;border-radius:20px;padding:19px;box-shadow:0 15px 40px rgba(0,0,0,.18)
+}
+.panel+.panel{margin-top:14px}
+.panel h2{margin:0 0 13px;font-size:25px}
+.panel h3{margin:0 0 10px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:13px;min-width:0}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{
+  min-width:0;background:#0b1d31;border:1px solid #2c4e68;border-radius:16px;padding:15px;
+  overflow:hidden
+}
+.card h3{font-size:18px;line-height:1.35}
+.card p,.card li{line-height:1.68;color:#cbdbe8}
+.card .label{font-size:11px;color:var(--cyan);font-weight:950;letter-spacing:.55px}
+.callout{
+  border-left:4px solid var(--cyan);background:#0a2238;border-radius:12px;padding:12px 14px;
+  margin:10px 0;line-height:1.6
+}
+.warn{border-left-color:var(--gold);background:#2a240f}
+.danger{border-left-color:var(--red);background:#2b1420}
+.ok{border-left-color:var(--green);background:#0d2a28}
+.formula{
+  min-width:0;width:100%;overflow:hidden;border:1px solid #315873;background:#071829;
+  border-radius:13px;padding:10px 12px;margin:10px 0;text-align:center
+}
+mjx-container[jax="SVG"]{
+  max-width:100%;vertical-align:-.10em!important
+}
+mjx-container[jax="SVG"][display="true"]{margin:.35em 0!important}
+mjx-container[jax="SVG"] svg{max-width:100%;height:auto!important;overflow:visible}
+.math-inline{white-space:nowrap}
+.profile label{display:block;font-weight:850;font-size:13px;margin:10px 0 5px}
+.profile input{
+  width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:11px;
+  padding:12px 13px;outline:none
+}
+.calc-lab{margin-top:12px;padding:14px;border:1px solid #315873;background:#081b2d;border-radius:14px}
+.calc-grid{display:grid;grid-template-columns:1.5fr 1fr auto;gap:9px;align-items:end}
+.calc-lab label{display:block;font-size:12px;font-weight:850;color:#b8cfdf;margin-bottom:5px}
+.calc-lab input,.calc-lab select{
+  width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;
+  padding:10px 11px;outline:none;min-height:42px
+}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.btn{
+  border:0;border-radius:11px;padding:10px 14px;font-weight:900;min-height:43px
+}
+.primary{background:linear-gradient(135deg,#25d5c0,#56e6ff);color:#031a22}
+.secondary{background:#102b47;color:#e7f5ff;border:1px solid #355f7d}
+.gold{background:linear-gradient(135deg,#e6b72f,#ffe38a);color:#172436}
+.btn-danger{background:linear-gradient(135deg,#7e1a32,#af2847);color:#fff;border:1px solid #dc496e}
+.btn-danger:hover{background:linear-gradient(135deg,#96203c,#c73154);box-shadow:0 0 14px rgba(255,80,120,.4)}
+.btn-danger-sm{border:1px solid #843247!important;background:#2d1320!important;color:#ffa0b5!important;border-radius:9px;padding:7px 11px;font-weight:750;cursor:pointer;transition:.2s}
+.btn-danger-sm:hover{background:#48192e!important;color:#ffd4dd!important;border-color:#b54562!important}
+.progress{
+  height:11px;background:#071725;border:1px solid #294d67;border-radius:999px;overflow:hidden
+}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#22d3ae,#5ce7ff);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:#a8bfd0}
+.warm-card{margin:10px 0}
+.option{
+  display:grid;grid-template-columns:20px 30px minmax(0,1fr);gap:9px;align-items:center;
+  width:100%;min-width:0;border:1px solid #315672;background:#0b1e32;border-radius:13px;
+  padding:10px 12px;margin:8px 0;cursor:pointer
+}
+.option:hover{border-color:#4abce7;background:#0d2944}
+.option input[type="radio"]{
+  width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;
+  margin:0!important;padding:0!important;accent-color:#4fdfff
+}
+.option .letter{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#133b5f;
+  color:#8be8ff;font-weight:950;font-size:12px
+}
+.option .text{min-width:0;line-height:1.5;font-weight:720}
+.option.correct{border-color:#2ed2a1;background:#0e312c}
+.option.wrong{border-color:#e16d82;background:#321822}
+.unit-card{position:relative;margin:12px 0;overflow:hidden}
+.unit-head{
+  display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;cursor:pointer
+}
+.unit-no{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:950;
+  background:linear-gradient(135deg,#1e83ae,#23cfb9);color:#04202a
+}
+.unit-head .title{min-width:0}
+.unit-head .title b{display:block;font-size:18px}
+.unit-head .title small{color:#9eb8cb}
+.unit-state{font-size:11px;padding:6px 9px;border-radius:999px;background:#0b2d3d;color:#8de9ff;border:1px solid #2a5b6e}
+.unit-body{display:none;margin-top:14px}
+.unit-card.open .unit-body{display:block}
+.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.example{min-width:0;background:#08192a;border:1px solid #294e69;border-radius:14px;padding:13px;overflow:hidden}
+.example b{color:#7ee6ff}
+.examples .example>b{color:#ffd84d;font-weight:800}
+.example p{margin:7px 0;line-height:1.65}
+.micro{margin-top:12px;border-top:1px dashed #31516a;padding-top:10px}
+.micro-msg{font-size:13px;margin-top:6px}
+.scoreboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.score{background:#081b2e;border:1px solid #2d526d;border-radius:14px;padding:13px;text-align:center}
+.score b{font-size:28px;color:var(--cyan);display:block}
+.score span{font-size:12px;color:var(--muted);font-weight:850}
+.quiz-guide{background:#081d30;border:1px solid #2b516f;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.quiz-guide b{color:var(--gold);display:block;margin-bottom:4px}
+.quiz-section{margin:16px 0;border:1px solid #274b67;border-radius:16px;background:#091b2e;padding:14px}
+.quiz-section h3{margin:0 0 10px;font-size:18px;color:var(--cyan)}
+.tf-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;
+  border-bottom:1px dashed #23425a;padding:8px 0
+}
+.tf-btns button{
+  border:1px solid #355d7c;background:#0c2238;color:#cce4f5;border-radius:8px;padding:5px 9px;margin-left:4px;font-weight:850
+}
+.tf-btns button.active{background:linear-gradient(135deg,#1f85b0,#29d5b8);color:#041521;border-color:#53e8da}
+.sa-input{
+  width:100%;max-width:280px;border:1px solid #355d7b;background:#071829;color:#fff;border-radius:10px;padding:9px 11px
+}
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;place-items:center;z-index:99;padding:16px
+}
+.modal.open{display:grid}
+.modal-card{
+  width:100%;max-width:680px;background:#091b2d;border:1px solid #2b5777;border-radius:20px;
+  padding:20px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 65px rgba(0,0,0,.45)
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-head button{border:1px solid #3b6584;background:#0d243a;color:#fff;border-radius:8px;padding:5px 9px}
+.qa-pass{color:#4be5b4;font-weight:900}
+.qa-fail{color:#ff8196;font-weight:900}
+.mobile-toggle{
+  display:none;position:fixed;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);border:none;color:#041522;font-size:20px;
+  font-weight:950;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.35)
+}
+@media(max-width:980px){
+  .examples,.g2,.g3,.start-grid{grid-template-columns:1fr}
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .sidebar{transform:translateX(-100%);transition:.25s ease-out}
+  body.side-open .sidebar{transform:translateX(0)}
+  .main{margin-left:0}
+  .mobile-toggle{display:block}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .btnrow-start{grid-template-columns:1fr}
+}
+
+/* === INTERACTIVE SELECTION & OPTION STYLES (MASTER TEMPLATE V4 STANDARD) === */
+.option{transition:all .18s ease}
+.option:hover{background:#0d2944;border-color:#4895c9;transform:translateY(-1px)}
+.option:has(input:checked),
+.option.selected,
+.opt.selected,
+.opt-item.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  box-shadow:0 0 12px rgba(80,220,250,.25)!important
+}
+.option:has(input:checked) .letter,
+.option.selected .letter,
+.opt.selected .letter,
+.opt-item.selected .letter{
+  background:#1cb2d4!important;
+  color:#03141f!important;
+  border-color:#7be8ff!important;
+  font-weight:950!important
+}
+.tf-choices label, .tf-row label, .tf-btns button, .tf-btn{
+  transition:all .18s ease;cursor:pointer
+}
+.tf-choices label:hover, .tf-row label:hover, .tf-btns button:hover, .tf-btn:hover{
+  border-color:#4895c9;background:#0d2944
+}
+.tf-choices label:has(input:checked),
+.tf-row label:has(input:checked),
+.tf-btns button.active,
+.tf-btn.active,
+.tf-btn.selected{
+  background:#0e3657!important;
+  border-color:#50dcfa!important;
+  color:#55e6ff!important;
+  font-weight:800!important;
+  box-shadow:0 0 10px rgba(80,220,250,.22)!important
+}
+
+
+/* === MASTER TEMPLATE V4 UPGRADE: INTERACTIVE OPTIONS & RESPONSIVE === */
+.option{
+  cursor: pointer;
+  transition: .18s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.option:has(input:checked), .option.selected, .opt.selected, .opt-item.selected {
+  border-color: #55e6ff !important;
+  background: #0d2f4d !important;
+  box-shadow: 0 0 12px rgba(85,230,255,.22) !important;
+}
+.option:has(input:checked) .letter, .option.selected .letter, .opt.selected .letter, .opt-item.selected .letter {
+  background: var(--cyan, #38bdf8) !important;
+  color: #041624 !important;
+  border-color: var(--cyan, #38bdf8) !important;
+}
+.option.correct { border-color: #29b98d !important; background: #072e23 !important; }
+.option.wrong { border-color: #c83b54 !important; background: #2d0f17 !important; }
+.option.correct .letter { background: #30cca0 !important; color: #041e17 !important; border-color: #30cca0 !important; }
+.option.wrong .letter { background: #e04662 !important; color: #fff !important; border-color: #e04662 !important; }
+
+/* TF Button Pills & Choices */
+.tf-pill{
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px;
+  border: 1px solid #244b6c; background: #081d31; cursor: pointer; font-size: 13px; font-weight: 900;
+  transition: .18s; user-select: none;
+}
+.tf-pill input{ display: none; }
+.tf-pill.tf-true{ color: #54e3b4; }
+.tf-pill.tf-false{ color: #ff8095; }
+.tf-pill:hover{ background: #0e2a44; border-color: #4895c9; }
+.tf-pill:has(input:checked).tf-true, .tf-pill.selected.tf-true,
+.tf-choices label:has(input[value="1"]:checked), .tf-choices label.selected.tf-true,
+.tf-row label:has(input[value="1"]:checked), .tf-row label.selected.tf-true,
+label:has(input[name*="_p2_"][value="1"]:checked),
+label:has(input[name*="qz_p2_"][value="1"]:checked),
+label:has(input[name*="tf_"][value="1"]:checked) {
+  background: #093325 !important; border-color: #35d69f !important; color: #54e3b4 !important;
+  box-shadow: 0 0 10px rgba(53,214,159,.35) !important;
+}
+.tf-pill:has(input:checked).tf-false, .tf-pill.selected.tf-false,
+.tf-choices label:has(input[value="0"]:checked), .tf-choices label.selected.tf-false,
+.tf-row label:has(input[value="0"]:checked), .tf-row label.selected.tf-false,
+label:has(input[name*="_p2_"][value="0"]:checked),
+label:has(input[name*="qz_p2_"][value="0"]:checked),
+label:has(input[name*="tf_"][value="0"]:checked) {
+  background: #38121a !important; border-color: #e04867 !important; color: #ff8095 !important;
+  box-shadow: 0 0 10px rgba(224,72,103,.35) !important;
+}
+
+/* Sidebar & TOC Scrollbar Standards */
+.sidebar{
+  max-height: 100vh !important;
+  overflow: hidden !important;
+}
+.lesson-toc-list{
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  padding-right: 3px !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #2a577d #07192a !important;
+}
+.lesson-toc-list::-webkit-scrollbar{ width: 5px !important; }
+.lesson-toc-list::-webkit-scrollbar-track{ background: #07192a !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb{ background: #2a577d !important; border-radius: 4px !important; }
+.lesson-toc-list::-webkit-scrollbar-thumb:hover{ background: #55e6ff !important; }
+
+/* Quiz Subnav */
+.quiz-subnav{
+  display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; background: rgba(8,23,39,.8);
+  padding: 8px 10px; border-radius: 12px; border: 1px solid #1f4566;
+}
+.quiz-subnav .btn-compact.active{
+  background: linear-gradient(135deg,#1fa598,#3fd1ed) !important; color: #021922 !important; border: none !important;
+  box-shadow: 0 2px 10px rgba(63,209,237,.35) !important;
+}
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 1024px) {
+  .sidebar { display: none !important; }
+  .main { margin-left: 0 !important; width: 100% !important; }
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+<aside class="sidebar">
+  <div class="brand-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+      <div class="brand">PQC.E-LEARNING</div>
+      <a href="../index.html" class="portal-link-btn" title="Quay lại Cổng học tập toàn khóa">
+        <span class="p-icon">&#127963;&#65039;</span>
+        <span class="p-text">
+          <span class="p-sub">HỆ THỐNG</span>
+          <span class="p-main">CỔNG CHÍNH</span>
+        </span>
+        <span class="p-arrow">&#10148;</span>
+      </a>
+    </div>
+    <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+      <div style="color:#ffd45b;font-weight:900;display:flex;align-items:center;gap:4px">&#128104;&#8205;&#127979; GV: THẦY PHẠM QUỐC CƯỜNG</div>
+      <div style="color:#68ecff;font-weight:800;font-size:10.5px">&#127979; TRƯỜNG PT THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+    </div>
+    <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TOÁN 11 • HỌC KỲ I</div>
+    <div class="course-meta">CHƯƠNG V • GIỚI HẠN. HÀM SỐ LIÊN TỤC<br><b style="color:#fff">BÀI 1: GIỚI HẠN CỦA DÃY SỐ</b></div>
+  </div>
+
+  <div class="side-progress-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800">
+      <span>TIẾN ĐỘ BÀI HỌC</span>
+      <b id="sideProgressText" style="color:var(--cyan)">0%</b>
+    </div>
+    <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+  </div>
+
+  <div class="side-head"><b>MỤC LỤC BÀI HỌC</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+  <div class="lesson-toc-list" id="lessonTocList">
+    <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+      <span class="toc-no">0</span>
+      <div class="toc-info">
+        <span class="toc-title">Hồ sơ & Mục tiêu</span>
+        <span class="toc-status" id="st_profile">Chưa lưu</span>
+      </div>
+    </button>
+    <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+      <span class="toc-no">1</span>
+      <div class="toc-info">
+        <span class="toc-title">Khởi động gợi mở</span>
+        <span class="toc-status" id="st_warmup">8 tình huống</span>
+      </div>
+    </button>
+    <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+      <span class="toc-no">2</span>
+      <div class="toc-info">
+        <span class="toc-title">8 Đơn vị kiến thức</span>
+        <span class="toc-status" id="st_units">0/8 hoàn thành</span>
+      </div>
+    </button>
+    <div class="toc-sub-list" id="tocSubUnits"></div>
+    <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+      <span class="toc-no">3</span>
+      <div class="toc-info">
+        <span class="toc-title">Luyện tập tương tác</span>
+        <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+      </div>
+    </button>
+    <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+      <span class="toc-no">4</span>
+      <div class="toc-info">
+        <span class="toc-title">Đề kiểm tra 10.0đ</span>
+        <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+      </div>
+    </button>
+    <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+      <span class="toc-no">5</span>
+      <div class="toc-info">
+        <span class="toc-title">Tổng kết & Báo cáo</span>
+        <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+      </div>
+    </button>
+  </div>
+
+  </aside>
+
+<main class="main">
+  <div class="studentbar hidden" id="studentBar">
+    <div><span class="dot"></span>Đang học: <b id="studentNameBar"></b> <span class="muted" id="studentClassBar"></span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button onclick="changeStudent()">Đổi học sinh</button>
+      <button class="btn-danger-sm" onclick="resetAllData()">🗑️ Xóa dữ liệu / Đặt lại</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="sticky-hero-nav">
+      <div class="hero-3lines">
+        <div class="kicker-line">CHƯƠNG V • TOÁN 11 • HỌC KỲ I</div>
+        <div class="lesson-num-line">BÀI 1</div>
+        <h1 class="lesson-title-line">GIỚI HẠN CỦA DÃY SỐ</h1>
+      </div>
+
+      <nav class="tabs" id="tabs">
+        <button class="active" data-tab="start" onclick="goTab('start')">Bắt đầu</button>
+        <button data-tab="warmup" onclick="goTab('warmup')">Khởi động</button>
+        <button data-tab="learn" onclick="goTab('learn')">Học bài</button>
+        <button data-tab="practice" onclick="goTab('practice')">Luyện tập</button>
+        <button data-tab="quiz" onclick="goTab('quiz')">Kiểm tra</button>
+        <button data-tab="summary" onclick="goTab('summary')">Tổng kết</button>
+      </nav>
+    </header>
+
+    <section class="section active" id="start">
+      <div class="start-grid">
+        <div class="panel profile">
+          <h2>Hồ sơ người học</h2>
+          <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+          <label>Họ và tên</label>
+          <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+          <label>Lớp</label>
+          <input id="studentClass" placeholder="Ví dụ: 11A1">
+          <label>Mã học sinh <span class="muted">(không bắt buộc)</span></label>
+          <input id="studentCode" placeholder="Ví dụ: 11A1-01">
+          <div class="btnrow-start">
+            <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+            <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+            <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+          </div>
+          <div id="profileMsg" style="margin-top:8px"></div>
+        </div>
+        <div class="panel goal-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <div>
+              <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+              <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu bài học</h2>
+            </div>
+            <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+          </div>
+
+          <div class="goal-grid" id="goalGrid">
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 5.1.1</span><span class="goal-icon">🎯</span></div>
+              <p class="goal-text">Nhận biết khái niệm giới hạn của dãy số (\(\lim u_n = 0\), \(\lim u_n = a\), \(\lim u_n = \pm\infty\)).</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 5.1.2</span><span class="goal-icon">⚡</span></div>
+              <p class="goal-text">Giải thích và vận dụng các định lý, quy tắc tính giới hạn hữu hạn và vô cực của dãy số.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 5.1.3</span><span class="goal-icon">📐</span></div>
+              <p class="goal-text">Tính giới hạn dãy phân thức, chứa căn thức, lũy thừa mũ và tổng cấp số nhân lùi vô hạn.</p>
+            </div>
+            <div class="goal-card">
+              <div class="goal-header"><span class="goal-tag">YCCĐ 5.1.4</span><span class="goal-icon">💡</span></div>
+              <p class="goal-text">Vận dụng giới hạn dãy số giải quyết bài toán thực tế (Zeno, phân số tuần hoàn, tích lũy).</p>
+            </div>
+          </div>
+
+          <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+            <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+            <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành Bài 1</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="warmup">
+      <div class="panel">
+        <h2>Khởi động gợi mở</h2>
+        <div class="card" style="margin-bottom:13px">
+          <div class="label">TÌNH HUỐNG THỰC TIỄN • BÀI 1</div>
+          <h3>Nghịch lý Zeno và bài toán rùa chạy đua</h3>
+          <p>Nhà triết học Hy Lạp cổ đại Zeno đưa ra nghịch lý: Chàng lực sĩ Achilles chạy đua với một chú rùa cách chàng \(100\text{ m}\). Dù Achilles chạy nhanh gấp 10 lần rùa, khi chàng đến vị trí cũ của rùa thì rùa đã bò thêm một đoạn, cứ thế tiếp diễn vô hạn lần!</p>
+          <div class="callout">Câu hỏi đặt ra: <b>Tổng vô hạn các khoảng cách ngày càng nhỏ bé này có thể là một số hữu hạn hay không? Giới hạn \(\lim\limits_{n \to \infty} u_n\) mô tả điều gì trong toán học hiện đại?</b></div>
+        </div>
+        <p class="muted">Hãy chọn suy nghĩ ban đầu của bạn. Hệ thống lưu lựa chọn để đối chiếu và tự đánh giá sau khi hoàn thành bài học.</p>
+        <div id="warmupBox"></div>
+        <div class="btnrow">
+          <button class="btn primary" onclick="saveWarmup()">Lưu dự đoán</button>
+          <button class="btn secondary" onclick="reviewWarmup()">Đối chiếu sau học</button>
+          <button class="btn gold" onclick="goTab('learn')">Vào bài học</button>
+        </div>
+        <div id="warmupMsg"></div>
+      </div>
+    </section>
+
+    <section class="section" id="learn">
+      <div class="panel">
+        <h2>8 đơn vị kiến thức cốt lõi & Math Lab</h2>
+        <p class="muted">Mỗi đơn vị bám sát một nhánh nội dung trong SGK, kèm 4 ví dụ phân tích kỹ lưỡng và 5 câu kiểm tra nhanh. Đạt ít nhất 4/5 câu để ghi nhận hoàn thành đơn vị.</p>
+        
+        <div class="calc-lab">
+          <div style="font-weight:950;color:var(--cyan);font-size:14px;margin-bottom:8px">🧪 MATH LAB: KHÁM PHÁ TRỰC QUAN HÀNH VI CỦA DÃY SỐ KHI \(n \to +\infty\)</div>
+          <div class="calc-grid">
+            <div>
+              <label>Chọn công thức dãy số \(u_n\)</label>
+              <select id="labSeq" onchange="drawLabGraph()">
+                <option value="1">uₙ = (2n + 1)/(n + 3) → Giới hạn L = 2</option>
+                <option value="2">uₙ = (1/2)ⁿ → Giới hạn L = 0 (Giảm dần)</option>
+                <option value="3">uₙ = (−1)ⁿ/n → Giới hạn L = 0 (Dao động tắt dần)</option>
+                <option value="4">uₙ = (3n² − 1)/(n² + 2) → Giới hạn L = 3</option>
+                <option value="5">uₙ = (n² + 1)/(2n) → Phân kỳ tới +∞</option>
+              </select>
+            </div>
+            <div>
+              <label>Số hạng quan sát: <b id="labNVal" style="color:var(--gold)">n = 20</b></label>
+              <input type="range" id="labN" min="1" max="50" value="20" oninput="document.getElementById('labNVal').innerText='n = '+this.value; drawLabGraph()">
+            </div>
+            <div>
+              <button class="btn primary" onclick="drawLabGraph()">Khảo sát ngay</button>
+            </div>
+          </div>
+          <div style="margin-top:12px;background:#051322;border:1px solid #1f425f;border-radius:12px;padding:10px;text-align:center">
+            <canvas id="labCanvas" width="800" height="220" style="max-width:100%;height:auto"></canvas>
+            <div id="labResult" style="margin-top:8px;font-size:13.5px;font-weight:800;color:#7ee6ff"></div>
+          </div>
+        </div>
+
+        <div id="unitBox" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="panel">
+        <h2>Luyện tập • Củng cố và sửa sai</h2>
+        <p class="muted">12 câu trắc nghiệm luyện tập được biên soạn riêng theo 3 chặng: Củng cố nền → Thông hiểu → Vận dụng nhẹ. Học sinh được chấm điểm, xem lời giải chi tiết và làm lại nhiều lần. Bộ câu hỏi luyện tập không trùng với đề kiểm tra cuối bài.</p>
+        <div id="practiceBox"></div>
+        <div class="btnrow">
+          <button class="btn primary" onclick="gradePractice()">Chấm luyện tập</button>
+          <button class="btn secondary" onclick="renderPractice(true)">Làm lại</button>
+        </div>
+        <div id="practiceMsg"></div>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="panel">
+        <h2>Kiểm tra cuối bài</h2>
+        <div class="quiz-guide">
+          <b>ĐỀ KIỂM TRA ĐÁNH GIÁ CHUẨN CẤU TRÚC BỘ GD&ĐT (10.0 ĐIỂM)</b>
+          <span>Đề gồm 3 phần độc lập: 12 câu Trắc nghiệm nhiều lựa chọn (3.0đ) + 4 câu Đúng/Sai (4.0đ thang lũy tiến) + 6 câu Trả lời ngắn bằng số (3.0đ).</span>
+        </div>
+        <!-- QUIZ SUB-NAV -->
+          <div class="quiz-subnav">
+            <button class="btn-compact primary active" id="btnQzAll" onclick="filterQuiz('all')">📋 Tất cả (22 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP1" onclick="filterQuiz('p1')">🔹 Phần I: Trắc nghiệm (12 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP2" onclick="filterQuiz('p2')">🔸 Phần II: Đúng/Sai (4 câu)</button>
+            <button class="btn-compact secondary" id="btnQzP3" onclick="filterQuiz('p3')">🔺 Phần III: Trả lời ngắn (6 câu)</button>
+          </div>
+        <div id="quizBox"></div>
+        <div class="btnrow">
+          <button class="btn primary" onclick="gradeQuiz()">Nộp bài</button>
+          <button class="btn secondary" onclick="renderQuiz(true)">Làm lại</button>
+        </div>
+        <div id="quizMsg"></div>
+      </div>
+    </section>
+
+    <section class="section" id="summary">
+      <div class="panel">
+        <h2>Tổng kết Bài 1: Giới hạn của dãy số</h2>
+        <div class="scoreboard">
+          <div class="score"><b id="sumUnits">0/8</b><span>ĐƠN VỊ KIẾN THỨC</span></div>
+          <div class="score"><b id="sumPractice">—</b><span>LUYỆN TẬP</span></div>
+          <div class="score"><b id="sumQuiz">—</b><span>KIỂM TRA</span></div>
+        </div>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card">
+            <h3>Sổ tay công thức cốt lõi</h3>
+            <div class="formula">\[
+              \lim\limits_{n \to \infty} \frac{1}{n^k} = 0\ (k > 0),\qquad \lim\limits_{n \to \infty} q^n = 0\ (|q| < 1),\qquad \lim c = c.
+            \]</div>
+            <div class="formula">\[
+              \lim(u_n \pm v_n) = a \pm b,\quad \lim(u_n v_n) = ab,\quad \lim\frac{u_n}{v_n} = \frac{a}{b}\ (b \ne 0).
+            \]</div>
+            <div class="formula">\[
+              S = u_1 + u_1 q + u_1 q^2 + \dots = \frac{u_1}{1 - q}\quad (|q| < 1).
+            \]</div>
+            <div class="formula">\[
+              \lim n^k = +\infty\ (k > 0),\qquad \lim q^n = +\infty\ (q > 1).
+            \]</div>
+          </div>
+          <div class="card">
+            <h3>5 Cảnh báo bẫy sai lầm kinh điển</h3>
+            <ul>
+              <li><b>Dạng vô định \(\dfrac{\infty}{\infty}\):</b> Không được tách giới hạn tử chia giới hạn mẫu trực tiếp mà phải <b>chia cho lũy thừa bậc cao nhất của \(n\)</b>.</li>
+              <li><b>Dạng vô định \(\infty - \infty\):</b> Tuyệt đối không lấy \(\infty - \infty = 0\)! Phải <b>nhân lượng liên hợp</b> để đưa về dạng phân thức.</li>
+              <li><b>Lũy thừa mũ:</b> Với biểu thức chứa \(a^n, b^n\), cần chia cho cơ số có <b>giá trị tuyệt đối lớn nhất</b> ở mẫu.</li>
+              <li><b>Tổng cấp số nhân lùi vô hạn:</b> Công thức \(S = \dfrac{u_1}{1-q}\) <b>chỉ áp dụng khi \(|q| < 1\)</b>. Nếu \(|q| \ge 1\), tổng phân kỳ.</li>
+              <li><b>Quy tắc \(\lim u_n \to +\infty\):</b> \(\lim u_n = +\infty \implies \lim \dfrac{1}{u_n} = 0\). Ngược lại, nếu \(u_n \to 0\) và \(u_n > 0\) thì \(\lim \dfrac{1}{u_n} = +\infty\).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px;border-color:#2a6a84;background:linear-gradient(145deg,#0a243b,#081b2e)">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <span class="label">SỔ ĐIỂM TRỰC TUYẾN</span>
+              <h3 style="margin:4px 0 0;color:var(--cyan)">📡 ĐỒNG BỘ KẾT QUẢ VỀ GOOGLE SHEETS</h3>
+            </div>
+            <span id="summarySyncBadge" class="badge" style="background:#072132;color:#8be8ff;border-color:#2a6a84">Tự động nộp</span>
+          </div>
+          <p style="margin:10px 0 8px;color:#b6d2e7;font-size:13px">Hệ thống sẽ tự động đồng bộ kết quả học tập và bài kiểm tra về bảng điểm Google Sheets của Giáo viên. Học sinh cũng có thể chủ động bấm gửi báo cáo bên dưới.</p>
+          <div class="btnrow" style="margin-top:8px">
+            <button class="btn primary" onclick="sendToGoogleSheets('Gửi báo cáo tổng kết')">📤 Gửi lại báo cáo về Google Sheet</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:6px"></div>
+        </div>
+
+        <div class="btnrow" style="margin-top:18px;justify-content:center">
+          <button class="btn btn-danger" onclick="resetAllData()">🗑️ Xóa toàn bộ dữ liệu & Đặt lại bài học</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<button class="mobile-toggle" onclick="document.body.classList.toggle('side-open')">☰</button>
+</div>
+
+<div class="modal" id="sourceModal">
+  <div class="modal-card">
+    <div class="modal-head"><h2>Nguồn khóa Bài 1 - Chương V</h2><button onclick="closeModal('sourceModal')">Đóng</button></div>
+    <div class="card">
+      <p><b>Chương trình:</b> Môn Toán 11 – Chương trình GDPT 2018 (Bộ Giáo dục và Đào tạo).</p>
+      <p><b>Chương V:</b> Giới hạn. Hàm số liên tục • <b>Bài 1:</b> Giới hạn của dãy số.</p>
+      <p><b>Yêu cầu cần đạt:</b> 5.1.1 – 5.1.4 theo Chương trình GDPT 2018.</p>
+      <p><b>PPCT:</b> 3 tiết (2 tiết lý thuyết + 1 tiết luyện tập & kiểm tra).</p>
+      <p class="muted">Hệ thống Master Template V4: 8 đơn vị kiến thức + 32 ví dụ + 40 kiểm tra nhanh + 12 luyện tập + Đề kiểm tra chuẩn 10.0đ.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="qaModal">
+  <div class="modal-card">
+    <div class="modal-head"><h2>PQC MATH QA SYSTEM</h2><button onclick="closeModal('qaModal')">Đóng</button></div>
+    <div id="qaResult"></div>
+  </div>
+</div>
+
+<div class="modal" id="gsheetModal">
+  <div class="modal-card" style="max-width:850px">
+    <div class="modal-head">
+      <h2 style="margin:0;color:var(--cyan)">📊 CẤU HÌNH KẾT NỐI GOOGLE SHEETS</h2>
+      <button onclick="closeModal('gsheetModal')">Đóng</button>
+    </div>
+    <div class="card" style="margin-bottom:12px;background:#081b2e">
+      <div style="font-size:12.5px;color:#cbdbe8;line-height:1.6">
+        Dán <b>URL Web App (Google Apps Script)</b> đã triển khai của Giáo viên vào ô bên dưới để nhận dữ liệu bài làm của học sinh theo thời gian thực.
+      </div>
+      <div style="margin-top:10px">
+        <label style="display:block;font-size:12px;font-weight:900;color:var(--gold);margin-bottom:4px">WEB APP URL (GOOGLE APPS SCRIPT)</label>
+        <input id="gsheetUrlInput" style="width:100%;border:1px solid #366080;background:#061423;color:#fff;border-radius:10px;padding:9px 12px;font-size:13px" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+      <div class="btnrow" style="margin-top:10px">
+        <button class="btn primary" style="min-height:36px;padding:6px 14px;font-size:12px" onclick="saveGSheetUrl()">💾 Lưu cấu hình</button>
+        <button class="btn secondary" style="min-height:36px;padding:6px 14px;font-size:12px" onclick="testGSheetConnection()">⚡ Kiểm tra gửi thử</button>
+      </div>
+      <div id="gsheetStatusMsg" style="margin-top:8px;font-size:12.5px"></div>
+    </div>
+    <div class="card" style="background:#061322;border-color:#1c3d59">
+      <div style="font-weight:900;font-size:13px;color:#7eeeff;margin-bottom:6px">📜 MÃ NGUỒN GOOGLE APPS SCRIPT (CODE.GS)</div>
+      <pre style="background:#030c17;border:1px solid #142f47;border-radius:10px;padding:10px;font-size:11px;color:#b2d5ee;overflow-x:auto;max-height:180px;line-height:1.45">function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["Thời gian", "Họ và tên", "Lớp", "Mã HS", "Bài học", "Tiến độ ĐV", "Điểm Luyện tập", "Điểm Quiz (hệ 10)", "Chi tiết câu sai", "Hành động"]);
+    }
+    var data = JSON.parse(e.postData.contents);
+    sheet.appendRow([
+      new Date(),
+      data.name || "Ẩn danh",
+      data.class || "",
+      data.code || "",
+      data.lesson || "Chương V - Bài 1",
+      data.unitsProgress || "",
+      data.practiceScore || "",
+      data.quizScore || "",
+      data.quizDetails || "",
+      data.action || "Nộp bài"
+    ]);
+    return ContentService.createTextOutput(JSON.stringify({result: "success"})).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({result: "error", error: err.toString()})).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}</pre>
+    </div>
+  </div>
+</div>
+
+<script>
+const CURRICULUM_ROADMAP = [
+  ["Chương I","Hàm số lượng giác và phương trình lượng giác"],
+  ["Chương II","Dãy số. Cấp số cộng và cấp số nhân"],
+  ["Chương III","Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm"],
+  ["Chương IV","Quan hệ song song trong không gian"],
+  ["Chương V","Giới hạn. Hàm số liên tục"],
+  ["Chương VI","Hàm số mũ và hàm số lôgarit"],
+  ["Chương VII","Đạo hàm"],
+  ["Chương VIII","Quan hệ vuông góc trong không gian"],
+  ["Chương IX","Xác suất"]
+];
+
+const WARMUPS = [
+  {
+    t: "Giới hạn cơ bản của 1/n",
+    q: "Khi \\(n\\) nhận các giá trị nguyên dương ngày càng lớn (\\(10, 100, 1000, \\dots\\)), giá trị của \\(u_n = \\dfrac{1}{n}\\) sẽ biến thiên như thế nào?",
+    o: ["Tăng dần ra vô cực", "Tiến dần và sát gần về số 0", "Không thay đổi", "Tiến về số 1"],
+    a: 1,
+    e: "\\(\\dfrac{1}{10} = 0{,}1\\); \\(\\dfrac{1}{100} = 0{,}01\\); \\(\\dfrac{1}{1000} = 0{,}001\\dots\\) Giá trị tiến sát về 0, ta viết \\(\\lim\\limits_{n \\to \\infty} \\dfrac{1}{n} = 0\\)."
+  },
+  {
+    t: "Giới hạn của dãy số không đổi",
+    q: "Cho dãy số không đổi \\(u_n = 5\\) với mọi \\(n \\in \\mathbb{N}^*\\). Giới hạn \\(\\lim u_n\\) bằng:",
+    o: ["\\(0\\)", "\\(5\\)", "\\(+\\infty\\)", "Không tồn tại"],
+    a: 1,
+    e: "Dãy số không đổi \\(u_n = c\\) luôn có giới hạn bằng chính hằng số đó: \\(\\lim c = c\\)."
+  },
+  {
+    t: "Lũy thừa có cơ số nhỏ hơn 1",
+    q: "Xét dãy số \\(u_n = \\left(\\dfrac{1}{2}\\right)^n\\). Khi \\(n\\) rất lớn, giá trị \\(u_n\\) tiến về:",
+    o: ["\\(0\\)", "\\(\\dfrac{1}{2}\\)", "\\(1\\)", "\\(+\\infty\\)"],
+    a: 0,
+    e: "Vì cơ số \\(|q| = \\dfrac{1}{2} < 1\\) nên \\(\\lim q^n = 0\\)."
+  },
+  {
+    t: "Dãy số tiến ra vô cực",
+    q: "Xét dãy số \\(u_n = n^2\\). Khi \\(n\\) tăng không giới hạn thì \\(u_n\\) sẽ:",
+    o: ["Tiến về 0", "Tiến về 2", "Tăng vô hạn tới \\(+\\infty\\)", "Dao động quanh 0"],
+    a: 2,
+    e: "Khi \\(n\\) càng lớn thì \\(n^2\\) càng lớn vượt mọi số dương cho trước, ta nói \\(\\lim n^2 = +\\infty\\)."
+  },
+  {
+    t: "Tổng hai giới hạn",
+    q: "Nếu \\(\\lim u_n = 2\\) và \\(\\lim v_n = 3\\) thì \\(\\lim (u_n + v_n)\\) bằng:",
+    o: ["\\(5\\)", "\\(6\\)", "\\(1\\)", "\\(+\\infty\\)"],
+    a: 0,
+    e: "Theo định lý tổng giới hạn: \\(\\lim (u_n + v_n) = \\lim u_n + \\lim v_n = 2 + 3 = 5\\)."
+  },
+  {
+    t: "Cấp số nhân lùi vô hạn",
+    q: "Tổng vô hạn \\(S = 1 + \\dfrac{1}{2} + \\dfrac{1}{4} + \\dfrac{1}{8} + \\dots\\) có giá trị bằng:",
+    o: ["\\(+\\infty\\)", "\\(1\\)", "\\(2\\)", "\\(1{,}5\\)"],
+    a: 2,
+    e: "Đây là tổng cấp số nhân lùi vô hạn với \\(u_1 = 1, q = \\dfrac{1}{2}\\): \\(S = \\dfrac{u_1}{1 - q} = \\dfrac{1}{1 - 0{,}5} = 2\\)."
+  },
+  {
+    t: "Dạng phân thức cùng bậc",
+    q: "Dự đoán giới hạn của \\(u_n = \\dfrac{2n + 1}{n + 3}\\) khi \\(n \\to +\\infty\\):",
+    o: ["\\(1\\)", "\\(2\\)", "\\(\\dfrac{1}{3}\\)", "\\(+\\infty\\)"],
+    a: 1,
+    e: "Chia cả tử và mẫu cho \\(n\\): \\(\\lim \\dfrac{2 + \\frac{1}{n}}{1 + \\frac{3}{n}} = \\dfrac{2 + 0}{1 + 0} = 2\\)."
+  },
+  {
+    t: "Nghịch lý Zeno",
+    q: "Tổng các bước chạy của Achilles chia nhỏ vô hạn lần nhưng tổng khoảng cách là một đại lượng:",
+    o: ["Vô hạn, không bao giờ tới nơi", "Hữu hạn và bằng đúng quãng đường ban đầu", "Bằng 0", "Không xác định được"],
+    a: 1,
+    e: "Tổng vô hạn các số hạng dương có thể hội tụ về một số thực hữu hạn, giúp giải quyết hoàn toàn nghịch lý Zeno cổ đại."
+  }
+];
+
+const UNITS = [
+  {
+    title: "Dãy số có giới hạn 0",
+    src: "SGK Bài 1",
+    key: "U1",
+    core: "Ta nói dãy số \\((u_n)\\) có giới hạn là \\(0\\) khi \\(n \\to +\\infty\\), ký hiệu \\(\\lim\\limits_{n \\to +\\infty} u_n = 0\\) (hoặc \\(\\lim u_n = 0\\)), nếu \\(|u_n|\\) có thể nhỏ hơn một số dương bé tùy ý, kể từ một số hạng nào đó trở đi.",
+    formula: "\\[\\lim\\limits_{n \\to +\\infty} \\frac{1}{n^k} = 0\\quad (k > 0),\\qquad \\lim\\limits_{n \\to +\\infty} q^n = 0\\quad (|q| < 1).\\]",
+    note: "Định lý kẹp về 0: Nếu \\(|u_n| \\le v_n\\) với mọi \\(n\\) và \\(\\lim v_n = 0\\) thì \\(\\lim u_n = 0\\). Ví dụ: \\(\\left|\\dfrac{\\sin n}{n}\\right| \\le \\dfrac{1}{n} \\implies \\lim \\dfrac{\\sin n}{n} = 0\\).",
+    ex: [
+      ["Ví dụ 1 • Lũy thừa của n ở mẫu", "\\(\\lim \\dfrac{1}{n} = 0\\); \\(\\lim \\dfrac{1}{n^2} = 0\\); \\(\\lim \\dfrac{1}{\\sqrt{n}} = 0\\)."],
+      ["Ví dụ 2 • Cơ số mũ có trị tuyệt đối nhỏ hơn 1", "\\(\\lim \\left(\\dfrac{1}{3}\\right)^n = 0\\); \\(\\lim \\left(-\\dfrac{2}{5}\\right)^n = 0\\); \\(\\lim \\dfrac{1}{2^n} = 0\\)."],
+      ["Ví dụ 3 • Sử dụng định lý kẹp", "Tính \\(\\lim \\dfrac{\\cos(2n)}{n^2}\\): Ta có \\(|\\cos(2n)| \\le 1 \\implies \\left|\\dfrac{\\cos(2n)}{n^2}\\right| \\le \\dfrac{1}{n^2}\\). Vì \\(\\lim \\dfrac{1}{n^2} = 0\\) nên \\(\\lim \\dfrac{\\cos(2n)}{n^2} = 0\\)."],
+      ["Ví dụ 4 • Dãy số dao động tắt dần", "\\(u_n = \\dfrac{(-1)^n}{n+1}\\). Vì \\(|u_n| = \\dfrac{1}{n+1} < \\dfrac{1}{n}\\) và \\(\\lim \\dfrac{1}{n} = 0\\) nên \\(\\lim u_n = 0\\)."]
+    ],
+    checks: [
+      { q: "Giới hạn \\(\\lim \\dfrac{1}{n^3}\\) bằng:", o: ["\\(1\\)", "\\(0\\)", "\\(3\\)", "\\(+\\infty\\)"], a: 1, e: "\\(\\lim \\dfrac{1}{n^k} = 0\\) với mọi \\(k > 0\\)." },
+      { q: "Dãy số nào sau đây có giới hạn bằng 0?", o: ["\\(u_n = \\left(\\dfrac{4}{3}\\right)^n\\)", "\\(u_n = \\left(-\\dfrac{1}{2}\\right)^n\\)", "\\(u_n = 1^n\\)", "\\(u_n = \\sqrt{n}\\)"], a: 1, e: "Cơ số \\(|q| = \\left|-\\dfrac{1}{2}\\right| = \\dfrac{1}{2} < 1 \\implies \\lim q^n = 0\\)." },
+      { q: "Tính \\(\\lim \\dfrac{\\sin(3n)}{n}\\):", o: ["\\(3\\)", "\\(0\\)", "\\(1\\)", "Không tồn tại"], a: 1, e: "Áp dụng định lý kẹp: \\(|\\sin(3n)| \\le 1 \\implies \\lim = 0\\)." },
+      { q: "Giới hạn \\(\\lim \\dfrac{2}{3^n}\\) bằng:", o: ["\\(\\dfrac{2}{3}\\)", "\\(0\\)", "\\(2\\)", "\\(+\\infty\\)"], a: 1, e: "\\(\\lim 2 \\cdot \\left(\\dfrac{1}{3}\\right)^n = 2 \\cdot 0 = 0\\)." },
+      { q: "Khẳng định nào sau đây SAI?", o: ["\\(\\lim \\dfrac{1}{\\sqrt{n}} = 0\\)", "\\(\\lim (0{,}99)^n = 0\\)", "\\(\\lim (-1{,}01)^n = 0\\)", "\\(\\lim \\dfrac{(-1)^n}{n^2} = 0\\)"], a: 2, e: "Cơ số \\(|-1{,}01| = 1{,}01 > 1\\) nên không có giới hạn bằng 0." }
+    ]
+  },
+  {
+    title: "Dãy số có giới hạn hữu hạn",
+    src: "SGK Bài 1",
+    key: "U2",
+    core: "Ta nói dãy số \\((u_n)\\) có giới hạn là số thực \\(a\\) khi \\(n \\to +\\infty\\), ký hiệu \\(\\lim\\limits_{n \\to +\\infty} u_n = a\\) (hay \\(\\lim u_n = a\\)), nếu:",
+    formula: "\\[\\lim\\limits_{n \\to +\\infty} (u_n - a) = 0.\\]",
+    note: "Dãy số không đổi \\(u_n = c\\) luôn có \\(\\lim c = c\\). Ý nghĩa hình học: Khoảng cách giữa điểm biểu diễn \\(u_n\\) và điểm \\(a\\) trên trục số tiến dần về 0 khi \\(n\\) tăng.",
+    ex: [
+      ["Ví dụ 1 • Chứng minh bằng định nghĩa", "Chứng minh \\(\\lim \\dfrac{2n+1}{n} = 2\\): Xét \\(u_n - 2 = \\dfrac{2n+1}{n} - 2 = \\dfrac{1}{n}\\). Vì \\(\\lim \\dfrac{1}{n} = 0\\) nên \\(\\lim u_n = 2\\)."],
+      ["Ví dụ 2 • Dãy số tiến về hằng số âm", "Chứng minh \\(\\lim \\left(-3 + \\dfrac{1}{n^2}\\right) = -3\\): Ta có \\(u_n - (-3) = \\dfrac{1}{n^2} \\to 0\\)."],
+      ["Ví dụ 3 • Dãy không đổi", "\\(\\lim 7 = 7\\); \\(\\lim (-\\pi) = -\\pi\\); \\(\\lim \\sqrt{2} = \\sqrt{2}\\)."],
+      ["Ví dụ 4 • Dãy số hội tụ", "Một dãy số có giới hạn hữu hạn được gọi là dãy số hội tụ. Dãy số không có giới hạn hữu hạn gọi là dãy phân kỳ."]
+    ],
+    checks: [
+      { q: "Nếu \\(\\lim (u_n - 3) = 0\\) thì \\(\\lim u_n\\) bằng:", o: ["\\(0\\)", "\\(3\\)", "\\(-3\\)", "\\(+\\infty\\)"], a: 1, e: "Theo định nghĩa: \\(\\lim (u_n - a) = 0 \\iff \\lim u_n = a = 3\\)." },
+      { q: "Giới hạn của dãy số không đổi \\(u_n = -4\\) là:", o: ["\\(0\\)", "\\(-4\\)", "\\(4\\)", "Không xác định"], a: 1, e: "\\(\\lim c = c = -4\\)." },
+      { q: "Cho \\(u_n = 1 + \\dfrac{2}{n}\\). Giới hạn \\(\\lim u_n\\) bằng:", o: ["\\(1\\)", "\\(2\\)", "\\(3\\)", "\\(0\\)"], a: 0, e: "\\(\\lim \\left(1 + \\dfrac{2}{n}\\right) = 1 + 0 = 1\\)." },
+      { q: "Dãy số nào sau đây là dãy hội tụ?", o: ["\\(u_n = n\\)", "\\(u_n = (-1)^n\\)", "\\(u_n = \\dfrac{n+1}{n}\\)", "\\(u_n = 2^n\\)"], a: 2, e: "\\(u_n = \\dfrac{n+1}{n} = 1 + \\dfrac{1}{n} \\to 1\\) (hội tụ về 1)." },
+      { q: "Tính \\(\\lim \\left(5 - \\dfrac{3}{n^3}\\right)\\):", o: ["\\(2\\)", "\\(5\\)", "\\(-3\\)", "\\(0\\)"], a: 1, e: "\\(5 - 0 = 5\\)." }
+    ]
+  },
+  {
+    title: "Các phép toán trên giới hạn hữu hạn",
+    src: "SGK Bài 1",
+    key: "U3",
+    core: "Cho \\(\\lim u_n = a\\), \\(\\lim v_n = b\\) và hằng số \\(c\\). Khi đó:",
+    formula: "\\[\\begin{aligned} \\lim(u_n \\pm v_n) &= a \\pm b,\\qquad \\lim(c \\cdot u_n) = c \\cdot a, \\\\ \\lim(u_n \\cdot v_n) &= a \\cdot b,\\qquad \\lim\\frac{u_n}{v_n} = \\frac{a}{b}\\quad (b \\ne 0). \\end{aligned}\\]",
+    note: "Giới hạn căn bậc hai: Nếu \\(u_n \\ge 0\\) với mọi \\(n\\) và \\(\\lim u_n = a\\) thì \\(a \\ge 0\\) và \\(\\lim \\sqrt{u_n} = \\sqrt{a}\\).",
+    ex: [
+      ["Ví dụ 1 • Tính tổng hiệu tích", "Cho \\(\\lim u_n = 3, \\lim v_n = -2\\). Khi đó \\(\\lim (2u_n - v_n) = 2(3) - (-2) = 8\\); \\(\\lim (u_n v_n) = 3(-2) = -6\\)."],
+      ["Ví dụ 2 • Giới hạn của thương", "Với \\(\\lim u_n = 4, \\lim v_n = 5\\): \\(\\lim \\dfrac{u_n + 1}{v_n - 3} = \\dfrac{4+1}{5-3} = \\dfrac{5}{2}\\)."],
+      ["Ví dụ 3 • Giới hạn chứa căn thức", "Cho \\(\\lim u_n = 9\\). Khi đó \\(\\lim \\sqrt{u_n + 7} = \\sqrt{9+7} = \\sqrt{16} = 4\\)."],
+      ["Ví dụ 4 • Lũy thừa bậc k", "Cho \\(\\lim u_n = a\\). Khi đó \\(\\lim (u_n)^k = a^k\\) (với \\(k \\in \\mathbb{N}^*\\))."]
+    ],
+    checks: [
+      { q: "Cho \\(\\lim u_n = 2\\) và \\(\\lim v_n = -3\\). Tính \\(\\lim (3u_n + 2v_n)\\):", o: ["\\(0\\)", "\\(12\\)", "\\(-6\\)", "\\(6\\)"], a: 0, e: "\\(3(2) + 2(-3) = 6 - 6 = 0\\)." },
+      { q: "Cho \\(\\lim u_n = 4\\). Giá trị \\(\\lim \\sqrt{2u_n + 1}\\) bằng:", o: ["\\(3\\)", "\\(9\\)", "\\(\\sqrt{7}\\)", "\\(5\\)"], a: 0, e: "\\(\\sqrt{2(4)+1} = \\sqrt{9} = 3\\)." },
+      { q: "Cho \\(\\lim u_n = -2\\) và \\(\\lim v_n = 3\\). Tính \\(\\lim \\dfrac{u_n^2}{v_n + 1}\\):", o: ["\\(1\\)", "\\(-1\\)", "\\(2\\)", "\\(\\dfrac{4}{3}\\)"], a: 0, e: "\\(\\dfrac{(-2)^2}{3+1} = \\dfrac{4}{4} = 1\\)." },
+      { q: "Nếu \\(\\lim u_n = 5\\) thì \\(\\lim (u_n^2 - 2u_n)\\) bằng:", o: ["\\(15\\)", "\\(25\\)", "\\(10\\)", "\\(20\\)"], a: 0, e: "\\(5^2 - 2(5) = 25 - 10 = 15\\)." },
+      { q: "Khẳng định nào sau đây đúng khi \\(\\lim u_n = a, \\lim v_n = b\\)?", o: ["\\(\\lim \\dfrac{u_n}{v_n} = \\dfrac{a}{b}\\) luôn đúng với mọi \\(b\\)", "\\(\\lim \\dfrac{u_n}{v_n} = \\dfrac{a}{b}\\) chỉ đúng khi \\(b \\ne 0\\)", "\\(\\lim (u_n v_n) = a+b\\)", "\\(\\lim \\sqrt{u_n} = \\sqrt{a}\\) đúng với mọi \\(a \\in \\mathbb{R}\\)"], a: 1, e: "Phép chia giới hạn bắt buộc mẫu số \\(b \\ne 0\\)." }
+    ]
+  },
+  {
+    title: "Giới hạn của dãy phân thức hữu tỉ",
+    src: "SGK Bài 1",
+    key: "U4",
+    core: "Để tính giới hạn của dãy phân thức \\(\\lim \\dfrac{P(n)}{Q(n)}\\) dạng vô định \\(\\dfrac{\\infty}{\\infty}\\), ta **chia cả tử và mẫu cho \\(n^k\\)** với \\(k\\) là bậc cao nhất của mẫu (hoặc của cả phân thức).",
+    formula: "\\[\\lim\\limits_{n \\to \\infty} \\frac{a_p n^p + \\dots}{b_q n^q + \\dots} = \\begin{cases} \\frac{a_p}{b_q} & (p = q) \\\\ 0 & (p < q) \\\\ \\pm\\infty & (p > q) \\end{cases}\\]",
+    note: "Nhận biết nhanh: Cùng bậc \(\\to\) Tỉ số hệ số bậc cao nhất; Bậc tử bé hơn bậc mẫu \(\\to 0\); Bậc tử lớn hơn bậc mẫu \(\\to \\pm\\infty\).",
+    ex: [
+      ["Ví dụ 1 • Tử và mẫu cùng bậc 1", "Tính \\(\\lim \\dfrac{3n + 2}{2n - 5} = \\lim \\dfrac{3 + \\frac{2}{n}}{2 - \\frac{5}{n}} = \\dfrac{3}{2}\\)."],
+      ["Ví dụ 2 • Tử và mẫu cùng bậc 2", "Tính \\(\\lim \\dfrac{4n^2 - 3n + 1}{2n^2 + 5n} = \\lim \\dfrac{4 - \\frac{3}{n} + \\frac{1}{n^2}}{2 + \\frac{5}{n}} = \\dfrac{4}{2} = 2\\)."],
+      ["Ví dụ 3 • Bậc tử nhỏ hơn bậc mẫu", "Tính \\(\\lim \\dfrac{5n + 7}{3n^2 - 1} = \\lim \\dfrac{\\frac{5}{n} + \\frac{7}{n^2}}{3 - \\frac{1}{n^2}} = \\dfrac{0}{3} = 0\\)."],
+      ["Ví dụ 4 • Biểu thức dạng tích ở tử và mẫu", "Tính \\(\\lim \\dfrac{(2n+1)(n-3)}{(3n-1)^2} = \\lim \\dfrac{2n^2 - 5n - 3}{9n^2 - 6n + 1} = \\dfrac{2}{9}\\)."]
+    ],
+    checks: [
+      { q: "Tính \\(\\lim \\dfrac{6n - 1}{2n + 3}\\):", o: ["\\(3\\)", "\\(2\\)", "\\(6\\)", "\\(0\\)"], a: 0, e: "Cùng bậc 1: tỉ số \\(\\dfrac{6}{2} = 3\\)." },
+      { q: "Tính \\(\\lim \\dfrac{2n^2 + 3n - 5}{n^2 - 4}\\):", o: ["\\(2\\)", "\\(1\\)", "\\(0\\)", "\\(+\\infty\\)"], a: 0, e: "Cùng bậc 2: tỉ số \\(\\dfrac{2}{1} = 2\\)." },
+      { q: "Giới hạn \\(\\lim \\dfrac{3n + 4}{2n^3 + 1}\\) bằng:", o: ["\\(\\dfrac{3}{2}\\)", "\\(0\\)", "\\(4\\)", "\\(+\\infty\\)"], a: 1, e: "Bậc tử (1) nhỏ hơn bậc mẫu (3) nên giới hạn bằng 0." },
+      { q: "Tính \\(\\lim \\dfrac{(n+1)(2n-1)}{3n^2 + 4}\\):", o: ["\\(\\dfrac{1}{3}\\)", "\\(\\dfrac{2}{3}\\)", "\\(2\\)", "\\(0\\)"], a: 1, e: "Tử có bậc cao nhất là \\(2n^2\\), mẫu là \\(3n^2 \\implies \\dfrac{2}{3}\\)." },
+      { q: "Cho \\(\\lim \\dfrac{an + 3}{2n - 1} = 4\\). Giá trị của hằng số \\(a\\) là:", o: ["\\(2\\)", "\\(4\\)", "\\(8\\)", "\\(6\\)"], a: 2, e: "\\(\\dfrac{a}{2} = 4 \\iff a = 8\\)." }
+    ]
+  },
+  {
+    title: "Dãy số chứa căn thức và phương pháp nhân liên hợp",
+    src: "SGK Bài 1",
+    key: "U5",
+    core: "Khi gặp dạng vô định \\(\\infty - \\infty\\) chứa căn thức bậc 2 hoặc bậc 3, ta sử dụng các hằng đẳng thức lượng liên hợp để trục căn thức:",
+    formula: "\\[\\sqrt{A} - \\sqrt{B} = \\frac{A - B}{\\sqrt{A} + \\sqrt{B}},\\qquad \\sqrt[3]{A} - \\sqrt[3]{B} = \\frac{A - B}{\\sqrt[3]{A^2} + \\sqrt[3]{AB} + \\sqrt[3]{B^2}}.\\]",
+    note: "Lưu ý đưa \\(n\\) ra ngoài dấu căn: Với \\(n > 0\\) thì \\(\\sqrt{n^2} = n\\), \\(\\sqrt{a n^2 + b n} = n\\sqrt{a + \\frac{b}{n}}\\).",
+    ex: [
+      ["Ví dụ 1 • Dạng phân thức chứa căn ở mẫu", "Tính \\(\\lim \\dfrac{n}{\\sqrt{4n^2 + 1} + n} = \\lim \\dfrac{n}{n\\sqrt{4 + \\frac{1}{n^2}} + n} = \\lim \\dfrac{1}{\\sqrt{4} + 1} = \\dfrac{1}{3}\\)."],
+      ["Ví dụ 2 • Dạng vô định \\(\\infty - \\infty\\) liên hợp bậc 2", "Tính \\(\\lim (\\sqrt{n^2 + 2n} - n) = \\lim \\dfrac{(n^2 + 2n) - n^2}{\\sqrt{n^2 + 2n} + n} = \\lim \\dfrac{2n}{n\\sqrt{1 + \\frac{2}{n}} + n} = \\dfrac{2}{1+1} = 1\\)."],
+      ["Ví dụ 3 • Liên hợp chứa căn bậc 3", "Tính \\(\\lim (\\sqrt[3]{n^3 + 3n^2} - n) = \\lim \\dfrac{3n^2}{\\sqrt[3]{(n^3+3n^2)^2} + n\\sqrt[3]{n^3+3n^2} + n^2} = \\dfrac{3}{1+1+1} = 1\\)."],
+      ["Ví dụ 4 • Không phải dạng vô định", "Tính \\(\\lim (\\sqrt{n^2 + 1} + n) = +\\infty\\) (vì đây là dạng \\(\\infty + \\infty = +\\infty\\), không cần nhân liên hợp)."]
+    ],
+    checks: [
+      { q: "Tính \\(\\lim (\\sqrt{n^2 + 4n} - n)\\):", o: ["\\(0\\)", "\\(2\\)", "\\(4\\)", "\\(+\\infty\\)"], a: 1, e: "Nhân liên hợp: \\(\\dfrac{4n}{\\sqrt{n^2+4n}+n} \\to \\dfrac{4}{1+1} = 2\\)." },
+      { q: "Tính \\(\\lim \\dfrac{\\sqrt{9n^2 + 1}}{2n + 3}\\):", o: ["\\(\\dfrac{9}{2}\\)", "\\(\\dfrac{3}{2}\\)", "\\(3\\)", "\\(0\\)"], a: 1, e: "Đưa \\(n\\) ra ngoài căn: \\(\\dfrac{n\\sqrt{9}}{2n} \\to \\dfrac{3}{2}\\)." },
+      { q: "Giới hạn \\(\\lim (\\sqrt{n+1} - \\sqrt{n})\\) bằng:", o: ["\\(1\\)", "\\(0\\)", "\\(+\\infty\\)", "\\(\\dfrac{1}{2}\\)"], a: 1, e: "\\(\\dfrac{(n+1)-n}{\\sqrt{n+1}+\\sqrt{n}} = \\dfrac{1}{\\sqrt{n+1}+\\sqrt{n}} \\to 0\\)." },
+      { q: "Tính \\(\\lim (\\sqrt{4n^2 + 2n} - 2n)\\):", o: ["\\(\\dfrac{1}{2}\\)", "\\(1\\)", "\\(2\\)", "\\(0\\)"], a: 0, e: "\\(\\dfrac{2n}{\\sqrt{4n^2+2n}+2n} \\to \\dfrac{2}{\\sqrt{4}+2} = \\dfrac{2}{4} = \\dfrac{1}{2}\\)." },
+      { q: "Tính \\(\\lim (\\sqrt[3]{n^3 + 6n^2} - n)\\):", o: ["\\(6\\)", "\\(2\\)", "\\(3\\)", "\\(0\\)"], a: 1, e: "\\(\\dfrac{6n^2}{3n^2} = 2\\)." }
+    ]
+  },
+  {
+    title: "Giới hạn của dãy số chứa lũy thừa mũ",
+    src: "SGK Bài 1",
+    key: "U6",
+    core: "Để tính giới hạn dãy số có dạng phân thức chứa lũy thừa \\(a^n, b^n\\), ta **chia cả tử và mẫu cho cơ số có trị tuyệt đối lớn nhất ở mẫu**.",
+    formula: "\\[\\text{Sử dụng tính chất: } |q| < 1 \\implies \\lim\\limits_{n \\to \\infty} q^n = 0.\\]",
+    note: "Chú ý biến đổi lũy thừa trước khi chia: \\(2^{n+1} = 2 \\cdot 2^n\\), \\(3^{n+2} = 9 \\cdot 3^n\\), \\(5^{n-1} = \\dfrac{1}{5} \\cdot 5^n\\).",
+    ex: [
+      ["Ví dụ 1 • Cơ số 3 lớn nhất ở mẫu", "Tính \\(\\lim \\dfrac{2^n + 3^n}{2^n - 3^n}\\): Chia tử mẫu cho \\(3^n\\): \\(\\lim \\dfrac{(\\frac{2}{3})^n + 1}{(\\frac{2}{3})^n - 1} = \\dfrac{0+1}{0-1} = -1\\)."],
+      ["Ví dụ 2 • Tách hệ số số mũ", "Tính \\(\\lim \\dfrac{2 \\cdot 5^n - 3^n}{5^{n+1} + 2^n} = \\lim \\dfrac{2 \\cdot 5^n - 3^n}{5 \\cdot 5^n + 2^n} = \\lim \\dfrac{2 - (\\frac{3}{5})^n}{5 + (\\frac{2}{5})^n} = \\dfrac{2}{5}\\)."],
+      ["Ví dụ 3 • Cơ số tử nhỏ hơn cơ số mẫu", "Tính \\(\\lim \\dfrac{3^n + 4^n}{5^n + 2^n} = \\lim \\dfrac{(\\frac{3}{5})^n + (\\frac{4}{5})^n}{1 + (\\frac{2}{5})^n} = \\dfrac{0+0}{1+0} = 0\\)."],
+      ["Ví dụ 4 • Cơ số tử lớn hơn cơ số mẫu", "\\(\\lim \\dfrac{4^n + 1}{3^n + 2} = +\\infty\\) (vì chia cho \\(3^n\\) tử còn \\((\\frac{4}{3})^n \\to +\\infty\\))."]
+    ],
+    checks: [
+      { q: "Tính \\(\\lim \\dfrac{3^n - 4^n}{3^n + 4^n}\\):", o: ["\\(1\\)", "\\(-1\\)", "\\(0\\)", "\\(\\dfrac{3}{4}\\)"], a: 1, e: "Chia cho \\(4^n\\): \\(\\dfrac{0-1}{0+1} = -1\\)." },
+      { q: "Tính \\(\\lim \\dfrac{3 \\cdot 2^n + 5^n}{5^{n+1} - 2^n}\\):", o: ["\\(1\\)", "\\(\\dfrac{1}{5}\\)", "\\(3\\)", "\\(0\\)"], a: 1, e: "Chia cho \\(5^n\\): \\(\\dfrac{0+1}{5-0} = \\dfrac{1}{5}\\)." },
+      { q: "Giới hạn \\(\\lim \\dfrac{2^n + 7^n}{8^n + 3^n}\\) bằng:", o: ["\\(\\dfrac{7}{8}\\)", "\\(0\\)", "\\(1\\)", "\\(+\\infty\\)"], a: 1, e: "Chia cho \\(8^n\\): tử thành \\(0+0\\), mẫu thành \\(1+0 \\implies 0\\)." },
+      { q: "Tính \\(\\lim \\dfrac{4^{n+1} + 3^n}{2^{2n} + 1}\\):", o: ["\\(4\\)", "\\(1\\)", "\\(0\\)", "\\(+\\infty\\)"], a: 0, e: "Vì \\(2^{2n} = 4^n\\) nên biểu thức là \\(\\dfrac{4 \\cdot 4^n + 3^n}{4^n + 1} \\to \\dfrac{4}{1} = 4\\)." },
+      { q: "Tìm \\(a\\) để \\(\\lim \\dfrac{a \\cdot 3^n + 2^n}{3^{n+1} + 1} = 2\\):", o: ["\\(a = 2\\)", "\\(a = 6\\)", "\\(a = 3\\)", "\\(a = 1\\)"], a: 1, e: "Giới hạn là \\(\\dfrac{a}{3} = 2 \\iff a = 6\\)." }
+    ]
+  },
+  {
+    title: "Tổng của cấp số nhân lùi vô hạn",
+    src: "SGK Bài 1",
+    key: "U7",
+    core: "Cấp số nhân vô hạn \\((u_n)\\) có công bội \\(q\\) thỏa mãn \\(|q| < 1\\) được gọi là cấp số nhân lùi vô hạn. Tổng của tất cả các số hạng của nó được tính theo công thức:",
+    formula: "\\[S = u_1 + u_2 + u_3 + \\dots + u_n + \\dots = \\lim\\limits_{n \\to \\infty} S_n = \\frac{u_1}{1 - q}\\qquad (|q| < 1).\\]",
+    note: "Ứng dụng quan trọng: Chuyển số thập phân vô hạn tuần hoàn sang phân số tối giản. Ví dụ: \\(0{,}333\\dots = 0{,}3 + 0{,}03 + 0{,}003 + \\dots = \\dfrac{0{,}3}{1-0{,}1} = \\dfrac{1}{3}\\).",
+    ex: [
+      ["Ví dụ 1 • Tính tổng cấp số nhân lùi", "Tính \\(S = 1 + \\dfrac{1}{3} + \\dfrac{1}{9} + \\dots + \\dfrac{1}{3^n} + \\dots\\): Ta có \\(u_1 = 1, q = \\dfrac{1}{3} \\implies S = \\dfrac{1}{1 - \\frac{1}{3}} = \\dfrac{3}{2}\\)."],
+      ["Ví dụ 2 • Dãy có dấu đan xen", "Tính \\(S = 1 - \\dfrac{1}{2} + \\dfrac{1}{4} - \\dfrac{1}{8} + \\dots\\): Ta có \\(u_1 = 1, q = -\\dfrac{1}{2} \\implies S = \\dfrac{1}{1 - (-\\frac{1}{2})} = \\dfrac{2}{3}\\)."],
+      ["Ví dụ 3 • Chuyển số thập phân tuần hoàn", "Biểu diễn \\(0{,(6)} = 0{,}666\\dots\\) dưới dạng phân số: \\(u_1 = 0{,}6; q = 0{,}1 \\implies S = \\dfrac{0{,}6}{1-0{,}1} = \\dfrac{0{,}6}{0{,}9} = \\dfrac{2}{3}\\)."],
+      ["Ví dụ 4 • Bài toán hình học vô hạn", "Cho hình vuông cạnh 1. Nối trung điểm các cạnh tạo thành hình vuông thứ 2, cứ thế tiếp diễn. Tổng diện tích của tất cả các hình vuông là: \\(S = 1 + \\dfrac{1}{2} + \\dfrac{1}{4} + \\dots = \\dfrac{1}{1-0{,}5} = 2\\)."]
+    ],
+    checks: [
+      { q: "Tính tổng \\(S = 1 + \\dfrac{1}{4} + \\dfrac{1}{16} + \\dots + \\dfrac{1}{4^n} + \\dots\\):", o: ["\\(\\dfrac{4}{3}\\)", "\\(\\dfrac{3}{4}\\)", "\\(2\\)", "\\(\\dfrac{5}{4}\\)"], a: 0, e: "\\(S = \\dfrac{1}{1 - \\frac{1}{4}} = \\dfrac{4}{3}\\)." },
+      { q: "Tính tổng \\(S = 6 + 2 + \\dfrac{2}{3} + \\dfrac{2}{9} + \\dots\\):", o: ["\\(8\\)", "\\(9\\)", "\\(12\\)", "\\(\\dfrac{27}{2}\\)"], a: 1, e: "\\(u_1 = 6, q = \\dfrac{1}{3} \\implies S = \\dfrac{6}{1 - \\frac{1}{3}} = 9\\)." },
+      { q: "Số thập phân vô hạn tuần hoàn \\(0{,(18)} = 0{,}181818\\dots\\) bằng phân số nào?", o: ["\\(\\dfrac{18}{100}\\)", "\\(\\dfrac{2}{11}\\)", "\\(\\dfrac{1}{18}\\)", "\\(\\dfrac{9}{50}\\)"], a: 1, e: "\\(S = \\dfrac{0{,}18}{1 - 0{,}01} = \\dfrac{18}{99} = \\dfrac{2}{11}\\)." },
+      { q: "Tổng \\(S = 2 - 1 + \\dfrac{1}{2} - \\dfrac{1}{4} + \\dots\\) bằng:", o: ["\\(\\dfrac{4}{3}\\)", "\\(1\\)", "\\(2\\)", "\\(\\dfrac{2}{3}\\)"], a: 0, e: "\\(u_1 = 2, q = -\\dfrac{1}{2} \\implies S = \\dfrac{2}{1 - (-\\frac{1}{2})} = \\dfrac{4}{3}\\)." },
+      { q: "Một cấp số nhân lùi vô hạn có \\(u_1 = 3\\) và tổng \\(S = 12\\). Công bội \\(q\\) bằng:", o: ["\\(\\dfrac{1}{4}\\)", "\\(\\dfrac{3}{4}\\)", "\\(\\dfrac{1}{2}\\)", "\\(-\\dfrac{1}{4}\\)"], a: 1, e: "\\(\\dfrac{3}{1-q} = 12 \\iff 1-q = \\dfrac{1}{4} \\iff q = \\dfrac{3}{4}\\)." }
+    ]
+  },
+  {
+    title: "Giới hạn vô cực và quy tắc tìm giới hạn vô cực",
+    src: "SGK Bài 1",
+    key: "U8",
+    core: "Ta nói dãy số \\((u_n)\\) có giới hạn là \\(+\\infty\\) khi \\(n \\to +\\infty\\), ký hiệu \\(\\lim u_n = +\\infty\\), nếu \\(u_n\\) có thể lớn hơn mọi số dương tùy ý kể từ một số hạng nào đó trở đi. Tương tự, \\(\\lim u_n = -\\infty \\iff \\lim (-u_n) = +\\infty\\).",
+    formula: "\\[\\lim n^k = +\\infty\\ (k > 0),\\qquad \\lim q^n = +\\infty\\ (q > 1),\\qquad \\lim u_n = \\pm\\infty \\implies \\lim \\frac{1}{u_n} = 0.\\]",
+    note: "Quy tắc tích \\(\\lim(u_n v_n)\\) và quy tắc thương \\(\\lim \\dfrac{u_n}{v_n}\\): Cần xác định dấu của tử và dấu của mẫu khi tiến về 0.",
+    ex: [
+      ["Ví dụ 1 • Đặt nhân tử bậc cao nhất", "Tính \\(\\lim (n^3 - 2n^2 + 5) = \\lim n^3 \\left(1 - \\dfrac{2}{n} + \\dfrac{5}{n^3}\\right) = +\\infty \\cdot (1) = +\\infty\\)."],
+      ["Ví dụ 2 • Giới hạn âm vô cực", "Tính \\(\\lim (3n - 2n^2) = \\lim n^2 \\left(\\dfrac{3}{n} - 2\\right) = +\\infty \\cdot (-2) = -\\infty\\)."],
+      ["Ví dụ 3 • Quy tắc chia cho 0", "Tính \\(\\lim \\dfrac{2n^2 + 1}{n - 3} = \\lim \\dfrac{2n + \\frac{1}{n}}{1 - \\frac{3}{n}} = +\\infty\\)."],
+      ["Ví dụ 4 • Phép toán vô cực với hằng số", "Nếu \\(\\lim u_n = +\\infty\\) và \\(\\lim v_n = a > 0\\) thì \\(\\lim (u_n v_n) = +\\infty\\). Nếu \\(a < 0\\) thì \\(\\lim (u_n v_n) = -\\infty\\)."]
+    ],
+    checks: [
+      { q: "Giới hạn \\(\\lim (2n^3 - 5n + 1)\\) bằng:", o: ["\\(2\\)", "\\(0\\)", "\\(+\\infty\\)", "\\(-\\infty\\)"], a: 2, e: "Bậc cao nhất là \\(2n^3 \\to +\\infty\\)." },
+      { q: "Giới hạn \\(\\lim (100n - n^2)\\) bằng:", o: ["\\(100\\)", "\\(+\\infty\\)", "\\(-\\infty\\)", "\\(0\\)"], a: 2, e: "Bậc cao nhất là \\(-n^2 \\to -\\infty\\)." },
+      { q: "Tính \\(\\lim \\dfrac{n^3 + 1}{2n^2 - 3}\\):", o: ["\\(0\\)", "\\(\\dfrac{1}{2}\\)", "\\(+\\infty\\)", "\\(-\\infty\\)"], a: 2, e: "Bậc tử (3) lớn hơn bậc mẫu (2) và các hệ số dương nên giới hạn là \\(+\\infty\\)." },
+      { q: "Nếu \\(\\lim u_n = -3\\) và \\(\\lim v_n = +\\infty\\) thì \\(\\lim (u_n v_n)\\) bằng:", o: ["\\(0\\)", "\\(-3\\)", "\\(+\\infty\\)", "\\(-\\infty\\)"], a: 3, e: "Số âm nhân \\(+\\infty\\) ra \\(-\\infty\\)." },
+      { q: "Khẳng định nào sau đây là SAI?", o: ["\\(\\lim 3^n = +\\infty\\)", "\\(\\lim \\left(\\dfrac{1}{2}\\right)^n = 0\\)", "\\(\\lim (-2)^n = -\\infty\\)", "\\(\\lim \\sqrt{n} = +\\infty\\)"], a: 2, e: "Dãy \\((-2)^n\\) không có giới hạn vì đan dấu và có độ lớn tăng vô hạn." }
+    ]
+  }
+];
+
+const PRACTICE = [
+  ["Tính giới hạn \\(\\lim \\dfrac{4n + 3}{2n - 1}\\):", ["\\(2\\)", "\\(4\\)", "\\(3\\)", "\\(0\\)"], 0, "Chia cả tử và mẫu cho \\(n\\): \\(\\dfrac{4}{2} = 2\\)."],
+  ["Giới hạn \\(\\lim \\dfrac{3n^2 - 2n + 1}{n^2 + 5}\\) bằng:", ["\\(3\\)", "\\(1\\)", "\\(0\\)", "\\(+\\infty\\)"], 0, "Tử và mẫu cùng bậc 2: tỉ số \\(\\dfrac{3}{1} = 3\\)."],
+  ["Tính \\(\\lim \\dfrac{2n + 5}{3n^2 - 1}\\):", ["\\(\\dfrac{2}{3}\\)", "\\(0\\)", "\\(5\\)", "\\(+\\infty\\)"], 1, "Bậc tử nhỏ hơn bậc mẫu nên giới hạn bằng 0."],
+  ["Tính \\(\\lim (\\sqrt{n^2 + 6n} - n)\\):", ["\\(6\\)", "\\(3\\)", "\\(0\\)", "\\(+\\infty\\)"], 1, "Nhân liên hợp: \\(\\dfrac{6n}{\\sqrt{n^2+6n}+n} \\to \\dfrac{6}{1+1} = 3\\)."],
+  ["Giới hạn \\(\\lim \\dfrac{3 \\cdot 2^n + 4^n}{4^{n+1} - 2^n}\\) bằng:", ["\\(1\\)", "\\(\\dfrac{1}{4}\\)", "\\(4\\)", "\\(0\\)"], 1, "Chia cho \\(4^n\\): \\(\\dfrac{0+1}{4-0} = \\dfrac{1}{4}\\)."],
+  ["Tính tổng của cấp số nhân lùi vô hạn \\(S = 1 + \\dfrac{1}{5} + \\dfrac{1}{25} + \\dots + \\dfrac{1}{5^n} + \\dots\\):", ["\\(\\dfrac{5}{4}\\)", "\\(\\dfrac{4}{5}\\)", "\\(\\dfrac{6}{5}\\)", "\\(2\\)"], 0, "\\(S = \\dfrac{1}{1 - \\frac{1}{5}} = \\dfrac{5}{4}\\)."],
+  ["Biểu diễn số thập phân vô hạn tuần hoàn \\(0{,(7)} = 0{,}777\\dots\\) dưới dạng phân số tối giản:", ["\\(\\dfrac{7}{10}\\)", "\\(\\dfrac{7}{9}\\)", "\\(\\dfrac{77}{100}\\)", "\\(\\dfrac{7}{99}\\)"], 1, "\\(S = \\dfrac{0{,}7}{1 - 0{,}1} = \\dfrac{7}{9}\\)."],
+  ["Tính \\(\\lim (3n^3 - 5n^2 + 2)\\):", ["\\(3\\)", "\\(0\\)", "\\(+\\infty\\)", "\\(-\\infty\\)"], 2, "Bậc cao nhất là \\(3n^3 \\to +\\infty\\)."],
+  ["Cho \\(\\lim u_n = -2\\) và \\(\\lim v_n = 5\\). Tính \\(\\lim \\dfrac{u_n^2 + v_n}{u_n + v_n}\\):", ["\\(3\\)", "\\(1\\)", "\\(-3\\)", "\\(9\\)"], 0, "\\(\\dfrac{(-2)^2 + 5}{-2 + 5} = \\dfrac{4+5}{3} = \\dfrac{9}{3} = 3\\)."],
+  ["Tìm giá trị của tham số \\(a\\) để \\(\\lim \\dfrac{an^2 + 2n}{3n^2 - 1} = 2\\):", ["\\(a = 2\\)", "\\(a = 6\\)", "\\(a = 3\\)", "\\(a = 1\\)"], 1, "\\(\\dfrac{a}{3} = 2 \\iff a = 6\\)."],
+  ["Tính \\(\\lim \\dfrac{\\sqrt{4n^2 + 1} - n}{n + 2}\\):", ["\\(1\\)", "\\(2\\)", "\\(3\\)", "\\(0\\)"], 0, "Đưa \\(n\\) ra ngoài: \\(\\dfrac{\\sqrt{4} - 1}{1} = \\dfrac{2-1}{1} = 1\\)."],
+  ["Một quả bóng được thả rơi từ độ cao 10 m. Sau mỗi lần chạm đất, bóng nảy lên độ cao bằng 1/2 độ cao trước đó. Tổng quãng đường bóng di chuyển từ lúc thả đến khi dừng hẳn là:", ["\\(20\\text{ m}\\)", "\\(30\\text{ m}\\)", "\\(40\\text{ m}\\)", "\\(25\\text{ m}\\)"], 1, "Rơi ban đầu 10m. Các lần nảy lên và rơi xuống: \\(2 \\cdot \\left(5 + \\dfrac{5}{2} + \\dots\\) = 2 \\cdot \\dfrac{5}{1-0{,}5} = 20\\text{ m}\\). Tổng quãng đường: \\(10 + 20 = 30\\text{ m}\\)."]
+];
+
+const QUIZ_MC = [
+  ["Tính giá trị của \\(\\lim \\dfrac{5n - 2}{n + 3}\\):", ["\\(5\\)", "\\(-2\\)", "\\(\\dfrac{5}{3}\\)", "\\(0\\)"], 0, "\\(\\lim = 5\\).", "TH"],
+  ["Giới hạn \\(\\lim \\dfrac{2n^2 + 1}{3n^2 - 4n}\\) bằng:", ["\\(\\dfrac{2}{3}\\)", "\\(2\\)", "\\(0\\)", "\\(+\\infty\\)"], 0, "Tỉ số bậc cao nhất \\(\\dfrac{2}{3}\\).", "TH"],
+  ["Tính \\(\\lim \\dfrac{3n + 1}{n^2 + 2}\\):", ["\\(3\\)", "\\(0\\)", "\\(1\\)", "\\(+\\infty\\)"], 1, "Bậc tử nhỏ hơn bậc mẫu \\(\\implies 0\\).", "TH"],
+  ["Tính \\(\\lim (\\sqrt{n^2 + 2n} - n)\\):", ["\\(1\\)", "\\(2\\)", "\\(0\\)", "\\(+\\infty\\)"], 0, "\\(\\dfrac{2n}{\\sqrt{n^2+2n}+n} \\to 1\\).", "TH"],
+  ["Giới hạn \\(\\lim \\dfrac{2^n + 5^n}{5^{n+1} - 3^n}\\) bằng:", ["\\(1\\)", "\\(\\dfrac{1}{5}\\)", "\\(5\\)", "\\(0\\)"], 1, "Chia cho \\(5^n \\implies \\dfrac{1}{5}\\).", "TH"],
+  ["Tính tổng cấp số nhân lùi vô hạn \\(S = 2 + 1 + \\dfrac{1}{2} + \\dfrac{1}{4} + \\dots\\):", ["\\(3\\)", "\\(4\\)", "\\(+\\infty\\)", "\\(\\dfrac{7}{2}\\)"], 1, "\\(S = \\dfrac{2}{1 - 0{,}5} = 4\\).", "TH"],
+  ["Biểu diễn số thập phân tuần hoàn \\(0{,(4)} = 0{,}444\\dots\\) dưới dạng phân số:", ["\\(\\dfrac{4}{10}\\)", "\\(\\dfrac{4}{9}\\)", "\\(\\dfrac{2}{5}\\)", "\\(\\dfrac{4}{99}\\)"], 1, "\\(\\dfrac{0{,}4}{1-0{,}1} = \\dfrac{4}{9}\\).", "TH"],
+  ["Giới hạn \\(\\lim (-2n^3 + 4n - 1)\\) bằng:", ["\\(-2\\)", "\\(+\\infty\\)", "\\(-\\infty\\)", "\\(0\\)"], 2, "Bậc cao nhất là \\(-2n^3 \\to -\\infty\\).", "TH"],
+  ["Cho \\(\\lim u_n = 3, \\lim v_n = -1\\). Giá trị \\(\\lim (2u_n - 3v_n)\\) bằng:", ["\\(9\\)", "\\(3\\)", "\\(5\\)", "\\(-9\\)"], 0, "\\(2(3) - 3(-1) = 6 + 3 = 9\\).", "TH"],
+  ["Tính \\(\\lim (\\sqrt{4n^2 + 4n} - 2n)\\):", ["\\(1\\)", "\\(2\\)", "\\(4\\)", "\\(0\\)"], 0, "\\(\\dfrac{4n}{\\sqrt{4n^2+4n}+2n} \\to \\dfrac{4}{2+2} = 1\\).", "VD"],
+  ["Tìm \\(a\\) để \\(\\lim \\dfrac{an^2 - 3n}{2n^2 + 5} = 4\\):", ["\\(a = 4\\)", "\\(a = 8\\)", "\\(a = 2\\)", "\\(a = 6\\)"], 1, "\\(\\dfrac{a}{2} = 4 \\iff a = 8\\).", "VD"],
+  ["Một hình vuông cạnh \\(a\\). Người ta nối trung điểm các cạnh để tạo hình vuông thứ hai, tiếp tục như vậy vô hạn lần. Tổng chu vi của tất cả các hình vuông đó là:", ["\\(4a(2 + \\sqrt{2})\\)", "\\(4a(1 + \\sqrt{2})\\)", "\\(8a\\)", "\\(4a\\sqrt{2}\\)"], 0, "Cạnh các hình vuông lập thành CSN với \\(c_1 = a, q = \\dfrac{\\sqrt{2}}{2}\\). Tổng chu vi: \\(P = \\dfrac{4a}{1 - \\frac{\\sqrt{2}}{2}} = 4a(2+\\sqrt{2})\\).", "VD"]
+];
+
+const QUIZ_TF = [
+  {
+    stem: "Cho dãy số \\((u_n)\\) và các định lý về giới hạn hữu hạn.",
+    level: "TH",
+    s: [
+      ["Nếu \\(\\lim u_n = a\\) thì \\(\\lim |u_n| = |a|\\).", true, "Đúng theo tính chất giá trị tuyệt đối."],
+      ["Nếu \\(\\lim |u_n| = 0\\) thì \\(\\lim u_n = 0\\).", true, "Đúng."],
+      ["Nếu \\(\\lim u_n = a\\) và \\(\\lim v_n = b\\) thì \\(\\lim \\dfrac{u_n}{v_n} = \\dfrac{a}{b}\\) với mọi \\(b\\).", false, "Sai; bắt buộc điều kiện \\(b \\ne 0\\)."],
+      ["Dãy số không đổi \\(u_n = c\\) luôn có giới hạn bằng chính \\(c\\).", true, "Đúng."]
+    ]
+  },
+  {
+    stem: "Xét các giới hạn dãy số chứa lũy thừa và căn thức.",
+    level: "TH",
+    s: [
+      ["\\(\\lim \\dfrac{1}{n^2} = 0\\).", true, "Đúng vì \\(k = 2 > 0\\)."],
+      ["\\(\\lim \\left(\\dfrac{4}{3}\\right)^n = 0\\).", false, "Sai; cơ số \\(q = 4/3 > 1\\) nên tiến ra \\(+\\infty\\)."],
+      ["\\(\\lim (\\sqrt{n+1} - \\sqrt{n}) = 0\\).", true, "Đúng sau khi nhân liên hợp."],
+      ["\\(\\lim \\dfrac{\\sin n}{n} = 1\\).", false, "Sai; \\(\\lim \\dfrac{\\sin n}{n} = 0\\) theo định lý kẹp."]
+    ]
+  },
+  {
+    stem: "Cho cấp số nhân vô hạn \\((u_n)\\) có công bội \\(q\\).",
+    level: "VD",
+    s: [
+      ["Cấp số nhân lùi vô hạn có điều kiện bắt buộc là \\(|q| < 1\\).", true, "Đúng."],
+      ["Tổng cấp số nhân lùi vô hạn luôn được tính bởi công thức \\(S = \\dfrac{u_1}{1 - q}\\).", true, "Đúng."],
+      ["Số \\(0{,(9)} = 0{,}999\\dots\\) có giá trị đúng bằng 1.", true, "Đúng: \\(S = \\dfrac{0{,}9}{1-0{,}1} = 1\\)."],
+      ["Tổng \\(1 + 2 + 4 + 8 + \\dots = -1\\) theo công thức trên.", false, "Sai; vì \\(q = 2 > 1\\) nên dãy phân kỳ, không áp dụng công thức."]
+    ]
+  },
+  {
+    stem: "Một bể chứa 1.000 lít nước tinh khiết. Mỗi phút người ta rút ra 10% lượng nước trong bể rồi châm thêm 20 lít dung dịch muối nồng độ 50g/lít.",
+    level: "VD",
+    s: [
+      ["Lượng nước trong bể sau một thời gian dài sẽ hội tụ về một dung tích không đổi.", true, "Đúng vì lượng rút ra và thêm vào đạt trạng thái cân bằng."],
+      ["Lượng muối trong bể sau mỗi phút tạo thành một dãy số truy hồi.", true, "Đúng: \\(M_{n+1} = 0{,}9 M_n + 1000\\)."],
+      ["Sau thời gian rất dài, nồng độ muối trong bể tiến đến một giới hạn hữu hạn.", true, "Đúng."],
+      ["Nồng độ muối cuối cùng trong bể bằng 0.", false, "Sai; nồng độ muối hội tụ về giá trị của dung dịch châm thêm."]
+    ]
+  }
+];
+
+const QUIZ_SA = [
+  {
+    q: "Tính giới hạn \\(\\lim \\dfrac{6n^2 - n + 1}{2n^2 + 3}\\). Nhập kết quả dưới dạng số nguyên.",
+    a: 3,
+    tol: 1e-6,
+    e: "\\(\\lim = \\dfrac{6}{2} = 3\\).",
+    level: "TH"
+  },
+  {
+    q: "Tính giới hạn \\(\\lim (\\sqrt{n^2 + 8n} - n)\\).",
+    a: 4,
+    tol: 1e-6,
+    e: "\\(\\dfrac{8n}{\\sqrt{n^2+8n}+n} \\to \\dfrac{8}{1+1} = 4\\).",
+    level: "TH"
+  },
+  {
+    q: "Tính tổng cấp số nhân lùi vô hạn \\(S = 3 + 1 + \\dfrac{1}{3} + \\dfrac{1}{9} + \\dots\\). Nhập kết quả dưới dạng số thập phân.",
+    a: 4.5,
+    tol: 1e-6,
+    e: "\\(S = \\dfrac{3}{1 - 1/3} = \\dfrac{3}{2/3} = 4{,}5\\).",
+    level: "TH"
+  },
+  {
+    q: "Tính \\(\\lim \\dfrac{5 \\cdot 3^n - 2^n}{3^{n+1} + 2^{n+1}}\\). Nhập kết quả làm tròn đến 2 chữ số thập phân (dưới dạng phân số là \\(5/3\\)).",
+    a: 1.67,
+    tol: 0.02,
+    e: "\\(\\dfrac{5}{3} \\approx 1{,}67\\).",
+    level: "TH"
+  },
+  {
+    q: "Tìm tham số \\(a\\) để \\(\\lim \\dfrac{a n^3 + 2n}{4n^3 - 1} = 2\\).",
+    a: 8,
+    tol: 1e-6,
+    e: "\\(\\dfrac{a}{4} = 2 \\iff a = 8\\).",
+    level: "VD"
+  },
+  {
+    q: "Một quả bóng rơi từ độ cao 16 m, mỗi lần nảy lên bằng 3/4 độ cao trước. Tính tổng quãng đường (mét) bóng di chuyển đến khi dừng lại.",
+    a: 112,
+    tol: 1e-6,
+    e: "Quãng đường: \\(16 + 2 \\cdot \\dfrac{16 \\cdot 3/4}{1 - 3/4} = 16 + 2 \\cdot 48 = 112\\text{ m}\\).",
+    level: "VD"
+  }
+];
+
+const STORAGE = {
+  profile: "pqc_t11_c5_b01_profile",
+  warm: "pqc_t11_c5_b01_warm",
+  units: "pqc_t11_c5_b01_units",
+  practice: "pqc_t11_c5_b01_practice",
+  quiz: "pqc_t11_c5_b01_quiz"
+};
+
+/* ==================== MATHJAX RENDER HELPER (MASTER TEMPLATE V4) ==================== */
+let mathTypesetPromise = Promise.resolve();
+function typeset(el){
+  if(window.MathJax && MathJax.typesetPromise){
+    mathTypesetPromise = mathTypesetPromise
+      .then(() => MathJax.typesetPromise(el ? [el] : undefined))
+      .then(() => { if(typeof fitMath === 'function') fitMath(); })
+      .catch(err => console.warn('MathJax error:', err));
+  } else if (window.MathJax && MathJax.typeset) {
+    try { MathJax.typeset(el ? [el] : undefined); } catch(e){}
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+/* ==================== NAVIGATION & INTERACTION ==================== */
+function goTab(id){
+  if(!id) return;
+  const cleanId = id.replace(/^tab-/, '');
+
+  // 1. Update Tabs navigation
+  document.querySelectorAll('.tabs button, #tabs button').forEach(b => {
+    const tabKey = (b.dataset.tab || '').replace(/^tab-/, '');
+    b.classList.toggle('active', tabKey === cleanId);
+  });
+
+  // 2. Update Sections
+  document.querySelectorAll('.section, .tab-content').forEach(s => {
+    const sId = (s.id || '').replace(/^tab-/, '');
+    const isTarget = (sId === cleanId);
+    s.style.display = isTarget ? 'block' : 'none';
+    s.classList.toggle('active', isTarget);
+    s.classList.toggle('hidden', !isTarget);
+  });
+
+  // 3. Update Sidebar TOC
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + cleanId) || document.getElementById('toc_tab-' + cleanId);
+  if(activeToc) activeToc.classList.add('active');
+
+  // 4. Callbacks
+  if(cleanId === 'learn'){
+    if(typeof updateLab === 'function') setTimeout(updateLab, 40);
+    if(typeof updateMathLab === 'function') setTimeout(updateMathLab, 40);
+  }
+  if(cleanId === 'summary'){
+    if(typeof renderSummary === 'function') renderSummary();
+    if(typeof updateSummary === 'function') updateSummary();
+  }
+
+  // 5. Responsive smooth scroll
+  if(window.innerWidth <= 1024){
+    const mainEl = document.querySelector('.sticky-hero-nav') || document.querySelector('.main') || document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    if(mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 6. Typeset MathJax
+  setTimeout(() => {
+    const targetSection = document.getElementById(cleanId) || document.getElementById('tab-' + cleanId);
+    typeset(targetSection);
+  }, 40);
+}
+
+// Global aliases for compatibility
+window.goTab = goTab;
+window.switchTab = goTab;
+
+// Global Delegated Radio/Checkbox state synchronizer
+document.addEventListener('change', function(e) {
+  if (e.target && (e.target.type === 'radio' || e.target.type === 'checkbox') && e.target.name) {
+    var groupName = e.target.name;
+    document.querySelectorAll('input[name="' + groupName + '"]').forEach(function(r) {
+      var opt = r.closest('.option, .tf-pill, .tf-choices label, .tf-row label, .opt-item');
+      if (opt) {
+        opt.classList.toggle('selected', r.checked);
+        if (r.value === '1') opt.classList.toggle('tf-true', r.checked);
+        if (r.value === '0') opt.classList.toggle('tf-false', r.checked);
+      }
+    });
+  }
+});
+
+function filterQuiz(part){
+  document.querySelectorAll('.quiz-subnav .btn-compact').forEach(b => {
+    b.classList.remove('active', 'primary');
+    b.classList.add('secondary');
+  });
+  const targetBtn = document.getElementById(part === 'all' ? 'btnQzAll' : (part === 'p1' ? 'btnQzP1' : (part === 'p2' ? 'btnQzP2' : 'btnQzP3')));
+  if(targetBtn){
+    targetBtn.classList.remove('secondary');
+    targetBtn.classList.add('primary', 'active');
+  }
+
+  const p1 = document.getElementById('quizP1Sec') || document.getElementById('quizPart1Wrap') || document.getElementById('quizPart1List') || document.getElementById('quizP1Box');
+  const p2 = document.getElementById('quizP2Sec') || document.getElementById('quizPart2Wrap') || document.getElementById('quizPart2List') || document.getElementById('quizP2Box');
+  const p3 = document.getElementById('quizP3Sec') || document.getElementById('quizPart3Wrap') || document.getElementById('quizPart3List') || document.getElementById('quizP3Box');
+  if(!p1 || !p2 || !p3) return;
+
+  const el1 = p1.closest('#quizP1Sec') || (p1.id === 'quizP1Sec' ? p1 : p1.closest('.card') || p1);
+  const el2 = p2.closest('#quizP2Sec') || (p2.id === 'quizP2Sec' ? p2 : p2.closest('.card') || p2);
+  const el3 = p3.closest('#quizP3Sec') || (p3.id === 'quizP3Sec' ? p3 : p3.closest('.card') || p3);
+
+  if(part === 'all'){
+    el1.style.display = 'block';
+    el2.style.display = 'block';
+    el3.style.display = 'block';
+  } else if(part === 'p1'){
+    el1.style.display = 'block';
+    el2.style.display = 'none';
+    el3.style.display = 'none';
+    el1.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p2'){
+    el1.style.display = 'none';
+    el2.style.display = 'block';
+    el3.style.display = 'none';
+    el2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else if(part === 'p3'){
+    el1.style.display = 'none';
+    el2.style.display = 'none';
+    el3.style.display = 'block';
+    el3.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  typeset(document.getElementById('quiz') || document.getElementById('tab-quiz'));
+}
+
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+
+function getProfile(){try{return JSON.parse(localStorage.getItem(STORAGE.profile)||'null')}catch{return null}}
+function saveProfile(){
+  const name=studentName.value.trim(),cls=studentClass.value.trim(),code=studentCode.value.trim();
+  if(!name){profileMsg.innerHTML='<span class="qa-fail">Vui lòng nhập họ và tên.</span>';return}
+  const p={name,cls,code,updated:Date.now()};
+  localStorage.setItem(STORAGE.profile,JSON.stringify(p));
+  applyProfile();
+  profileMsg.innerHTML='<span class="qa-pass">✓ Đã lưu đúng hồ sơ người học.</span>';
+  updateProgress();
+  renderSidebar();
+}
+function applyProfile(){
+  const p=getProfile();
+  if(p){
+    studentName.value=p.name||'';
+    studentClass.value=p.cls||'';
+    studentCode.value=p.code||'';
+    studentBar.classList.remove('hidden');
+    studentNameBar.textContent=p.name;
+    studentClassBar.textContent=p.cls?`(${p.cls})`:'';
+  }else{
+    studentBar.classList.add('hidden');
+  }
+}
+function changeStudent(){
+  studentName.focus();
+  goTab('start');
+}
+
+function drawLabGraph(){
+  const canvas = document.getElementById('labCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const type = parseInt(document.getElementById('labSeq').value);
+  const maxN = parseInt(document.getElementById('labN').value);
+  
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  
+  // Background grid
+  ctx.fillStyle = "#051322";
+  ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = "#143048";
+  ctx.lineWidth = 1;
+  for(let x=40; x<W; x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for(let y=20; y<H; y+=30){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+  
+  // Axes
+  ctx.strokeStyle = "#386588";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(40, H-25); ctx.lineTo(W-10, H-25); ctx.stroke(); // Ox
+  ctx.beginPath(); ctx.moveTo(40, 10); ctx.lineTo(40, H-25); ctx.stroke(); // Oy
+  
+  let f, L, isInf = false, titleL = "";
+  if(type === 1){ f = n => (2*n + 1)/(n + 3); L = 2; titleL = "L = 2"; }
+  else if(type === 2){ f = n => Math.pow(0.5, n); L = 0; titleL = "L = 0"; }
+  else if(type === 3){ f = n => (n%2===0?1:-1)/n; L = 0; titleL = "L = 0"; }
+  else if(type === 4){ f = n => (3*n*n - 1)/(n*n + 2); L = 3; titleL = "L = 3"; }
+  else if(type === 5){ f = n => (n*n + 1)/(2*n); L = null; isInf = true; titleL = "+∞"; }
+  
+  // Asymptote line
+  if(!isInf && L !== null){
+    const yPix = (H - 25) - (L * 45);
+    ctx.strokeStyle = "#ffd45b";
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(40, yPix); ctx.lineTo(W-10, yPix); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#ffd45b";
+    ctx.font = "bold 11px sans-serif";
+    ctx.fillText("Tiệm cận L = " + L, W - 110, yPix - 5);
+  }
+  
+  // Plot sequence points
+  const pts = [];
+  for(let n=1; n<=maxN; n++){
+    const val = f(n);
+    const xPix = 40 + (n / 50) * (W - 60);
+    const yPix = (H - 25) - (val * (isInf ? 6 : 45));
+    pts.push({n, val, xPix, yPix});
+  }
+  
+  // Draw connecting trail
+  ctx.strokeStyle = "rgba(85,230,255,0.4)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  pts.forEach((p, i) => { if(i===0) ctx.moveTo(p.xPix, p.yPix); else ctx.lineTo(p.xPix, p.yPix); });
+  ctx.stroke();
+  
+  // Draw point dots
+  pts.forEach((p, i) => {
+    ctx.fillStyle = (i === pts.length-1) ? "#ffd45b" : "#55e6ff";
+    ctx.beginPath();
+    ctx.arc(p.xPix, p.yPix, (i === pts.length-1)? 5 : 3, 0, Math.PI*2);
+    ctx.fill();
+  });
+  
+  const last = pts[pts.length-1];
+  const diffStr = (!isInf) ? ` • Sai số: |u_{${maxN}} - ${L}| = ${Math.abs(last.val - L).toFixed(5)}` : "";
+  document.getElementById('labResult').innerHTML = `Tại n = ${maxN}: <span style="color:#ffd45b">u_{${maxN}} = ${last.val.toFixed(5)}</span> ➔ Giới hạn: <b style="color:#55e6ff">${titleL}</b>${diffStr}`;
+}
+
+function renderWarmup(){
+  const box=document.getElementById('warmupBox');
+  let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE.warm)||'{}')}catch{}
+  box.innerHTML=WARMUPS.map((w,i)=>`
+    <div class="card warm-card">
+      <div class="label">TÌNH HUỐNG ${i+1} • ${w.t}</div>
+      <p><b>${w.q}</b></p>
+      <div>${w.o.map((opt,j)=>`
+        <label class="option" id="wopt_${i}_${j}">
+          <input type="radio" name="w_${i}" value="${j}" ${saved[i]===j?'checked':''}>
+          <span class="letter">${String.fromCharCode(65+j)}</span>
+          <span class="text">${opt}</span>
+        </label>
+      `).join('')}</div>
+      <div id="w_exp_${i}" class="callout ok hidden">${w.e}</div>
+    </div>
+  `).join('');
+  typeset(box);
+}
+function saveWarmup(){
+  const data={};
+  WARMUPS.forEach((_,i)=>{
+    const el=document.querySelector(`input[name="w_${i}"]:checked`);
+    if(el) data[i]=parseInt(el.value);
+  });
+  localStorage.setItem(STORAGE.warm,JSON.stringify(data));
+  warmupMsg.innerHTML='<span class="qa-pass">✓ Đã lưu lựa chọn khởi động. Bạn có thể xem đối chiếu sau khi học xong.</span>';
+  updateProgress();
+  renderSidebar();
+}
+function reviewWarmup(){
+  WARMUPS.forEach((w,i)=>{
+    const exp=document.getElementById(`w_exp_${i}`);
+    if(exp) exp.classList.remove('hidden');
+    w.o.forEach((_,j)=>{
+      const optEl=document.getElementById(`wopt_${i}_${j}`);
+      if(optEl){
+        optEl.classList.remove('correct','wrong');
+        if(j===w.a) optEl.classList.add('correct');
+      }
+    });
+  });
+  typeset(document.getElementById('warmupBox'));
+}
+
+function renderUnits(){
+  const box=document.getElementById('unitBox');
+  let uSaved={};try{uSaved=JSON.parse(localStorage.getItem(STORAGE.units)||'{}')}catch{}
+  box.innerHTML=UNITS.map((u,i)=>{
+    const res=uSaved[i]||null;
+    const isPassed=res && res.score>=4;
+    return `
+      <div class="card unit-card ${i===0?'open':''}" id="u${i}">
+        <div class="unit-head" onclick="toggleUnit(${i})">
+          <div class="unit-no">${i+1}</div>
+          <div class="title">
+            <b>${u.title}</b>
+            <small>${u.src}</small>
+          </div>
+          <span class="unit-state" id="ustate_${i}">${isPassed?`Đạt ${res.score}/5`:(res?`Đã làm ${res.score}/5`:'Chưa làm')}</span>
+        </div>
+        <div class="unit-body">
+          <p>${u.core}</p>
+          <div class="formula">${u.formula}</div>
+          <div class="callout warn">${u.note}</div>
+          <h4 style="margin:12px 0 6px;color:#7eeeff">VÍ DỤ MINH HỌA CHI TIẾT</h4>
+          <div class="examples">${u.ex.map(e=>`
+            <div class="example">
+              <b>${e[0]}</b>
+              <p>${e[1]}</p>
+            </div>
+          `).join('')}</div>
+          <div class="micro">
+            <h4 style="margin:8px 0;color:var(--gold)">KIỂM TRA NHANH ĐƠN VỊ ${i+1} (5 CÂU)</h4>
+            ${u.checks.map((c,j)=>`
+              <div style="margin:10px 0">
+                <p><b>Câu ${j+1}:</b> ${c.q}</p>
+                <div>${c.o.map((opt,k)=>`
+                  <label class="option" id="uopt_${i}_${j}_${k}">
+                    <input type="radio" name="u_${i}_${j}" value="${k}">
+                    <span class="letter">${String.fromCharCode(65+k)}</span>
+                    <span class="text">${opt}</span>
+                  </label>
+                `).join('')}</div>
+                <div id="uexp_${i}_${j}" class="callout ok hidden">${c.e}</div>
+              </div>
+            `).join('')}
+            <div class="btnrow">
+              <button class="btn primary" onclick="gradeUnit(${i})">Chấm điểm ĐV ${i+1}</button>
+            </div>
+            <div id="umsg_${i}" class="micro-msg"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  typeset(box);
+}
+function toggleUnit(i){
+  const el=document.getElementById(`u${i}`);
+  if(el) el.classList.toggle('open');
+}
+function gradeUnit(i){
+  const u=UNITS[i];
+  let correct=0;
+  u.checks.forEach((c,j)=>{
+    const sel=document.querySelector(`input[name="u_${i}_${j}"]:checked`);
+    const exp=document.getElementById(`uexp_${i}_${j}`);
+    if(exp) exp.classList.remove('hidden');
+    c.o.forEach((_,k)=>{
+      const optEl=document.getElementById(`uopt_${i}_${j}_${k}`);
+      if(optEl){
+        optEl.classList.remove('correct','wrong');
+        if(k===c.a) optEl.classList.add('correct');
+        else if(sel && parseInt(sel.value)===k) optEl.classList.add('wrong');
+      }
+    });
+    if(sel && parseInt(sel.value)===c.a) correct++;
+  });
+  let uSaved={};try{uSaved=JSON.parse(localStorage.getItem(STORAGE.units)||'{}')}catch{}
+  uSaved[i]={score:correct,total:5,time:Date.now()};
+  localStorage.setItem(STORAGE.units,JSON.stringify(uSaved));
+  const st=document.getElementById(`ustate_${i}`);
+  if(st) st.textContent=`Đạt ${correct}/5`;
+  const msg=document.getElementById(`umsg_${i}`);
+  if(msg){
+    msg.innerHTML=correct>=4?`<span class="qa-pass">Xuất sắc! Bạn đạt ${correct}/5 câu. Đã mở khóa ghi nhận hoàn thành.</span>`:`<span class="qa-fail">Bạn đúng ${correct}/5 câu. Cần đạt tối thiểu 4/5 câu để hoàn thành. Hãy xem lại giải thích và thử lại.</span>`;
+  }
+  updateProgress();
+  renderSidebar();
+  typeset(document.getElementById(`u${i}`));
+}
+
+function renderPractice(reset=false){
+  if(reset){ localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML=''; }
+  const box=document.getElementById('practiceBox');
+  let saved={};try{saved=JSON.parse(localStorage.getItem(STORAGE.practice)||'{}')}catch{}
+  box.innerHTML=PRACTICE.map((p,i)=>`
+    <div class="card" style="margin:10px 0">
+      <div class="label">CÂU ${i+1} / 12</div>
+      <p><b>${p[0]}</b></p>
+      <div>${p[1].map((opt,j)=>`
+        <label class="option" id="popt_${i}_${j}">
+          <input type="radio" name="p_${i}" value="${j}" ${saved[i]===j?'checked':''}>
+          <span class="letter">${String.fromCharCode(65+j)}</span>
+          <span class="text">${opt}</span>
+        </label>
+      `).join('')}</div>
+      <div id="pexp_${i}" class="callout ok hidden">${p[3]}</div>
+    </div>
+  `).join('');
+  typeset(box);
+}
+function gradePractice(){
+  let correct=0;
+  const saved={};
+  PRACTICE.forEach((p,i)=>{
+    const sel=document.querySelector(`input[name="p_${i}"]:checked`);
+    const exp=document.getElementById(`pexp_${i}`);
+    if(exp) exp.classList.remove('hidden');
+    if(sel) saved[i]=parseInt(sel.value);
+    p[1].forEach((_,j)=>{
+      const optEl=document.getElementById(`popt_${i}_${j}`);
+      if(optEl){
+        optEl.classList.remove('correct','wrong');
+        if(j===p[2]) optEl.classList.add('correct');
+        else if(sel && parseInt(sel.value)===j) optEl.classList.add('wrong');
+      }
+    });
+    if(sel && parseInt(sel.value)===p[2]) correct++;
+  });
+  localStorage.setItem(STORAGE.practice,JSON.stringify(saved));
+  practiceMsg.innerHTML=`<div class="callout ${correct>=9?'ok':'warn'}"><b>Kết quả Luyện tập: ${correct}/12 câu đúng (${((correct/12)*10).toFixed(1)}/10 điểm).</b><br>${correct>=9?'Rất tốt! Bạn đã nắm vững các dạng toán trọng tâm.':'Hãy xem kỹ lại các câu sai trước khi bước vào bài kiểm tra chính thức.'}</div>`;
+  updateProgress();
+  renderSidebar();
+  typeset(practiceMsg);
+}
+
+function renderQuiz(reset=false){
+  if(reset){ localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML=''; }
+  const box=document.getElementById('quizBox');
+  let qSaved=null;try{qSaved=JSON.parse(localStorage.getItem(STORAGE.quiz)||'null')}catch{}
+  
+  let html = `
+    <div class="quiz-section">
+      <h3>PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (12 CÂU • 3.0 ĐIỂM)</h3>
+      <p class="muted">Mỗi câu đúng được 0.25 điểm.</p>
+      ${QUIZ_MC.map((q,i)=>`
+        <div style="margin:12px 0">
+          <p><b>Câu ${i+1} [${q[4]}]:</b> ${q[0]}</p>
+          <div>${q[1].map((opt,j)=>`
+            <label class="option" id="qmc_opt_${i}_${j}">
+              <input type="radio" name="qmc_${i}" value="${j}" ${qSaved && qSaved.mc[i]===j?'checked':''}>
+              <span class="letter">${String.fromCharCode(65+j)}</span>
+              <span class="text">${opt}</span>
+            </label>
+          `).join('')}</div>
+          <div id="qmcexp_${i}" class="callout ok hidden">${q[3]}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="quiz-section">
+      <h3>PHẦN II: TRẮC NGHIỆM ĐÚNG/SAI (4 CÂU • 4.0 ĐIỂM)</h3>
+      <p class="muted">Trong mỗi ý a, b, c, d của mỗi câu, chọn Đúng hoặc Sai. Thang điểm: 1 ý = 0.1đ; 2 ý = 0.25đ; 3 ý = 0.5đ; 4 ý = 1.0đ.</p>
+      ${QUIZ_TF.map((tf,i)=>`
+        <div style="margin:14px 0;background:#061525;padding:12px;border-radius:12px;border:1px solid #1e415d">
+          <p><b>Câu ${i+1} [${tf.level}]:</b> ${tf.stem}</p>
+          ${tf.s.map((sub,j)=>`
+            <div class="tf-row">
+              <div><b>${String.fromCharCode(97+j)})</b> ${sub[0]}</div>
+              <div class="tf-btns">
+                <button type="button" id="tfbtn_${i}_${j}_t" onclick="setTF(${i},${j},true)" ${qSaved && qSaved.tf[`${i}_${j}`]===true?'class="active"':''}>Đúng</button>
+                <button type="button" id="tfbtn_${i}_${j}_f" onclick="setTF(${i},${j},false)" ${qSaved && qSaved.tf[`${i}_${j}`]===false?'class="active"':''}>Sai</button>
+              </div>
+            </div>
+            <div id="tfexp_${i}_${j}" class="callout ok hidden" style="margin:4px 0 8px;font-size:12px">${sub[2]}</div>
+          `).join('')}
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="quiz-section">
+      <h3>PHẦN III: TRẢ LỜI NGẮN (6 CÂU • 3.0 ĐIỂM)</h3>
+      <p class="muted">Mỗi câu đúng được 0.5 điểm. Nhập kết quả dưới dạng số nguyên hoặc số thập phân.</p>
+      ${QUIZ_SA.map((sa,i)=>`
+        <div style="margin:12px 0">
+          <p><b>Câu ${i+1} [${sa.level}]:</b> ${sa.q}</p>
+          <div style="display:flex;gap:10px;align-items:center">
+            <input class="sa-input" id="sa_${i}" placeholder="Nhập đáp số..." value="${qSaved && qSaved.sa[i]!==undefined?qSaved.sa[i]:''}">
+            <span id="sa_status_${i}" style="font-weight:900"></span>
+          </div>
+          <div id="saexp_${i}" class="callout ok hidden">${sa.e}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  box.innerHTML = html;
+  typeset(box);
+}
+
+const tfUserAnswers = {};
+function setTF(i,j,val){
+  tfUserAnswers[`${i}_${j}`] = val;
+  const btnT = document.getElementById(`tfbtn_${i}_${j}_t`);
+  const btnF = document.getElementById(`tfbtn_${i}_${j}_f`);
+  if(btnT && btnF){
+    btnT.classList.toggle('active', val === true);
+    btnF.classList.toggle('active', val === false);
+  }
+}
+
+function gradeQuiz(){
+  let mcScore = 0;
+  const mcAns = {};
+  QUIZ_MC.forEach((q,i)=>{
+    const sel=document.querySelector(`input[name="qmc_${i}"]:checked`);
+    const exp=document.getElementById(`qmcexp_${i}`);
+    if(exp) exp.classList.remove('hidden');
+    if(sel) mcAns[i]=parseInt(sel.value);
+    q[1].forEach((_,j)=>{
+      const optEl=document.getElementById(`qmc_opt_${i}_${j}`);
+      if(optEl){
+        optEl.classList.remove('correct','wrong');
+        if(j===q[2]) optEl.classList.add('correct');
+        else if(sel && parseInt(sel.value)===j) optEl.classList.add('wrong');
+      }
+    });
+    if(sel && parseInt(sel.value)===q[2]) mcScore += 0.25;
+  });
+
+  let tfScore = 0;
+  QUIZ_TF.forEach((tf,i)=>{
+    let countInItem = 0;
+    tf.s.forEach((sub,j)=>{
+      const uAns = tfUserAnswers[`${i}_${j}`];
+      const exp = document.getElementById(`tfexp_${i}_${j}`);
+      if(exp) exp.classList.remove('hidden');
+      if(uAns === sub[1]) countInItem++;
+    });
+    if(countInItem === 1) tfScore += 0.1;
+    else if(countInItem === 2) tfScore += 0.25;
+    else if(countInItem === 3) tfScore += 0.5;
+    else if(countInItem === 4) tfScore += 1.0;
+  });
+
+  let saScore = 0;
+  const saAns = {};
+  QUIZ_SA.forEach((sa,i)=>{
+    const valInput = document.getElementById(`sa_${i}`).value.trim().replace(',','.');
+    const exp = document.getElementById(`saexp_${i}`);
+    if(exp) exp.classList.remove('hidden');
+    saAns[i] = valInput;
+    const num = parseFloat(valInput);
+    const statusEl = document.getElementById(`sa_status_${i}`);
+    if(!isNaN(num) && Math.abs(num - sa.a) <= (sa.tol||1e-5)){
+      saScore += 0.5;
+      if(statusEl) statusEl.innerHTML = '<span class="qa-pass">✓ Đúng (+0.5đ)</span>';
+    } else {
+      if(statusEl) statusEl.innerHTML = `<span class="qa-fail">✗ Sai (Đ/A: ${sa.a})</span>`;
+    }
+  });
+
+  const totalScore = Math.min(10.0, +(mcScore + tfScore + saScore).toFixed(2));
+  const qRecord = {
+    score: totalScore,
+    mcScore: +mcScore.toFixed(2),
+    tfScore: +tfScore.toFixed(2),
+    saScore: +saScore.toFixed(2),
+    mc: mcAns,
+    tf: tfUserAnswers,
+    sa: saAns,
+    time: Date.now()
+  };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(qRecord));
+  
+  quizMsg.innerHTML = `
+    <div class="callout ${totalScore>=8?'ok':(totalScore>=5?'warn':'danger')}">
+      <h3 style="margin:0 0 6px;color:#fff">TỔNG ĐIỂM KIỂM TRA: ${totalScore} / 10.0 ĐIỂM</h3>
+      <p style="margin:4px 0">Phần I (Trắc nghiệm): <b>${mcScore.toFixed(2)}/3.0đ</b> • Phần II (Đúng/Sai): <b>${tfScore.toFixed(2)}/4.0đ</b> • Phần III (Trả lời ngắn): <b>${saScore.toFixed(2)}/3.0đ</b></p>
+      <div style="font-size:12.5px;margin-top:6px;color:#cbdbe8">${totalScore>=8?'Xuất sắc! Bạn đã đạt chuẩn kiến thức kỹ năng của Bài 1.':'Bạn hãy xem lại các câu sai để chuẩn bị tốt nhất cho bài học tiếp theo.'}</div>
+    </div>
+  `;
+  updateProgress();
+  renderSidebar();
+  typeset(quizMsg);
+  sendToGoogleSheets("Nộp bài kiểm tra tự động");
+}
+
+function renderSummary(){
+  let uSaved={};try{uSaved=JSON.parse(localStorage.getItem(STORAGE.units)||'{}')}catch{}
+  const uPassed=Object.values(uSaved).filter(x=>x.score>=4).length;
+  sumUnits.textContent=`${uPassed}/8`;
+  
+  let prSaved={};try{prSaved=JSON.parse(localStorage.getItem(STORAGE.practice)||'{}')}catch{}
+  let prCorrect=0;
+  PRACTICE.forEach((p,i)=>{if(prSaved[i]===p[2])prCorrect++;});
+  sumPractice.textContent=Object.keys(prSaved).length>0?`${prCorrect}/12`:'—';
+  
+  let qSaved=null;try{qSaved=JSON.parse(localStorage.getItem(STORAGE.quiz)||'null')}catch{}
+  sumQuiz.textContent=qSaved?`${qSaved.score}/10đ`:'—';
+}
+
+function updateProgress(){
+  let uSaved={};try{uSaved=JSON.parse(localStorage.getItem(STORAGE.units)||'{}')}catch{}
+  const uPassed=Object.values(uSaved).filter(x=>x.score>=4).length;
+  
+  let prSaved={};try{prSaved=JSON.parse(localStorage.getItem(STORAGE.practice)||'{}')}catch{}
+  const prDone=Object.keys(prSaved).length>=12?1:0;
+  
+  let qSaved=null;try{qSaved=JSON.parse(localStorage.getItem(STORAGE.quiz)||'null')}catch{}
+  const qDone=qSaved?1:0;
+  
+  let wSaved={};try{wSaved=JSON.parse(localStorage.getItem(STORAGE.warm)||'{}')}catch{}
+  const wDone=Object.keys(wSaved).length>=8?1:0;
+  
+  // Total weight: Warmup (10%), Units (50%), Practice (20%), Quiz (20%)
+  const percent=Math.round((wDone*10) + (uPassed/8 * 50) + (prDone*20) + (qDone*20));
+  
+  const pb=document.getElementById('progressBar');
+  const pt=document.getElementById('progressText');
+  const spb=document.getElementById('sideProgressBar');
+  const spt=document.getElementById('sideProgressText');
+  
+  if(pb) pb.style.width=percent+'%';
+  if(pt) pt.textContent=percent+'%';
+  if(spb) spb.style.width=percent+'%';
+  if(spt) spt.textContent=percent+'%';
+}
+
+function resetAllData(){
+  if(!confirm('Bạn có chắc chắn muốn xóa toàn bộ tiến trình học tập và làm lại từ đầu không?')) return;
+  localStorage.removeItem(STORAGE.profile);
+  localStorage.removeItem(STORAGE.warm);
+  localStorage.removeItem(STORAGE.units);
+  localStorage.removeItem(STORAGE.practice);
+  localStorage.removeItem(STORAGE.quiz);
+  location.reload();
+}
+
+function openModal(id){
+  const el=document.getElementById(id);
+  if(el) el.classList.add('open');
+}
+function closeModal(id){
+  const el=document.getElementById(id);
+  if(el) el.classList.remove('open');
+}
+
+function saveGSheetUrl(){
+  const url=gsheetUrlInput.value.trim();
+  localStorage.setItem('pqc_gsheet_url',url);
+  gsheetStatusMsg.innerHTML='<span class="qa-pass">✓ Đã lưu Web App URL.</span>';
+}
+function testGSheetConnection(){
+  sendToGoogleSheets("Kiểm tra kết nối giáo viên");
+}
+
+function sendToGoogleSheets(actionName="Đồng bộ kết quả"){
+  const p=getProfile()||{name:"Chưa đặt tên",cls:"",code:""};
+  const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+  const url = localStorage.getItem('pqc_gsheet_url') || DEFAULT_GSHEET_URL || document.getElementById('gsheetUrlInput').value.trim();
+  const badge=document.getElementById('summarySyncBadge');
+  const msg=document.getElementById('summarySyncMsg');
+  const gmsg=document.getElementById('gsheetStatusMsg');
+  
+  if(!url){
+    if(msg) msg.innerHTML='<span class="qa-fail">Chưa cấu hình URL Google Apps Script. Vui lòng bấm nút "GV • KẾT NỐI GOOGLE SHEET" ở cột trái để cài đặt.</span>';
+    if(gmsg) gmsg.innerHTML='<span class="qa-fail">Vui lòng dán URL trước khi gửi!</span>';
+    return;
+  }
+  
+  let uSaved={};try{uSaved=JSON.parse(localStorage.getItem(STORAGE.units)||'{}')}catch{}
+  const uPassed=Object.values(uSaved).filter(x=>x.score>=4).length;
+  let prSaved={};try{prSaved=JSON.parse(localStorage.getItem(STORAGE.practice)||'{}')}catch{}
+  let prScore=0;PRACTICE.forEach((pr,i)=>{if(prSaved[i]===pr[2])prScore++;});
+  let qSaved=null;try{qSaved=JSON.parse(localStorage.getItem(STORAGE.quiz)||'null')}catch{}
+  
+  const payload={
+    name: p.name,
+    class: p.cls,
+    code: p.code,
+    lesson: "Chương V - Bài 1: Giới hạn của dãy số",
+    unitsProgress: `${uPassed}/8 ĐV`,
+    practiceScore: `${prScore}/12`,
+    quizScore: qSaved ? qSaved.score : "Chưa thi",
+    quizDetails: qSaved ? `MC:${qSaved.mcScore}, TF:${qSaved.tfScore}, SA:${qSaved.saScore}` : "",
+    action: actionName
+  };
+  
+  if(badge) badge.textContent="Đang gửi...";
+  fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify(payload)
+  }).then(()=>{
+    if(badge){ badge.textContent="✓ Đã đồng bộ"; badge.style.color="#4ee3b4"; }
+    if(msg) msg.innerHTML='<span class="qa-pass">✓ Đồng bộ thành công về Google Sheets của Giáo viên!</span>';
+    if(gmsg) gmsg.innerHTML='<span class="qa-pass">✓ Kết nối thành công! Dữ liệu mẫu đã được ghi vào Sheet.</span>';
+  }).catch(err=>{
+    if(badge){ badge.textContent="Lỗi gửi"; badge.style.color="#ff8196"; }
+    if(msg) msg.innerHTML='<span class="qa-fail">Không thể kết nối. Vui lòng kiểm tra lại URL Apps Script.</span>';
+    if(gmsg) gmsg.innerHTML='<span class="qa-fail">Lỗi: '+err+'</span>';
+  });
+}
+
+function runQA(open=false){
+  const res=document.getElementById('qaResult');
+  let p=getProfile();
+  let uSaved={};try{uSaved=JSON.parse(localStorage.getItem(STORAGE.units)||'{}')}catch{}
+  const uPassed=Object.values(uSaved).filter(x=>x.score>=4).length;
+  let qSaved=null;try{qSaved=JSON.parse(localStorage.getItem(STORAGE.quiz)||'null')}catch{}
+  
+  res.innerHTML=`
+    <div class="card" style="background:#071a2c">
+      <div style="font-weight:900;color:var(--cyan);margin-bottom:8px">KIỂM TRA CHUẨN MỰC HỆ THỐNG</div>
+      <p>• Trạng thái hồ sơ: <b>${p?'✓ Đã lưu ('+p.name+')':'Chưa lưu'}</b></p>
+      <p>• Dữ liệu bài học: <b>8 Đơn vị kiến thức • 32 Ví dụ • 40 Quick Checks</b></p>
+      <p>• Bộ đề kiểm tra: <b>12 TN + 4 Đ/S (16 ý) + 6 TLN = 10.0 điểm</b></p>
+      <p>• Đơn vị hoàn thành: <b>${uPassed}/8</b></p>
+      <p>• Điểm kiểm tra gần nhất: <b>${qSaved?qSaved.score+'/10đ':'Chưa nộp bài'}</b></p>
+      <p>• Trình kết xuất toán học: <b>MathJax 3.2+ SVG Active</b></p>
+    </div>
+  `;
+  if(open) openModal('qaModal');
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice();
+  renderQuiz();
+  renderSidebar();
+  updateProgress();
+  const savedUrl=localStorage.getItem('pqc_gsheet_url');
+  if(savedUrl && document.getElementById('gsheetUrlInput')) document.getElementById('gsheetUrlInput').value=savedUrl;
+  setTimeout(()=>typeset(),100);
+});
+</script>
+</body>
+</html>

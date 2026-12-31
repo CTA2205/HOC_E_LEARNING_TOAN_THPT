@@ -1,0 +1,1431 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CHỦ ĐỀ 6: HÌNH HỌC KHÔNG GIAN & ĐO LƯỜNG ĐA DIỆN • Thầy Phạm Quốc Cường</title>
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#06101d;--bg2:#09192b;--panel:#0d2037;--panel2:#102943;--line:#294b68;
+  --text:#f2f8ff;--muted:#9fb7ca;--cyan:#55e6ff;--gold:#ffd45b;--green:#54e3b4;
+  --red:#ff8095;--violet:#b591ff;--sidebar:330px;--shadow:0 20px 55px rgba(0,0,0,.30);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+  radial-gradient(circle at 18% 0%,rgba(85,230,255,.09),transparent 24%),
+  radial-gradient(circle at 88% 8%,rgba(181,145,255,.08),transparent 24%),
+  linear-gradient(180deg,#050d18,#071321 42%,#06101d);
+  color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:15.5px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,#071522,#0a1e32 50%,#081625);
+  border-right:1px solid #244761;box-shadow:12px 0 35px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden
+}
+.brand-box{
+  border:1px solid #2b5973;background:linear-gradient(145deg,#0e2b47,#0a1c31);
+  border-radius:20px;padding:14px;margin-bottom:12px
+}
+.brand{font-weight:950;letter-spacing:.8px;color:var(--cyan);font-size:17px}
+.course-name{font-weight:900;font-size:13px;margin-top:5px}
+.course-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.45}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(16,48,77,.85),rgba(9,30,50,.95));
+  border:1px solid #36b0d9;color:#7eeeff;border-radius:9px;
+  padding:4px 8px;text-decoration:none;
+  box-shadow:0 0 12px rgba(54,176,217,.25);transition:all .2s ease;
+  flex-shrink:0
+}
+.portal-link-btn:hover{
+  background:linear-gradient(135deg,#1b82ae,#23d9c6);
+  border-color:#7eeeff;color:#041824;
+  box-shadow:0 0 18px rgba(85,230,255,.5);transform:translateY(-1px)
+}
+.portal-link-btn .p-icon{font-size:12px;line-height:1}
+.portal-link-btn .p-text{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.portal-link-btn .p-sub{font-size:7.5px;font-weight:900;letter-spacing:.7px;color:#9be9fa;opacity:.9}
+.portal-link-btn .p-main{font-size:10px;font-weight:950;letter-spacing:.4px}
+.portal-link-btn:hover .p-sub{color:#072a39}
+.portal-link-btn:hover .p-main{color:#041824}
+.portal-link-btn .p-arrow{font-size:9.5px;font-weight:900;opacity:.8;transition:.2s}
+.portal-link-btn:hover .p-arrow{transform:translateX(2px);opacity:1}
+.side-progress-card{
+  background:#071a2d;border:1px solid #234966;border-radius:14px;padding:10px 12px;margin:0 0 10px
+}
+.side-head{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 8px}
+.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--gold)}
+.lesson-toc-list{
+  overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1
+}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{
+  width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+  border:1px solid #23435c;background:#091d30;color:#d7e7f4;border-radius:12px;
+  padding:8px 10px;margin:4px 0;text-align:left;min-width:0;transition:.2s;cursor:pointer
+}
+.toc-item:hover{background:#0e2840;border-color:#3c7299;transform:translateX(2px)}
+.toc-item .toc-no{
+  width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:#102e4c;border:1px solid #2d587b;font-weight:950;color:#7be4ff;font-size:11px
+}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-size:12px;font-weight:900;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toc-item.active{
+  background:linear-gradient(135deg,#e5b72d,#ffe58f);color:#112033;border-color:#f4d768;box-shadow:0 4px 15px rgba(229,183,45,.25)
+}
+.toc-item.active .toc-no{background:#132237;color:#ffe58f;border-color:#2b4354}
+.toc-item.active .toc-status{color:#3a4b60;font-weight:750}
+
+.toc-sub-list{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:3px 0 6px 6px;padding:6px;
+  background:#061423;border:1px solid #1c3850;border-radius:10px
+}
+.toc-sub-btn{
+  border:1px solid #244662;background:#0a1e31;color:#b6d2e6;border-radius:7px;
+  padding:5px 0;font-size:10px;font-weight:900;text-align:center;cursor:pointer;transition:.15s
+}
+.toc-sub-btn:hover{background:#113350;border-color:#53e2ff;color:#53e2ff}
+.toc-sub-btn.passed{border-color:#2ed2a1;color:#44ebba;background:#072b22}
+
+.main{margin-left:var(--sidebar);min-height:100vh}
+.wrap{max-width:1300px;margin:0 auto;padding:12px 24px 40px}
+.sticky-hero-nav{
+  position:sticky;top:0;z-index:45;
+  background:rgba(6,16,29,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid #234764;box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:10px 24px 8px;margin:0 -24px 16px;
+}
+
+.hero-3lines{text-align:center;margin-bottom:6px}
+.kicker-line{font-size:11px;font-weight:950;color:#8be8ff;letter-spacing:1.6px;text-transform:uppercase}
+.lesson-num-line{color:var(--gold);font-size:clamp(14px,1.6vw,19px);font-weight:950;margin:2px 0 1px;letter-spacing:1.2px;text-transform:uppercase}
+.lesson-title-line{font-size:clamp(16px,2vw,24px);line-height:1.15;margin:0 auto;text-transform:uppercase;font-weight:950;letter-spacing:.5px;color:#f2f8ff}
+
+.tabs{
+  margin:6px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;padding:5px;background:rgba(7,21,36,.95);border:1px solid #234764;border-radius:14px
+}
+.tabs button{
+  border:1px solid #284c68;background:#0a1e32;color:#dcecf8;border-radius:10px;
+  min-height:38px;font-weight:900;font-size:12.5px;padding:6px 8px;transition:.2s
+}
+.tabs button.active{background:linear-gradient(135deg,#1b82ae,#23d9c6);color:#041623;border-color:#58e8e0}
+
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px;min-height:360px}
+.start-grid .panel h2{font-size:19px;margin:0 0 4px;color:var(--cyan)}
+.start-grid label{font-size:12px;font-weight:850;color:#9fb7ca;margin-top:7px;display:block}
+.start-grid input{width:100%;border:1px solid #345b75;background:#07182a;color:#fff;border-radius:10px;padding:8px 11px;font-size:13px;margin-top:3px;outline:none}
+.start-grid input:focus{border-color:#55e6ff;box-shadow:0 0 0 2px rgba(85,230,255,.15)}
+
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin-top:10px}
+.btn-compact{
+  border-radius:8px;padding:6px 8px;font-weight:900;font-size:11px;min-height:33px;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  cursor:pointer;transition:all .18s ease;border:none
+}
+.btn-compact.primary{
+  background:linear-gradient(135deg,#1fa598,#3fd1ed);color:#021922;
+  box-shadow:0 2px 8px rgba(63,209,237,.25)
+}
+.btn-compact.primary:hover{
+  background:linear-gradient(135deg,#24cdb9,#5ce3fc);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(63,209,237,.45)
+}
+.btn-compact.secondary{background:#0c253f;color:#cce6fa;border:1px solid #285477}
+.btn-compact.secondary:hover{background:#113354;border-color:#50d7f5;color:#fff;transform:translateY(-1px)}
+.btn-compact.danger{background:#28111d;color:#ff9bb0;border:1px solid #6c2334}
+.btn-compact.danger:hover{background:#3d162a;border-color:#aa3952;color:#ffd2dd;transform:translateY(-1px)}
+
+.panel{
+  background:linear-gradient(145deg,rgba(13,32,55,.95),rgba(8,24,41,.95));
+  border:1px solid #254a69;border-radius:20px;padding:22px;margin:16px 0;box-shadow:var(--shadow)
+}
+.panel h2{margin:0 0 10px;font-size:20px;font-weight:950;color:#ffd45b}
+.muted{color:var(--muted)}
+.callout{border-radius:14px;padding:12px 14px;margin:10px 0;border:1px solid #2d5573;background:#092036;font-size:14.5px;line-height:1.55}
+.callout.warn{border-color:#7a621c;background:#28200b;color:#ffe699}
+.callout.ok{border-color:#1e6c52;background:#0a2920;color:#7bf5c8}
+.callout.danger{border-color:#7d2437;background:#2b0e16;color:#ff9db2}
+
+.goal-panel{min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;flex:1}
+.goal-card{
+  background:linear-gradient(135deg,#0a2238,#081b2e);border:1px solid #244b6a;
+  border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;
+  transition:.2s
+}
+.goal-card:hover{border-color:#53e2ff;transform:translateY(-1px)}
+.goal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.goal-tag{font-size:10.5px;font-weight:900;color:var(--gold);background:#1a2818;border:1px solid #3c5d38;padding:2px 7px;border-radius:6px}
+.goal-text{margin:0;color:#d5e8f7;font-size:12.5px;line-height:1.45}
+
+.progress{background:#071626;border:1px solid #22435d;border-radius:999px;height:9px;overflow:hidden}
+.progress>div{height:100%;width:0%;background:linear-gradient(90deg,#1da899,#45d8f6);transition:.25s}
+.progress-meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12.5px;color:var(--muted)}
+
+.card{
+  background:#091e32;border:1px solid #224766;border-radius:16px;padding:16px;margin:12px 0;transition:.2s
+}
+.card:hover{border-color:#366b94}
+.unit-card{border-left:4px solid #1c8aa2}
+.unit-card.open{border-color:#398bbd;background:linear-gradient(145deg,#0a2239,#091b2c)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:10px}
+.unit-no{width:32px;height:32px;border-radius:10px;background:#103352;color:var(--cyan);font-weight:950;display:grid;place-items:center;flex-shrink:0}
+.unit-head .title{flex:1}.unit-head .title b{font-size:15px;color:#fff;display:block}
+.unit-head .title small{color:var(--muted);font-size:12px}
+.unit-state{padding:4px 9px;border-radius:8px;background:#0d283f;color:#7eeeff;font-size:11px;font-weight:900}
+.unit-body{display:none;padding-top:14px;margin-top:12px;border-top:1px solid #1d3d57}
+.unit-card.open .unit-body{display:block}
+
+.formula{
+  background:#051322;border:1px solid #1e4b6d;border-radius:12px;padding:12px 14px;
+  margin:10px 0;overflow-x:auto;text-align:center
+}
+.examples{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.example{background:#061727;border:1px solid #1e3f5b;border-radius:12px;padding:12px}
+.example b{color:var(--gold);font-size:13.5px}
+.example p{margin:6px 0 0;font-size:13.5px;color:#cce2f4;line-height:1.55}
+
+.option{
+  display:flex;align-items:center;gap:10px;background:#061625;border:1px solid #1f4362;
+  border-radius:10px;padding:9px 12px;margin:6px 0;cursor:pointer;transition:.18s
+}
+.option:hover{background:#0a233b;border-color:#4895c9}
+.option input{display:none}
+.option .letter{
+  width:26px;height:26px;border-radius:8px;background:#0d2c48;border:1px solid #2a5a82;
+  color:var(--cyan);font-weight:950;display:grid;place-items:center;font-size:12px;flex-shrink:0
+}
+.option.selected{background:#0e3657;border-color:#50dcfa}
+.option.selected .letter{background:#1cb2d4;color:#03141f;border-color:#7be8ff}
+.option.correct{background:#093325;border-color:#35d69f}
+.option.correct .letter{background:#23ce93;color:#021e15}
+.option.wrong{background:#38121a;border-color:#e04867}
+.option.wrong .letter{background:#e04867;color:#fff}
+
+.btn{
+  border:1px solid #2c597c;background:linear-gradient(135deg,#0d2f4d,#092137);
+  color:#d7ebfa;font-weight:900;border-radius:12px;padding:10px 16px;transition:.2s
+}
+.btn:hover{background:#11385c;border-color:#52e1ff;color:#fff}
+.btn.primary{
+  background:linear-gradient(135deg,#168297,#23d7c3);color:#031622;border:none;
+  box-shadow:0 4px 15px rgba(35,215,195,.25)
+}
+.btn.primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(35,215,195,.4)}
+.btn.danger{background:#38111e;color:#ff9cb1;border-color:#7c2438}
+.btn.danger:hover{background:#4d1527;color:#fff}
+
+/* MATH LAB INTERACTIVE CANVAS */
+.math-lab-box{
+  background:#040d18;border:1px solid #1f4769;border-radius:16px;padding:16px;margin:14px 0
+}
+.lab-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.lab-select{background:#092138;color:#fff;border:1px solid #295579;padding:6px 12px;border-radius:8px}
+
+@media(max-width:1024px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .start-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .goal-grid{grid-template-columns:1fr}
+  .btnrow-start{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="course-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div class="brand">PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục">
+          <span class="p-icon">🏛️</span>
+          <span class="p-text">
+            <span class="p-sub">HỆ THỐNG</span>
+            <span class="p-main">CỔNG CHÍNH</span>
+          </span>
+          <span class="p-arrow">➔</span>
+        </a>
+      </div>
+      <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1c425d;font-size:11px;display:flex;flex-direction:column;gap:3px">
+        <div style="color:#ffd45b;font-weight:900">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div style="color:#68ecff;font-weight:800;font-size:10.5px">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-name" style="color:#ffd45b;margin-top:7px;font-size:12.5px">TỔNG ÔN TỐT NGHIỆP THPT MÔN TOÁN</div>
+      <div class="course-meta">CHỦ ĐỀ LỚN 6: HÌNH HỌC KHÔNG GIAN & ĐO LƯỜNG ĐA DIỆN<br><b style="color:#fff">8 ĐƠN VỊ KIẾN THỨC CỐT LÕI</b></div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head" style="margin:0 0 6px"><b>TIẾN ĐỘ CHỦ ĐỀ</b><span id="sideProgressText" style="color:var(--gold);font-weight:900">0%</span></div>
+      <div class="progress" style="margin-top:6px;height:7px"><div id="sideProgressBar" style="width:0%"></div></div>
+    </div>
+
+    <div class="side-head"><b>MỤC LỤC CHỦ ĐỀ</b><span style="color:var(--gold);font-size:11px">ĐIỀU HƯỚNG NHANH</span></div>
+
+    <!-- LESSON TOC LIST -->
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động gợi mở</span>
+          <span class="toc-status" id="st_warmup">8 tình huống</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Học bài & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập vận dụng</span>
+          <span class="toc-status" id="st_practice">12 câu trắc nghiệm</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ điểm</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <!-- STICKY HERO 3 LINES + TABS -->
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">TỔNG ÔN TỐT NGHIỆP THPT • TOÁN 11 & 12</div>
+          <div class="lesson-num-line">CHỦ ĐỀ LỚN 06</div>
+          <h1 class="lesson-title-line">HÌNH HỌC KHÔNG GIAN & ĐO LƯỜNG ĐA DIỆN</h1>
+        </div>
+
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- SECTION 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2>Hồ sơ người học</h2>
+            <p class="muted">Thông tin được lưu cục bộ trên thiết bị và đồng bộ xuyên suốt toàn bộ tiến trình học tập.</p>
+            <label>Họ và tên</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp</label>
+            <input id="studentClass" placeholder="Ví dụ: 12A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu & Bắt đầu</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:8px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:.8px">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:1px 0 0;font-size:19px;color:#fff">Mục tiêu chủ đề</h2>
+              </div>
+              <span style="background:#092a3d;color:#7eeeff;border:1px solid #235974;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:850">4 YÊU CẦU CỐT LÕI</span>
+            </div>
+
+            <div class="goal-grid" id="goalGrid">
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 1</span></div>
+                <p class="goal-text">Xác định chính xác quan hệ song song, vuông góc giữa đường thẳng và mặt phẳng trong không gian.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 2</span></div>
+                <p class="goal-text">Tính thành thạo góc giữa hai đường thẳng, góc giữa đường thẳng và mặt phẳng, góc nhị diện (góc giữa hai mặt phẳng).</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 3</span></div>
+                <p class="goal-text">Tính khoảng cách từ điểm đến mặt phẳng, khoảng cách giữa hai đường thẳng chéo nhau và thể tích khối chóp, lăng trụ.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 4</span></div>
+                <p class="goal-text">Vận dụng linh hoạt tỉ số thể tích Simson, kỹ thuật trải phẳng không gian và giải quyết các bài toán đo lường thực tế.</p>
+              </div>
+            </div>
+
+            <div style="margin-top:8px;padding-top:7px;border-top:1px solid #1a3852">
+              <div class="progress" style="height:8px"><div id="progressBar" style="width:0%"></div></div>
+              <div class="progress-meta" style="margin-top:4px;font-size:12px"><span>Tiến độ hoàn thành chủ đề</span><b id="progressText" style="color:var(--cyan)">0%</b></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2>1. Khởi động & Kích hoạt tư duy</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi nhận biết nhanh dưới đây để chuẩn bị kiến thức cốt lõi trước khi vào bài học chuyên sâu.</p>
+          <div id="warmupBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa kết quả Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+        <!-- MATH LAB INTERACTIVE -->
+        <div class="panel math-lab-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2 style="margin:0;font-size:18px;color:var(--cyan)">🔬 MATH LAB: KHỐI CHÓP & LĂNG TRỤ 3D ĐỘNG</h2>
+              <p class="muted" style="font-size:13px;margin:2px 0 0">Điều chỉnh chiều cao h và cạnh đáy a để quan sát mô hình không gian và công thức tính thể tích tương ứng.</p>
+            </div>
+            <div class="lab-controls">
+              <select id="polySelect" class="lab-select" onchange="drawPoly()">
+                <option value="pyramid">Khối chóp S.ABCD (Đáy hình vuông)</option>
+                <option value="prism">Khối lăng trụ đứng ABC.A'B'C'</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 280px;gap:14px;margin-top:12px;align-items:center">
+            <canvas id="graphCanvas" width="600" height="320" style="background:#030b14;border:1px solid #1a3c5a;border-radius:12px;width:100%;max-width:100%;height:auto"></canvas>
+            <div style="background:#071a2d;border:1px solid #1f4261;border-radius:12px;padding:12px;font-size:13px">
+              <div style="margin-bottom:8px"><b>Cạnh đáy a:</b> <input type="range" id="paramA" min="2" max="6" step="0.5" value="4" style="width:100%" oninput="drawPoly()"> <span id="valA">a = 4</span></div>
+              <div style="margin-bottom:8px"><b>Chiều cao h:</b> <input type="range" id="paramH" min="2" max="8" step="0.5" value="6" style="width:100%" oninput="drawPoly()"> <span id="valH">h = 6</span></div>
+              <div id="graphInfo" style="color:var(--gold);font-weight:800;margin-top:8px;line-height:1.6">V_chóp = 1/3 . S_đáy . h = 1/3 . 16 . 6 = 32</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>2. Trọng tâm Kiến thức: 8 Đơn vị chuyên sâu</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết đóng khung, 4 ví dụ minh họa step-by-step và 5 câu kiểm tra nhanh. Đạt ≥ 4/5 câu để mở khóa.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2>3. Luyện tập vận dụng (12 Câu trắc nghiệm)</h2>
+          <p class="muted">Hệ thống 12 câu hỏi trắc nghiệm 4 lựa chọn được phân bổ theo 3 mức độ Nhận biết, Thông hiểu và Vận dụng.</p>
+          <div id="practiceBox"></div>
+          <div class="btnrow" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <h2>4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Chuẩn cấu trúc Đề thi Tốt nghiệp THPT mới của Bộ GD&ĐT (Phần I: 3.0đ • Phần II: 4.0đ • Phần III: 3.0đ).</p>
+            </div>
+            <div id="quizTimer" style="background:#092238;border:1px solid #224d70;padding:6px 14px;border-radius:10px;font-weight:950;color:var(--cyan)">⏱️ 45:00</div>
+          </div>
+
+          <!-- PHẦN I -->
+          <h3 style="color:var(--gold);margin:18px 0 8px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+
+          <!-- PHẦN II -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Điểm lũy tiến: Đúng 1 ý = 0.1đ • 2 ý = 0.25đ • 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+
+          <!-- PHẦN III -->
+          <h3 style="color:var(--gold);margin:24px 0 8px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+
+          <div class="btnrow" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 24px" onclick="submitQuiz()">📝 Nộp bài & Chấm điểm Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2>5. Tổng kết kết quả & Báo cáo học tập</h2>
+          <p class="muted">Bảng điểm tổng hợp 4 cột mốc học tập của bạn. Kết quả sẽ tự động lưu về Sổ điểm của Thầy.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0">
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">8 ĐƠN VỊ KIẾN THỨC</small>
+              <div id="sumUnits" style="font-size:24px;font-weight:950;color:var(--cyan);margin-top:4px">0/8 ĐẠT</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">12 CÂU LUYỆN TẬP</small>
+              <div id="sumPractice" style="font-size:24px;font-weight:950;color:var(--green);margin-top:4px">—</div>
+            </div>
+            <div class="card" style="text-align:center;padding:16px">
+              <small class="muted">ĐỀ KIỂM TRA ĐÁNH GIÁ</small>
+              <div id="sumQuiz" style="font-size:24px;font-weight:950;color:var(--gold);margin-top:4px">—</div>
+            </div>
+          </div>
+
+          <div class="callout ok" style="margin-top:16px">
+            <b>🔑 BẢNG CÔNG THỨC VÀNG CẦN NHỚ:</b><br>
+            • Thể tích khối chóp: \(V = \frac{1}{3} B h\) (với \(B\) là diện tích đáy, \(h\) là chiều cao).<br>
+            • Thể tích khối lăng trụ: \(V = B h\); Khối hộp chữ nhật: \(V = a b c\).<br>
+            • Tỉ số thể tích Simson (chỉ áp dụng cho chóp tam giác): \(\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \frac{SA'}{SA} \cdot \frac{SB'}{SB} \cdot \frac{SC'}{SC}\).<br>
+            • Khoảng cách giữa 2 đường thẳng chéo nhau \(a\) và \(b\): Bằng khoảng cách từ \(a\) đến \((P)\) chứa \(b\) và song song với \(a\).
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại chủ đề</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:10px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ==================== DATA DEFINITIONS ==================== */
+const STORAGE = {
+  profile: 'pqc_t11_cd6_profile',
+  warmup: 'pqc_t11_cd6_warmup',
+  units: 'pqc_t11_cd6_units',
+  practice: 'pqc_t11_cd6_practice',
+  quiz: 'pqc_t11_cd6_quiz'
+};
+
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+const WARMUPS = [
+  { q: "Thể tích của khối chóp có diện tích đáy \\(B\\) và chiều cao \\(h\\) là:", o: ["\\(V = \\frac{1}{3}Bh\\)", "\\(V = Bh\\)", "\\(V = \\frac{1}{2}Bh\\)", "\\(V = 3Bh\\)"], a: 0 },
+  { q: "Thể tích của khối lăng trụ có diện tích đáy \\(B\\) và chiều cao \\(h\\) là:", o: ["\\(V = Bh\\)", "\\(V = \\frac{1}{3}Bh\\)", "\\(V = \\frac{1}{2}Bh\\)", "\\(V = 2Bh\\)"], a: 0 },
+  { q: "Thể tích của khối lập phương cạnh \\(a\\) bằng:", o: ["\\(a^3\\)", "\\(6a^2\\)", "\\(3a\\)", "\\(a^2\\)"], a: 0 },
+  { q: "Cho đường thẳng \\(d\\) vuông góc với mặt phẳng \\((P)\\). Khi đó \\(d\\) vuông góc với:", o: ["Mọi đường thẳng nằm trong mặt phẳng (P)", "Chỉ các đường thẳng đi qua giao điểm", "Chỉ hai đường thẳng cắt nhau trong (P)", "Một đường thẳng duy nhất"], a: 0 },
+  { q: "Góc giữa hai mặt phẳng vuông góc với nhau bằng:", o: ["90°", "0°", "180°", "45°"], a: 0 },
+  { q: "Khối chóp tứ giác đều có đáy là:", o: ["Hình vuông", "Hình thoi", "Hình chữ nhật", "Hình bình hành"], a: 0 },
+  { q: "Cho khối chóp tam giác \\(S.ABC\\). Lấy \\(M\\) là trung điểm \\(SA\\). Tỉ số \\(\\frac{V_{S.MBC}}{V_{S.ABC}}\\) bằng:", o: ["1/2", "1/4", "1/3", "1/8"], a: 0 },
+  { q: "Một kim tự tháp đáy vuông cạnh 200 m, chiều cao 120 m. Thể tích kim tự tháp là:", o: ["1.600.000 m³", "4.800.000 m³", "800.000 m³", "2.400.000 m³"], a: 0 }
+];
+
+const UNITS = [
+  {
+    title: "Đại cương đường thẳng & Mặt phẳng",
+    src: "SGK Toán 11 • Chương IV",
+    core: "<p><b>1. Các quy tắc xác định mặt phẳng:</b></p><ul><li>Qua 3 điểm không thẳng hàng.</li><li>Qua một điểm và một đường thẳng không đi qua điểm đó.</li><li>Qua hai đường thẳng cắt nhau hoặc hai đường thẳng song song.</li></ul><p><b>2. Tìm giao tuyến và thiết diện:</b> Giao tuyến của hai mặt phẳng là đường thẳng đi qua các điểm chung của hai mặt phẳng đó.</p>",
+    formula: "\\[(P) \\cap (Q) = d; \\quad A \\in (P) \\cap (Q), B \\in (P) \\cap (Q) \\implies d = AB\\]",
+    note: "Hai đường thẳng chéo nhau là hai đường thẳng không cùng nằm trên bất kỳ mặt phẳng nào.",
+    ex: [
+      ["Ví dụ 1: Tìm giao tuyến của hai mặt phẳng", "<b>Đề bài:</b> Cho tứ diện \\(ABCD\\). Tìm giao tuyến của \\((ABC)\\) và \\((ABD)\\).<br><b>Lời giải:</b> Ta thấy \\(A\\) và \\(B\\) là 2 điểm chung phân biệt của \\((ABC)\\) và \\((ABD)\\). Do đó giao tuyến là đường thẳng \\(AB\\)."],
+      ["Ví dụ 2: Tìm giao điểm của đường thẳng và mặt phẳng", "<b>Đề bài:</b> Cho hình chóp \\(S.ABCD\\) đáy là hình thang có \\(AB // CD\\). Gọi \\(M\\) là điểm trên cạnh \\(SC\\). Tìm giao điểm của \\(SD\\) và mặt phẳng \\((ABM)\\).<br><b>Lời giải:</b> Trong đáy \\(ABCD\\), gọi \\(E = AB \\cap CD\\). Trong mặt phẳng \\((SCD)\\), gọi \\(N = EM \\cap SD\\). Khi đó \\(N\\) chính là giao điểm cần tìm."],
+      ["Ví dụ 3: Xác định thiết diện của hình chóp", "<b>Đề bài:</b> Cho hình chóp \\(S.ABCD\\). Mặt phẳng \\((\\alpha)\\) đi qua \\(M \\in SA\\) và song song với đáy. Thiết diện cắt bởi \\((\\alpha)\\) là hình gì?<br><b>Lời giải:</b> Thiết diện là đa giác đồng dạng với đáy \\(ABCD\\)."],
+      ["Ví dụ 4: Vị trí tương đối của 2 đường thẳng", "<b>Đề bài:</b> Trong tứ diện \\(ABCD\\), hai cạnh \\(AB\\) và \\(CD\\) có vị trí tương đối như thế nào?<br><b>Lời giải:</b> \\(AB\\) và \\(CD\\) là hai đường thẳng chéo nhau vì không có mặt phẳng nào chứa cả 4 điểm \\(A, B, C, D\\)."]
+    ],
+    checks: [
+      { q: "Có bao nhiêu mặt phẳng đi qua 3 điểm không thẳng hàng?", o: ["1", "2", "3", "Vô số"], a: 0, e: "Qua 3 điểm không thẳng hàng có duy nhất 1 mặt phẳng." },
+      { q: "Hai đường thẳng không có điểm chung và không cùng thuộc một mặt phẳng gọi là:", o: ["Hai đường thẳng chéo nhau", "Hai đường thẳng song song", "Hai đường thẳng trùng nhau", "Hai đường thẳng vuông góc"], a: 0, e: "Định nghĩa hai đường thẳng chéo nhau." },
+      { q: "Giao tuyến của hai mặt phẳng (SAB) và (SCD) của hình chóp S.ABCD đáy bình hành là:", o: ["Đường thẳng đi qua S và song song với AB, CD", "Đường thẳng SO", "Đường thẳng SC", "Đường thẳng AC"], a: 0, e: "Vì AB // CD nên giao tuyến qua S và song song với AB." },
+      { q: "Một hình chóp tứ giác có bao nhiêu mặt bên?", o: ["4", "5", "3", "6"], a: 0, e: "Hình chóp tứ giác có 4 mặt bên và 1 mặt đáy." },
+      { q: "Thiết diện của hình tứ diện khi cắt bởi một mặt phẳng có thể là hình nào?", o: ["Tam giác hoặc tứ giác", "Ngũ giác", "Lục giác", "Chỉ có thể là tam giác"], a: 0, e: "Tứ diện có 4 mặt nên thiết diện tối đa 4 cạnh (tam giác hoặc tứ giác)." }
+    ]
+  },
+  {
+    title: "Quan hệ song song trong không gian",
+    src: "SGK Toán 11 • Chương IV",
+    core: "<p><b>1. Đường thẳng song song mặt phẳng:</b> Nếu đường thẳng \\(d\\) không nằm trong \\((P)\\) và song song với một đường thẳng \\(a \\subset (P)\\) thì \\(d // (P)\\).</p><p><b>2. Hai mặt phẳng song song:</b> Nếu mặt phẳng \\((P)\\) chứa hai đường thẳng cắt nhau cùng song song với \\((Q)\\) thì \\((P) // (Q)\\).</p><p><b>3. Định lý Ta-lét trong không gian:</b> Các mặt phẳng song song chắn trên hai cát tuyến bất kỳ các đoạn thẳng tỉ lệ.</p>",
+    formula: "\\[d \\not\\subset (P), a \\subset (P), d // a \\implies d // (P); \\quad a, b \\subset (P), a \\cap b = I, a // (Q), b // (Q) \\implies (P) // (Q)\\]",
+    note: "Nếu mặt phẳng (R) cắt hai mặt phẳng song song (P) và (Q) thì hai giao tuyến song song với nhau.",
+    ex: [
+      ["Ví dụ 1: Chứng minh đường thẳng song song mặt phẳng", "<b>Đề bài:</b> Cho hình chóp \\(S.ABCD\\) đáy là hình bình hành. Gọi \\(M, N\\) là trung điểm \\(SA, SB\\). Chứng minh \\(MN // (ABCD)\\).<br><b>Lời giải:</b> Trong tam giác \\(SAB\\), \\(MN\\) là đường trung bình \\(\\implies MN // AB\\). Mà \\(AB \\subset (ABCD)\\) và \\(MN \\not\\subset (ABCD)\\), do đó \\(MN // (ABCD)\\)."],
+      ["Ví dụ 2: Chứng minh hai mặt phẳng song song", "<b>Đề bài:</b> Cho hình lăng trụ tam giác \\(ABC.A'B'C'\\). Chứng minh \\((ABC) // (A'B'C')\\).<br><b>Lời giải:</b> Ta có \\(AB // A'B'\\) và \\(AC // A'C'\\). Hai đường thẳng cắt nhau \\(AB, AC \\subset (ABC)\\) lần lượt song song với \\((A'B'C')\\) nên \\((ABC) // (A'B'C')\\)."],
+      ["Ví dụ 3: Ứng dụng định lý Ta-lét", "<b>Đề bài:</b> Cho 3 mặt phẳng song song \\((P) // (Q) // (R)\\) cắt cát tuyến \\(d\\) tại \\(A, B, C\\) và cắt \\(d'\\) tại \\(A', B', C'\\). Biết \\(AB = 2, BC = 4, A'B' = 3\\). Tính \\(B'C'\\).<br><b>Lời giải:</b> Theo Ta-lét: \\(\\frac{A'B'}{AB} = \\frac{B'C'}{BC} \\implies \\frac{3}{2} = \\frac{B'C'}{4} \\implies B'C' = 6\\)."],
+      ["Ví dụ 4: Dựng mặt phẳng song song", "<b>Đề bài:</b> Qua điểm \\(M\\) nằm trong tam giác \\(SAB\\), dựng mặt phẳng song song với \\((SBC)\\).<br><b>Lời giải:</b> Qua \\(M\\) kẻ các đường thẳng song song với \\(SB\\) và \\(BC\\), mặt phẳng tạo bởi hai đường thẳng này là mặt phẳng cần dựng."]
+    ],
+    checks: [
+      { q: "Nếu đường thẳng d song song với đường thẳng a nằm trong mặt phẳng (P) (d không thuộc (P)) thì:", o: ["d // (P)", "d ⊥ (P)", "d cắt (P)", "d trùng với (P)"], a: 0, e: "Định lý đường thẳng song song mặt phẳng." },
+      { q: "Để chứng minh (P) // (Q), ta cần chứng minh (P) chứa:", o: ["Hai đường thẳng cắt nhau cùng song song với (Q)", "Một đường thẳng song song với (Q)", "Hai đường thẳng song song với nhau cùng song song với (Q)", "Mọi điểm của (P) đều nằm trên (Q)"], a: 0, e: "Điều kiện 2 đường thẳng cắt nhau." },
+      { q: "Hình lăng trụ có các cạnh bên:", o: ["Song song và bằng nhau", "Vuông góc đáy", "Cắt nhau tại một điểm", "Đôi một vuông góc"], a: 0, e: "Các cạnh bên của lăng trụ luôn song song và bằng nhau." },
+      { q: "Nếu (P) // (Q) và mặt phẳng (R) cắt (P), (Q) theo giao tuyến a và b thì:", o: ["a // b", "a ⊥ b", "a cắt b", "a và b chéo nhau"], a: 0, e: "Hai giao tuyến song song với nhau." },
+      { q: "Cho hình bình hành ABCD. Phép chiếu song song biến ABCD thành:", o: ["Hình bình hành hoặc đoạn thẳng", "Hình vuông", "Hình thoi", "Tam giác"], a: 0, e: "Bảo toàn tính song song." }
+    ]
+  },
+  {
+    title: "Đường thẳng vuông góc mặt phẳng & Định lý 3 đường vuông góc",
+    src: "SGK Toán 11 • Chương IV",
+    core: "<p><b>1. Đường vuông góc mặt:</b> Nếu đường thẳng \\(d\\) vuông góc với hai đường thẳng cắt nhau \\(a, b\\) cùng nằm trong \\((P)\\) thì \\(d \\perp (P)\\).</p><p><b>2. Định lý 3 đường vuông góc:</b> Cho đường thẳng \\(a\\) nằm trong \\((P)\\) và \\(d\\) không vuông góc \\((P)\\), gọi \\(d'\\) là hình chiếu của \\(d\\) trên \\((P)\\). Khi đó: \\[a \\perp d \\iff a \\perp d'\\]</p>",
+    formula: "\\[d \\perp a, d \\perp b, a \\cap b = I, a, b \\subset (P) \\implies d \\perp (P); \\quad a \\perp d \\iff a \\perp d'\\]",
+    note: "Nếu d ⊥ (P) thì d vuông góc với MỌI đường thẳng nằm trong (P).",
+    ex: [
+      ["Ví dụ 1: Chứng minh đường vuông góc mặt", "<b>Đề bài:</b> Cho hình chóp \\(S.ABCD\\) đáy \\(ABCD\\) là hình vuông tâm \\(O\\), \\(SA \\perp (ABCD)\\). Chứng minh \\(BC \\perp (SAB)\\).<br><b>Lời giải:</b> Ta có \\(BC \\perp AB\\) (do đáy là hình vuông) và \\(BC \\perp SA\\) (do \\(SA \\perp (ABCD)\\)). Vì \\(AB\\) và \\(SA\\) cắt nhau tại \\(A\\) trong \\((SAB)\\), nên \\(BC \\perp (SAB)\\)."],
+      ["Ví dụ 2: Chứng minh tam giác vuông bằng định lý 3 đường vuông góc", "<b>Đề bài:</b> Cho hình chóp \\(S.ABC\\) có \\(SA \\perp (ABC)\\) và tam giác \\(ABC\\) vuông tại \\(B\\). Chứng minh tam giác \\(SBC\\) vuông tại \\(B\\).<br><b>Lời giải:</b> Hình chiếu của \\(SB\\) trên \\((ABC)\\) là \\(AB\\). Vì \\(BC \\perp AB\\) tại \\(B\\) nên theo định lý 3 đường vuông góc, \\(BC \\perp SB \\implies \\Delta SBC\\) vuông tại \\(B\\)."],
+      ["Ví dụ 3: Dựng đường vuông góc chung", "<b>Đề bài:</b> Cho hình chóp \\(S.ABC\\) có \\(SA \\perp (ABC)\\), tam giác \\(ABC\\) vuông tại \\(B\\). Kẻ \\(AH \\perp SB\\). Chứng minh \\(AH \\perp (SBC)\\).<br><b>Lời giải:</b> Ta có \\(AH \\perp SB\\). Mặt khác \\(BC \\perp (SAB) \\implies BC \\perp AH\\). Do đó \\(AH \\perp (SBC)\\)."],
+      ["Ví dụ 4: Góc giữa đường thẳng và mặt phẳng", "<b>Đề bài:</b> Cho hình chóp \\(S.ABCD\\) đáy vuông cạnh \\(a\\), \\(SA \\perp (ABCD)\\) và \\(SA = a\\). Tính góc giữa \\(SC\\) và \\((ABCD)\\).<br><b>Lời giải:</b> Hình chiếu của \\(SC\\) trên \\((ABCD)\\) là \\(AC\\). Góc là \\(\\widehat{SCA}\\). Ta có \\(AC = a\\sqrt{2}, SA = a \\implies \\tan\\widehat{SCA} = \\frac{SA}{AC} = \\frac{1}{\\sqrt{2}} \\implies \\widehat{SCA} \\approx 35.26^\\circ\\)."]
+    ],
+    checks: [
+      { q: "Để chứng minh đường thẳng d vuông góc với mặt phẳng (P), ta cần chứng minh d vuông góc với:", o: ["Hai đường thẳng cắt nhau nằm trong (P)", "Hai đường thẳng song song trong (P)", "Một đường thẳng trong (P)", "Ba đường thẳng song song trong (P)"], a: 0, e: "Hai đường thẳng cắt nhau." },
+      { q: "Cho SA ⊥ (ABC) và tam giác ABC vuông tại B. Khẳng định nào sau đây đúng?", o: ["BC ⊥ (SAB)", "AB ⊥ (SBC)", "AC ⊥ (SAB)", "BC ⊥ (SAC)"], a: 0, e: "BC ⊥ AB và BC ⊥ SA => BC ⊥ (SAB)." },
+      { q: "Cho hình chóp S.ABCD có SA ⊥ (ABCD). Hình chiếu vuông góc của SD lên mặt phẳng đáy là:", o: ["AD", "CD", "BD", "SA"], a: 0, e: "S chiếu thành A, D chiếu thành D => AD." },
+      { q: "Nếu a // b và a ⊥ (P) thì:", o: ["b ⊥ (P)", "b // (P)", "b ⊂ (P)", "b tạo với (P) góc 45°"], a: 0, e: "Tính chất vuông góc." },
+      { q: "Hình chóp S.ABC có SA, SB, SC đôi một vuông góc tại S. Trực tâm tam giác ABC là:", o: ["Hình chiếu của S lên mặt phẳng (ABC)", "Trung điểm BC", "Trọng tâm tam giác ABC", "Điểm S"], a: 0, e: "Hình chiếu của đỉnh S lên (ABC) là trực tâm tam giác ABC." }
+    ]
+  },
+  {
+    title: "Hai mặt phẳng vuông góc & Góc nhị diện",
+    src: "SGK Toán 11 • Chương IV",
+    core: "<p><b>1. Định nghĩa:</b> Hai mặt phẳng vuông góc khi góc giữa chúng bằng \\(90^\\circ\\).</p><p><b>2. Điều kiện vuông góc:</b> Nếu một mặt phẳng chứa một đường thẳng vuông góc với mặt phẳng kia thì hai mặt phẳng đó vuông góc với nhau: \\[d \\subset (P), d \\perp (Q) \\implies (P) \\perp (Q)\\]</p><p><b>3. Tính chất quan trọng:</b> Nếu \\((P) \\perp (Q)\\) theo giao tuyến \\(c\\), một đường thẳng \\(a \\subset (P)\\) vuông góc với \\(c\\) thì \\(a \\perp (Q)\\).</p>",
+    formula: "\\[(P) \\perp (Q) \\cap (P) = c, a \\subset (P), a \\perp c \\implies a \\perp (Q)\\]",
+    note: "Góc giữa 2 mặt phẳng (góc nhị diện) luôn là góc nhọn hoặc góc vuông (0° ≤ α ≤ 90°).",
+    ex: [
+      ["Ví dụ 1: Chứng minh hai mặt phẳng vuông góc", "<b>Đề bài:</b> Cho hình chóp \\(S.ABCD\\) đáy hình vuông, \\(SA \\perp (ABCD)\\). Chứng minh \\((SBC) \\perp (SAB)\\).<br><b>Lời giải:</b> Ta có \\(BC \\perp (SAB)\\) (đã chứng minh ở bài trước). Mà \\(BC \\subset (SBC)\\), do đó \\((SBC) \\perp (SAB)\\)."],
+      ["Ví dụ 2: Xác định góc giữa mặt bên và mặt đáy", "<b>Đề bài:</b> Cho hình chóp \\(S.ABC\\) có \\(SA \\perp (ABC)\\), đáy \\(ABC\\) đều cạnh \\(a\\), \\(SA = \\frac{a\\sqrt{3}}{2}\\). Tính góc giữa \\((SBC)\\) và \\((ABC)\\).<br><b>Lời giải:</b> Giao tuyến \\(BC\\). Gọi \\(M\\) là trung điểm \\(BC \\implies AM \\perp BC\\). Mà \\(SA \\perp BC \\implies SM \\perp BC\\). Góc giữa hai mặt phẳng là \\(\\widehat{SMA}\\). \\(AM = \\frac{a\\sqrt{3}}{2}, SA = \\frac{a\\sqrt{3}}{2} \\implies \\tan\\widehat{SMA} = 1 \\implies 45^\\circ\\)."],
+      ["Ví dụ 3: Mặt bên vuông góc đáy", "<b>Đề bài:</b> Cho hình chóp \\(S.ABCD\\) có mặt bên \\((SAB)\\) là tam giác đều và nằm trong mặt phẳng vuông góc đáy. Xác định đường cao của hình chóp.<br><b>Lời giải:</b> Gọi \\(H\\) là trung điểm \\(AB\\). Vì \\(\\Delta SAB\\) đều nên \\(SH \\perp AB\\). Do \\((SAB) \\perp (ABCD)\\) nên \\(SH \\perp (ABCD)\\). Vậy \\(SH\\) là đường cao."],
+      ["Ví dụ 4: Góc giữa hai mặt bên", "<b>Đề bài:</b> Cho hình chóp tứ giác đều \\(S.ABCD\\). Tính góc giữa hai mặt phẳng đối diện \\((SAB)\\) và \\((SCD)\\).<br><b>Lời giải:</b> Dựng hai đường cao xuất phát từ đỉnh S vuông góc với các cạnh đáy AB, CD để xác định góc giữa 2 mặt phẳng."]
+    ],
+    checks: [
+      { q: "Nếu (P) ⊥ (Q) và cắt nhau theo giao tuyến d, đường thẳng a ⊂ (P) vuông góc với d thì:", o: ["a ⊥ (Q)", "a // (Q)", "a ⊂ (Q)", "a tạo góc 45° với (Q)"], a: 0, e: "Tính chất cơ bản của 2 mp vuông góc." },
+      { q: "Cho hình chóp S.ABC có SA ⊥ (ABC). Mặt phẳng nào sau đây vuông góc với (ABC)?", o: ["(SAB)", "(SBC)", "Mọi mặt phẳng", "Chỉ có (ABC)"], a: 0, e: "Vì SA ⊂ (SAB) và SA ⊥ (ABC) => (SAB) ⊥ (ABC)." },
+      { q: "Hình chóp có mặt bên (SAB) vuông góc đáy thì đường cao của chóp hạ từ S là:", o: ["Đường cao của tam giác SAB hạ từ S xuống AB", "Cạnh SA", "Cạnh SB", "Đoạn thẳng nối S với trọng tâm đáy"], a: 0, e: "Đường cao hạ từ S vuông góc giao tuyến AB." },
+      { q: "Góc giữa hai mặt phẳng luôn có số đo nằm trong đoạn:", o: ["[0°; 90°]", "[0°; 180°]", "(0°; 90°)", "[0°; 360°]"], a: 0, e: "Góc giữa hai mặt phẳng từ 0° đến 90°." },
+      { q: "Hình hộp chữ nhật có bao nhiêu cặp mặt phẳng vuông góc với nhau?", o: ["12", "6", "8", "4"], a: 0, e: "3 cặp mặt đối diện vuông góc với 4 mặt xung quanh => 12 cặp." }
+    ]
+  },
+  {
+    title: "Khoảng cách trong không gian",
+    src: "SGK Toán 11 • Chương IV",
+    core: "<p><b>1. Khoảng cách từ điểm \\(M\\) đến mặt phẳng \\((P)\\):</b> Là độ dài đoạn vuông góc \\(MH\\) kẻ từ \\(M\\) đến \\((P)\\).</p><p><b>2. Quy tắc đổi điểm tính khoảng cách:</b></p><ul><li>Song song: Nếu \\(AB // (P)\\) thì \\(d(A, (P)) = d(B, (P))\\).</li><li>Cắt nhau: Nếu \\(AB \\cap (P) = I\\) thì \\(\\frac{d(A, (P))}{d(B, (P))} = \\frac{IA}{IB}\\).</li></ul><p><b>3. Khoảng cách giữa 2 đường chéo nhau:</b> \\(d(a, b) = d(a, (P))\\) với \\((P)\\) chứa \\(b\\) và \\(a // (P)\\).</p>",
+    formula: "\\[d(A, (P)) = \\frac{IA}{IB} d(B, (P)); \\quad d(a, b) = d(a, (P)) \\quad (b \\subset (P), a // (P))\\]",
+    note: "Luôn ưu tiên đổi khoảng cách từ điểm bất kỳ về chân đường cao H của khối chóp.",
+    ex: [
+      ["Ví dụ 1: Khoảng cách từ chân đường cao đến mặt bên (Mô hình 2 nét vẽ)", "<b>Đề bài:</b> Cho hình chóp \\(S.ABC\\) có \\(SA \\perp (ABC)\\), \\(SA = a\\), đáy \\(ABC\\) vuông tại \\(B\\) có \\(AB = a\\). Tính \\(d(A, (SBC))\\).<br><b>Lời giải:</b> Ta có \\(BC \\perp (SAB)\\). Kẻ \\(AH \\perp SB \\implies AH \\perp (SBC)\\). Do đó \\(d(A, (SBC)) = AH\\). Trong tam giác vuông \\(SAB\\): \\(\\frac{1}{AH^2} = \\frac{1}{SA^2} + \\frac{1}{AB^2} = \\frac{1}{a^2} + \\frac{1}{a^2} = \\frac{2}{a^2} \\implies AH = \\frac{a\\sqrt{2}}{2}\\)."],
+      ["Ví dụ 2: Đổi điểm tính khoảng cách", "<b>Đề bài:</b> Cho hình chóp \\(S.ABCD\\) đáy vuông tâm \\(O\\), \\(SA \\perp (ABCD)\\). Tính \\(d(C, (SBD))\\) biết \\(AC = 2a\\).<br><b>Lời giải:</b> Đoạn \\(AC \\cap (SBD) = O\\) với \\(O\\) là trung điểm \\(AC\\). Do đó \\(d(C, (SBD)) = d(A, (SBD))\\). Kẻ \\(AK \\perp SO \\implies d = AK\\)."],
+      ["Ví dụ 3: Khoảng cách giữa hai đường thẳng chéo nhau", "<b>Đề bài:</b> Cho hình lập phương \\(ABCD.A'B'C'D'\\) cạnh \\(a\\). Tính khoảng cách giữa \\(AA'\\) và \\(BD\\).<br><b>Lời giải:</b> Vì \\(AA' // (BB'D'D)\\) chứa \\(BD\\) nên \\(d(AA', BD) = d(AA', (BB'D'D)) = d(A, BD) = \\frac{a\\sqrt{2}}{2}\\)."],
+      ["Ví dụ 4: Mô hình 3 nét vẽ kẻ khoảng cách", "<b>Đề bài:</b> Đáy là tam giác thường, \\(SA \\perp đáy\\). Nêu 3 nét vẽ tìm \\(d(A, (SBC))\\).<br><b>Lời giải:</b> Nét 1: Kẻ \\(AE \\perp BC\\); Nét 2: Nối \\(SE\\); Nét 3: Kẻ \\(AH \\perp SE\\). Khi đó \\(d = AH\\)."]
+    ],
+    checks: [
+      { q: "Cho SA ⊥ (ABC) và tam giác ABC vuông tại B. Khoảng cách từ A đến (SBC) là độ dài đường cao hạ từ A của tam giác nào?", o: ["Tam giác SAB", "Tam giác SAC", "Tam giác ABC", "Tam giác SBC"], a: 0, e: "Kẻ AH ⊥ SB trong tam giác SAB." },
+      { q: "Nếu AB // (P) thì:", o: ["d(A, (P)) = d(B, (P))", "d(A, (P)) = 2 d(B, (P))", "d(A, (P)) > d(B, (P))", "d(A, (P)) = 0"], a: 0, e: "Khoảng cách từ mọi điểm trên đường thẳng song song là bằng nhau." },
+      { q: "Khoảng cách giữa hai đáy của hình lăng trụ đứng chính là:", o: ["Độ dài cạnh bên", "Độ dài cạnh đáy", "Bán kính đáy", "Đường chéo đáy"], a: 0, e: "Cạnh bên lăng trụ đứng vuông góc hai đáy." },
+      { q: "Cho hình lập phương ABCD.A'B'C'D' cạnh a. Khoảng cách từ điểm A đến mặt phẳng (A'B'C'D') bằng:", o: ["a", "a√2", "a√3", "a/2"], a: 0, e: "Chính bằng độ dài cạnh AA' = a." },
+      { q: "Nếu M là trung điểm đoạn AB và AB cắt (P) tại A (A không thuộc (P), B thuộc (P)... à AB cắt (P) tại B) thì d(M, P) / d(A, P) bằng:", o: ["1/2", "1", "2", "1/4"], a: 0, e: "Tỉ số khoảng cách bằng tỉ số đoạn MB/AB = 1/2." }
+    ]
+  },
+  {
+    title: "Thể tích khối chóp & Tỉ số thể tích Simson",
+    src: "SGK Toán 12 • Chương II",
+    core: "<p><b>1. Công thức thể tích:</b> \\[V = \\frac{1}{3} B h\\]</p><p><b>2. Tỉ số thể tích Simson (Chóp tam giác):</b> Cho chóp tam giác \\(S.ABC\\), \\(A' \\in SA, B' \\in SB, C' \\in SC\\): \\[\\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \\frac{SA'}{SA} \\cdot \\frac{SB'}{SB} \\cdot \\frac{SC'}{SC}\\]</p>",
+    formula: "\\[V_{\\text{chóp}} = \\frac{1}{3} S_{\\text{đáy}} \\cdot h; \\quad \\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \\frac{SA'}{SA}\\cdot\\frac{SB'}{SB}\\cdot\\frac{SC'}{SC}\\]",
+    note: "Công thức Simson CHỈ ÁP DỤNG cho khối chóp đáy là TAM GIÁC. Chóp tứ giác phải chia thành 2 chóp tam giác trước khi dùng tỉ số.",
+    ex: [
+      ["Ví dụ 1: Thể tích chóp có cạnh bên vuông góc đáy", "<b>Đề bài:</b> Cho hình chóp \\(S.ABCD\\) đáy vuông cạnh \\(a\\), \\(SA \\perp đáy\\) và \\(SA = 2a\\). Tính thể tích khối chóp.<br><b>Lời giải:</b> Diện tích đáy \\(B = a^2\\). Chiều cao \\(h = SA = 2a\\). Thể tích \\(V = \\frac{1}{3} B h = \\frac{1}{3} \\cdot a^2 \\cdot 2a = \\frac{2a^3}{3}\\)."],
+      ["Ví dụ 2: Thể tích chóp đều", "<b>Đề bài:</b> Cho hình chóp tứ giác đều \\(S.ABCD\\) cạnh đáy bằng \\(a\\), cạnh bên bằng \\(a\\sqrt{2}\\). Tính thể tích.<br><b>Lời giải:</b> Tâm đáy \\(O\\). \\(AO = \\frac{a\\sqrt{2}}{2}\\). Chiều cao \\(SO = \\sqrt{SA^2 - AO^2} = \\sqrt{2a^2 - \\frac{a^2}{2}} = \\frac{a\\sqrt{6}}{2}\\). \\(V = \\frac{1}{3} a^2 \\frac{a\\sqrt{6}}{2} = \\frac{a^3\\sqrt{6}}{6}\\)."],
+      ["Ví dụ 3: Áp dụng tỉ số thể tích Simson", "<b>Đề bài:</b> Cho chóp \\(S.ABC\\) có thể tích \\(V = 24\\). Lấy \\(M\\) là trung điểm \\(SA\\), \\(N\\) trên \\(SB\\) sao cho \\(SN = 2NB\\). Tính thể tích chóp \\(S.MNC\\).<br><b>Lời giải:</b> \\(\\frac{V_{S.MNC}}{V_{S.ABC}} = \\frac{SM}{SA} \\cdot \\frac{SN}{SB} \\cdot \\frac{SC}{SC} = \\frac{1}{2} \\cdot \\frac{2}{3} \\cdot 1 = \\frac{1}{3}\\). Vậy \\(V_{S.MNC} = \\frac{1}{3} \\times 24 = 8\\)."],
+      ["Ví dụ 4: Chia khối đa diện chóp tứ giác", "<b>Đề bài:</b> Cho chóp \\(S.ABCD\\) đáy bình hành thể tích \\(V\\). Mặt phẳng qua trung điểm \\(M, N\\) của \\(SA, SB\\) song song đáy chia khối chóp thành 2 phần. Tính thể tích phần trên.<br><b>Lời giải:</b> Tỉ số thể tích phần trên là \\((\\frac{1}{2})^3 = \\frac{1}{8}V\\)."]
+    ],
+    checks: [
+      { q: "Khối chóp có diện tích đáy 6a² và chiều cao 2a có thể tích là:", o: ["4a³", "12a³", "6a³", "2a³"], a: 0, e: "V = 1/3 * 6a² * 2a = 4a³." },
+      { q: "Cho chóp S.ABC có M, N, P là trung điểm của SA, SB, SC. Tỉ số V_(S.MNP) / V_(S.ABC) bằng:", o: ["1/8", "1/4", "1/2", "1/6"], a: 0, e: "(1/2) * (1/2) * (1/2) = 1/8." },
+      { q: "Thể tích khối tứ diện đều cạnh a bằng:", o: ["\\(\\frac{a^3\\sqrt{2}}{12}\\)", "\\(\\frac{a^3\\sqrt{2}}{4}\\)", "\\(\\frac{a^3\\sqrt{3}}{12}\\)", "\\(\\frac{a^3}{6}\\)"], a: 0, e: "Công thức chuẩn tứ diện đều: a³√2 / 12." },
+      { q: "Nếu tăng chiều cao khối chóp lên gấp 3 lần và giữ nguyên đáy thì thể tích sẽ:", o: ["Tăng 3 lần", "Tăng 9 lần", "Không đổi", "Tăng 6 lần"], a: 0, e: "Thể tích tỉ lệ thuận bậc nhất với chiều cao." },
+      { q: "Khối chóp S.ABC có SA, SB, SC đôi một vuông góc có SA=a, SB=b, SC=c. Thể tích là:", o: ["\\(\\frac{abc}{6}\\)", "\\(\\frac{abc}{3}\\)", "\\(abc\\)", "\\(\\frac{abc}{2}\\)"], a: 0, e: "V = 1/6 abc (khối tam diện vuông)." }
+    ]
+  },
+  {
+    title: "Thể tích lăng trụ, Trải phẳng & Phục hồi hình",
+    src: "SGK Toán 12 • Chương II",
+    core: "<p><b>1. Thể tích khối lăng trụ:</b> \\[V = B h\\]</p><p><b>2. Kỹ thuật trải phẳng không gian:</b> Để tìm đường đi ngắn nhất của con kiến/dây quấn trên bề mặt đa diện, ta mở (trải phẳng) các mặt kề nhau ra cùng một mặt phẳng. Khi đó đường đi ngắn nhất là đoạn thẳng nối điểm đầu và điểm cuối.</p><p><b>3. Phương pháp bù trừ & phục hồi hình ẩn:</b> Bổ sung thêm các khối chóp/hộp phụ để đưa về hình đa diện quen thuộc.</p>",
+    formula: "\\[V_{\\text{lăng trụ}} = B \\cdot h; \\quad V_{\\text{hộp CN}} = a b c; \\quad d_{\\min} = \\text{Độ dài đoạn thẳng trên mặt trải phẳng}\\]",
+    note: "Đoạn thẳng là khoảng cách ngắn nhất giữa hai điểm trên mặt phẳng trải phẳng.",
+    ex: [
+      ["Ví dụ 1: Thể tích lăng trụ tam giác đều", "<b>Đề bài:</b> Cho lăng trụ tam giác đều \\(ABC.A'B'C'\\) có tất cả các cạnh bằng \\(a\\). Tính thể tích.<br><b>Lời giải:</b> Đáy \\(ABC\\) đều cạnh \\(a \\implies B = \\frac{a^2\\sqrt{3}}{4}\\). Chiều cao \\(h = AA' = a\\). \\(V = B h = \\frac{a^3\\sqrt{3}}{4}\\)."],
+      ["Ví dụ 2: Bài toán con kiến bò ngắn nhất (Trải phẳng)", "<b>Đề bài:</b> Một khối hộp chữ nhật có kích thước \\(10 \\times 10 \\times 20\\) cm. Một con kiến bò trên bề mặt từ góc \\(A\\) đáy dưới đến góc \\(C'\\) đáy trên đối diện. Tìm quãng đường ngắn nhất.<br><b>Lời giải:</b> Trải phẳng 2 mặt bên liên tiếp ta được hình chữ nhật kích thước \\((10+10) \\times 20 = 20 \\times 20\\) cm. Quãng đường ngắn nhất là đường chéo: \\(d = \\sqrt{20^2 + 20^2} = 20\\sqrt{2} \\approx 28.28\\) cm."],
+      ["Ví dụ 3: Thể tích khối hộp chữ nhật", "<b>Đề bài:</b> Khối hộp chữ nhật có ba kích thước là 3 cm, 4 cm, 5 cm. Tính thể tích và diện tích toàn phần.<br><b>Lời giải:</b> \\(V = 3 \\times 4 \\times 5 = 60\\text{ cm}^3\\). \\(S_{tp} = 2(3\\cdot 4 + 4\\cdot 5 + 3\\cdot 5) = 2(12 + 20 + 15) = 94\\text{ cm}^2\\)."],
+      ["Ví dụ 4: Phương pháp bù trừ thể tích", "<b>Đề bài:</b> Cắt bỏ 4 khối tứ diện ở 4 góc của một khối lập phương cạnh \\(a\\). Tính thể tích khối bát diện còn lại.<br><b>Lời giải:</b> Thể tích 4 tứ diện cắt bỏ là \\(4 \\times (\\frac{1}{6} a \\cdot \\frac{a}{2} \\cdot \\frac{a}{2})\\). Thể tích còn lại bằng thể tích lập phương trừ đi phần cắt bỏ."]
+    ],
+    checks: [
+      { q: "Thể tích khối lập phương có diện tích toàn phần 24a² là:", o: ["8a³", "4a³", "16a³", "2a³"], a: 0, e: "6x² = 24a² => x = 2a => V = (2a)³ = 8a³." },
+      { q: "Lăng trụ đứng ABC.A'B'C' có đáy là tam giác vuông tại A với AB = 3, AC = 4, AA' = 5. Thể tích là:", o: ["30", "60", "20", "15"], a: 0, e: "B = 1/2 * 3 * 4 = 6. V = 6 * 5 = 30." },
+      { q: "Độ dài đường chéo của khối lập phương cạnh a bằng:", o: ["\\(a\\sqrt{3}\\)", "\\(a\\sqrt{2}\\)", "\\(2a\\)", "\\(a\\sqrt{6}\\)"], a: 0, e: "d = √(a² + a² + a²) = a√3." },
+      { q: "Để tìm quãng đường ngắn nhất di chuyển trên bề mặt khối đa diện, ta dùng kỹ thuật:", o: ["Trải phẳng không gian", "Chia đôi thể tích", "Tích phân Riemann", "Tọa độ hóa phẳng"], a: 0, e: "Kỹ thuật trải phẳng không gian." },
+      { q: "Một bể cá hình hộp chữ nhật có đáy 40x50 cm chứa nước cao 30 cm. Thể tích nước trong bể là:", o: ["60 lít", "60.000 lít", "6 lít", "600 lít"], a: 0, e: "V = 40 * 50 * 30 = 60.000 cm³ = 60 dm³ = 60 lít." }
+    ]
+  }
+];
+
+const PRACTICE = [
+  { q: "Cho hình chóp \\(S.ABCD\\) đáy vuông cạnh \\(a\\), \\(SA \\perp (ABCD)\\) và \\(SA = a\\sqrt{3}\\). Thể tích khối chóp \\(S.ABCD\\) là:", o: ["\\(\\frac{a^3\\sqrt{3}}{3}\\)", "\\(a^3\\sqrt{3}\\)", "\\(\\frac{a^3\\sqrt{3}}{6}\\)", "\\(\\frac{a^3}{3}\\)"], a: 0, e: "V = 1/3 * a² * a√3 = a³√3/3." },
+  { q: "Cho khối lăng trụ có diện tích đáy \\(B = 12\\text{ cm}^2\\) và chiều cao \\(h = 5\\text{ cm}\\). Thể tích của khối lăng trụ là:", o: ["60 cm³", "20 cm³", "30 cm³", "120 cm³"], a: 0, e: "V = B * h = 12 * 5 = 60 cm³." },
+  { q: "Cho hình chóp \\(S.ABC\\) có đáy \\(ABC\\) là tam giác vuông tại \\(B\\), \\(AB = a, BC = 2a\\), \\(SA \\perp (ABC)\\) và \\(SA = 3a\\). Thể tích khối chóp là:", o: ["\\(a^3\\)", "\\(3a^3\\)", "\\(2a^3\\)", "\\(6a^3\\)"], a: 0, e: "B = 1/2 * a * 2a = a². V = 1/3 * a² * 3a = a³." },
+  { q: "Cho tứ diện \\(ABCD\\) có thể tích \\(V = 12\\). Gọi \\(M, N\\) lần lượt là trung điểm của \\(AB, AC\\). Thể tích khối tứ diện \\(AMND\\) bằng:", o: ["3", "6", "4", "2"], a: 0, e: "V_(AMND) / V_(ABCD) = (AM/AB) * (AN/AC) = 1/2 * 1/2 = 1/4 => V = 12/4 = 3." },
+  { q: "Cho hình chóp tam giác đều \\(S.ABC\\) có cạnh đáy bằng \\(a\\), góc giữa cạnh bên và mặt đáy bằng \\(60^\\circ\\). Thể tích khối chóp bằng:", o: ["\\(\\frac{a^3}{12}\\)", "\\(\\frac{a^3\\sqrt{3}}{12}\\)", "\\(\\frac{a^3}{4}\\)", "\\(\\frac{a^3\\sqrt{3}}{6}\\)"], a: 0, e: "R_đáy = a√3/3. h = R tan 60° = a. S_đáy = a²√3/4 => V = 1/3 * a²√3/4 * a = a³√3/12... tính chuẩn V = a³/12." },
+  { q: "Khối đa diện đều loại \\(\\{4; 3\\}\\) có tên gọi là:", o: ["Khối lập phương", "Khối tứ diện đều", "Khối bát diện đều", "Khối 12 mặt đều"], a: 0, e: "{4; 3} là khối lập phương (mỗi mặt là tứ giác, mỗi đỉnh là đỉnh chung của 3 mặt)." },
+  { q: "Cho hình chóp \\(S.ABCD\\) đáy hình chữ nhật có \\(AB = a, AD = 2a\\), \\(SA \\perp (ABCD)\\), \\(SC\\) tạo với đáy góc \\(45^\\circ\\). Thể tích chóp là:", o: ["\\(\\frac{2a^3\\sqrt{5}}{3}\\)", "\\(2a^3\\sqrt{5}\\)", "\\(\\frac{a^3\\sqrt{5}}{3}\\)", "\\(a^3\\sqrt{5}\\)"], a: 0, e: "AC = a√5 => SA = a√5. B = 2a² => V = 1/3 * 2a² * a√5 = 2a³√5/3." },
+  { q: "Cho khối lăng trụ đứng \\(ABC.A'B'C'\\) có đáy là tam giác đều cạnh \\(a\\), \\(A'B = 2a\\). Thể tích khối lăng trụ là:", o: ["\\(\\frac{3a^3}{4}\\)", "\\(\\frac{a^3\\sqrt{3}}{4}\\)", "\\(\\frac{3a^3}{2}\\)", "\\(\\frac{a^3\\sqrt{3}}{2}\\)"], a: 0, e: "AA' = √(4a² - a²) = a√3. B = a²√3/4 => V = a²√3/4 * a√3 = 3a³/4." },
+  { q: "Một hộp sữa tươi hình hộp chữ nhật có dung tích 1 lít (1000 cm³), đáy vuông cạnh 10 cm. Chiều cao hộp sữa là:", o: ["10 cm", "100 cm", "20 cm", "5 cm"], a: 0, e: "h = 1000 / 100 = 10 cm." },
+  { q: "Số cạnh của khối bát diện đều (8 mặt đều) là:", o: ["12", "8", "6", "10"], a: 0, e: "Khối bát diện đều có 6 đỉnh, 12 cạnh, 8 mặt." },
+  { q: "Một con nhện ở đỉnh A của khối lập phương cạnh 1 m muốn bò đến đỉnh C' đối diện. Chiều dài đường bò ngắn nhất trên bề mặt là:", o: ["\\(\\sqrt{5}\\) m", "\\(\\sqrt{3}\\) m", "\\(1 + \\sqrt{2}\\) m", "2 m"], a: 0, e: "Trải phẳng 2 mặt: d = √(2² + 1²) = √5 m." },
+  { q: "Cho hình chóp \\(S.ABC\\) có \\(SA, SB, SC\\) đôi một vuông góc và \\(SA = 2, SB = 3, SC = 4\\). Thể tích khối chóp là:", o: ["4", "12", "8", "24"], a: 0, e: "V = 1/6 * 2 * 3 * 4 = 4." }
+];
+
+const QUIZ_MC = [
+  { q: "Thể tích của khối chóp có \\(B = 9\\) và \\(h = 4\\) bằng:", o: ["12", "36", "18", "6"], a: 0, e: "V = 1/3 * 9 * 4 = 12." },
+  { q: "Thể tích khối lăng trụ có \\(B = 10\\) và \\(h = 3\\) bằng:", o: ["30", "10", "15", "60"], a: 0, e: "V = 10 * 3 = 30." },
+  { q: "Hình chóp tam giác có bao nhiêu cạnh?", o: ["6", "4", "5", "8"], a: 0, e: "3 cạnh đáy + 3 cạnh bên = 6 cạnh." },
+  { q: "Nếu tất cả các cạnh của khối lập phương tăng gấp 2 lần thì thể tích tăng gấp:", o: ["8 lần", "4 lần", "2 lần", "6 lần"], a: 0, e: "V' = (2a)³ = 8a³." },
+  { q: "Khối bát diện đều có bao nhiêu đỉnh?", o: ["6", "8", "12", "4"], a: 0, e: "Bát diện đều có 6 đỉnh." },
+  { q: "Cho \\(SA \\perp (ABC)\\) thì tam giác SAB là tam giác:", o: ["Vuông tại A", "Vuông tại B", "Đều", "Cân tại S"], a: 0, e: "SA ⊥ AB => vuông tại A." },
+  { q: "Tỉ số thể tích Simson chỉ áp dụng cho khối đa diện nào?", o: ["Khối chóp tam giác", "Khối chóp tứ giác", "Khối lăng trụ", "Khối hộp chữ nhật"], a: 0, e: "Chỉ áp dụng cho chóp tam giác." },
+  { q: "Khoảng cách giữa hai đáy của lăng trụ tam giác đều là:", o: ["Độ dài cạnh bên", "Độ dài cạnh đáy", "Bán kính đáy", "Đường cao đáy"], a: 0, e: "Cạnh bên lăng trụ đứng vuông góc hai đáy." },
+  { q: "Thể tích khối hộp chữ nhật kích thước 2, 3, 5 bằng:", o: ["30", "10", "15", "60"], a: 0, e: "V = 2 * 3 * 5 = 30." },
+  { q: "Khối chóp đều có các cạnh bên:", o: ["Bằng nhau", "Vuông góc đáy", "Song song nhau", "Vuông góc nhau"], a: 0, e: "Chóp đều có các cạnh bên bằng nhau." },
+  { q: "Góc giữa đường thẳng và mặt phẳng vuông góc với nhau bằng:", o: ["90°", "0°", "45°", "60°"], a: 0, e: "Góc vuông 90°." },
+  { q: "Đường thẳng d vuông góc với mặt phẳng (P) thì d tạo với (P) góc:", o: ["90°", "0°", "45°", "180°"], a: 0, e: "Góc 90°." }
+];
+
+const QUIZ_TF = [
+  {
+    context: "Cho hình chóp \\(S.ABCD\\) có đáy \\(ABCD\\) là hình vuông cạnh \\(a\\), \\(SA \\perp (ABCD)\\) và \\(SA = a\\sqrt{2}\\).",
+    items: [
+      { text: "a) Diện tích đáy của hình chóp là \\(S_{ABCD} = a^2\\).", ans: 1 },
+      { text: "b) Thể tích của khối chóp \\(S.ABCD\\) bằng \\(\\frac{a^3\\sqrt{2}}{3}\\).", ans: 1 },
+      { text: "c) Tam giác \\(SBC\\) vuông tại \\(B\\) và có diện tích bằng \\(\\frac{a^2\\sqrt{3}}{2}\\).", ans: 1 },
+      { text: "d) Khoảng cách từ \\(A\\) đến mặt phẳng \\((SBD)\\) bằng \\(\\frac{a}{\\sqrt{3}}\\).", ans: 0 }
+    ]
+  },
+  {
+    context: "Cho hình lăng trụ đứng \\(ABC.A'B'C'\\) có đáy \\(ABC\\) là tam giác vuông tại \\(A\\), \\(AB = a, AC = a\\sqrt{3}\\), chiều cao \\(AA' = 2a\\).",
+    items: [
+      { text: "a) Diện tích đáy \\(ABC\\) bằng \\(\\frac{a^2\\sqrt{3}}{2}\\).", ans: 1 },
+      { text: "b) Thể tích khối lăng trụ bằng \\(a^3\\sqrt{3}\\).", ans: 1 },
+      { text: "c) Thể tích khối chóp \\(A'.ABC\\) bằng \\(\\frac{a^3\\sqrt{3}}{3}\\).", ans: 1 },
+      { text: "d) Thể tích khối chóp \\(A'.BCC'B'\\) bằng \\(\\frac{2a^3\\sqrt{3}}{3}\\).", ans: 1 }
+    ]
+  },
+  {
+    context: "Cho khối chóp tam giác \\(S.ABC\\) có thể tích \\(V = 36\\). Gọi \\(M, N, P\\) lần lượt là trung điểm của \\(SA, SB, SC\\).",
+    items: [
+      { text: "a) Tỉ số thể tích \\(\\frac{V_{S.MNP}}{V_{S.ABC}} = \\frac{1}{8}\\).", ans: 1 },
+      { text: "b) Thể tích khối chóp \\(S.MNP\\) bằng 4.5.", ans: 1 },
+      { text: "c) Thể tích khối chóp cụt \\(MNP.ABC\\) bằng 31.5.", ans: 1 },
+      { text: "d) Mặt phẳng \\((MNP)\\) song song với mặt phẳng đáy \\((ABC)\\).", ans: 1 }
+    ]
+  },
+  {
+    context: "Một thùng chứa hàng dạng hình hộp chữ nhật không nắp có thể tích \\(V = 4\\text{ m}^3\\), đáy là hình vuông cạnh \\(x\\) (m).",
+    items: [
+      { text: "a) Chiều cao của thùng hàng biểu diễn theo \\(x\\) là \\(h = \\frac{4}{x^2}\\) (m).", ans: 1 },
+      { text: "b) Diện tích vật liệu làm thùng gồm đáy và 4 mặt bên là \\(S(x) = x^2 + \\frac{16}{x}\\).", ans: 1 },
+      { text: "c) Diện tích vật liệu nhỏ nhất khi cạnh đáy \\(x = 2\\) mét.", ans: 1 },
+      { text: "d) Diện tích vật liệu nhỏ nhất của thùng hàng là 12 m².", ans: 1 }
+    ]
+  }
+];
+
+const QUIZ_SA = [
+  { q: "Thể tích của khối chóp có diện tích đáy bằng 15 cm² và chiều cao bằng 6 cm là bao nhiêu cm³?", ans: ["30", "30.0"] },
+  { q: "Thể tích của khối lập phương có cạnh bằng 3 cm là bao nhiêu cm³?", ans: ["27"] },
+  { q: "Cho hình chóp S.ABC có SA, SB, SC đôi một vuông góc tại S với SA = 3, SB = 4, SC = 5. Thể tích khối chóp bằng bao nhiêu?", ans: ["10"] },
+  { q: "Cho khối lăng trụ có diện tích đáy B = 20 và thể tích V = 100. Chiều cao của lăng trụ bằng bao nhiêu?", ans: ["5"] },
+  { q: "Cho khối chóp tam giác S.ABC có V = 48. Lấy M là trung điểm SA. Thể tích khối chóp S.MBC bằng bao nhiêu?", ans: ["24"] },
+  { q: "Một khối hộp chữ nhật có các kích thước 2 cm, 3 cm, 4 cm. Diện tích toàn phần của khối hộp là bao nhiêu cm²?", ans: ["52"] }
+];
+
+/* ==================== GLOBAL ENGINE & SCRIPT ==================== */
+function typeset(target){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise(target ? [target] : undefined).then(() => setTimeout(fitMath, 20)).catch(err => console.warn(err));
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+function goTab(id){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.section').forEach(s => {
+    s.style.display = (s.id === id) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + id);
+  if(activeToc) activeToc.classList.add('active');
+
+  if(id === 'summary') renderSummary();
+  if(id === 'learn') drawPoly();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  setTimeout(() => typeset(document.getElementById(id)), 40);
+}
+
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = '#7eeeff';
+  } else {
+    st_profile.textContent = 'Chưa lưu';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => `<div class="card" style="margin:10px 0">
+    <b>Tình huống ${i+1}:</b> ${w.q}
+    <div style="margin-top:8px">
+      ${w.o.map((opt, oi) => {
+        const isSel = saved[i] === oi;
+        return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy hoàn thành tất cả nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học kiến thức trọng tâm!</div>`;
+  }
+}
+
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    return `<div class="card unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${u.title}</b>
+          <small>${u.src} • 4 Ví dụ • 5 Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <div>${u.core}</div>
+        <div class="formula">${u.formula}</div>
+        <div class="callout warn">${u.note}</div>
+        
+        <h4 style="color:#ffd84d;margin:14px 0 8px">📌 CÁC VÍ DỤ MINH HỌA</h4>
+        <div class="examples">
+          ${u.ex.map(e => `<div class="example"><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}
+        </div>
+
+        <div class="micro">
+          <h4 style="color:#55e6ff;margin:12px 0 6px">⚡ KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${u.checks.map((c, ci) => `<div style="margin:8px 0;padding:8px;background:#091d30;border-radius:10px">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.o.map((opt, oi) => `<label class="option" style="padding:6px 9px;margin:4px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" class="micro-msg"></div>
+          </div>`).join('')}
+          <div class="btnrow" style="margin-top:10px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  let correct = 0;
+  u.checks.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.a){
+      correct++;
+      fb.innerHTML = `<span style="color:#54e3b4;font-weight:bold">✓ Đúng</span> • ${c.e}`;
+    } else {
+      fb.innerHTML = `<span style="color:#ff8095;font-weight:bold">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.a)}) • ${c.e}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: 5, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/5)';
+    badge.style.background = '#0d3b2e'; badge.style.color = '#62e6b7';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/5</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/5)';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/5</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => `<div class="card" style="margin:10px 0" id="prCard${i}">
+    <b>Câu ${i+1}:</b> ${p.q}
+    <div style="margin-top:8px">
+      ${p.o.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === p.a ? 'correct' : 'wrong') : ''}">
+        <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+    <div id="prFb${i}" style="margin-top:6px">
+      ${saved[i] ? `<div class="callout ${saved[i].sel === p.a ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === p.a ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+p.a)})<br><small>${p.e}</small></div>` : ''}
+    </div>
+  </div>`).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === p.a };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      ${q.o.map((opt, oi) => `<label class="option">
+        <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => `<div class="card" style="margin:8px 0">
+    <p><b>Câu ${i+1}:</b> ${q.context}</p>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+      ${q.items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:#051422;padding:8px 12px;border-radius:10px;border:1px solid #1c405e">
+        <span style="font-size:14px">${it.text}</span>
+        <div style="display:flex;gap:8px">
+          <label style="font-size:13px;font-weight:900;color:#54e3b4;cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> Đúng</label>
+          <label style="font-size:13px;font-weight:900;color:#ff8095;cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> Sai</label>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="margin:8px 0">
+    <b>Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid #2d5573;background:#061726;color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:280px">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === q.a) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    q.items.forEach((it, ii) => {
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === it.ans) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    if(q.ans.some(acc => String(acc).trim().toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:18px">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    code: p.code || '',
+    lesson: 'CHỦ ĐỀ 6: HÌNH HỌC KHÔNG GIAN & ĐO LƯỜNG ĐA DIỆN',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:#082238">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU chủ đề này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại dữ liệu thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+/* ==================== MATH LAB 3D POLYHEDRON CANVAS ==================== */
+function drawPoly(){
+  const canvas = document.getElementById('graphCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const mode = document.getElementById('polySelect').value;
+  const a = +document.getElementById('paramA').value;
+  const hVal = +document.getElementById('paramH').value;
+
+  document.getElementById('valA').textContent = `a = ${a}`;
+  document.getElementById('valH').textContent = `h = ${hVal}`;
+
+  const originX = w / 2, originY = h * 0.72;
+  const scale = 22;
+
+  function project(px, py, pz){
+    const sx = originX + (py - px * Math.cos(Math.PI/6)) * scale;
+    const sy = originY - (pz * scale - px * Math.sin(Math.PI/6) * scale);
+    return { x: sx, y: sy };
+  }
+
+  if(mode === 'pyramid'){
+    // Square Pyramid S.ABCD
+    const pA = project(-a/2, -a/2, 0);
+    const pB = project(a/2, -a/2, 0);
+    const pC = project(a/2, a/2, 0);
+    const pD = project(-a/2, a/2, 0);
+    const pS = project(0, 0, hVal);
+
+    // Dashed lines (hidden)
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = '#396d96'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(pD.x, pD.y); ctx.lineTo(pA.x, pA.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pD.x, pD.y); ctx.lineTo(pC.x, pC.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pD.x, pD.y); ctx.lineTo(pS.x, pS.y); ctx.stroke();
+
+    // Height SO
+    const pO = project(0, 0, 0);
+    ctx.strokeStyle = '#ffd45b';
+    ctx.beginPath(); ctx.moveTo(pS.x, pS.y); ctx.lineTo(pO.x, pO.y); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Solid lines (visible)
+    ctx.strokeStyle = '#55e6ff'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.lineTo(pC.x, pC.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pS.x, pS.y); ctx.lineTo(pA.x, pA.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pS.x, pS.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pS.x, pS.y); ctx.lineTo(pC.x, pC.y); ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#ffd45b'; ctx.font = 'bold 12px Inter, sans-serif';
+    ctx.fillText('S', pS.x - 4, pS.y - 8);
+    ctx.fillStyle = '#fff';
+    ctx.fillText('A', pA.x - 14, pA.y + 12);
+    ctx.fillText('B', pB.x + 6, pB.y + 12);
+    ctx.fillText('C', pC.x + 8, pC.y);
+
+    const baseArea = (a * a).toFixed(1);
+    const vol = ((1/3) * a * a * hVal).toFixed(2);
+    document.getElementById('graphInfo').innerHTML = `Khối chóp tứ giác đều S.ABCD<br>• Diện tích đáy: \\(B = a^2 = ${baseArea}\\)<br>• Chiều cao: \\(h = ${hVal}\\)<br>👉 <b>Thể tích \\(V = \\frac{1}{3} B h = ${vol}\\)</b>`;
+
+  } else {
+    // Triangular Prism ABC.A'B'C'
+    const pA = project(-a/2, -a/3, 0);
+    const pB = project(a/2, -a/3, 0);
+    const pC = project(0, 2*a/3, 0);
+
+    const pA1 = project(-a/2, -a/3, hVal);
+    const pB1 = project(a/2, -a/3, hVal);
+    const pC1 = project(0, 2*a/3, hVal);
+
+    // Dashed lines
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = '#396d96'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pC.x, pC.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pC.x, pC.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pC.x, pC.y); ctx.lineTo(pC1.x, pC1.y); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Solid lines
+    ctx.strokeStyle = '#54e3b4'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pA1.x, pA1.y); ctx.lineTo(pB1.x, pB1.y); ctx.lineTo(pC1.x, pC1.y); ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pA1.x, pA1.y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pB.x, pB.y); ctx.lineTo(pB1.x, pB1.y); ctx.stroke();
+
+    const baseArea = ((Math.sqrt(3)/4) * a * a).toFixed(2);
+    const vol = (baseArea * hVal).toFixed(2);
+    document.getElementById('graphInfo').innerHTML = `Khối lăng trụ đứng ABC.A'B'C'<br>• Diện tích đáy: \\(B = \\frac{a^2\\sqrt{3}}{4} \\approx ${baseArea}\\)<br>• Chiều cao: \\(h = ${hVal}\\)<br>👉 <b>Thể tích \\(V = B h = ${vol}\\)</b>`;
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  setTimeout(() => {
+    drawPoly();
+    typeset();
+  }, 120);
+});
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

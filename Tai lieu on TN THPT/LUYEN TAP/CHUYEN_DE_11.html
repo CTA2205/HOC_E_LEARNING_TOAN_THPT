@@ -1,0 +1,1485 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CHUYÊN ĐỀ 11: TÍCH PHÂN & CÁC TÍNH CHẤT CƠ BẢN CỦA TÍCH PHÂN • Thầy Phạm Quốc Cường</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)']],
+    displayMath: [['\\[', '\\]']],
+    processEscapes: true
+  },
+  svg: { fontCache: 'global' },
+  startup: { typeset: true }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg-dark:#030712;--bg-deep:#060e1d;--bg-surface:#0b192e;--bg-card:rgba(13,27,48,0.78);
+  --panel-glass:rgba(11,25,46,0.85);--line:rgba(56,189,248,0.18);--line-gold:rgba(245,158,11,0.28);
+  --line-focus:rgba(56,189,248,0.55);--text-main:#f8fafc;--text-sub:#cbd5e1;--text-muted:#8da2bc;
+  --gold:#fbbf24;--gold-light:#fde68a;--gold-deep:#d97706;--grad-gold:linear-gradient(135deg,#ffe58f 0%,#fbbf24 45%,#d97706 100%);
+  --cyan:#38bdf8;--cyan-bright:#67e8f9;--grad-cyan:linear-gradient(135deg,#38bdf8 0%,#06b6d4 50%,#0284c7 100%);
+  --emerald:#34d399;--ruby:#fb7185;--sidebar:330px;--shadow-luxury:0 25px 50px -12px rgba(0,0,0,0.65);
+  --shadow-gold:0 12px 35px -8px rgba(245,158,11,0.25);--radius-xl:20px;--radius-lg:14px;--radius-md:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(56,189,248,0.14), transparent 32%),
+    radial-gradient(circle at 85% 12%, rgba(245,158,11,0.10), transparent 28%),
+    radial-gradient(circle at 50% 50%, rgba(139,92,246,0.06), transparent 45%),
+    linear-gradient(180deg,#030712 0%,#060f20 35%,#040a17 100%);
+  color:var(--text-main);font-family:'Plus Jakarta Sans',sans-serif;font-size:15.5px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.course-shell{min-height:100vh;display:flex}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:var(--sidebar);z-index:50;
+  background:linear-gradient(180deg,rgba(6,14,29,0.96) 0%,rgba(9,22,41,0.98) 60%,rgba(4,10,22,0.98) 100%);
+  backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);border-right:1px solid var(--line);
+  box-shadow:15px 0 45px rgba(0,0,0,0.45);display:flex;flex-direction:column;padding:18px 14px 14px;overflow:hidden;
+}
+.brand-box{
+  background:linear-gradient(145deg,rgba(16,35,62,0.88),rgba(8,20,38,0.95));border:1px solid rgba(251,191,36,0.25);
+  border-radius:var(--radius-xl);padding:14px;margin-bottom:12px;box-shadow:var(--shadow-gold), inset 0 1px 0 rgba(255,255,255,0.12);
+  position:relative;overflow:hidden;
+}
+.brand-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-gold)}
+.brand-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.brand-title{
+  font-family:'Outfit',sans-serif;font-weight:900;letter-spacing:1.2px;font-size:15px;
+  background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:flex;align-items:center;gap:6px;
+}
+.portal-link-btn{
+  display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(14,46,78,0.85),rgba(6,25,48,0.95));
+  border:1px solid rgba(56,189,248,0.45);color:var(--cyan-bright);border-radius:10px;padding:5px 9px;
+  text-decoration:none;font-size:10px;font-weight:800;box-shadow:0 0 14px rgba(56,189,248,0.2);
+  transition:all .25s cubic-bezier(0.16,1,0.3,1);flex-shrink:0;
+}
+.portal-link-btn:hover{background:var(--grad-cyan);color:#021526;box-shadow:0 0 20px rgba(56,189,248,0.5);transform:translateY(-1.5px);border-color:transparent}
+.teacher-info-box{border-top:1px solid rgba(255,255,255,0.08);padding-top:9px;margin-top:7px;display:flex;flex-direction:column;gap:3px}
+.teacher-name{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:800;color:var(--gold-light);display:flex;align-items:center;gap:6px}
+.teacher-name .badge-royal{background:rgba(251,191,36,0.18);border:1px solid rgba(251,191,36,0.4);color:var(--gold);padding:1px 5px;border-radius:5px;font-size:9.5px;font-weight:900}
+.school-name{font-size:11px;font-weight:700;color:var(--text-sub);line-height:1.38}
+.course-meta{font-size:11.5px;color:var(--text-muted);margin-top:7px;line-height:1.45;border-top:1px dashed rgba(255,255,255,0.08);padding-top:7px}
+.course-meta b{color:#fff;font-weight:750}
+.side-progress-card{background:rgba(9,22,41,0.7);border:1px solid var(--line);border-radius:var(--radius-lg);padding:10px 12px;margin-bottom:10px}
+.side-head{display:flex;align-items:center;justify-content:space-between;font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:0.8px;color:var(--text-sub);margin-bottom:6px}
+.side-head .tier-badge{font-size:10px;font-weight:900;padding:2px 8px;border-radius:20px;background:linear-gradient(135deg,rgba(251,191,36,0.15),rgba(217,119,6,0.25));border:1px solid rgba(251,191,36,0.35);color:var(--gold)}
+.progress-bar-wrap{background:rgba(3,10,22,0.8);border:1px solid rgba(255,255,255,0.06);border-radius:999px;height:7px;overflow:hidden;position:relative}
+.progress-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#06b6d4,#38bdf8 60%,#fbbf24 100%);border-radius:999px;transition:width .4s cubic-bezier(0.16,1,0.3,1);box-shadow:0 0 10px rgba(56,189,248,0.6)}
+.lesson-toc-list{overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding-right:2px;flex:1;display:flex;flex-direction:column;gap:5px}
+.lesson-toc-list::-webkit-scrollbar{display:none}
+.toc-item{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;border:1px solid rgba(255,255,255,0.06);background:rgba(10,24,45,0.65);color:var(--text-sub);border-radius:var(--radius-lg);padding:8px 10px;text-align:left;min-width:0;transition:all .2s ease;cursor:pointer}
+.toc-item:hover{background:rgba(16,38,68,0.85);border-color:var(--line-focus);color:#fff;transform:translateX(3px)}
+.toc-item .toc-no{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:rgba(16,39,70,0.8);border:1px solid rgba(56,189,248,0.25);font-family:'Outfit',sans-serif;font-weight:900;color:var(--cyan);font-size:12px}
+.toc-item .toc-info{display:flex;flex-direction:column;min-width:0}
+.toc-item .toc-title{font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:800;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-item .toc-status{font-size:10.5px;color:var(--text-muted);margin-top:2px}
+.toc-item.active{background:linear-gradient(135deg,rgba(251,191,36,0.18),rgba(16,42,75,0.92));color:#fff;border-color:rgba(251,191,36,0.55);box-shadow:0 6px 20px rgba(251,191,36,0.15), inset 0 1px 0 rgba(255,255,255,0.15)}
+.toc-item.active .toc-no{background:var(--grad-gold);color:#021324;border-color:transparent;box-shadow:0 0 12px rgba(251,191,36,0.5)}
+.toc-item.active .toc-status{color:var(--gold-light);font-weight:700}
+.toc-sub-list{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:2px 0 4px 6px;padding:6px;background:rgba(5,13,26,0.7);border:1px solid rgba(255,255,255,0.05);border-radius:var(--radius-md)}
+.toc-sub-btn{border:1px solid rgba(56,189,248,0.18);background:rgba(10,27,51,0.8);color:var(--text-muted);border-radius:7px;padding:5px 0;font-size:10.5px;font-family:'Outfit',sans-serif;font-weight:800;text-align:center;transition:all .15s ease}
+.toc-sub-btn:hover{background:rgba(18,48,85,0.9);border-color:var(--cyan);color:var(--cyan-bright)}
+.toc-sub-btn.passed{border-color:rgba(52,211,153,0.4);color:var(--emerald);background:rgba(6,38,28,0.8);box-shadow:0 0 8px rgba(52,211,153,0.18)}
+.main{margin-left:var(--sidebar);flex:1;min-height:100vh;padding:0 0 40px}
+.wrap{max-width:1300px;margin:0 auto;padding:14px 24px 40px}
+.sticky-hero-nav{position:sticky;top:0;z-index:45;background:rgba(3,7,18,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line);box-shadow:0 12px 35px rgba(0,0,0,0.5);padding:12px 24px 10px;margin:0 -24px 18px}
+.hero-3lines{text-align:center;margin-bottom:8px}
+.kicker-line{font-family:'Outfit',sans-serif;font-size:11px;font-weight:900;color:var(--cyan-bright);letter-spacing:2px;text-transform:uppercase;display:inline-flex;align-items:center;gap:6px}
+.kicker-line::before,.kicker-line::after{content:'';width:18px;height:1px;background:var(--cyan);opacity:.6}
+.lesson-num-line{font-family:'Outfit',sans-serif;font-size:clamp(13px,1.5vw,17px);font-weight:900;background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:2px 0 1px;letter-spacing:1.5px;text-transform:uppercase}
+.lesson-title-line{font-family:'Outfit',sans-serif;font-size:clamp(17px,2.2vw,26px);line-height:1.2;margin:0 auto;text-transform:uppercase;font-weight:900;letter-spacing:0.5px;color:#fff}
+.tabs{margin:8px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:5px;background:rgba(9,21,39,0.85);border:1px solid rgba(255,255,255,0.07);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.06)}
+.tabs button{border:1px solid transparent;background:transparent;color:var(--text-sub);border-radius:11px;min-height:40px;font-family:'Outfit',sans-serif;font-weight:800;font-size:13px;padding:6px 10px;transition:all .22s cubic-bezier(0.16,1,0.3,1);display:flex;align-items:center;justify-content:center;gap:6px}
+.tabs button:hover{background:rgba(255,255,255,0.05);color:#fff}
+.tabs button.active{background:linear-gradient(135deg,rgba(56,189,248,0.22),rgba(6,182,212,0.35));color:var(--cyan-bright);border-color:rgba(56,189,248,0.5);box-shadow:0 4px 16px rgba(56,189,248,0.2), inset 0 1px 0 rgba(255,255,255,0.15)}
+.panel{background:var(--panel-glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius-xl);padding:24px;margin:18px 0;box-shadow:var(--shadow-luxury);position:relative}
+.panel::before{content:'';position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.3),rgba(251,191,36,0.3),transparent)}
+.panel h2{font-family:'Outfit',sans-serif;font-size:21px;font-weight:900;color:#fff;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.panel h2 .icon-badge{font-size:18px;width:32px;height:32px;display:inline-grid;place-items:center;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.35);border-radius:8px}
+.muted{color:var(--text-muted);font-size:14px;line-height:1.55}
+.callout{border-radius:var(--radius-lg);padding:14px 16px;margin:12px 0;border:1px solid var(--line);background:rgba(10,25,48,0.6);font-size:14.5px;line-height:1.6}
+.callout.warn{border-color:rgba(245,158,11,0.35);background:rgba(30,22,6,0.65);color:var(--gold-light)}
+.callout.ok{border-color:rgba(52,211,153,0.35);background:rgba(5,32,24,0.65);color:#a7f3d0}
+.callout.danger{border-color:rgba(251,113,133,0.35);background:rgba(36,9,16,0.65);color:#fecdd3}
+.btn{border:1px solid rgba(255,255,255,0.12);background:linear-gradient(135deg,rgba(16,38,68,0.9),rgba(9,24,45,0.95));color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:14px;border-radius:var(--radius-lg);padding:10px 18px;transition:all .22s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:hover{background:linear-gradient(135deg,rgba(24,56,98,0.95),rgba(14,36,68,0.98));border-color:var(--cyan);transform:translateY(-1.5px)}
+.btn.primary{background:var(--grad-gold);color:#021424;border:none;box-shadow:0 6px 20px rgba(251,191,36,0.35);font-weight:900}
+.btn.primary:hover{box-shadow:0 8px 25px rgba(251,191,36,0.5);transform:translateY(-2px)}
+.btn.danger{background:linear-gradient(135deg,#9f1239,#e11d48);color:#fff;border:none}
+.btn-compact{border-radius:var(--radius-md);padding:7px 11px;font-family:'Outfit',sans-serif;font-weight:800;font-size:11.5px;min-height:35px;display:inline-flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;transition:all .18s;border:none}
+.btn-compact.primary{background:var(--grad-gold);color:#021424}
+.btn-compact.secondary{background:rgba(16,38,68,0.9);color:var(--cyan-bright);border:1px solid rgba(56,189,248,0.35)}
+.btn-compact.danger{background:rgba(40,12,22,0.85);color:var(--ruby);border:1px solid rgba(251,113,133,0.35)}
+.start-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px;align-items:stretch}
+.start-grid .panel{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;min-height:380px}
+.start-grid label{font-size:12px;font-weight:800;color:var(--text-sub);margin-top:9px;display:block}
+.start-grid input{width:100%;border:1px solid rgba(255,255,255,0.1);background:rgba(5,14,28,0.8);color:#fff;border-radius:var(--radius-md);padding:9px 12px;font-size:13.5px;margin-top:4px;outline:none}
+.start-grid input:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(56,189,248,0.2)}
+.btnrow-start{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;margin-top:14px}
+.goal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;flex:1}
+.goal-card{background:linear-gradient(145deg,rgba(13,31,56,0.7),rgba(7,19,36,0.85));border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-lg);padding:12px 14px;display:flex;flex-direction:column;justify-content:center;transition:all .2s ease}
+.goal-card:hover{border-color:rgba(56,189,248,0.4);transform:translateY(-1.5px)}
+.goal-tag{font-family:'Outfit',sans-serif;font-size:10.5px;font-weight:900;color:var(--gold);background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.3);padding:2px 8px;border-radius:6px}
+.goal-text{margin:0;color:var(--text-sub);font-size:13px;line-height:1.45}
+.mathlab-panel{background:radial-gradient(circle at 50% 0%,rgba(56,189,248,0.08),transparent 60%), linear-gradient(145deg,rgba(11,25,48,0.92),rgba(5,14,29,0.96));border:1px solid rgba(56,189,248,0.28);border-radius:var(--radius-xl);padding:22px;margin-bottom:20px;box-shadow:0 15px 40px rgba(0,0,0,0.5)}
+.mathlab-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.mathlab-badge{background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.4);color:var(--cyan-bright);padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:850;font-family:'Outfit',sans-serif}
+.unit-card{background:linear-gradient(145deg,rgba(11,25,46,0.7),rgba(6,16,32,0.85));border:1px solid rgba(255,255,255,0.07);border-left:4px solid var(--cyan);border-radius:var(--radius-lg);padding:16px;margin:14px 0;transition:all .22s ease}
+.unit-card.open{background:linear-gradient(145deg,rgba(14,33,60,0.85),rgba(7,18,35,0.95));border-color:rgba(56,189,248,0.35);border-left-color:var(--gold);box-shadow:0 10px 30px rgba(0,0,0,0.4)}
+.unit-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;gap:12px}
+.unit-no{width:34px;height:34px;border-radius:10px;background:rgba(16,40,72,0.9);border:1px solid rgba(56,189,248,0.3);color:var(--cyan-bright);font-family:'Outfit',sans-serif;font-weight:900;display:grid;place-items:center;flex-shrink:0;font-size:13.5px}
+.unit-card.open .unit-no{background:var(--grad-gold);color:#021424;border-color:transparent}
+.unit-head .title{flex:1}
+.unit-head .title b{font-family:'Outfit',sans-serif;font-size:16px;color:#fff;display:block}
+.unit-head .title small{color:var(--text-muted);font-size:12px}
+.unit-state{padding:5px 11px;border-radius:8px;background:rgba(16,39,68,0.8);color:var(--cyan-bright);font-size:11px;font-weight:900;font-family:'Outfit',sans-serif}
+.unit-body{display:none;padding-top:16px;margin-top:14px;border-top:1px solid rgba(255,255,255,0.08)}
+.unit-card.open .unit-body{display:block}
+.formula{background:radial-gradient(circle at 50% 50%,rgba(56,189,248,0.06),transparent 75%), rgba(4,12,24,0.92);border:1px solid rgba(56,189,248,0.35);border-radius:var(--radius-lg);padding:14px 18px;margin:12px 0;overflow-x:auto;text-align:center}
+.examples{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+.example{background:rgba(6,18,34,0.7);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:14px 16px}
+.example b{font-family:'Outfit',sans-serif;color:var(--gold);font-size:14px}
+.example p{margin:7px 0 0;font-size:14px;color:var(--text-sub);line-height:1.6}
+.option{display:flex;align-items:center;gap:12px;background:rgba(6,18,34,0.75);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-md);padding:10px 14px;margin:7px 0;cursor:pointer;transition:all .18s ease}
+.option:hover{background:rgba(14,36,66,0.85);border-color:var(--cyan);transform:translateX(2px)}
+.option input{display:none}
+.option .letter{width:26px;height:26px;border-radius:7px;background:rgba(16,40,70,0.85);border:1px solid rgba(56,189,248,0.25);color:var(--cyan-bright);font-family:'Outfit',sans-serif;font-weight:900;display:grid;place-items:center;font-size:12px;flex-shrink:0}
+.option.selected{background:rgba(18,48,84,0.9);border-color:var(--cyan-bright);box-shadow:0 0 12px rgba(56,189,248,0.25)}
+.option.selected .letter{background:var(--cyan-bright);color:#021424;border-color:transparent}
+.option.correct{background:rgba(6,42,30,0.85);border-color:var(--emerald)}
+.option.correct .letter{background:var(--emerald);color:#021e14;border-color:transparent}
+.option.wrong{background:rgba(45,10,20,0.85);border-color:var(--ruby)}
+.option.wrong .letter{background:var(--ruby);color:#fff;border-color:transparent}
+.qa-pass{color:var(--emerald);font-weight:800}
+.qa-fail{color:var(--ruby);font-weight:800}
+.certificate-card{background:linear-gradient(145deg,rgba(16,36,65,0.9),rgba(7,18,36,0.98));border:2px solid rgba(251,191,36,0.4);border-radius:var(--radius-xl);padding:28px 24px;margin:20px 0;text-align:center;box-shadow:var(--shadow-gold)}
+.cert-name{font-family:'Outfit',sans-serif;font-size:24px;font-weight:900;color:#fff;margin:4px 0 12px}
+.score-pillar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:18px 0;text-align:left}
+.pillar-card{background:rgba(5,15,29,0.75);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-lg);padding:16px}
+.pillar-card small{font-family:'Outfit',sans-serif;font-size:11px;font-weight:800;letter-spacing:0.6px;color:var(--text-muted)}
+.pillar-card .pillar-val{font-family:'Outfit',sans-serif;font-size:22px;font-weight:900;margin-top:4px}
+@media(max-width:1024px){.sidebar{display:none}.main{margin-left:0}.tabs{grid-template-columns:repeat(3,1fr)}.start-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.tabs{grid-template-columns:repeat(2,1fr)}.goal-grid{grid-template-columns:1fr}.btnrow-start{grid-template-columns:1fr}.wrap{padding:10px 14px 30px}.sticky-hero-nav{padding:10px 14px 8px;margin:0 -14px 14px}}
+</style>
+</head>
+<body>
+<div class="course-shell">
+  <!-- SIDEBAR (ROYAL LUXURY EDITION) -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-head">
+        <div class="brand-title"><span class="crest">🏛️</span> PQC.E-LEARNING</div>
+        <a href="../index.html" class="portal-link-btn" title="Quay về Cổng danh mục môn học">
+          <span>🏛️ CỔNG CHÍNH</span>
+          <span>➔</span>
+        </a>
+      </div>
+      <div class="teacher-info-box">
+        <div class="teacher-name">
+          <span>👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</span>
+          <span class="badge-royal">PRO</span>
+        </div>
+        <div class="school-name">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div class="course-meta">
+        <div style="color:var(--gold);font-weight:800;font-family:'Outfit',sans-serif">CHỦ ĐỀ 2: NGUYÊN HÀM & TÍCH PHÂN</div>
+        <div>CHUYÊN ĐỀ 11<br><b>TÍCH PHÂN & CÁC TÍNH CHẤT CƠ BẢN</b></div>
+      </div>
+    </div>
+
+    <!-- SIDEBAR PROGRESS -->
+    <div class="side-progress-card">
+      <div class="side-head">
+        <span>TIẾN ĐỘ BÀI HỌC</span>
+        <span class="tier-badge" id="sideTierBadge">🌱 TẬP SỰ</span>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="sideProgressBar"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11.5px">
+        <span style="color:var(--text-muted)">Hoàn thành</span>
+        <b id="sideProgressText" style="color:var(--gold);font-family:'Outfit',sans-serif">0%</b>
+      </div>
+    </div>
+
+    <div class="side-head" style="margin:4px 2px 6px">
+      <span>MỤC LỤC BÀI HỌC</span>
+      <span style="color:var(--gold);font-size:10.5px">ĐIỀU HƯỚNG</span>
+    </div>
+
+    <div class="lesson-toc-list" id="lessonTocList">
+      <button class="toc-item active" onclick="goTab('start')" id="toc_start">
+        <span class="toc-no">0</span>
+        <div class="toc-info">
+          <span class="toc-title">Hồ sơ & Mục tiêu</span>
+          <span class="toc-status" id="st_profile">Chưa lưu hồ sơ</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('warmup')" id="toc_warmup">
+        <span class="toc-no">1</span>
+        <div class="toc-info">
+          <span class="toc-title">Khởi động gợi mở</span>
+          <span class="toc-status" id="st_warmup">8 tình huống thực tế</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('learn')" id="toc_learn">
+        <span class="toc-no">2</span>
+        <div class="toc-info">
+          <span class="toc-title">Trọng tâm & Math Lab</span>
+          <span class="toc-status" id="st_learn">8 Units • 32 VD • 40 QC</span>
+        </div>
+      </button>
+      <div class="toc-sub-list" id="tocSubUnits"></div>
+      <button class="toc-item" onclick="goTab('practice')" id="toc_practice">
+        <span class="toc-no">3</span>
+        <div class="toc-info">
+          <span class="toc-title">Luyện tập tương tác</span>
+          <span class="toc-status" id="st_practice">12 câu vận dụng</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('quiz')" id="toc_quiz">
+        <span class="toc-no">4</span>
+        <div class="toc-info">
+          <span class="toc-title">Đề kiểm tra 10.0đ</span>
+          <span class="toc-status" id="st_quiz">Chuẩn cấu trúc Bộ GD&ĐT</span>
+        </div>
+      </button>
+      <button class="toc-item" onclick="goTab('summary')" id="toc_summary">
+        <span class="toc-no">5</span>
+        <div class="toc-info">
+          <span class="toc-title">Tổng kết & Nộp bài</span>
+          <span class="toc-status" id="st_summary">Đồng bộ Sổ điểm Thầy</span>
+        </div>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="wrap">
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="kicker-line">CHƯƠNG 4 • TOÁN 12 • GIẢI TÍCH CỐT LÕI</div>
+          <div class="lesson-num-line">CHUYÊN ĐỀ 11</div>
+          <h1 class="lesson-title-line">TÍCH PHÂN & CÁC TÍNH CHẤT CƠ BẢN CỦA TÍCH PHÂN</h1>
+        </div>
+        <nav class="tabs" id="tabs">
+          <button class="active" data-tab="start" onclick="goTab('start')">0. Bắt đầu</button>
+          <button data-tab="warmup" onclick="goTab('warmup')">1. Khởi động</button>
+          <button data-tab="learn" onclick="goTab('learn')">2. Học bài</button>
+          <button data-tab="practice" onclick="goTab('practice')">3. Luyện tập</button>
+          <button data-tab="quiz" onclick="goTab('quiz')">4. Kiểm tra</button>
+          <button data-tab="summary" onclick="goTab('summary')">5. Tổng kết</button>
+        </nav>
+      </header>
+
+      <!-- TAB 0: START -->
+      <section class="section active" id="start">
+        <div class="start-grid">
+          <div class="panel profile">
+            <h2><span class="icon-badge">👤</span> Hồ sơ người học</h2>
+            <p class="muted">Dữ liệu được lưu an toàn trên thiết bị và đồng bộ trực tiếp với Sổ điểm của Thầy.</p>
+            <label>Họ và tên thí sinh / học sinh</label>
+            <input id="studentName" placeholder="Ví dụ: Nguyễn Minh Anh">
+            <label>Lớp học</label>
+            <input id="studentClass" placeholder="Ví dụ: 12A1">
+            <label>Trường THPT</label>
+            <input id="studentSchool" value="Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang)">
+            <div class="btnrow-start">
+              <button class="btn-compact primary" onclick="saveProfile()">💾 Lưu hồ sơ</button>
+              <button class="btn-compact secondary" onclick="goTab('warmup')">🚀 Khởi động ➔</button>
+              <button class="btn-compact danger" onclick="resetAllData()">🗑️ Đặt lại</button>
+            </div>
+            <div id="profileMsg" style="margin-top:10px"></div>
+          </div>
+
+          <div class="panel goal-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div>
+                <div style="font-size:11px;font-weight:900;color:var(--cyan);letter-spacing:1.2px;text-transform:uppercase">CHUẨN ĐẦU RA BỘ GD&ĐT</div>
+                <h2 style="margin:2px 0 0;font-size:20px;color:#fff"><span class="icon-badge">🎯</span> Yêu cầu cần đạt</h2>
+              </div>
+              <span style="background:rgba(56,189,248,0.15);color:var(--cyan-bright);border:1px solid rgba(56,189,248,0.35);font-size:11px;padding:3px 10px;border-radius:999px;font-weight:900;font-family:'Outfit',sans-serif">4 TRỌNG TÂM</span>
+            </div>
+            <div class="goal-grid" id="goalGrid">
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 1</span></div>
+                <p class="goal-text">Hiểu và vận dụng thành thạo định nghĩa tích phân Newton-Leibniz: \(\int_a^b f(x)dx = F(b) - F(a)\).</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 2</span></div>
+                <p class="goal-text">Làm chủ các tính chất cốt lõi: tuyến tính, đổi cận \(\int_a^b = -\int_b^a\), cộng đoạn tích phân \(\int_a^c + \int_c^b\).</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 3</span></div>
+                <p class="goal-text">Thực hiện chính xác phương pháp đổi biến số loại 1, loại 2 (lượng giác) và đổi cận tương ứng.</p>
+              </div>
+              <div class="goal-card">
+                <div class="goal-header"><span class="goal-tag">YCCĐ 4</span></div>
+                <p class="goal-text">Thành thạo phương pháp tích phân từng phần \(\int_a^b u dv = uv|_a^b - \int_a^b v du\) và giải quyết bài toán chuyển động thực tế.</p>
+              </div>
+            </div>
+            <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08)">
+              <div class="progress-bar-wrap" style="height:8px"><div class="progress-bar-fill" id="progressBar"></div></div>
+              <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:12px;color:var(--text-muted)">
+                <span>Tiến trình hoàn thành toàn diện</span>
+                <b id="progressText" style="color:var(--cyan-bright);font-family:'Outfit',sans-serif">0%</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: WARMUP -->
+      <section class="section" id="warmup" style="display:none">
+        <div class="panel">
+          <h2><span class="icon-badge">⚡</span> 1. Khởi động & Kích hoạt tư duy</h2>
+          <p class="muted">Hãy trả lời 8 câu hỏi tình huống toán học dưới đây để kiểm tra nền tảng trước khi bước vào 8 Đơn vị kiến thức chuyên sâu.</p>
+          <div id="warmupBox"></div>
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkWarmup()">🔒 Khóa & Đánh giá Khởi động</button>
+            <button class="btn secondary" onclick="goTab('learn')">Tiếp tục: Học bài trọng tâm ➔</button>
+          </div>
+          <div id="warmupMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LEARN -->
+      <section class="section" id="learn" style="display:none">
+        <div class="mathlab-panel">
+          <div class="mathlab-head">
+            <div>
+              <h2 style="margin:0;font-size:20px;color:var(--cyan-bright)"><span class="icon-badge">🧪</span> Interactive Math Lab: Định lý Cơ bản Giải tích</h2>
+              <p class="muted" style="margin:2px 0 0">Mô phỏng tích phân \(\int_a^b (3x^2 - 2x + 1)dx\), tính diện tích đại số và so sánh giá trị \(F(b) - F(a)\) tức thì.</p>
+            </div>
+            <span class="mathlab-badge">RIEMANN & LEIBNIZ SIMULATOR</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center">
+            <div style="background:rgba(3,10,22,0.9);border:1px solid rgba(56,189,248,0.3);border-radius:var(--radius-lg);padding:14px;text-align:center">
+              <canvas id="integralCanvas" width="480" height="240" style="max-width:100%;height:auto"></canvas>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <span style="font-weight:800;color:var(--cyan)">Cận dưới \(a\):</span>
+                <input type="range" id="sliderA" min="-1" max="2" step="0.2" value="0" style="flex:1" oninput="drawIntegralLab()">
+                <span id="valA" style="font-family:'JetBrains Mono',monospace;font-weight:900;color:var(--gold);min-width:35px">0.0</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+                <span style="font-weight:800;color:var(--cyan)">Cận trên \(b\):</span>
+                <input type="range" id="sliderB" min="0" max="3" step="0.2" value="2" style="flex:1" oninput="drawIntegralLab()">
+                <span id="valB" style="font-family:'JetBrains Mono',monospace;font-weight:900;color:var(--gold);min-width:35px">2.0</span>
+              </div>
+              <div class="callout ok" style="margin:0;font-size:14px">
+                <b>Hàm số:</b> \(f(x) = 3x^2 - 2x + 1 \Rightarrow F(x) = x^3 - x^2 + x\)<br>
+                <b>Giá trị tích phân:</b> <span id="calcIntegralVal" style="color:var(--gold);font-family:'JetBrains Mono';font-size:16px;font-weight:900">6.000</span><br>
+                <b>Ý nghĩa:</b> Diện tích phần hình phẳng gạch sọc giữa \(x = a\) và \(x = b\).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2><span class="icon-badge">📚</span> 2. Trọng tâm Kiến thức: 8 Đơn vị cốt lõi</h2>
+          <p class="muted">Mỗi đơn vị gồm lý thuyết trọng tâm, 4 ví dụ step-by-step và 5 câu kiểm tra nhanh (Quick Check). Đạt ≥ 4/5 câu để mở khóa hoàn thành.</p>
+          <div id="unitBox"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRACTICE -->
+      <section class="section" id="practice" style="display:none">
+        <div class="panel">
+          <h2><span class="icon-badge">✍️</span> 3. Luyện tập tương tác (12 Câu vận dụng)</h2>
+          <p class="muted">12 câu trắc nghiệm được phân bổ theo các mức độ Nhận biết, Thông hiểu và Vận dụng có lời giải phân tích từng bước.</p>
+          <div id="practiceBox"></div>
+          <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn primary" onclick="checkPractice()">Chấm điểm Luyện tập</button>
+            <button class="btn secondary" onclick="goTab('quiz')">Tiếp tục: Đề kiểm tra 10đ ➔</button>
+          </div>
+          <div id="practiceMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: QUIZ -->
+      <section class="section" id="quiz" style="display:none">
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+            <div>
+              <h2><span class="icon-badge">🏆</span> 4. Đề kiểm tra đánh giá năng lực (10.0 Điểm)</h2>
+              <p class="muted" style="margin:2px 0 0">Chuẩn cấu trúc Đề thi Tốt nghiệp THPT mới (Phần I: 3.0đ • Phần II: 4.0đ • Phần III: 3.0đ).</p>
+            </div>
+            <div id="quizTimer" style="background:rgba(16,39,70,0.85);border:1px solid rgba(56,189,248,0.4);padding:8px 16px;border-radius:12px;font-family:'Outfit',sans-serif;font-weight:900;color:var(--cyan-bright)">⏱️ 45:00</div>
+          </div>
+
+          <h3 style="color:var(--gold);font-family:'Outfit',sans-serif;margin:22px 0 8px;font-size:16.5px">PHẦN I: 12 CÂU TRẮC NGHIỆM NHIỀU LỰA CHỌN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.25 điểm.</p>
+          <div id="quizP1Box"></div>
+
+          <h3 style="color:var(--gold);font-family:'Outfit',sans-serif;margin:26px 0 8px;font-size:16.5px">PHẦN II: 4 CÂU TRẮC NGHIỆM ĐÚNG / SAI (4.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Thang điểm lũy tiến Bộ GD&ĐT: Đúng 1 ý = 0.1đ • 2 ý = 0.25đ • 3 ý = 0.5đ • Đúng cả 4 ý = 1.0đ.</p>
+          <div id="quizP2Box"></div>
+
+          <h3 style="color:var(--gold);font-family:'Outfit',sans-serif;margin:26px 0 8px;font-size:16.5px">PHẦN III: 6 CÂU TRẢ LỜI NGẮN (3.0 ĐIỂM)</h3>
+          <p class="muted" style="font-size:13.5px">Mỗi câu trả lời đúng thí sinh được 0.5 điểm.</p>
+          <div id="quizP3Box"></div>
+
+          <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn primary" style="font-size:15px;padding:12px 26px" onclick="submitQuiz()">📝 Nộp bài & Khóa kết quả Đề kiểm tra</button>
+          </div>
+          <div id="quizMsg" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: SUMMARY -->
+      <section class="section" id="summary" style="display:none">
+        <div class="panel">
+          <h2><span class="icon-badge">🎖️</span> 5. Tổng kết thành tích & Báo cáo Sư phạm</h2>
+          <p class="muted">Báo cáo đánh giá tổng thể quá trình học tập. Điểm số và tiến độ sẽ được lưu tự động lên Hệ thống của Thầy.</p>
+
+          <div class="certificate-card">
+            <div class="cert-name" id="certStudentName">Thí sinh: Chưa lưu danh tính</div>
+            <div style="color:var(--text-sub);font-size:13.5px">Đã hoàn thành xuất sắc chuyên đề Tích phân & Các tính chất cơ bản chuẩn GDPT 2018</div>
+            <div class="score-pillar-grid">
+              <div class="pillar-card">
+                <small>8 ĐƠN VỊ KIẾN THỨC</small>
+                <div class="pillar-val" id="sumUnits" style="color:var(--cyan-bright)">0/8 ĐẠT</div>
+              </div>
+              <div class="pillar-card">
+                <small>12 CÂU LUYỆN TẬP</small>
+                <div class="pillar-val" id="sumPractice" style="color:var(--emerald)">—</div>
+              </div>
+              <div class="pillar-card">
+                <small>ĐỀ KIỂM TRA 10.0Đ</small>
+                <div class="pillar-val" id="sumQuiz" style="color:var(--gold)">—</div>
+              </div>
+              <div class="pillar-card">
+                <small>XẾP LOẠI HỌC LỰC</small>
+                <div class="pillar-val" id="sumRank" style="color:#fff">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <button class="btn primary" onclick="sendToGoogleSheets('Học sinh nộp lại kết quả')">📡 Đồng bộ lại kết quả lên Google Sheets</button>
+            <button class="btn danger" onclick="resetAllData()">🗑️ Đặt lại bài học</button>
+          </div>
+          <div id="summarySyncMsg" style="margin-top:12px"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ==================== JAVASCRIPT ENGINE & DATA ==================== -->
+<script>
+const STORAGE = {
+  profile: 'pqc_t12_c4_cd11_profile',
+  warmup: 'pqc_t12_c4_cd11_warmup',
+  units: 'pqc_t12_c4_cd11_units',
+  practice: 'pqc_t12_c4_cd11_practice',
+  quiz: 'pqc_t12_c4_cd11_quiz'
+};
+
+const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+/* DATA: 8 WARMUPS */
+const WARMUPS = [
+  {
+    q: "Cho hàm số \\(f(x)\\) liên tục trên \\([a; b]\\) và \\(F(x)\\) là một nguyên hàm của \\(f(x)\\). Công thức Newton-Leibniz là:",
+    opts: ["\\(\\int_a^b f(x)dx = F(b) - F(a)\\)", "\\(\\int_a^b f(x)dx = F(a) - F(b)\\)", "\\(\\int_a^b f(x)dx = F'(b) - F'(a)\\)", "\\(\\int_a^b f(x)dx = f(b) - f(a)\\)"],
+    ans: 0,
+    exp: "Theo định nghĩa tích phân Newton-Leibniz: \\(\\int_a^b f(x)dx = F(x)|_a^b = F(b) - F(a)\\)."
+  },
+  {
+    q: "Giá trị của tích phân có hai cận bằng nhau \\(\\int_a^a f(x)dx\\) luôn bằng:",
+    opts: ["\\(1\\)", "\\(0\\)", "\\(f(a)\\)", "\\(2f(a)\\)"],
+    ans: 1,
+    exp: "\\(\\int_a^a f(x)dx = F(a) - F(a) = 0\\)."
+  },
+  {
+    q: "Khi đổi cận tích phân từ \\(\\int_a^b f(x)dx\\) sang \\(\\int_b^a f(x)dx\\), dấu của tích phân sẽ:",
+    opts: ["Giữ nguyên", "Đổi dấu (thêm dấu âm)", "Bằng nghịch đảo", "Luôn bằng 0"],
+    ans: 1,
+    exp: "\\(\\int_b^a f(x)dx = F(a) - F(b) = -(F(b) - F(a)) = -\\int_a^b f(x)dx\\)."
+  },
+  {
+    q: "Tính chất nào sau đây là **đúng** với mọi \\(c \\in (a; b)\\)?",
+    opts: ["\\(\\int_a^b f(x)dx = \\int_a^c f(x)dx + \\int_c^b f(x)dx\\)", "\\(\\int_a^b f(x)dx = \\int_a^c f(x)dx \\cdot \\int_c^b f(x)dx\\)", "\\(\\int_a^b f(x)dx = \\int_c^b f(x)dx - \\int_a^c f(x)dx\\)", "\\(\\int_a^b f(x)dx = \\dfrac{\\int_a^c f(x)dx}{\\int_c^b f(x)dx}\\)"],
+    ans: 0,
+    exp: "Tính chất chèn cận (cộng đoạn): \\(\\int_a^b f(x)dx = \\int_a^c f(x)dx + \\int_c^b f(x)dx\\)."
+  },
+  {
+    q: "Giá trị của \\(\\int_0^1 x^2 dx\\) bằng:",
+    opts: ["\\(1\\)", "\\(\\dfrac{1}{2}\\)", "\\(\\dfrac{1}{3}\\)", "\\(\\dfrac{1}{4}\\)"],
+    ans: 2,
+    exp: "\\(\\int_0^1 x^2 dx = \\left. \\dfrac{x^3}{3} \\right|_0^1 = \\dfrac{1}{3} - 0 = \\dfrac{1}{3}\\)."
+  },
+  {
+    q: "Nếu \\(\\int_1^3 f(x)dx = 5\\) và \\(\\int_1^3 g(x)dx = 2\\), thì \\(\\int_1^3 [2f(x) - 3g(x)]dx\\) bằng:",
+    opts: ["\\(4\\)", "\\(16\\)", "\\(1\\)", "\\(7\\)"],
+    ans: 0,
+    exp: "\\(2(5) - 3(2) = 10 - 6 = 4\\)."
+  },
+  {
+    q: "Trong phương pháp đổi biến số cho tích phân, bước bắt buộc **không được quên** là:",
+    opts: ["Đổi biến nhưng giữ nguyên cận cũ", "Đổi cận theo biến mới tương ứng", "Tính đạo hàm hai vế", "Rút gọn cơ số"],
+    ans: 1,
+    exp: "Khi đổi biến \\(t = u(x)\\), bắt buộc phải đổi cận: \\(x = a \\Rightarrow t = u(a)\\), \\(x = b \\Rightarrow t = u(b)\\)."
+  },
+  {
+    q: "Công thức tích phân từng phần đối với tích phân xác định là:",
+    opts: ["\\(\\int_a^b u dv = uv|_a^b - \\int_a^b v du\\)", "\\(\\int_a^b u dv = uv|_a^b + \\int_a^b v du\\)", "\\(\\int_a^b u dv = u|_a^b \\cdot v|_a^b\\)", "\\(\\int_a^b u dv = uv - \\int v du\\)"],
+    ans: 0,
+    exp: "\\(\\int_a^b u dv = \\left. uv \\right|_a^b - \\int_a^b v du\\)."
+  }
+];
+
+/* DATA: 8 UNITS */
+const UNITS = [
+  {
+    id: 1,
+    title: "ĐỊNH NGHĨA TÍCH PHÂN & Ý NGHĨA HÌNH HỌC",
+    theory: `
+      <div class="formula">
+        \\[ \\int_a^b f(x)dx = F(b) - F(a) = \\left. F(x) \\right|_a^b \\]
+      </div>
+      <p>Cho hàm số \\(f(x)\\) liên tục trên đoạn \\([a; b]\\). Giả sử \\(F(x)\\) là một nguyên hàm của \\(f(x)\\) trên \\([a; b]\\). Hiệu số \\(F(b) - F(a)\\) được gọi là tích phân từ \\(a\\) đến \\(b\\) của \\(f(x)\\).</p>
+      <div class="callout ok">
+        <strong>Ý nghĩa hình học:</strong> Nếu \\(f(x) \\ge 0\\) liên tục trên đoạn \\([a; b]\\) thì \\(\\int_a^b f(x)dx\\) chính là diện tích \\(S\\) của hình thang cong giới hạn bởi đồ thị \\(y = f(x)\\), trục hoành \\(Ox\\) và hai đường thẳng \\(x = a, x = b\\).
+      </div>
+    `,
+    note: "Tích phân chỉ phụ thuộc vào hàm số \\(f\\) và hai cận \\(a, b\\), không phụ thuộc vào ký hiệu biến: \\(\\int_a^b f(x)dx = \\int_a^b f(t)dt = \\int_a^b f(u)du\\).",
+    examples: [
+      { title: "Ví dụ 1 (Nhận biết): Tính tích phân cơ bản đa thức", content: "Tính tích phân \\(I = \\int_1^2 (3x^2 - 2x + 1)dx\\).", solution: "Nguyên hàm: \\(F(x) = x^3 - x^2 + x\\).<br>Áp dụng công thức Newton-Leibniz: \\(I = F(2) - F(1) = (2^3 - 2^2 + 2) - (1^3 - 1^2 + 1) = (8 - 4 + 2) - (1) = 6 - 1 = 5\\)." },
+      { title: "Ví dụ 2 (Thông hiểu): Tích phân hàm mũ và phân thức", content: "Tính \\(J = \\int_0^1 \\left(e^x + \\dfrac{1}{x+1}\\right)dx\\).", solution: "Nguyên hàm: \\(F(x) = e^x + \\ln|x+1|\\).<br>Ta có: \\(J = \\left. (e^x + \\ln|x+1|) \\right|_0^1 = (e^1 + \\ln 2) - (e^0 + \\ln 1) = e + \\ln 2 - 1\\)." },
+      { title: "Ví dụ 3 (Vận dụng): Tìm tham số thỏa mãn đẳng thức tích phân", content: "Tìm giá trị \\(m > 0\\) để \\(\\int_0^m (2x - 3)dx = 4\\).", solution: "\\(\\int_0^m (2x - 3)dx = \\left. (x^2 - 3x) \\right|_0^m = m^2 - 3m\\).<br>Phương trình: \\(m^2 - 3m = 4 \\Leftrightarrow m^2 - 3m - 4 = 0 \\Leftrightarrow m = 4\\) (nhận do \\(m > 0\\)) hoặc \\(m = -1\\) (loại)." },
+      { title: "Ví dụ 4 (Vận dụng cao): Tích phân chứa dấu giá trị tuyệt đối", content: "Tính \\(K = \\int_0^3 |x - 1| dx\\).", solution: "Chia đoạn xét dấu: trên \\([0; 1]\\) thì \\(|x-1| = -(x-1) = 1 - x\\); trên \\([1; 3]\\) thì \\(|x-1| = x - 1\\).<br>\\(K = \\int_0^1 (1 - x)dx + \\int_1^3 (x - 1)dx = \\left. \\left(x - \\dfrac{x^2}{2}\\right) \\right|_0^1 + \\left. \\left(\\dfrac{x^2}{2} - x\\right) \\right|_1^3 = \\dfrac{1}{2} + \\left[\\left(\\dfrac{9}{2} - 3\\right) - \\left(\\dfrac{1}{2} - 1\\right)\\right] = \\dfrac{1}{2} + \\left(\\dfrac{3}{2} + \\dfrac{1}{2}\\right) = \\dfrac{5}{2}\\)." }
+    ],
+    checks: [
+      { q: "Giá trị của \\(\\int_0^2 2x dx\\) là:", opts: ["\\(2\\)", "\\(4\\)", "\\(8\\)", "\\(1\\)"], ans: 1, exp: "\\(\\left. x^2 \\right|_0^2 = 4 - 0 = 4\\)." },
+      { q: "Giá trị của \\(\\int_0^{\\pi/2} \\cos x dx\\) là:", opts: ["\\(0\\)", "\\(1\\)", "\\(-1\\)", "\\(\\pi/2\\)"], ans: 1, exp: "\\(\\left. \\sin x \\right|_0^{\\pi/2} = \\sin(\\pi/2) - \\sin 0 = 1 - 0 = 1\\)." },
+      { q: "Biết \\(\\int_1^2 f(x)dx = 3\\) và \\(F(1) = 4\\). Giá trị của \\(F(2)\\) là:", opts: ["\\(7\\)", "\\(1\\)", "\\(-1\\)", "\\(12\\)"], ans: 0, exp: "\\(F(2) - F(1) = 3 \\Rightarrow F(2) = 3 + 4 = 7\\)." },
+      { q: "Cho \\(\\int_0^a 3x^2 dx = 8\\). Giá trị thực của \\(a\\) là:", opts: ["\\(a = 2\\)", "\\(a = \\sqrt{8}\\)", "\\(a = 4\\)", "\\(a = 8\\)"], ans: 0, exp: "\\(\\left. x^3 \\right|_0^a = a^3 = 8 \\Rightarrow a = 2\\)." },
+      { q: "Tích phân \\(\\int_0^2 |x - 2| dx\\) bằng:", opts: ["\\(2\\)", "\\(4\\)", "\\(0\\)", "\\(1\\)"], ans: 0, exp: "Trên \\([0; 2]\\), \\(|x-2| = 2 - x\\). \\(\\int_0^2 (2-x)dx = \\left. \\left(2x - \\dfrac{x^2}{2}\\right) \\right|_0^2 = 4 - 2 = 2\\)." }
+    ]
+  },
+  {
+    id: 2,
+    title: "CÁC TÍNH CHẤT CƠ BẢN CỦA TÍCH PHÂN",
+    theory: `
+      <div class="formula">
+        \\[ \\int_a^b k f(x)dx = k \\int_a^b f(x)dx \\quad (k \\in \\mathbb{R}) \\]
+        \\[ \\int_a^b [f(x) \\pm g(x)]dx = \\int_a^b f(x)dx \\pm \\int_a^b g(x)dx \\]
+        \\[ \\int_a^a f(x)dx = 0; \\quad \\int_a^b f(x)dx = -\\int_b^a f(x)dx \\]
+      </div>
+      <p>Các tính chất này cho phép tách các biểu thức phức tạp thành tổng các tích phân đơn giản hơn.</p>
+    `,
+    note: "Không có tính chất tích phân của một tích bằng tích các tích phân!",
+    examples: [
+      { title: "Ví dụ 1: Tính chất tuyến tính", content: "Biết \\(\\int_0^2 f(x)dx = 3\\) và \\(\\int_0^2 g(x)dx = -2\\). Tính \\(I = \\int_0^2 [4f(x) + 3g(x) - 1]dx\\).", solution: "\\(I = 4\\int_0^2 f(x)dx + 3\\int_0^2 g(x)dx - \\int_0^2 1dx = 4(3) + 3(-2) - \\left. x \\right|_0^2 = 12 - 6 - 2 = 4\\)." },
+      { title: "Ví dụ 2: Đảo cận tích phân", content: "Cho \\(\\int_2^5 f(x)dx = 10\\). Tính \\(J = \\int_5^2 3f(x)dx\\).", solution: "\\(J = 3\\int_5^2 f(x)dx = -3\\int_2^5 f(x)dx = -3(10) = -30\\)." },
+      { title: "Ví dụ 3: Xác định cận bằng nhau", content: "Tính \\(K = \\int_3^3 (x^{2026} + \\sin x + e^x)dx\\).", solution: "Do hai cận tích phân bằng nhau (cận dưới = cận trên = 3) nên \\(K = 0\\)." },
+      { title: "Ví dụ 4: Biến đổi tuyến tính chứa tham số", content: "Tìm \\(k\\) biết \\(\\int_0^1 (2x + k)dx = 5\\).", solution: "\\(\\left. (x^2 + kx) \\right|_0^1 = 1 + k = 5 \\Rightarrow k = 4\\)." }
+    ],
+    checks: [
+      { q: "Nếu \\(\\int_0^3 f(x)dx = 7\\) thì \\(\\int_0^3 2f(x)dx\\) bằng:", opts: ["\\(14\\)", "\\(9\\)", "\\(5\\)", "\\(3.5\\)"], ans: 0, exp: "\\(2 \\times 7 = 14\\)." },
+      { q: "Nếu \\(\\int_1^4 f(x)dx = 6\\) thì \\(\\int_4^1 f(x)dx\\) bằng:", opts: ["\\(6\\)", "\\(-6\\)", "\\(1/6\\)", "\\(0\\)"], ans: 1, exp: "Đổi cận làm đổi dấu: \\(-6\\)." },
+      { q: "Cho \\(\\int_0^1 f(x)dx = 2\\) và \\(\\int_0^1 g(x)dx = 5\\). Giá trị \\(\\int_0^1 [3f(x) - g(x)]dx\\) bằng:", opts: ["\\(1\\)", "\\(11\\)", "\\(-1\\)", "\\(6\\)"], ans: 0, exp: "\\(3(2) - 5 = 1\\)." },
+      { q: "Tính \\(\\int_0^2 5 dx\\):", opts: ["\\(5\\)", "\\(10\\)", "\\(0\\)", "\\(2\\)"], ans: 1, exp: "\\(5(2 - 0) = 10\\)." },
+      { q: "Đẳng thức nào sau đây **SAI**?", opts: ["\\(\\int_a^b [f(x)+g(x)]dx = \\int_a^b f(x)dx + \\int_a^b g(x)dx\\)", "\\(\\int_a^b f(x)g(x)dx = \\int_a^b f(x)dx \\cdot \\int_a^b g(x)dx\\)", "\\(\\int_a^b k f(x)dx = k\\int_a^b f(x)dx\\)", "\\(\\int_a^b f(x)dx = -\\int_b^a f(x)dx\\)"], ans: 1, exp: "Không có tính chất phân phối cho phép nhân trong tích phân." }
+    ]
+  },
+  {
+    id: 3,
+    title: "TÍNH CHẤT PHÂN CHIA ĐOẠN (CHÈN CẬN CỘNG ĐOẠN)",
+    theory: `
+      <div class="formula">
+        \\[ \\int_a^b f(x)dx = \\int_a^c f(x)dx + \\int_c^b f(x)dx \\quad (\\forall a, b, c \\in K) \\]
+      </div>
+      <p>Quy tắc cộng đoạn cho phép chia một tích phân phức tạp thành các khoảng con (đặc biệt hữu dụng khi hàm số cho bởi nhiều công thức khác nhau trên các khoảng).</p>
+    `,
+    note: "Công thức đúng với mọi vị trí tương đối của a, b, c (không nhất thiết c phải nằm giữa a và b).",
+    examples: [
+      { title: "Ví dụ 1: Ghép nối 2 tích phân liên tiếp", content: "Cho \\(\\int_1^3 f(x)dx = 4\\) và \\(\\int_3^5 f(x)dx = 7\\). Tính \\(\\int_1^5 f(x)dx\\).", solution: "\\(\\int_1^5 f(x)dx = \\int_1^3 f(x)dx + \\int_3^5 f(x)dx = 4 + 7 = 11\\)." },
+      { title: "Ví dụ 2: Tìm tích phân đoạn giữa", content: "Cho \\(\\int_0^{10} f(x)dx = 17\\) và \\(\\int_0^4 f(x)dx = 5\\). Tính \\(I = \\int_4^{10} f(x)dx\\).", solution: "Ta có \\(\\int_0^{10} = \\int_0^4 + \\int_4^{10} \\Rightarrow \\int_4^{10} f(x)dx = 17 - 5 = 12\\)." },
+      { title: "Ví dụ 3: Hàm số cho bởi nhiều công thức", content: "Cho hàm số \\(f(x) = \\begin{cases} 2x & \\text{khi } x \\le 1 \\\\ 3x^2 - 1 & \\text{khi } x > 1 \\end{cases}\\). Tính \\(I = \\int_0^2 f(x)dx\\).", solution: "Tách tại điểm phân nhánh \\(x = 1\\):<br>\\(I = \\int_0^1 2x dx + \\int_1^2 (3x^2 - 1)dx = \\left. x^2 \\right|_0^1 + \\left. (x^3 - x) \\right|_1^2 = (1 - 0) + [(8 - 2) - (1 - 1)] = 1 + 6 = 7\\)." },
+      { title: "Ví dụ 4: Bài toán đảo cận phức hợp", content: "Cho \\(\\int_1^2 f(x)dx = 2\\), \\(\\int_3^2 f(x)dx = -3\\). Tính \\(\\int_1^3 f(x)dx\\).", solution: "Đổi cận: \\(\\int_2^3 f(x)dx = -\\int_3^2 f(x)dx = -(-3) = 3\\).<br>Khi đó: \\(\\int_1^3 f(x)dx = \\int_1^2 f(x)dx + \\int_2^3 f(x)dx = 2 + 3 = 5\\)." }
+    ],
+    checks: [
+      { q: "Cho \\(\\int_1^2 f(x)dx = 3\\) và \\(\\int_2^4 f(x)dx = 5\\). Giá trị \\(\\int_1^4 f(x)dx\\) là:", opts: ["\\(8\\)", "\\(2\\)", "\\(15\\)", "\\(-2\\)"], ans: 0, exp: "\\(3 + 5 = 8\\)." },
+      { q: "Cho \\(\\int_0^5 f(x)dx = 9\\) và \\(\\int_2^5 f(x)dx = 4\\). Giá trị \\(\\int_0^2 f(x)dx\\) là:", opts: ["\\(5\\)", "\\(13\\)", "\\(-5\\)", "\\(36\\)"], ans: 0, exp: "\\(9 - 4 = 5\\)." },
+      { q: "Cho \\(\\int_1^3 f(x)dx = 6\\) và \\(\\int_4^3 f(x)dx = 2\\). Tính \\(\\int_1^4 f(x)dx\\):", opts: ["\\(4\\)", "\\(8\\)", "\\(12\\)", "\\(-4\\)"], ans: 0, exp: "\\(\\int_3^4 = -2 \\Rightarrow \\int_1^4 = 6 + (-2) = 4\\)." },
+      { q: "Cho hàm số \\(f(x) = \\begin{cases} 1 & \\text{khi } x \\le 0 \\\\ 2x & \\text{khi } x > 0 \\end{cases}\\). Giá trị \\(\\int_{-1}^2 f(x)dx\\) là:", opts: ["\\(5\\)", "\\(3\\)", "\\(4\\)", "\\(2\\)"], ans: 0, exp: "\\(\\int_{-1}^0 1 dx + \\int_0^2 2x dx = 1 + 4 = 5\\)." },
+      { q: "Nếu \\(\\int_a^b f(x)dx = 10\\) thì \\(\\int_a^b [f(x) + 2]dx\\) bằng:", opts: ["\\(10 + 2(b - a)\\)", "\\(12\\)", "\\(10 + 2b\\)", "\\(20\\)"], ans: 0, exp: "\\(\\int_a^b f(x)dx + \\int_a^b 2 dx = 10 + 2(b - a)\\)." }
+    ]
+  },
+  {
+    id: 4,
+    title: "PHƯƠNG PHÁP ĐỔI BIẾN SỐ LOẠI 1",
+    theory: `
+      <div class="formula">
+        \\[ \\int_a^b f(u(x)) u'(x)dx = \\int_{u(a)}^{u(b)} f(u)du \\]
+      </div>
+      <p>Khi biểu thức dưới dấu tích phân có dạng \\(f(u(x)) u'(x) dx\\), ta đặt \\(t = u(x) \\Rightarrow dt = u'(x) dx\\) và đổi cận tương ứng.</p>
+    `,
+    note: "Luôn nhớ đổi cận ngay sau khi đặt ẩn phụ: x = a => t = u(a); x = b => t = u(b).",
+    examples: [
+      { title: "Ví dụ 1: Đổi biến chứa lũy thừa", content: "Tính \\(I = \\int_0^1 2x(x^2 + 1)^3 dx\\).", solution: "Đặt \\(t = x^2 + 1 \\Rightarrow dt = 2x dx\\).<br>Đổi cận: \\(x = 0 \\Rightarrow t = 1\\); \\(x = 1 \\Rightarrow t = 2\\).<br>\\(I = \\int_1^2 t^3 dt = \\left. \\dfrac{t^4}{4} \\right|_1^2 = \\dfrac{16 - 1}{4} = \\dfrac{15}{4}\\)." },
+      { title: "Ví dụ 2: Đổi biến chứa căn thức", content: "Tính \\(J = \\int_0^3 \\dfrac{x}{\\sqrt{x+1}}dx\\).", solution: "Đặt \\(t = \\sqrt{x+1} \\Rightarrow t^2 = x + 1 \\Rightarrow 2t dt = dx\\) và \\(x = t^2 - 1\\).<br>Đổi cận: \\(x = 0 \\Rightarrow t = 1\\); \\(x = 3 \\Rightarrow t = 2\\).<br>\\(J = \\int_1^2 \\dfrac{t^2 - 1}{t} \\cdot 2t dt = 2\\int_1^2 (t^2 - 1)dt = 2\\left. \\left(\\dfrac{t^3}{3} - t\\right) \\right|_1^2 = 2\\left[\\left(\\dfrac{8}{3}-2\\right) - \\left(\\dfrac{1}{3}-1\\right)\\right] = 2\\left(\\dfrac{2}{3} + \\dfrac{2}{3}\\right) = \\dfrac{8}{3}\\)." },
+      { title: "Ví dụ 3: Đổi biến chứa logarit", content: "Tính \\(K = \\int_1^e \\dfrac{\\ln x}{x}dx\\).", solution: "Đặt \\(t = \\ln x \\Rightarrow dt = \\dfrac{1}{x}dx\\).<br>Đổi cận: \\(x = 1 \\Rightarrow t = 0\\); \\(x = e \\Rightarrow t = 1\\).<br>\\(K = \\int_0^1 t dt = \\left. \\dfrac{t^2}{2} \\right|_0^1 = \\dfrac{1}{2}\\)." },
+      { title: "Ví dụ 4: Đổi biến hàm ẩn", content: "Cho \\(\\int_0^4 f(x)dx = 12\\). Tính \\(P = \\int_0^2 x f(x^2)dx\\).", solution: "Đặt \\(t = x^2 \\Rightarrow dt = 2x dx \\Rightarrow x dx = \\dfrac{1}{2}dt\\).<br>Đổi cận: \\(x = 0 \\Rightarrow t = 0\\); \\(x = 2 \\Rightarrow t = 4\\).<br>\\(P = \\int_0^4 f(t) \\cdot \\dfrac{1}{2}dt = \\dfrac{1}{2}\\int_0^4 f(t)dt = \\dfrac{1}{2}(12) = 6\\)." }
+    ],
+    checks: [
+      { q: "Tích phân \\(\\int_0^1 e^{2x}dx\\) bằng:", opts: ["\\(\\dfrac{e^2 - 1}{2}\\)", "\\(e^2 - 1\\)", "\\(2(e^2 - 1)\\)", "\\(\\dfrac{e^2}{2}\\)"], ans: 0, exp: "\\(\\left. \\dfrac{e^{2x}}{2} \\right|_0^1 = \\dfrac{e^2 - 1}{2}\\)." },
+      { q: "Cho \\(\\int_0^6 f(x)dx = 18\\). Giá trị \\(\\int_0^2 f(3x)dx\\) là:", opts: ["\\(6\\)", "\\(54\\)", "\\(18\\)", "\\(9\\)"], ans: 0, exp: "Đặt \\(t = 3x \\Rightarrow dt = 3dx \\Rightarrow I = \\dfrac{1}{3}\\int_0^6 f(t)dt = 6\\)." },
+      { q: "Tính \\(\\int_1^e \\dfrac{1}{x}dx\\):", opts: ["\\(1\\)", "\\(e\\)", "\\(0\\)", "\\(1/e\\)"], ans: 0, exp: "\\(\\left. \\ln|x| \\right|_1^e = \\ln e - \\ln 1 = 1 - 0 = 1\\)." },
+      { q: "Đặt \\(t = \\sqrt{x}\\), tích phân \\(\\int_1^4 \\dfrac{e^{\\sqrt{x}}}{\\sqrt{x}}dx\\) trở thành:", opts: ["\\(2\\int_1^2 e^t dt\\)", "\\(\\int_1^4 e^t dt\\)", "\\(\\dfrac{1}{2}\\int_1^2 e^t dt\\)", "\\(2\\int_1^4 e^t dt\\)"], ans: 0, exp: "\\(dt = \\dfrac{1}{2\\sqrt{x}}dx \\Rightarrow \\dfrac{dx}{\\sqrt{x}} = 2dt\\). Cận: \\(x=1\\to t=1; x=4\\to t=2\\). \\(I = 2\\int_1^2 e^t dt\\)." },
+      { q: "Giá trị của \\(\\int_0^{\\pi/2} \\sin^2 x \\cos x dx\\) là:", opts: ["\\(1/3\\)", "\\(1/2\\)", "\\(1\\)", "\\(2/3\\)"], ans: 0, exp: "Đặt \\(t = \\sin x \\Rightarrow I = \\int_0^1 t^2 dt = 1/3\\)." }
+    ]
+  },
+  {
+    id: 5,
+    title: "PHƯƠNG PHÁP ĐỔI BIẾN SỐ LOẠI 2 (LƯỢNG GIÁC HÓA)",
+    theory: `
+      <div class="formula">
+        \\[ \\sqrt{a^2 - x^2} \\xrightarrow{\\text{Đặt}} x = a\\sin t \\quad \\left(t \\in \\left[-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right]\\right) \\]
+        \\[ \\dfrac{1}{a^2 + x^2} \\xrightarrow{\\text{Đặt}} x = a\\tan t \\quad \\left(t \\in \\left(-\\dfrac{\\pi}{2}; \\dfrac{\\pi}{2}\\right)\\right) \\]
+      </div>
+      <p>Phương pháp này dùng các phép thế lượng giác để khử căn thức bậc hai dạng hình học đường tròn.</p>
+    `,
+    note: "Đổi cận góc lượng giác phải nằm trong miền đơn điệu của hàm sin/tan.",
+    examples: [
+      { title: "Ví dụ 1: Tính diện tích hình tròn qua tích phân", content: "Tính \\(I = \\int_0^1 \\sqrt{1 - x^2} dx\\).", solution: "Đặt \\(x = \\sin t \\Rightarrow dx = \\cos t dt\\).<br>Đổi cận: \\(x = 0 \\Rightarrow t = 0\\); \\(x = 1 \\Rightarrow t = \\dfrac{\\pi}{2}\\).<br>\\(\\sqrt{1 - x^2} = \\cos t\\).<br>\\(I = \\int_0^{\\pi/2} \\cos^2 t dt = \\int_0^{\\pi/2} \\dfrac{1 + \\cos 2t}{2} dt = \\left. \\left(\\dfrac{t}{2} + \\dfrac{\\sin 2t}{4}\\right) \\right|_0^{\\pi/2} = \\dfrac{\\pi}{4}\\)." },
+      { title: "Ví dụ 2: Tích phân dạng phân thức không có nghiệm thực", content: "Tính \\(J = \\int_0^1 \\dfrac{1}{x^2 + 1}dx\\).", solution: "Đặt \\(x = \\tan t \\Rightarrow dx = (1 + \\tan^2 t)dt\\).<br>Đổi cận: \\(x = 0 \\Rightarrow t = 0\\); \\(x = 1 \\Rightarrow t = \\dfrac{\\pi}{4}\\).<br>\\(J = \\int_0^{\\pi/4} \\dfrac{1}{1 + \\tan^2 t} \\cdot (1 + \\tan^2 t)dt = \\int_0^{\\pi/4} 1 dt = \\dfrac{\\pi}{4}\\)." },
+      { title: "Ví dụ 3: Đổi biến dạng \\(\\sqrt{a^2 - x^2}\\) có hệ số", content: "Tính \\(K = \\int_0^2 \\sqrt{4 - x^2}dx\\).", solution: "Đặt \\(x = 2\\sin t \\Rightarrow dx = 2\\cos t dt\\).<br>Cận: \\(x = 0 \\Rightarrow t = 0\\); \\(x = 2 \\Rightarrow t = \\pi/2\\).<br>\\(K = \\int_0^{\\pi/2} (2\\cos t)(2\\cos t)dt = 4\\int_0^{\\pi/2} \\cos^2 t dt = 4\\left(\\dfrac{\\pi}{4}\\right) = \\pi\\)." },
+      { title: "Ví dụ 4: Đổi biến dạng \\(\\dfrac{1}{x^2 + a^2}\\)", content: "Tính \\(L = \\int_0^{\\sqrt{3}} \\dfrac{1}{x^2 + 3}dx\\).", solution: "Đặt \\(x = \\sqrt{3}\\tan t \\Rightarrow dx = \\sqrt{3}(1+\\tan^2 t)dt\\).<br>Cận: \\(x = 0 \\Rightarrow t = 0\\); \\(x = \\sqrt{3} \\Rightarrow t = \\pi/4\\).<br>\\(L = \\int_0^{\\pi/4} \\dfrac{\\sqrt{3}}{3} dt = \\dfrac{\\sqrt{3}}{3} \\cdot \\dfrac{\\pi}{4} = \\dfrac{\\pi\\sqrt{3}}{12}\\)." }
+    ],
+    checks: [
+      { q: "Giá trị của \\(\\int_0^1 \\dfrac{1}{1 + x^2}dx\\) là:", opts: ["\\(\\pi/4\\)", "\\(\\pi/2\\)", "\\(1\\)", "\\(\\pi\\)"], ans: 0, exp: "\\(\\left. \\arctan(x) \\right|_0^1 = \\pi/4\\)." },
+      { q: "Để tính \\(\\int_0^3 \\sqrt{9 - x^2}dx\\), phép đổi biến phù hợp nhất là:", opts: ["\\(x = 3\\sin t\\)", "\\(x = 3\\tan t\\)", "\\(t = 9 - x^2\\)", "\\(x = 3t\\)"], ans: 0, exp: "Dạng \\(\\sqrt{a^2 - x^2}\\) đặt \\(x = a\\sin t = 3\\sin t\\)." },
+      { q: "Tích phân \\(\\int_0^2 \\sqrt{4 - x^2}dx\\) bằng diện tích hình quạt 1/4 hình tròn bán kính \\(R = 2\\), tức bằng:", opts: ["\\(\\pi\\)", "\\(2\\pi\\)", "\\(4\\pi\\)", "\\(\\pi/2\\)"], ans: 0, exp: "\\(S = \\dfrac{1}{4}\\pi R^2 = \\dfrac{1}{4}\\pi(4) = \\pi\\)." },
+      { q: "Tính \\(\\int_0^1 \\dfrac{1}{x^2 + 1}dx\\) kết quả là:", opts: ["\\(\\pi/4\\)", "\\(\\pi/3\\)", "\\(\\pi/6\\)", "\\(1\\)"], ans: 0, exp: "\\(\\pi/4\\)." },
+      { q: "Giá trị của \\(\\int_0^{\\sqrt{3}} \\dfrac{1}{x^2 + 1}dx\\) bằng:", opts: ["\\(\\pi/3\\)", "\\(\\pi/6\\)", "\\(\\pi/4\\)", "\\(\\pi/2\\)"], ans: 0, exp: "\\(\\arctan(\\sqrt{3}) - \\arctan(0) = \\pi/3\\)." }
+    ]
+  },
+  {
+    id: 6,
+    title: "PHƯƠNG PHÁP TÍCH PHÂN TỪNG PHẦN",
+    theory: `
+      <div class="formula">
+        \\[ \\int_a^b u dv = \\left. uv \\right|_a^b - \\int_a^b v du \\]
+      </div>
+      <p>Thứ tự ưu tiên đặt \\(u\\): <strong>Nhất Log - Nhì Đa - Tam Lượng - Tứ Mũ</strong>. Phần còn lại ghép với \\(dx\\) để làm \\(dv\\).</p>
+    `,
+    note: "Đừng quên thế cận vào tích uv trước khi trừ đi tích phân v du.",
+    examples: [
+      { title: "Ví dụ 1: Đa thức nhân hàm mũ", content: "Tính \\(I = \\int_0^1 x e^x dx\\).", solution: "Đặt \\(u = x \\Rightarrow du = dx\\); \\(dv = e^x dx \\Rightarrow v = e^x\\).<br>\\(I = \\left. x e^x \\right|_0^1 - \\int_0^1 e^x dx = (1\\cdot e^1 - 0) - \\left. e^x \\right|_0^1 = e - (e - 1) = 1\\)." },
+      { title: "Ví dụ 2: Đa thức nhân hàm logarit", content: "Tính \\(J = \\int_1^e x \\ln x dx\\).", solution: "Đặt \\(u = \\ln x \\Rightarrow du = \\dfrac{1}{x}dx\\); \\(dv = x dx \\Rightarrow v = \\dfrac{x^2}{2}\\).<br>\\(J = \\left. \\left(\\dfrac{x^2}{2}\\ln x\\right) \\right|_1^e - \\int_1^e \\dfrac{x^2}{2} \\cdot \\dfrac{1}{x}dx = \\dfrac{e^2}{2} - \\dfrac{1}{2}\\int_1^e x dx = \\dfrac{e^2}{2} - \\left. \\dfrac{x^2}{4} \\right|_1^e = \\dfrac{e^2}{2} - \\left(\\dfrac{e^2 - 1}{4}\\right) = \\dfrac{e^2 + 1}{4}\\)." },
+      { title: "Ví dụ 3: Tích phân từng phần 2 lần", content: "Tính \\(K = \\int_0^1 x^2 e^x dx\\).", solution: "Lần 1: \\(u = x^2, dv = e^x dx \\Rightarrow du = 2xdx, v = e^x\\).<br>\\(K = \\left. x^2 e^x \\right|_0^1 - 2\\int_0^1 x e^x dx = e - 2(1) = e - 2\\) (sử dụng kết quả Ví dụ 1)." },
+      { title: "Ví dụ 4: Hàm ẩn kết hợp từng phần", content: "Cho \\(f(1) = 2, f(2) = 5\\) và \\(\\int_1^2 f(x)dx = 3\\). Tính \\(P = \\int_1^2 x f'(x)dx\\).", solution: "Đặt \\(u = x \\Rightarrow du = dx\\); \\(dv = f'(x)dx \\Rightarrow v = f(x)\\).<br>\\(P = \\left. x f(x) \\right|_1^2 - \\int_1^2 f(x)dx = [2f(2) - 1f(1)] - 3 = [2(5) - 2] - 3 = 8 - 3 = 5\\)." }
+    ],
+    checks: [
+      { q: "Giá trị của \\(\\int_0^1 x e^x dx\\) là:", opts: ["\\(1\\)", "\\(e\\)", "\\(e - 1\\)", "\\(2\\)"], ans: 0, exp: "\\(I = 1\\)." },
+      { q: "Khi tính \\(\\int_1^e \\ln x dx\\), ta chọn \\(u\\) là:", opts: ["\\(u = \\ln x\\)", "\\(u = x\\)", "\\(u = 1/x\\)", "\\(u = dx\\)"], ans: 0, exp: "Ưu tiên Nhất Log: đặt \\(u = \\ln x\\)." },
+      { q: "Giá trị của \\(\\int_1^e \\ln x dx\\) là:", opts: ["\\(1\\)", "\\(e\\)", "\\(0\\)", "\\(e - 1\\)"], ans: 0, exp: "\\(\\left. x\\ln x \\right|_1^e - \\int_1^e 1 dx = e - (e - 1) = 1\\)." },
+      { q: "Cho \\(f(0) = 1, f(1) = 4\\) và \\(\\int_0^1 f(x)dx = 2\\). Tính \\(\\int_0^1 x f'(x)dx\\):", opts: ["\\(2\\)", "\\(3\\)", "\\(4\\)", "\\(1\\)"], ans: 0, exp: "\\(x f(x)|_0^1 - \\int_0^1 f(x)dx = 4 - 2 = 2\\)." },
+      { q: "Tích phân \\(\\int_0^{\\pi} x \\sin x dx\\) có giá trị là:", opts: ["\\(\\pi\\)", "\\(2\\pi\\)", "\\(0\\)", "\\(1\\)"], ans: 0, exp: "\\(-x\\cos x|_0^\\pi + \\int_0^\\pi \\cos x dx = \\pi + 0 = \\pi\\)." }
+    ]
+  },
+  {
+    id: 7,
+    title: "TÍCH PHÂN CỦA HÀM SỐ CHẴN, LẺ & TUẦN HOÀN",
+    theory: `
+      <div class="formula">
+        \\[ f(x) \\text{ là hàm chẵn trên } [-a; a] \\Rightarrow \\int_{-a}^a f(x)dx = 2\\int_0^a f(x)dx \\]
+        \\[ f(x) \\text{ là hàm lẻ trên } [-a; a] \\Rightarrow \\int_{-a}^a f(x)dx = 0 \\]
+        \\[ f(x) \\text{ tuần hoàn chu kỳ } T \\Rightarrow \\int_a^{a+T} f(x)dx = \\int_0^T f(x)dx \\]
+      </div>
+      <p>Sử dụng tính chất đối xứng giúp triệt tiêu các biểu thức phức tạp đối xứng qua gốc tọa độ hoặc trục tung.</p>
+    `,
+    note: "Nhận biết nhanh: x, x^3, sin x, tan x là hàm lẻ; x^2, cos x, |x| là hàm chẵn.",
+    examples: [
+      { title: "Ví dụ 1: Tích phân hàm lẻ trên đoạn đối xứng", content: "Tính \\(I = \\int_{-2}^2 (x^5 + 3x^3 - \\sin x)dx\\).", solution: "Hàm số \\(f(x) = x^5 + 3x^3 - \\sin x\\) là hàm số lẻ trên đoạn đối xứng \\([-2; 2]\\).<br>Do đó \\(I = 0\\)." },
+      { title: "Ví dụ 2: Tích phân hàm chẵn trên đoạn đối xứng", content: "Cho \\(f(x)\\) là hàm chẵn liên tục trên \\([-3; 3]\\) thỏa mãn \\(\\int_0^3 f(x)dx = 5\\). Tính \\(\\int_{-3}^3 f(x)dx\\).", solution: "Theo tính chất hàm chẵn: \\(\\int_{-3}^3 f(x)dx = 2\\int_0^3 f(x)dx = 2(5) = 10\\)." },
+      { title: "Ví dụ 3: Tích phân dạng liên hợp đối xứng \\(\\dfrac{f(x)}{a^x + 1}\\)", content: "Tính \\(J = \\int_{-\\pi/2}^{\\pi/2} \\dfrac{\\cos x}{e^x + 1}dx\\).", solution: "Đặt \\(x = -t \\Rightarrow dx = -dt\\). Cận: \\(x = -\\pi/2 \\to t = \\pi/2\\); \\(x = \\pi/2 \\to t = -\\pi/2\\).<br>\\(J = \\int_{-\\pi/2}^{\\pi/2} \\dfrac{\\cos(-t)}{e^{-t}+1}dt = \\int_{-\\pi/2}^{\\pi/2} \\dfrac{e^t \\cos t}{e^t + 1}dt\\).<br>Cộng hai biểu thức: \\(2J = \\int_{-\\pi/2}^{\\pi/2} \\dfrac{(e^x+1)\\cos x}{e^x+1}dx = \\int_{-\\pi/2}^{\\pi/2} \\cos x dx = 2\\int_0^{\\pi/2} \\cos x dx = 2(1) = 2 \\Rightarrow J = 1\\)." },
+      { title: "Ví dụ 4: Tích phân hàm tuần hoàn", content: "Tính \\(K = \\int_0^{2026\\pi} |\\sin x| dx\\).", solution: "Hàm số \\(f(x) = |\\sin x|\\) tuần hoàn với chu kỳ \\(T = \\pi\\).<br>\\(K = 2026 \\int_0^\\pi \\sin x dx = 2026 \\left. (-\\cos x) \\right|_0^\\pi = 2026 [1 - (-1)] = 2026 \\times 2 = 4052\\)." }
+    ],
+    checks: [
+      { q: "Giá trị của \\(\\int_{-1}^1 x^{2025} dx\\) là:", opts: ["\\(0\\)", "\\(2\\)", "\\(1\\)", "\\(2025\\)"], ans: 0, exp: "Hàm số lẻ trên đoạn đối xứng có tích phân bằng 0." },
+      { q: "Cho \\(f(x)\\) là hàm chẵn và \\(\\int_{-2}^2 f(x)dx = 8\\). Giá trị \\(\\int_0^2 f(x)dx\\) là:", opts: ["\\(4\\)", "\\(8\\)", "\\(16\\)", "\\(0\\)"], ans: 0, exp: "\\(8 / 2 = 4\\)." },
+      { q: "Tính \\(\\int_{-\\pi}^{\\pi} \\sin x dx\\):", opts: ["\\(0\\)", "\\(2\\)", "\\(-2\\)", "\\(\\pi\\)"], ans: 0, exp: "\\(\\sin x\\) là hàm lẻ trên \\([-\\pi; \\pi]\\) nên tích phân bằng 0." },
+      { q: "Giá trị của \\(\\int_{-\\pi/2}^{\\pi/2} \\cos x dx\\) là:", opts: ["\\(2\\)", "\\(0\\)", "\\(1\\)", "\\(-2\\)"], ans: 0, exp: "\\(2\\int_0^{\\pi/2} \\cos x dx = 2(1) = 2\\)." },
+      { q: "Tích phân \\(\\int_0^{2\\pi} |\\sin x| dx\\) bằng:", opts: ["\\(4\\)", "\\(2\\)", "\\(0\\)", "\\(\\pi\\)"], ans: 0, exp: "\\(2 \\int_0^\\pi \\sin x dx = 2(2) = 4\\)." }
+    ]
+  },
+  {
+    id: 8,
+    title: "ỨNG DỤNG TÍCH PHÂN TRONG BÀI TOÁN VẬT LÝ & CHUYỂN ĐỘNG",
+    theory: `
+      <div class="formula">
+        \\[ s(t) = \\int_{t_1}^{t_2} v(t)dt \\quad \\text{(Quãng đường đi được)} \\]
+        \\[ v(t) = \\int a(t)dt + C \\quad \\text{(Vận tốc từ gia tốc)} \\]
+        \\[ A = \\int_{x_1}^{x_2} F(x)dx \\quad \\text{(Công của lực biến thiên)} \\]
+      </div>
+      <p>Tích phân là công cụ nền tảng để tính quãng đường di chuyển của vật thể khi vận tốc thay đổi theo thời gian.</p>
+    `,
+    note: "Khi xe phanh gấp và dừng hẳn, vận tốc v(t) = 0 để tìm thời điểm dừng t_d.",
+    examples: [
+      { title: "Ví dụ 1: Tính quãng đường từ vận tốc", content: "Một ô tô đang chạy với vận tốc \\(10\\text{ m/s}\\) thì người lái đạp ga tăng tốc với gia tốc \\(a(t) = 2t + 1\\text{ (m/s}^2)\\). Tính quãng đường ô tô đi được sau 4 giây kể từ khi tăng tốc.", solution: "\\(v(t) = \\int (2t + 1)dt = t^2 + t + C\\). Vì \\(v(0) = 10 \\Rightarrow C = 10\\), do đó \\(v(t) = t^2 + t + 10\\).<br>Quãng đường: \\(s = \\int_0^4 (t^2 + t + 10)dt = \\left. \\left(\\dfrac{t^3}{3} + \\dfrac{t^2}{2} + 10t\\right) \\right|_0^4 = \\dfrac{64}{3} + 8 + 40 = \\dfrac{208}{3} \\approx 69.33\\text{ m}\\)." },
+      { title: "Ví dụ 2: Bài toán phanh xe dừng hẳn", content: "Một xe máy đang chạy với vận tốc \\(15\\text{ m/s}\\) thì người lái đạp phanh; xe chuyển động chậm dần đều với vận tốc \\(v(t) = -3t + 15\\text{ (m/s)}\\). Kể từ lúc đạp phanh đến khi dừng hẳn, xe máy di chuyển được bao nhiêu mét?", solution: "Xe dừng hẳn khi \\(v(t) = 0 \\Leftrightarrow -3t + 15 = 0 \\Leftrightarrow t = 5\\text{ (s)}\\).<br>Quãng đường đi được: \\(s = \\int_0^5 (-3t + 15)dt = \\left. \\left(-\\dfrac{3t^2}{2} + 15t\\right) \\right|_0^5 = -\\dfrac{75}{2} + 75 = 37.5\\text{ m}\\)." },
+      { title: "Ví dụ 3: Tính công của lực đàn hồi lò xo", content: "Lực kéo căng lò xo tuân theo định luật Hooke \\(F(x) = 200x\\text{ (N)}\\) (với \\(x\\) tính bằng mét). Tính công cần thiết để kéo dãn lò xo từ vị trí cân bằng \\(x = 0\\) đến \\(x = 0.1\\text{ m}\\).", solution: "\\(A = \\int_0^{0.1} 200x dx = \\left. 100x^2 \\right|_0^{0.1} = 100(0.01) = 1\\text{ Joule}\\)." },
+      { title: "Ví dụ 4: Lượng nước chảy vào bể", content: "Nước chảy vào một bể chứa với tốc độ \\(r(t) = 100 + 20t\\text{ (lít/phút)}\\). Sau 10 phút đầu tiên, lượng nước đã chảy vào bể là bao nhiêu?", solution: "\\(V = \\int_0^{10} (100 + 20t)dt = \\left. (100t + 10t^2) \\right|_0^{10} = 1000 + 1000 = 2000\\text{ lít}\\)." }
+    ],
+    checks: [
+      { q: "Vật chuyển động với \\(v(t) = 3t^2 + 2\\text{ m/s}\\). Quãng đường vật đi được từ \\(t = 0\\) đến \\(t = 2\\text{ s}\\) là:", opts: ["\\(12\\text{ m}\\)", "\\(10\\text{ m}\\)", "\\(8\\text{ m}\\)", "\\(14\\text{ m}\\)"], ans: 0, exp: "\\(\\int_0^2 (3t^2 + 2)dt = [t^3 + 2t]|_0^2 = 8 + 4 = 12\\text{ m}\\)." },
+      { q: "Một ô tô phanh gấp với \\(v(t) = -5t + 20\\text{ m/s}\\). Thời gian để xe dừng hẳn là:", opts: ["\\(4\\text{ s}\\)", "\\(5\\text{ s}\\)", "\\(20\\text{ s}\\)", "\\(2\\text{ s}\\)"], ans: 0, exp: "\\(v(t) = 0 \\Leftrightarrow -5t + 20 = 0 \\Leftrightarrow t = 4\\text{ s}\\)." },
+      { q: "Quãng đường ô tô ở câu trên đi được trong 4 giây phanh là:", opts: ["\\(40\\text{ m}\\)", "\\(80\\text{ m}\\)", "\\(20\\text{ m}\\)", "\\(50\\text{ m}\\)"], ans: 0, exp: "\\(\\int_0^4 (-5t + 20)dt = [-2.5t^2 + 20t]|_0^4 = -40 + 80 = 40\\text{ m}\\)." },
+      { q: "Biết gia tốc \\(a(t) = 6t\\text{ m/s}^2\\) và vận tốc ban đầu \\(v(0) = 2\\text{ m/s}\\). Vận tốc tại \\(t = 3\\text{ s}\\) là:", opts: ["\\(29\\text{ m/s}\\)", "\\(27\\text{ m/s}\\)", "\\(20\\text{ m/s}\\)", "\\(18\\text{ m/s}\\)"], ans: 0, exp: "\\(v(t) = 3t^2 + 2 \\Rightarrow v(3) = 3(9) + 2 = 29\\text{ m/s}\\)." },
+      { q: "Công thức liên hệ giữa quãng đường \\(s(t)\\) và vận tốc \\(v(t)\\) là:", opts: ["\\(s(t) = \\int v(t)dt\\)", "\\(v(t) = \\int s(t)dt\\)", "\\(s(t) = v'(t)\\)", "\\(a(t) = \\int v(t)dt\\)"], ans: 0, exp: "\\(s(t) = \\int v(t)dt\\)." }
+    ]
+  }
+];
+
+/* DATA: 12 PRACTICE */
+const PRACTICE = [
+  { tag: "Nhận biết", q: "Cho hàm số \\(f(x)\\) liên tục trên \\([1; 4]\\) và \\(F(x)\\) là một nguyên hàm của \\(f(x)\\). Mệnh đề nào sau đây đúng?", opts: ["\\(\\int_1^4 f(x)dx = F(4) - F(1)\\)", "\\(\\int_1^4 f(x)dx = F(1) - F(4)\\)", "\\(\\int_1^4 f(x)dx = f(4) - f(1)\\)", "\\(\\int_1^4 f(x)dx = F(4) + F(1)\\)"], ans: 0, exp: "Công thức Newton-Leibniz: \\(\\int_1^4 f(x)dx = F(4) - F(1)\\)." },
+  { tag: "Nhận biết", q: "Tích phân \\(\\int_0^1 (3x^2 + 1)dx\\) bằng:", opts: ["\\(2\\)", "\\(1\\)", "\\(4\\)", "\\(3\\)"], ans: 0, exp: "\\(\\left. (x^3 + x) \\right|_0^1 = 1 + 1 = 2\\)." },
+  { tag: "Nhận biết", q: "Nếu \\(\\int_0^2 f(x)dx = 3\\) và \\(\\int_0^2 g(x)dx = 4\\) thì \\(\\int_0^2 [f(x) + g(x)]dx\\) bằng:", opts: ["\\(7\\)", "\\(1\\)", "\\(12\\)", "\\(-1\\)"], ans: 0, exp: "\\(3 + 4 = 7\\)." },
+  { tag: "Nhận biết", q: "Tích phân \\(\\int_1^2 \\dfrac{1}{x}dx\\) bằng:", opts: ["\\(\\ln 2\\)", "\\(\\ln 3\\)", "\\(1\\)", "\\(1/2\\)"], ans: 0, exp: "\\(\\ln 2 - \\ln 1 = \\ln 2\\)." },
+  { tag: "Thông hiểu", q: "Cho \\(\\int_0^3 f(x)dx = 6\\). Giá trị của \\(\\int_0^3 [2f(x) - 3]dx\\) là:", opts: ["\\(3\\)", "\\(9\\)", "\\(12\\)", "\\(0\\)"], ans: 0, exp: "\\(2(6) - 3(3) = 12 - 9 = 3\\)." },
+  { tag: "Thông hiểu", q: "Cho \\(\\int_1^3 f(x)dx = 2\\) và \\(\\int_1^5 f(x)dx = 8\\). Giá trị \\(\\int_3^5 f(x)dx\\) là:", opts: ["\\(6\\)", "\\(10\\)", "\\(4\\)", "\\(-6\\)"], ans: 0, exp: "\\(8 - 2 = 6\\)." },
+  { tag: "Thông hiểu", q: "Tính tích phân \\(I = \\int_0^1 e^{3x}dx\\):", opts: ["\\(\\dfrac{e^3 - 1}{3}\\)", "\\(e^3 - 1\\)", "\\(\\dfrac{e^3}{3}\\)", "\\(3(e^3 - 1)\\)"], ans: 0, exp: "\\(\\left. \\dfrac{e^{3x}}{3} \\right|_0^1 = \\dfrac{e^3 - 1}{3}\\)." },
+  { tag: "Thông hiểu", q: "Cho \\(\\int_0^2 f(2x)dx = 4\\). Giá trị \\(\\int_0^4 f(x)dx\\) là:", opts: ["\\(8\\)", "\\(2\\)", "\\(4\\)", "\\(16\\)"], ans: 0, exp: "Đặt \\(t = 2x \\Rightarrow \\int_0^4 f(t)dt = 2 \\times 4 = 8\\)." },
+  { tag: "Vận dụng", q: "Biết \\(\\int_1^2 \\dfrac{2x + 1}{x}dx = a + b\\ln 2\\) với \\(a, b \\in \\mathbb{Z}\\). Tổng \\(a + b\\) bằng:", opts: ["\\(3\\)", "\\(1\\)", "\\(2\\)", "\\(4\\)"], ans: 0, exp: "\\(\\int_1^2 (2 + 1/x)dx = [2x + \\ln x]|_1^2 = 2 + \\ln 2 \\Rightarrow a = 2, b = 1 \\Rightarrow a+b = 3\\)." },
+  { tag: "Vận dụng", q: "Tính \\(I = \\int_0^1 x(x^2 + 1)^4 dx\\):", opts: ["\\(3.1\\) hay \\(\\dfrac{31}{10}\\)", "\\(3.2\\)", "\\(1.5\\)", "\\(2.4\\)"], ans: 0, exp: "Đặt \\(t = x^2 + 1 \\Rightarrow \\int_1^2 t^4 \\cdot \\dfrac{1}{2}dt = \\dfrac{32 - 1}{10} = 3.1\\)." },
+  { tag: "Vận dụng", q: "Cho \\(f(x)\\) liên tục trên \\(\\mathbb{R}\\) thỏa mãn \\(\\int_0^1 f(x)dx = 2\\). Tính \\(I = \\int_0^{\\pi/2} \\sin 2x \\cdot f(\\sin^2 x)dx\\):", opts: ["\\(2\\)", "\\(1\\)", "\\(4\\)", "\\(0.5\\)"], ans: 0, exp: "Đặt \\(t = \\sin^2 x \\Rightarrow dt = 2\\sin x\\cos x dx = \\sin 2x dx\\). Cận \\(t: 0\\to 1\\). Do đó \\(I = \\int_0^1 f(t)dt = 2\\)." },
+  { tag: "Vận dụng", q: "Một chất điểm chuyển động với vận tốc \\(v(t) = 3t^2 - 6t\\text{ (m/s)}\\) từ \\(t = 2\\text{ s}\\) đến \\(t = 4\\text{ s}\\). Quãng đường đi được là:", opts: ["\\(32\\text{ m}\\)", "\\(24\\text{ m}\\)", "\\(20\\text{ m}\\)", "\\(16\\text{ m}\\)"], ans: 0, exp: "Với \\(t \\in [2; 4]\\), \\(v(t) \\ge 0\\). \\(s = \\int_2^4 (3t^2 - 6t)dt = [t^3 - 3t^2]|_2^4 = (64 - 48) - (8 - 12) = 16 - (-4) = 20\\text{ m}\\)." }
+];
+
+/* DATA: QUIZ (PHẦN I, II, III) */
+const QUIZ_MC = [
+  { q: "Cho \\(\\int_0^1 f(x)dx = 2\\) và \\(\\int_0^1 g(x)dx = 5\\). Giá trị của \\(\\int_0^1 [f(x) - 2g(x)]dx\\) bằng:", opts: ["\\(-8\\)", "\\(8\\)", "\\(12\\)", "\\(-12\\)"], ans: 0 },
+  { q: "Tích phân \\(\\int_1^e \\dfrac{1}{x}dx\\) bằng:", opts: ["\\(1\\)", "\\(e\\)", "\\(0\\)", "\\(1/e\\)"], ans: 0 },
+  { q: "Cho \\(\\int_0^2 f(x)dx = 3\\). Giá trị \\(\\int_0^2 4f(x)dx\\) bằng:", opts: ["\\(12\\)", "\\(7\\)", "\\(1\\)", "\\(6\\)"], ans: 0 },
+  { q: "Tích phân \\(\\int_0^{\\pi/4} \\cos x dx\\) bằng:", opts: ["\\(\\dfrac{\\sqrt{2}}{2}\\)", "\\(1\\)", "\\(\\dfrac{1}{2}\\)", "\\(\\sqrt{2}\\)"], ans: 0 },
+  { q: "Cho \\(\\int_1^2 f(x)dx = 1\\) và \\(\\int_2^3 f(x)dx = -2\\). Giá trị \\(\\int_1^3 f(x)dx\\) là:", opts: ["\\(-1\\)", "\\(3\\)", "\\(-3\\)", "\\(1\\)"], ans: 0 },
+  { q: "Tích phân \\(\\int_0^1 (2x + 3)dx\\) có giá trị là:", opts: ["\\(4\\)", "\\(5\\)", "\\(3\\)", "\\(2\\)"], ans: 0 },
+  { q: "Tích phân \\(\\int_0^1 e^x dx\\) bằng:", opts: ["\\(e - 1\\)", "\\(e\\)", "\\(e + 1\\)", "\\(1\\)"], ans: 0 },
+  { q: "Nếu \\(\\int_a^b f(x)dx = 5\\) thì \\(\\int_b^a f(x)dx\\) bằng:", opts: ["\\(-5\\)", "\\(5\\)", "\\(1/5\\)", "\\(0\\)"], ans: 0 },
+  { q: "Đặt \\(t = x^2\\), tích phân \\(\\int_1^2 2x e^{x^2}dx\\) trở thành:", opts: ["\\(\\int_1^4 e^t dt\\)", "\\(\\int_1^2 e^t dt\\)", "\\(2\\int_1^4 e^t dt\\)", "\\(\\int_1^4 t e^t dt\\)"], ans: 0 },
+  { q: "Tính tích phân \\(I = \\int_0^1 x e^x dx\\):", opts: ["\\(1\\)", "\\(e\\)", "\\(e - 1\\)", "\\(2\\)"], ans: 0 },
+  { q: "Cho \\(f(x)\\) là hàm số lẻ liên tục trên \\([-2; 2]\\). Giá trị \\(\\int_{-2}^2 f(x)dx\\) là:", opts: ["\\(0\\)", "\\(4\\)", "\\(2\\)", "\\(-4\\)"], ans: 0 },
+  { q: "Một ô tô chuyển động với \\(v(t) = 2t + 3\\text{ (m/s)}\\). Quãng đường đi được từ \\(t = 0\\) đến \\(t = 2\\text{ s}\\) là:", opts: ["\\(10\\text{ m}\\)", "\\(8\\text{ m}\\)", "\\(14\\text{ m}\\)", "\\(12\\text{ m}\\)"], ans: 0 }
+];
+
+const QUIZ_TF = [
+  {
+    context: "Cho hàm số \\(f(x)\\) liên tục trên đoạn \\([0; 4]\\) thỏa mãn \\(\\int_0^2 f(x)dx = 3\\) và \\(\\int_2^4 f(x)dx = 5\\).",
+    items: [
+      { text: "a) \\(\\int_0^4 f(x)dx = 8\\).", ans: 1 },
+      { text: "b) \\(\\int_4^2 f(x)dx = 5\\).", ans: 0 },
+      { text: "c) \\(\\int_0^2 [2f(x) + 1]dx = 8\\).", ans: 1 },
+      { text: "d) \\(\\int_0^1 f(2x)dx = 1.5\\).", ans: 1 }
+    ]
+  },
+  {
+    context: "Cho hàm số \\(g(x) = x e^x\\) trên đoạn \\([0; 1]\\).",
+    items: [
+      { text: "a) Một nguyên hàm của \\(g(x)\\) là \\(G(x) = (x - 1)e^x\\).", ans: 1 },
+      { text: "b) \\(\\int_0^1 g(x)dx = 1\\).", ans: 1 },
+      { text: "c) \\(\\int_0^1 x g(x)dx = \\int_0^1 x^2 e^x dx = e - 2\\).", ans: 1 },
+      { text: "d) \\(\\int_0^1 [g(x) - e^x]dx = 2 - e\\).", ans: 0 }
+    ]
+  },
+  {
+    context: "Xét tính chất đối xứng của hàm số trong tích phân trên đoạn \\([-a; a]\\).",
+    items: [
+      { text: "a) Với mọi hàm số lẻ \\(f(x)\\) liên tục trên \\([-1; 1]\\) ta luôn có \\(\\int_{-1}^1 f(x)dx = 0\\).", ans: 1 },
+      { text: "b) \\(\\int_{-\\pi}^{\\pi} (x^3 + \\sin 3x)dx = 0\\).", ans: 1 },
+      { text: "c) Với hàm chẵn \\(f(x)\\) trên \\([-a; a]\\) thì \\(\\int_{-a}^a f(x)dx = 0\\).", ans: 0 },
+      { text: "d) \\(\\int_{-1}^1 x^2 dx = 2\\int_0^1 x^2 dx = \\dfrac{2}{3}\\).", ans: 1 }
+    ]
+  },
+  {
+    context: "Một đoàn tàu đang chạy với vận tốc \\(v_0 = 20\\text{ m/s}\\) thì hãm phanh chuyển động chậm dần đều với gia tốc \\(a(t) = -2\\text{ m/s}^2\\).",
+    items: [
+      { text: "a) Vận tốc của tàu theo thời gian là \\(v(t) = -2t + 20\\text{ (m/s)}\\).", ans: 1 },
+      { text: "b) Thời gian từ lúc hãm phanh đến khi tàu dừng hẳn là 10 giây.", ans: 1 },
+      { text: "c) Quãng đường tàu đi được từ lúc hãm phanh đến khi dừng hẳn là \\(100\\text{ m}\\).", ans: 1 },
+      { text: "d) Sau 5 giây kể từ khi hãm phanh, tàu đã đi được quãng đường \\(80\\text{ m}\\).", ans: 0 }
+    ]
+  }
+];
+
+const QUIZ_SA = [
+  { q: "Tính giá trị của tích phân \\(\\int_0^2 (3x^2 - 4x + 1)dx\\).", ans: ["2", "2.0"] },
+  { q: "Cho \\(\\int_0^1 (2x + m)dx = 5\\). Tìm giá trị của hằng số \\(m\\).", ans: ["4", "4.0"] },
+  { q: "Biết \\(\\int_1^2 \\dfrac{1}{2x+1}dx = \\dfrac{1}{2}\\ln\\left(\\dfrac{a}{b}\\right)\\) với \\(a, b\\) là các số nguyên dương nguyên tố cùng nhau. Tính giá trị \\(a + b\\).", ans: ["8"] },
+  { q: "Một vật chuyển động với vận tốc \\(v(t) = 3t^2 + 1\\text{ (m/s)}\\). Tính quãng đường vật đi được trong 3 giây đầu tiên (tính bằng mét).", ans: ["30"] },
+  { q: "Tính giá trị của \\(I = \\int_0^1 x(x^2 + 1)^3 dx\\). (Nhập số thập phân)", ans: ["1.875", "15/8"] },
+  { q: "Cho \\(f(x)\\) liên tục trên \\(\\mathbb{R}\\) thỏa mãn \\(\\int_0^4 f(x)dx = 16\\). Tính \\(J = \\int_0^2 f(2x)dx\\).", ans: ["8", "8.0"] }
+];
+
+/* ==================== CORE CONTROLLER FUNCTIONS ==================== */
+function typeset(target){
+  if(window.MathJax && MathJax.typesetPromise){
+    MathJax.typesetPromise(target ? [target] : undefined).then(() => setTimeout(fitMath, 20)).catch(err => console.warn(err));
+  }
+}
+
+function fitMath(){
+  document.querySelectorAll('mjx-container[jax="SVG"]').forEach(el => {
+    el.style.fontSize = '';
+    const p = el.parentElement;
+    if(!p) return;
+    const avail = Math.max(120, p.clientWidth - 8);
+    const w = el.getBoundingClientRect().width;
+    if(w > avail && w > 0){
+      const s = Math.max(0.72, Math.min(1, avail / w));
+      el.style.fontSize = (s * 100) + '%';
+    }
+  });
+}
+window.addEventListener('resize', () => setTimeout(fitMath, 60));
+
+function goTab(id){
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.section').forEach(s => {
+    s.style.display = (s.id === id) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.toc-item').forEach(t => t.classList.remove('active'));
+  const activeToc = document.getElementById('toc_' + id);
+  if(activeToc) activeToc.classList.add('active');
+
+  if(id === 'summary') renderSummary();
+  if(id === 'learn') setTimeout(drawIntegralLab, 50);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  setTimeout(() => typeset(document.getElementById(id)), 40);
+}
+
+function getProfile(){
+  try { return JSON.parse(localStorage.getItem(STORAGE.profile) || 'null'); } catch { return null; }
+}
+
+function saveProfile(){
+  const name = (document.getElementById('studentName').value || '').trim();
+  const cls = (document.getElementById('studentClass').value || '').trim();
+  const school = (document.getElementById('studentSchool').value || '').trim();
+  if(!name){
+    profileMsg.innerHTML = '<div class="callout danger">Vui lòng nhập Họ và tên trước khi bắt đầu!</div>';
+    return;
+  }
+  const p = { name, className: cls, school };
+  localStorage.setItem(STORAGE.profile, JSON.stringify(p));
+  applyProfile();
+  updateProgress();
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã lưu hồ sơ thành công! Chúc bạn học tốt.</div>';
+}
+
+function applyProfile(){
+  const p = getProfile();
+  if(p){
+    studentName.value = p.name || '';
+    studentClass.value = p.className || '';
+    studentSchool.value = p.school || '';
+    st_profile.textContent = p.name;
+    st_profile.style.color = 'var(--cyan-bright)';
+    if(document.getElementById('certStudentName')){
+      certStudentName.textContent = `Thí sinh: ${p.name} ${p.className ? `• Lớp ${p.className}` : ''}`;
+    }
+  } else {
+    st_profile.textContent = 'Chưa lưu hồ sơ';
+  }
+}
+
+function renderSidebar(){
+  const list = document.getElementById('tocSubUnits');
+  if(list){
+    list.innerHTML = UNITS.map((u, i) => `<button class="toc-sub-btn" id="subBtn${i}" onclick="goTab('learn');openUnit(${i})">ĐV ${i+1}</button>`).join('');
+  }
+}
+
+function updateProgress(){
+  const p = getProfile();
+  let wSaved = {}; try { wSaved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const wDone = Object.keys(wSaved).length;
+
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prDone = Object.keys(prSaved).length;
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  const qDone = qSaved && qSaved.score !== undefined ? 1 : 0;
+
+  const pct = Math.min(100, Math.round((wDone/8)*10 + (uPassed/8)*35 + (prDone/12)*25 + qDone*30));
+
+  if(document.getElementById('progressBar')) progressBar.style.width = pct + '%';
+  if(document.getElementById('progressText')) progressText.textContent = pct + '%';
+  if(document.getElementById('sideProgressBar')) sideProgressBar.style.width = pct + '%';
+  if(document.getElementById('sideProgressText')) sideProgressText.textContent = pct + '%';
+
+  const tierBadge = document.getElementById('sideTierBadge');
+  if(tierBadge){
+    if(pct >= 95) { tierBadge.textContent = '👑 THỦ KHOA'; tierBadge.style.color = '#ffd700'; }
+    else if(pct >= 80) { tierBadge.textContent = '💎 KIM CƯƠNG'; tierBadge.style.color = '#38bdf8'; }
+    else if(pct >= 60) { tierBadge.textContent = '🥇 VÀNG'; tierBadge.style.color = '#fbbf24'; }
+    else if(pct >= 35) { tierBadge.textContent = '🥈 BẠC'; tierBadge.style.color = '#cbd5e1'; }
+    else if(pct >= 15) { tierBadge.textContent = '🥉 ĐỒNG'; tierBadge.style.color = '#f97316'; }
+    else { tierBadge.textContent = '🌱 TẬP SỰ'; tierBadge.style.color = '#34d399'; }
+  }
+
+  UNITS.forEach((u, i) => {
+    const btn = document.getElementById('subBtn' + i);
+    if(btn) btn.classList.toggle('passed', !!(uSaved[i] && uSaved[i].score >= 4));
+  });
+
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prDone ? `${prDone}/12 câu` : '—';
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0` : '—';
+}
+
+function renderWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  warmupBox.innerHTML = WARMUPS.map((w, i) => `<div class="card" style="background:rgba(8,20,38,0.7);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:14px;margin:10px 0">
+    <b style="font-family:'Outfit',sans-serif;color:var(--gold)">Tình huống ${i+1}:</b> ${w.q}
+    <div style="margin-top:8px">
+      ${w.opts.map((opt, oi) => {
+        const isSel = saved[i] === oi;
+        return `<label class="option ${isSel ? 'selected' : ''}" onclick="selectWarmup(${i},${oi})">
+          <span class="letter">${String.fromCharCode(65+oi)}</span>
+          <span class="text">${opt}</span>
+        </label>`;
+      }).join('')}
+    </div>
+  </div>`).join('');
+  typeset(warmupBox);
+}
+
+function selectWarmup(qIdx, optIdx){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  saved[qIdx] = optIdx;
+  localStorage.setItem(STORAGE.warmup, JSON.stringify(saved));
+  renderWarmup();
+  updateProgress();
+}
+
+function checkWarmup(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.warmup) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  if(done < 8){
+    warmupMsg.innerHTML = `<div class="callout warn">Bạn đã hoàn thành <b>${done}/8</b> câu khởi động. Hãy trả lời đầy đủ nhé!</div>`;
+  } else {
+    warmupMsg.innerHTML = `<div class="callout ok">✓ Xuất sắc! Bạn đã hoàn thành 8/8 câu khởi động. Hãy bước sang Tab 2 để học bài trọng tâm!</div>`;
+  }
+}
+
+function renderUnits(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  unitBox.innerHTML = UNITS.map((u, idx) => {
+    const passed = saved[idx] && saved[idx].score >= 4;
+    return `<div class="unit-card ${idx === 0 ? 'open' : ''}" id="unitCard${idx}">
+      <div class="unit-head" onclick="toggleUnit(${idx})">
+        <div class="unit-no">${idx+1}</div>
+        <div class="title">
+          <b>Đơn vị ${idx+1}: ${u.title}</b>
+          <small>SGK Chuẩn GDPT • ${u.examples.length} Ví dụ • ${u.checks.length} Kiểm tra nhanh</small>
+        </div>
+        <div class="unit-state" id="unitBadge${idx}">${passed ? '✓ ĐÃ ĐẠT' : 'CHƯA HOÀN THÀNH'}</div>
+      </div>
+      <div class="unit-body">
+        <div>${u.theory}</div>
+        <div class="callout warn">${u.note}</div>
+        <h4 style="color:var(--gold);font-family:'Outfit',sans-serif;margin:16px 0 10px;font-size:15px">📌 CÁC VÍ DỤ MINH HỌA STEP-BY-STEP</h4>
+        <div class="examples">
+          ${u.examples.map(e => `<div class="example"><b>${e.title}</b><p><b>Đề bài:</b> ${e.content}<br><b>Lời giải:</b> ${e.solution}</p></div>`).join('')}
+        </div>
+        <div style="margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,0.1)">
+          <h4 style="color:var(--cyan-bright);font-family:'Outfit',sans-serif;margin-bottom:8px;font-size:15px">⚡ KIỂM TRA NHANH CỦNG CỐ</h4>
+          ${u.checks.map((c, ci) => `<div style="margin:10px 0;padding:12px;background:rgba(5,15,30,0.8);border:1px solid rgba(255,255,255,0.05);border-radius:var(--radius-md)">
+            <p style="margin:0 0 6px"><b>Câu ${ci+1}:</b> ${c.q}</p>
+            ${c.opts.map((opt, oi) => `<label class="option" style="padding:7px 10px;margin:5px 0">
+              <input type="radio" name="u${idx}_c${ci}" value="${oi}">
+              <span class="letter" style="width:22px;height:22px;font-size:11px">${String.fromCharCode(65+oi)}</span>
+              <span class="text">${opt}</span>
+            </label>`).join('')}
+            <div id="u${idx}_fb${ci}" style="margin-top:4px;font-size:13.5px"></div>
+          </div>`).join('')}
+          <div style="margin-top:12px">
+            <button class="btn primary" onclick="checkUnit(${idx})">Chấm đơn vị ${idx+1}</button>
+          </div>
+          <div id="unitMsg${idx}" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  typeset(unitBox);
+}
+
+function toggleUnit(idx){
+  document.getElementById('unitCard' + idx).classList.toggle('open');
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function openUnit(idx){
+  document.querySelectorAll('.unit-card').forEach((c, i) => {
+    c.classList.toggle('open', i === idx);
+  });
+  const el = document.getElementById('unitCard' + idx);
+  if(el){
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+    typeset(el);
+  }
+}
+
+function checkUnit(idx){
+  const u = UNITS[idx];
+  let correct = 0;
+  u.checks.forEach((c, ci) => {
+    const sel = document.querySelector(`input[name="u${idx}_c${ci}"]:checked`);
+    const fb = document.getElementById(`u${idx}_fb${ci}`);
+    if(!sel){ fb.innerHTML = '<span class="muted">Chưa chọn đáp án.</span>'; return; }
+    const val = +sel.value;
+    if(val === c.ans){
+      correct++;
+      fb.innerHTML = `<span class="qa-pass">✓ Đúng</span> • ${c.exp}`;
+    } else {
+      fb.innerHTML = `<span class="qa-fail">✗ Sai</span> (Đ/a đúng: ${String.fromCharCode(65+c.ans)}) • ${c.exp}`;
+    }
+  });
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  saved[idx] = { score: correct, total: u.checks.length, time: Date.now() };
+  localStorage.setItem(STORAGE.units, JSON.stringify(saved));
+  
+  const badge = document.getElementById('unitBadge' + idx);
+  const msg = document.getElementById('unitMsg' + idx);
+  if(correct >= 4){
+    badge.textContent = '✓ ĐÃ ĐẠT (' + correct + '/' + u.checks.length + ')';
+    badge.style.background = 'rgba(6,42,30,0.85)'; badge.style.color = 'var(--emerald)';
+    msg.innerHTML = `<div class="callout ok">Xuất sắc! Bạn đạt <b>${correct}/${u.checks.length}</b> câu và hoàn thành đơn vị ${idx+1}.</div>`;
+  } else {
+    badge.textContent = 'CHƯA ĐẠT (' + correct + '/' + u.checks.length + ')';
+    msg.innerHTML = `<div class="callout danger">Bạn đạt <b>${correct}/${u.checks.length}</b> câu. Cần ít nhất 4/5 câu đúng để mở khóa. Hãy thử lại nhé!</div>`;
+  }
+  updateProgress();
+  typeset(document.getElementById('unitCard' + idx));
+}
+
+function renderPractice(reset){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  if(reset){ saved = {}; localStorage.removeItem(STORAGE.practice); practiceMsg.innerHTML = ''; }
+  practiceBox.innerHTML = PRACTICE.map((p, i) => `<div class="card" style="background:rgba(8,20,38,0.75);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:14px;margin:10px 0" id="prCard${i}">
+    <b style="font-family:'Outfit',sans-serif;color:var(--cyan-bright)">Câu ${i+1} [${p.tag}]:</b> ${p.q}
+    <div style="margin-top:8px">
+      ${p.opts.map((opt, oi) => `<label class="option ${saved[i] && saved[i].sel === oi ? (saved[i].sel === p.ans ? 'correct' : 'wrong') : ''}">
+        <input type="radio" name="pr_${i}" value="${oi}" ${saved[i] && saved[i].sel === oi ? 'checked' : ''} onchange="selectPractice(${i},${oi})">
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+    <div id="prFb${i}" style="margin-top:6px">
+      ${saved[i] ? `<div class="callout ${saved[i].sel === p.ans ? 'ok' : 'danger'}" style="margin-top:6px">${saved[i].sel === p.ans ? '✓ Chính xác!' : '✗ Chưa đúng!'} (Đáp án đúng: ${String.fromCharCode(65+p.ans)})<br><small>${p.exp}</small></div>` : ''}
+    </div>
+  </div>`).join('');
+  typeset(practiceBox);
+}
+
+function selectPractice(qIdx, optIdx){
+  const p = PRACTICE[qIdx];
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  saved[qIdx] = { sel: optIdx, correct: optIdx === p.ans };
+  localStorage.setItem(STORAGE.practice, JSON.stringify(saved));
+  renderPractice(false);
+  updateProgress();
+}
+
+function checkPractice(){
+  let saved = {}; try { saved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const done = Object.keys(saved).length;
+  const correct = Object.values(saved).filter(x => x.correct).length;
+  practiceMsg.innerHTML = `<div class="callout ${correct >= 9 ? 'ok' : 'warn'}">Bạn đã làm <b>${done}/12</b> câu • Đúng <b>${correct}/12</b> câu (${((correct/12)*10).toFixed(1)}/10đ).</div>`;
+}
+
+function renderQuiz(reset){
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(reset){ saved = null; localStorage.removeItem(STORAGE.quiz); quizMsg.innerHTML = ''; }
+  
+  quizP1Box.innerHTML = QUIZ_MC.map((q, i) => `<div class="card" style="background:rgba(8,20,38,0.75);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:12px 14px;margin:8px 0">
+    <b style="font-family:'Outfit',sans-serif">Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      ${q.opts.map((opt, oi) => `<label class="option">
+        <input type="radio" name="qz_p1_${i}" value="${oi}" ${saved && saved.p1_ans && saved.p1_ans[i] === oi ? 'checked' : ''}>
+        <span class="letter">${String.fromCharCode(65+oi)}</span>
+        <span class="text">${opt}</span>
+      </label>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP2Box.innerHTML = QUIZ_TF.map((q, i) => `<div class="card" style="background:rgba(8,20,38,0.75);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:14px;margin:8px 0">
+    <p style="margin-bottom:8px"><b style="font-family:'Outfit',sans-serif">Câu ${i+1}:</b> ${q.context}</p>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">
+      ${q.items.map((it, ii) => `<div style="display:flex;justify-content:space-between;align-items:center;background:rgba(5,15,30,0.85);padding:8px 12px;border-radius:var(--radius-md);border:1px solid rgba(255,255,255,0.05)">
+        <span style="font-size:14px">${it.text}</span>
+        <div style="display:flex;gap:10px">
+          <label style="font-size:13px;font-weight:900;color:var(--emerald);cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="1" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 1 ? 'checked' : ''}> Đúng</label>
+          <label style="font-size:13px;font-weight:900;color:var(--ruby);cursor:pointer"><input type="radio" name="qz_p2_${i}_${ii}" value="0" ${saved && saved.p2_ans && saved.p2_ans[i] && saved.p2_ans[i][ii] === 0 ? 'checked' : ''}> Sai</label>
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>`).join('');
+
+  quizP3Box.innerHTML = QUIZ_SA.map((q, i) => `<div class="card" style="background:rgba(8,20,38,0.75);border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:14px;margin:8px 0">
+    <b style="font-family:'Outfit',sans-serif">Câu ${i+1}:</b> ${q.q}
+    <div style="margin-top:8px">
+      <input type="text" id="qz_p3_${i}" placeholder="Nhập đáp án số..." value="${saved && saved.p3_ans ? (saved.p3_ans[i] || '') : ''}" style="border:1px solid rgba(56,189,248,0.3);background:rgba(5,15,30,0.85);color:#fff;border-radius:8px;padding:8px 12px;width:100%;max-width:300px;font-family:'JetBrains Mono',monospace">
+    </div>
+  </div>`).join('');
+
+  typeset();
+}
+
+function submitQuiz(){
+  let p1Correct = 0, p1Ans = {};
+  QUIZ_MC.forEach((q, i) => {
+    const sel = document.querySelector(`input[name="qz_p1_${i}"]:checked`);
+    if(sel){
+      const v = +sel.value; p1Ans[i] = v;
+      if(v === q.ans) p1Correct++;
+    }
+  });
+  const scoreP1 = +(p1Correct * 0.25).toFixed(2);
+
+  let scoreP2 = 0, p2Ans = {};
+  QUIZ_TF.forEach((q, i) => {
+    let matchCount = 0; p2Ans[i] = {};
+    q.items.forEach((it, ii) => {
+      const sel = document.querySelector(`input[name="qz_p2_${i}_${ii}"]:checked`);
+      if(sel){
+        const v = +sel.value; p2Ans[i][ii] = v;
+        if(v === it.ans) matchCount++;
+      }
+    });
+    if(matchCount === 1) scoreP2 += 0.1;
+    else if(matchCount === 2) scoreP2 += 0.25;
+    else if(matchCount === 3) scoreP2 += 0.5;
+    else if(matchCount === 4) scoreP2 += 1.0;
+  });
+  scoreP2 = +scoreP2.toFixed(2);
+
+  let p3Correct = 0, p3Ans = {};
+  QUIZ_SA.forEach((q, i) => {
+    const val = (document.getElementById(`qz_p3_${i}`).value || '').trim().toLowerCase().replace(',', '.');
+    p3Ans[i] = val;
+    if(q.ans.some(a => String(a).trim().toLowerCase().replace(',', '.') === val)) p3Correct++;
+  });
+  const scoreP3 = +(p3Correct * 0.5).toFixed(2);
+
+  const totalScore = +(scoreP1 + scoreP2 + scoreP3).toFixed(2);
+  const quizResult = { score: totalScore, p1: scoreP1, p2: scoreP2, p3: scoreP3, p1_ans: p1Ans, p2_ans: p2Ans, p3_ans: p3Ans, time: Date.now() };
+  localStorage.setItem(STORAGE.quiz, JSON.stringify(quizResult));
+
+  quizMsg.innerHTML = `<div class="callout ok" style="font-size:16px">
+    <b>✓ ĐÃ HOÀN THÀNH BÀI KIỂM TRA!</b><br>
+    • Phần I: <b>${scoreP1}/3.0đ</b> (${p1Correct}/12 câu đúng)<br>
+    • Phần II: <b>${scoreP2}/4.0đ</b><br>
+    • Phần III: <b>${scoreP3}/3.0đ</b> (${p3Correct}/6 câu đúng)<br>
+    👉 TỔNG ĐIỂM ĐÁNH GIÁ: <b style="color:var(--gold);font-size:19px;font-family:'Outfit',sans-serif">${totalScore}/10.0 ĐIỂM</b>
+  </div>`;
+
+  updateProgress();
+  sendToGoogleSheets('Nộp bài kiểm tra');
+}
+
+function renderSummary(){
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  if(document.getElementById('sumUnits')) sumUnits.textContent = `${uPassed}/8 ĐẠT`;
+
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  const prCount = Object.keys(prSaved).length;
+  if(document.getElementById('sumPractice')) sumPractice.textContent = prCount >= 12 ? 'HOÀN THÀNH' : (prCount > 0 ? `${prCount}/12 CÂU` : 'CHƯA LÀM');
+
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+  if(document.getElementById('sumQuiz')) sumQuiz.textContent = qSaved ? `${qSaved.score}/10.0 ĐIỂM` : 'CHƯA NỘP';
+
+  const rankEl = document.getElementById('sumRank');
+  if(rankEl){
+    if(qSaved){
+      const s = qSaved.score;
+      if(s >= 9.0) { rankEl.textContent = 'XUẤT SẮC 👑'; rankEl.style.color = '#ffd700'; }
+      else if(s >= 8.0) { rankEl.textContent = 'GIỎI 💎'; rankEl.style.color = 'var(--cyan-bright)'; }
+      else if(s >= 6.5) { rankEl.textContent = 'KHÁ 🥇'; rankEl.style.color = 'var(--emerald)'; }
+      else if(s >= 5.0) { rankEl.textContent = 'TRUNG BÌNH 🥈'; rankEl.style.color = 'var(--gold)'; }
+      else { rankEl.textContent = 'CẦN CỐ GẮNG 🌱'; rankEl.style.color = 'var(--ruby)'; }
+    } else {
+      rankEl.textContent = '—';
+    }
+  }
+}
+
+function sendToGoogleSheets(actionName = 'Nộp bài'){
+  const p = getProfile() || { name: 'Học sinh', className: '', school: '' };
+  let uSaved = {}; try { uSaved = JSON.parse(localStorage.getItem(STORAGE.units) || '{}'); } catch {}
+  const uPassed = Object.values(uSaved).filter(x => x.score >= 4).length;
+  let prSaved = {}; try { prSaved = JSON.parse(localStorage.getItem(STORAGE.practice) || '{}'); } catch {}
+  let qSaved = null; try { qSaved = JSON.parse(localStorage.getItem(STORAGE.quiz) || 'null'); } catch {}
+
+  const payload = {
+    time: new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }),
+    name: p.name || 'Học sinh',
+    cls: p.className || '',
+    code: p.code || '',
+    lesson: 'Chuyên đề 11: Tích phân & Tính chất cơ bản',
+    progress: document.getElementById('progressText') ? document.getElementById('progressText').textContent : '100%',
+    unitsPassed: `${uPassed}/8`,
+    practice: `${Object.keys(prSaved).length}/12`,
+    scoreP1: qSaved && qSaved.p1 !== undefined ? qSaved.p1 : '-',
+    scoreP2: qSaved && qSaved.p2 !== undefined ? qSaved.p2 : '-',
+    scoreP3: qSaved && qSaved.p3 !== undefined ? qSaved.p3 : '-',
+    totalScore: qSaved && qSaved.score !== undefined ? qSaved.score : '-',
+    action: actionName
+  };
+
+  const sMsg = document.getElementById('summarySyncMsg');
+  if(sMsg) sMsg.innerHTML = '<div class="callout" style="background:rgba(8,24,45,0.85)">⏳ Đang tự động lưu điểm về Google Sheets...</div>';
+
+  fetch(DEFAULT_GSHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    const timeStr = new Date().toLocaleTimeString('vi-VN');
+    if(sMsg) sMsg.innerHTML = `<div class="callout ok">📡 <b>✓ Đã tự động đồng bộ kết quả lên Google Sheets của Thầy!</b> (${timeStr})</div>`;
+  }).catch(err => {
+    if(sMsg) sMsg.innerHTML = `<div class="callout danger">✗ Không thể gửi đến Google Sheets: ${err.message}. Hãy kiểm tra kết nối mạng.</div>`;
+  });
+}
+
+function resetAllData(){
+  if(!confirm("⚠️ Bạn có chắc chắn muốn XÓA TẤT CẢ DỮ LIỆU bài học này để làm lại từ đầu không?")) return;
+  Object.values(STORAGE).forEach(k => { try { localStorage.removeItem(k); } catch(e) {} });
+  if(document.getElementById('studentName')) studentName.value = '';
+  if(document.getElementById('studentClass')) studentClass.value = '';
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(true);
+  renderQuiz(true);
+  updateProgress();
+  goTab('start');
+  profileMsg.innerHTML = '<div class="callout ok">✓ Đã đặt lại bài học thành công!</div>';
+  setTimeout(() => typeset(), 60);
+}
+
+/* ==================== MATH LAB CANVAS DRAWING ==================== */
+function drawIntegralLab(){
+  const cvs = document.getElementById('integralCanvas');
+  if(!cvs) return;
+  const ctx = cvs.getContext('2d');
+  const a = parseFloat(document.getElementById('sliderA').value);
+  const b = parseFloat(document.getElementById('sliderB').value);
+  document.getElementById('valA').textContent = a.toFixed(1);
+  document.getElementById('valB').textContent = b.toFixed(1);
+
+  // f(x) = 3x^2 - 2x + 1 => F(x) = x^3 - x^2 + x
+  const F = x => Math.pow(x, 3) - Math.pow(x, 2) + x;
+  const intVal = F(b) - F(a);
+  document.getElementById('calcIntegralVal').textContent = intVal.toFixed(3);
+
+  ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+  // Coordinate system
+  const ox = 100, oy = 180, scaleX = 80, scaleY = 12;
+
+  // Grid and Axes
+  ctx.strokeStyle = '#1e3852';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(20, oy); ctx.lineTo(460, oy); // Ox
+  ctx.moveTo(ox, 20); ctx.lineTo(ox, 220); // Oy
+  ctx.stroke();
+
+  // Draw Function Curve f(x) = 3x^2 - 2x + 1
+  ctx.strokeStyle = '#55e6ff';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  let first = true;
+  for(let px = -1; px <= 3.2; px += 0.05){
+    const py = 3 * px * px - 2 * px + 1;
+    const cx = ox + px * scaleX;
+    const cy = oy - py * scaleY;
+    if(first){ ctx.moveTo(cx, cy); first = false; }
+    else ctx.lineTo(cx, cy);
+  }
+  ctx.stroke();
+
+  // Shaded Integral Area
+  const minX = Math.min(a, b), maxX = Math.max(a, b);
+  ctx.fillStyle = intVal >= 0 ? 'rgba(85,230,255,0.28)' : 'rgba(255,128,149,0.28)';
+  ctx.beginPath();
+  ctx.moveTo(ox + minX * scaleX, oy);
+  for(let px = minX; px <= maxX; px += 0.04){
+    const py = 3 * px * px - 2 * px + 1;
+    ctx.lineTo(ox + px * scaleX, oy - py * scaleY);
+  }
+  ctx.lineTo(ox + maxX * scaleX, oy);
+  ctx.closePath();
+  ctx.fill();
+
+  // Bounds vertical lines
+  ctx.strokeStyle = '#fbbf24';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([4, 4]);
+  // line at a
+  ctx.beginPath();
+  ctx.moveTo(ox + a * scaleX, oy);
+  ctx.lineTo(ox + a * scaleX, oy - (3*a*a - 2*a + 1) * scaleY);
+  ctx.stroke();
+  // line at b
+  ctx.beginPath();
+  ctx.moveTo(ox + b * scaleX, oy);
+  ctx.lineTo(ox + b * scaleX, oy - (3*b*b - 2*b + 1) * scaleY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Axis Labels
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '11px Plus Jakarta Sans';
+  ctx.fillText('O', ox - 14, oy + 14);
+  ctx.fillText('x', 450, oy - 6);
+  ctx.fillText('y', ox + 8, 30);
+  ctx.fillStyle = '#fbbf24';
+  ctx.fillText('a=' + a.toFixed(1), ox + a * scaleX - 10, oy + 16);
+  ctx.fillText('b=' + b.toFixed(1), ox + b * scaleX - 10, oy + 16);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  applyProfile();
+  renderWarmup();
+  renderUnits();
+  renderPractice(false);
+  renderQuiz(false);
+  updateProgress();
+  setTimeout(() => {
+    drawIntegralLab();
+    typeset();
+  }, 120);
+});
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

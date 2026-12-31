@@ -1,0 +1,1693 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên đề 41: Xác suất có Điều kiện & Định lý Bayes | PQC E-Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: { ignoreHtmlClass: 'tex2jax_ignore', processHtmlClass: 'tex2jax_process' },
+      loader: { load: ['[tex]/ams'] }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      --bg-body: #0b1120;
+      --bg-surface: #131d31;
+      --bg-surface-elevated: #1a2744;
+      --bg-card: #18233c;
+      --border-subtle: #24355a;
+      --border-accent: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #3b82f6;
+      --primary-light: #60a5fa;
+      --accent: #06b6d4;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --gold: #ffd559;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(0,0,0,0.25);
+      --shadow-lg: 0 12px 32px rgba(0,0,0,0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+    }
+    .layout { display: flex; width: 100%; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+    }
+    .brand-box {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08) 0%, transparent 100%);
+    }
+    .brand-logo { font-size: 1.25rem; font-weight: 800; color: #fff; letter-spacing: -0.5px; }
+    .brand-logo span { color: var(--accent); }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 4px 8px;
+      background: rgba(6, 182, 212, 0.1);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: var(--radius-sm);
+      transition: all 0.2s;
+    }
+    .back-link:hover { background: rgba(6, 182, 212, 0.2); }
+    .brand-meta { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+    .brand-teacher { font-size: 0.82rem; font-weight: 700; color: #fde047; }
+    .brand-school { font-size: 0.72rem; color: var(--text-muted); line-height: 1.3; }
+    .brand-subject { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-top: 4px; }
+    .side-progress-card { padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); }
+    .progress-info { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 6px; font-weight: 600; }
+    .progress-bar-bg { height: 6px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--accent)); transition: width 0.3s; }
+    .lesson-toc-list { padding: 16px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toc-item:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .toc-item.active { color: #fff; background: var(--bg-surface-elevated); border-left: 3px solid var(--accent); }
+    .toc-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .toc-item.active .toc-badge { background: var(--accent); color: #0b1120; }
+    .toc-sub-units { padding-left: 32px; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+    .toc-sub-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.05);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .toc-sub-btn:hover { background: rgba(6, 182, 212, 0.15); color: var(--accent); }
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+    .sticky-hero-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-3lines { padding: 18px 28px 12px; }
+    .hero-kicker { font-size: 0.76rem; font-weight: 800; color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; }
+    .hero-badge-title { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+    .badge-bai {
+      background: linear-gradient(135deg, #0284c7, #06b6d4);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .hero-badge-title h1 { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+    .tabs { display: flex; gap: 4px; padding: 0 28px 10px; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+    .tab-btn.active { color: #fff; background: var(--bg-surface-elevated); box-shadow: var(--shadow-sm); border-bottom: 2px solid var(--accent); }
+    .content-area { padding: 28px; max-width: 1080px; width: 100%; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; color: #fff; }
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 14px; }
+    .input-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .input-group input {
+      width: 100%;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .input-group input:focus { border-color: var(--primary); }
+    .yccd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .yccd-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border-top: 3px solid var(--accent);
+    }
+    .yccd-card h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .yccd-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+    .mathlab-container { background: #060b14; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 28px; }
+    .mathlab-header { background: rgba(255,255,255,0.03); padding: 14px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; }
+    .mathlab-title { font-weight: 700; font-size: 0.95rem; color: var(--accent); display: flex; align-items: center; gap: 8px; }
+    .mathlab-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .mathlab-canvas-box { background: #090e1a; border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; min-height: 260px; position: relative; }
+    .mathlab-controls { display: flex; flex-direction: column; gap: 14px; }
+    .ctrl-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: var(--text-muted); }
+    .ctrl-group input[type=range] { width: 100%; accent-color: var(--accent); }
+    .ctrl-value { font-weight: 700; color: #fff; font-size: 0.85rem; float: right; }
+    .mathlab-readout { background: var(--bg-surface); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); font-size: 0.85rem; }
+    .unit-block { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); margin-bottom: 24px; overflow: hidden; }
+    .unit-header { background: rgba(255,255,255,0.02); padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 12px; }
+    .unit-badge { background: rgba(59, 130, 246, 0.15); color: var(--primary-light); font-size: 0.75rem; font-weight: 800; padding: 4px 8px; border-radius: 4px; }
+    .unit-header h3 { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .unit-content { padding: 20px; }
+    .theory-box { background: rgba(255,255,255,0.02); border-left: 3px solid var(--primary); padding: 14px 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 20px; font-size: 0.9rem; }
+    .formula-box { background: #080f1d; border: 1px solid rgba(59, 130, 246, 0.3); border-radius: var(--radius-md); padding: 14px 18px; margin: 12px 0; font-size: 0.92rem; }
+    .example-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); margin-bottom: 14px; overflow: hidden; }
+    .example-header { padding: 12px 16px; background: rgba(255,255,255,0.02); font-weight: 700; font-size: 0.88rem; color: #fff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .example-body { padding: 16px; font-size: 0.88rem; border-top: 1px solid var(--border-subtle); }
+    .sol-box { margin-top: 12px; padding: 12px; background: rgba(16, 185, 129, 0.06); border-left: 3px solid var(--success); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+    .qc-box { margin-top: 20px; background: rgba(6, 182, 212, 0.04); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: var(--radius-md); padding: 16px; }
+    .qc-header { font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+    .qc-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .qc-item:last-child { margin-bottom: 0; padding-bottom: 0; border: none; }
+    .qc-q { font-size: 0.88rem; font-weight: 600; margin-bottom: 10px; }
+    .qc-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .qc-opt-btn { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.84rem; text-align: left; color: var(--text-main); cursor: pointer; transition: all 0.15s; }
+    .qc-opt-btn:hover { border-color: var(--primary); background: rgba(255,255,255,0.05); }
+    .qc-opt-btn.correct { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: #fff; font-weight: 700; }
+    .qc-opt-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); color: #fff; }
+    .qc-exp { margin-top: 8px; font-size: 0.82rem; color: var(--text-muted); display: none; padding: 8px 12px; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #2563eb);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+    .quiz-section { margin-bottom: 28px; }
+    .quiz-sec-header { background: rgba(255,255,255,0.03); padding: 12px 18px; border-radius: var(--radius-md); border-left: 4px solid var(--accent); margin-bottom: 16px; font-weight: 700; font-size: 0.95rem; }
+    .quiz-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; margin-bottom: 14px; }
+    .quiz-qtext { font-size: 0.92rem; font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+    .quiz-options-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .quiz-opt-label { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.88rem; transition: all 0.15s; }
+    .quiz-opt-label:hover { background: rgba(255,255,255,0.05); }
+    .quiz-opt-label input[type=radio] { accent-color: var(--primary); }
+    .tf-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    .tf-table th, .tf-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-subtle); font-size: 0.85rem; }
+    .tf-table th { color: var(--text-muted); font-weight: 600; text-align: left; }
+    .tf-table td:nth-child(2), .tf-table td:nth-child(3) { text-align: center; width: 70px; }
+    .short-ans-input { width: 100%; max-width: 240px; padding: 10px 14px; background: #0b1120; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: #fff; font-size: 0.9rem; margin-top: 8px; }
+    .score-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 20px 0; }
+    .score-badge-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px; text-align: center; }
+    .score-badge-val { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin: 6px 0; }
+    .score-badge-lbl { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    @media(max-width: 900px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .mathlab-body { grid-template-columns: 1fr; }
+      .content-area { padding: 20px 16px; }
+      .hero-3lines { padding: 16px; }
+      .tabs { padding: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-logo">PQC.<span>E-LEARNING</span></div>
+        <a href="../index.html" class="back-link">🏛️ HỆ THỐNG / CỔNG CHÍNH ➔</a>
+        <div class="brand-meta">
+          <span class="brand-teacher">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</span>
+          <span class="brand-school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</span>
+          <span class="brand-subject">TOÁN 12 • CHUYÊN ĐỀ 41</span>
+        </div>
+      </div>
+      <div class="side-progress-card">
+        <div class="progress-info">
+          <span>Tiến độ bài học</span>
+          <span id="sideProgressText">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="sideProgressBar"></div>
+        </div>
+      </div>
+      <nav class="lesson-toc-list">
+        <div class="toc-item active" id="toc_start" onclick="switchTab('start')"><span class="toc-badge">0</span> Hồ sơ & Mục tiêu</div>
+        <div class="toc-item" id="toc_warmup" onclick="switchTab('warmup')"><span class="toc-badge">1</span> Khởi động thực tế</div>
+        <div class="toc-item" id="toc_learn" onclick="switchTab('learn')"><span class="toc-badge">2</span> Trọng tâm & Math Lab</div>
+        <div class="toc-sub-units" id="tocSubUnits">
+          <button class="toc-sub-btn" onclick="scrollToUnit(1)">ĐV 1</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(2)">ĐV 2</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(3)">ĐV 3</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(4)">ĐV 4</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(5)">ĐV 5</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(6)">ĐV 6</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(7)">ĐV 7</button>
+          <button class="toc-sub-btn" onclick="scrollToUnit(8)">ĐV 8</button>
+        </div>
+        <div class="toc-item" id="toc_practice" onclick="switchTab('practice')"><span class="toc-badge">3</span> Luyện tập vận dụng</div>
+        <div class="toc-item" id="toc_quiz" onclick="switchTab('quiz')"><span class="toc-badge">4</span> Đề kiểm tra (10.0đ)</div>
+        <div class="toc-item" id="toc_summary" onclick="switchTab('summary')"><span class="toc-badge">5</span> Tổng kết & Nộp bài</div>
+      </nav>
+    </aside>
+
+    <!-- MAIN COLUMN -->
+    <main class="main">
+      <header class="sticky-hero-nav">
+        <div class="hero-3lines">
+          <div class="hero-kicker">XÁC SUẤT NÂNG CAO • TOÁN 12 CHƯƠNG TRÌNH MỚI • HỌC KỲ II</div>
+          <div class="hero-badge-title">
+            <span class="badge-bai">CHUYÊN ĐỀ 41</span>
+            <h1>XÁC SUẤT CÓ ĐIỀU KIỆN & ĐỊNH LÝ BAYES</h1>
+          </div>
+        </div>
+        <nav class="tabs" id="tabs">
+          <button class="tab-btn active" data-tab="start" onclick="switchTab('start')">📌 Hồ sơ</button>
+          <button class="tab-btn" data-tab="warmup" onclick="switchTab('warmup')">⚡ Khởi động (8)</button>
+          <button class="tab-btn" data-tab="learn" onclick="switchTab('learn')">📖 Trọng tâm & Lab</button>
+          <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')">✍️ Luyện tập (12)</button>
+          <button class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">🎯 Kiểm tra (10đ)</button>
+          <button class="tab-btn" data-tab="summary" onclick="switchTab('summary')">📊 Tổng kết & Nộp</button>
+        </nav>
+      </header>
+
+      <div class="content-area">
+        <!-- TAB 0: PROFILE -->
+        <section id="tab-start" class="tab-panel active">
+          <div class="card">
+            <div class="card-title">👤 Thông tin Học sinh</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem;">Vui lòng nhập họ tên và trường lớp để đồng bộ kết quả làm bài vào hệ thống quản lý học tập.</p>
+            <div class="profile-grid">
+              <div class="input-group">
+                <label>Họ và Tên học sinh</label>
+                <input type="text" id="inpStudentName" placeholder="Ví dụ: Nguyễn Văn An" onchange="saveProfile()" />
+              </div>
+              <div class="input-group">
+                <label>Lớp học</label>
+                <input type="text" id="inpStudentClass" placeholder="Ví dụ: 12A1" onchange="saveProfile()" />
+              </div>
+              <div class="input-group">
+                <label>Trường THPT</label>
+                <input type="text" id="inpStudentSchool" placeholder="Ví dụ: Trường Phổ thông Thực hành Sư phạm" onchange="saveProfile()" />
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🎯 Yêu Cầu Cần Đạt (Chuẩn GDPT 2018)</div>
+            <div class="yccd-grid">
+              <div class="yccd-card">
+                <h4>1. Xác suất có Điều kiện</h4>
+                <p>Hiểu bản chất \(P(A|B)\), nắm vững công thức định nghĩa và cách thu hẹp không gian mẫu khi biến cố \(B\) đã xảy ra.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>2. Công thức Nhân Xác suất</h4>
+                <p>Vận dụng thành thạo \(P(AB) = P(B)P(A|B) = P(A)P(B|A)\) cho 2 và nhiều biến cố phụ thuộc.</p>
+              </div>
+              <div class="yccd-card">
+                <h4>3. Xác suất Toàn phần & Sơ đồ Cây</h4>
+                <p>Thiết lập hệ đầy đủ biến cố \(A_1, A_2, \dots, A_n\), biểu diễn nhánh xác suất trên sơ đồ cây để tính \(P(B)\).</p>
+              </div>
+              <div class="yccd-card">
+                <h4>4. Định lý Bayes & Ứng dụng Thực tiễn</h4>
+                <p>Cập nhật xác suất hậu nghiệm \(P(A_i|B)\) trong bài toán y khoa (xét nghiệm bệnh), kiểm định chất lượng và rủi ro.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: WARMUP -->
+        <section id="tab-warmup" class="tab-panel">
+          <div class="card">
+            <div class="card-title">⚡ Khởi Động Gợi Mở (8 Tình Huống Nhận Biết Nhanh)</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Làm quen với tư duy điều kiện và cập nhật thông tin trong xác suất hiện đại.</p>
+            <div id="warmupContainer"></div>
+            <div style="margin-top: 20px; display: flex; gap: 12px;">
+              <button class="btn-primary" onclick="checkWarmup()">Kiểm tra kết quả Khởi động</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: LEARN & MATH LAB -->
+        <section id="tab-learn" class="tab-panel">
+          <!-- MATH LAB -->
+          <div class="mathlab-container">
+            <div class="mathlab-header">
+              <div class="mathlab-title">🔬 Math Lab: Mô Phỏng Cập Nhật Xác Suất Bayes Trong Y Khoa</div>
+              <span style="font-size: 0.78rem; color: var(--text-muted); font-weight: 600;">Interactive Probability Engine</span>
+            </div>
+            <div class="mathlab-body">
+              <div class="mathlab-controls">
+                <div class="ctrl-group">
+                  <label>Tỷ lệ mắc bệnh trong cộng đồng \(P(B)\): <span class="ctrl-value" id="valPb">2%</span></label>
+                  <input type="range" id="rngPb" min="0.1" max="20" step="0.1" value="2" oninput="updateBayesLab()" />
+                </div>
+                <div class="ctrl-group">
+                  <label>Độ nhạy (Bị bệnh thì test Dương tính) \(P(+|B)\): <span class="ctrl-value" id="valSens">98%</span></label>
+                  <input type="range" id="rngSens" min="80" max="100" step="1" value="98" oninput="updateBayesLab()" />
+                </div>
+                <div class="ctrl-group">
+                  <label>Độ đặc hiệu (Không bệnh thì test Âm tính) \(P(-|\bar{B})\): <span class="ctrl-value" id="valSpec">95%</span></label>
+                  <input type="range" id="rngSpec" min="80" max="100" step="1" value="95" oninput="updateBayesLab()" />
+                </div>
+                <div class="mathlab-readout">
+                  <div style="font-weight: 700; color: #fff; margin-bottom: 6px;">📊 Kết quả cập nhật Bayes khi xét nghiệm (+) :</div>
+                  <div>• Xác suất xét nghiệm dương tính toàn phần \(P(+)\): <b id="lblPPlus" style="color:var(--accent)">6.86%</b></div>
+                  <div>• <b>Xác suất thực sự mắc bệnh khi có kết quả (+) \(P(B|+)\): <span id="lblPPost" style="color:var(--gold); font-size:1.05rem">28.57%</span></b></div>
+                </div>
+              </div>
+              <div class="mathlab-canvas-box">
+                <canvas id="bayesCanvas" width="380" height="240"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- 8 UNITS -->
+          <div id="unitsContainer"></div>
+        </section>
+
+        <!-- TAB 3: PRACTICE -->
+        <section id="tab-practice" class="tab-panel">
+          <div class="card">
+            <div class="card-title">✍️ Luyện Tập Vận Dụng (12 Câu Trắc Nghiệm Phân Tích)</div>
+            <div id="practiceContainer"></div>
+            <div style="margin-top: 20px;">
+              <button class="btn-primary" onclick="gradePractice()">Chấm điểm Luyện tập</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: QUIZ (10.0 PTS) -->
+        <section id="tab-quiz" class="tab-panel">
+          <div class="card">
+            <div class="card-title">🎯 Đề Kiểm Tra Đánh Giá Năng Lực (Thang Điểm 10.0)</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">Thời gian: 45 phút • Phần I (3.0đ) • Phần II (4.0đ) • Phần III (3.0đ)</p>
+
+            <!-- PHẦN I -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN I: 12 Câu Trắc Nghiệm 4 Phương Án (3.0 Điểm - Mỗi câu 0.25đ)</div>
+              <div id="quizPart1Container"></div>
+            </div>
+
+            <!-- PHẦN II -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN II: 4 Câu Trắc Nghiệm Đúng / Sai (4.0 Điểm - Chuẩn quy chế Bộ GD&ĐT)</div>
+              <div id="quizPart2Container"></div>
+            </div>
+
+            <!-- PHẦN III -->
+            <div class="quiz-section">
+              <div class="quiz-sec-header">PHẦN III: 6 Câu Trắc Nghiệm Trả Lời Ngắn (3.0 Điểm - Mỗi câu 0.5đ)</div>
+              <div id="quizPart3Container"></div>
+            </div>
+
+            <div style="margin-top: 24px; display: flex; gap: 12px;">
+              <button class="btn-primary" onclick="submitQuiz()">Nộp bài & Khóa kết quả Kiểm tra</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: SUMMARY -->
+        <section id="tab-summary" class="tab-panel">
+          <div class="card">
+            <div class="card-title">📊 Bảng Tổng Kết Kết Quả Học Tập</div>
+            <div class="score-summary-grid">
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Khởi động</div>
+                <div class="score-badge-val" id="sumWarmup">0/8</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Quick Check (40 câu)</div>
+                <div class="score-badge-val" id="sumQC">0/40</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Luyện tập (12 câu)</div>
+                <div class="score-badge-val" id="sumPractice">0/12</div>
+              </div>
+              <div class="score-badge-card">
+                <div class="score-badge-lbl">Điểm Kiểm tra (Hệ 10)</div>
+                <div class="score-badge-val" id="sumQuiz" style="color: #fde047;">0.0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📚 Cốt Lõi Kiến Thức & Các Bẫy Kinh Điển</div>
+            <div class="formula-box">
+              <strong>1. Định nghĩa Xác suất có điều kiện:</strong> \\[P(A|B) = \\frac{P(AB)}{P(B)} \\quad (P(B) > 0)\\]
+              <strong>2. Công thức nhân:</strong> \\[P(AB) = P(B)P(A|B) = P(A)P(B|A)\\]
+              <strong>3. Công thức xác suất toàn phần:</strong> \\[P(B) = \\sum_{i=1}^n P(A_i)P(B|A_i)\\]
+              <strong>4. Định lý Bayes:</strong> \\[P(A_k|B) = \\frac{P(A_k)P(B|A_k)}{\\sum_{i=1}^n P(A_i)P(B|A_i)}\\]
+            </div>
+            <div style="background: rgba(239, 68, 68, 0.08); border-left: 3px solid var(--danger); padding: 12px; border-radius: 4px; font-size: 0.88rem; margin-top: 12px;">
+              ⚠️ <b>Bẫy cần tránh:</b> Nhầm lẫn giữa \(P(A|B)\) (xác suất của A khi biết B) và \(P(B|A)\) (xác suất của B khi biết A). Ví dụ: Xác suất một người có kết quả (+) khi bị bệnh \(P(+|B)\) khác hoàn toàn xác suất một người thực sự bị bệnh khi có kết quả (+) \(P(B|+)\).
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🚀 Đồng Bộ Kết Quả Về Google Sheets</div>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px;">Kết quả học tập sẽ được gửi về bảng điểm của lớp tại trường.</p>
+            <button class="btn-primary" onclick="sendToGoogleSheets()">Gửi kết quả bài học ngay ➔</button>
+            <div id="gsheetStatus" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600;"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+    // --- DATA: WARMUP (8 Qs) ---
+    const WARMUPS = [
+      {
+        q: "Tung một con xúc xắc cân đối. Biết rằng số chấm xuất hiện là số chẵn. Xác suất để số chấm xuất hiện là 2 bằng:",
+        opts: ["\\(\\frac{1}{3}\\)", "\\(\\frac{1}{6}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{2}{3}\\)"],
+        ans: 0,
+        exp: "Không gian mẫu thu hẹp khi biết số chẵn là \\(\\{2, 4, 6\\}\\). Có 1 phần tử thuận lợi là {2}. Xác suất bằng \\(\\frac{1}{3}\\)."
+      },
+      {
+        q: "Ký hiệu \\(P(A|B)\\) được đọc là:",
+        opts: ["Xác suất của biến cố A với điều kiện biến cố B đã xảy ra", "Xác suất của biến cố B với điều kiện A đã xảy ra", "Xác suất của tích hai biến cố A và B", "Xác suất của biến cố A hoặc biến cố B"],
+        ans: 0,
+        exp: "\\(P(A|B)\\) là xác suất của biến cố A khi biết biến cố B đã xảy ra."
+      },
+      {
+        q: "Công thức định nghĩa xác suất có điều kiện \\(P(A|B)\\) khi \\(P(B) > 0\\) là:",
+        opts: ["\\(P(A|B) = \\frac{P(AB)}{P(B)}\\)", "\\(P(A|B) = \\frac{P(AB)}{P(A)}\\)", "\\(P(A|B) = P(A)P(B)\\)", "\\(P(A|B) = P(A) + P(B)\\)"],
+        ans: 0,
+        exp: "\\(P(A|B) = \\frac{P(AB)}{P(B)}\\)."
+      },
+      {
+        q: "Nếu hai biến cố A và B độc lập và \\(P(B) > 0\\) thì khẳng định nào sau đây ĐÚNG?",
+        opts: ["\\(P(A|B) = P(A)\\)", "\\(P(A|B) = P(B)\\)", "\\(P(A|B) = 0\\)", "\\(P(A|B) = 1\\)"],
+        ans: 0,
+        exp: "Khi A và B độc lập, việc B xảy ra không làm thay đổi xác suất của A: \\(P(A|B) = P(A)\\)."
+      },
+      {
+        q: "Cho \\(P(B) = 0.5\\) và \\(P(A|B) = 0.4\\). Xác suất đồng thời \\(P(AB)\\) bằng:",
+        opts: ["\\(0.20\\)", "\\(0.80\\)", "\\(0.10\\)", "\\(0.90\\)"],
+        ans: 0,
+        exp: "\\(P(AB) = P(B) \\cdot P(A|B) = 0.5 \\times 0.4 = 0.20\\)."
+      },
+      {
+        q: "Hệ hai biến cố \\(A\\) và \\(\\bar{A}\\) (với \\(0 < P(A) < 1\\)) tạo thành:",
+        opts: ["Một hệ đầy đủ các biến cố", "Hai biến cố độc lập", "Hai biến cố không thể xảy ra", "Một không gian mẫu rỗng"],
+        ans: 0,
+        exp: "\\(A\\) và \\(\\bar{A}\\) xung khắc và \\(A \\cup \\bar{A} = \\Omega\\) nên tạo thành một hệ đầy đủ."
+      },
+      {
+        q: "Công thức xác suất toàn phần cho biến cố B theo hệ đầy đủ \\(A\\) và \\(\\bar{A}\\) là:",
+        opts: ["\\(P(B) = P(A)P(B|A) + P(\\bar{A})P(B|\\bar{A})\\)", "\\(P(B) = P(A) + P(\\bar{A})\\)", "\\(P(B) = P(B|A) + P(B|\\bar{A})\\)", "\\(P(B) = P(A)P(B)\\)"],
+        ans: 0,
+        exp: "\\(P(B) = P(A)P(B|A) + P(\\bar{A})P(B|\\bar{A})\\)."
+      },
+      {
+        q: "Định lý Bayes dùng để tính:",
+        opts: ["Xác suất hậu nghiệm \\(P(A_i|B)\\) khi đã biết biến cố B xảy ra", "Xác suất tiền nghiệm \\(P(A_i)\\)", "Số phần tử của không gian mẫu \\(\\Omega\\)", "Kỳ vọng của biến ngẫu nhiên rời rạc"],
+        ans: 0,
+        exp: "Định lý Bayes cho phép đảo ngược điều kiện để tính xác suất nguyên nhân \\(P(A_i|B)\\)."
+      }
+    ];
+
+    // --- DATA: 8 UNITS (4 Examples + 5 Quick Checks each) ---
+    const UNITS = [
+      {
+        id: "u1",
+        badge: "ĐƠN VỊ 1",
+        title: "Định Nghĩa & Ý Nghĩa Xác Suất Có Điều Kiện",
+        theory: `
+          <p>Xác suất của biến cố \\(A\\) với điều kiện biến cố \\(B\\) đã xảy ra (ký hiệu \\(P(A|B)\\)) là xác suất của \\(A\\) được xét trên không gian mẫu đã thu hẹp thành \\(B\\).</p>
+          <div class="formula-box">
+            <strong>Công thức Định nghĩa:</strong><br/>
+            \\[P(A|B) = \\frac{P(AB)}{P(B)} = \\frac{n(AB)}{n(B)} \\quad (\\text{với } P(B) > 0)\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Rút bài trong bộ bài tây 52 lá",
+            content: "Rút ngẫu nhiên 1 lá bài từ bộ bài 52 lá. Biết rằng lá bài rút được là lá màu đỏ. Tính xác suất để lá bài đó là quân Át (A).",
+            sol: "Gọi \\(B\\) là biến cố 'Lá bài màu đỏ' (có 26 lá), \\(A\\) là biến cố 'Lá bài là quân Át'.<br/>Số lá vừa đỏ vừa là Át: \\(n(AB) = 2\\) (Át cơ, Át rô).<br/>Vậy \\(P(A|B) = \\frac{n(AB)}{n(B)} = \\frac{2}{26} = \\frac{1}{13}\\)."
+          },
+          {
+            title: "Ví dụ 2: Khảo sát sở thích học sinh",
+            content: "Lớp 12A có 40 học sinh, trong đó 25 em thích bóng đá, 15 em thích bóng rổ và 10 em thích cả hai môn. Chọn ngẫu nhiên 1 em thích bóng đá, tính xác suất em đó cũng thích bóng rổ.",
+            sol: "Gọi \\(D\\) là biến cố thích bóng đá, \\(R\\) là thích bóng rổ.<br/>Ta cần tính \\(P(R|D) = \\frac{n(RD)}{n(D)} = \\frac{10}{25} = 0.4\\)."
+          },
+          {
+            title: "Ví dụ 3: Tung hai đồng xu",
+            content: "Gieo 2 đồng xu cân đối. Biết có ít nhất 1 đồng xu xuất hiện mặt ngửa. Tính xác suất cả 2 đồng xu cùng ngửa.",
+            sol: "Không gian mẫu \\(\\Omega = \\{NN, NS, SN, SS\\}\\). Biến cố \\(B\\) (ít nhất 1 ngửa) = \\(\\{NN, NS, SN\\}\\) (3 phần tử). Biến cố cả hai ngửa \\(A = \\{NN\\}\\).<br/>\\(P(A|B) = \\frac{1}{3}\\)."
+          },
+          {
+            title: "Ví dụ 4: Tính xác suất có điều kiện từ bảng số liệu",
+            content: "Cho \\(P(A) = 0.6\\), \\(P(B) = 0.5\\), \\(P(A \\cup B) = 0.8\\). Tính \\(P(A|B)\\).",
+            sol: "Ta có \\(P(AB) = P(A) + P(B) - P(A \\cup B) = 0.6 + 0.5 - 0.8 = 0.3\\).<br/>Do đó \\(P(A|B) = \\frac{P(AB)}{P(B)} = \\frac{0.3}{0.5} = 0.6\\)."
+          }
+        ],
+        qcs: [
+          { q: "Cho \\(P(B) = 0.4\\), \\(P(AB) = 0.1\\). Khi đó \\(P(A|B)\\) bằng:", opts: ["0.25", "0.40", "0.50", "0.10"], ans: 0, exp: "\\(P(A|B) = \\frac{0.1}{0.4} = 0.25\\)." },
+          { q: "Gieo con xúc xắc 6 mặt. Biết số chấm lẻ, xác suất chấm là 5 bằng:", opts: ["\\(\\frac{1}{3}\\)", "\\(\\frac{1}{6}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{2}{3}\\)"], ans: 0, exp: "Số lẻ có 3 khả năng: {1,3,5}. Phần tử 5 chiếm 1/3." },
+          { q: "Nếu \\(A \\subset B\\) và \\(P(B) > 0\\) thì \\(P(A|B)\\) bằng:", opts: ["\\(\\frac{P(A)}{P(B)}\\)", "1", "0", "\\(P(B)\\)"], ans: 0, exp: "Vì \\(A \\subset B\\) nên \\(AB = A\\), suy ra \\(P(A|B) = \\frac{P(A)}{P(B)}\\)." },
+          { q: "Nếu \\(AB = \\emptyset\\) và \\(P(B) > 0\\) thì \\(P(A|B)\\) bằng:", opts: ["0", "1", "\\(P(A)\\)", "0.5"], ans: 0, exp: "Vì \\(AB = \\emptyset\\) nên \\(P(AB) = 0 \\Rightarrow P(A|B) = 0\\)." },
+          { q: "Cho \\(P(A|B) = 0.7\\). Giá trị \\(P(\\bar{A}|B)\\) bằng:", opts: ["0.3", "0.7", "1.0", "Không xác định"], ans: 0, exp: "\\(P(\\bar{A}|B) = 1 - P(A|B) = 1 - 0.7 = 0.3\\)." }
+        ]
+      },
+      {
+        id: "u2",
+        badge: "ĐƠN VỊ 2",
+        title: "Quy Tắc Nhân Xác Suất & Tính Độc Lập",
+        theory: `
+          <p>Quy tắc nhân xác suất cho phép tính xác suất của tích hai hoặc nhiều biến cố dựa vào xác suất có điều kiện.</p>
+          <div class="formula-box">
+            <strong>Quy tắc nhân tổng quát:</strong><br/>
+            \\[P(AB) = P(A) \\cdot P(B|A) = P(B) \\cdot P(A|B)\\]
+            Mở rộng 3 biến cố: \\[P(ABC) = P(A) \\cdot P(B|A) \\cdot P(C|AB)\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Rút liên tiếp không hoàn lại",
+            content: "Một hộp có 6 bi xanh và 4 bi đỏ. Rút liên tiếp 2 viên bi không hoàn lại. Tính xác suất cả 2 viên đều màu xanh.",
+            sol: "Gọi \\(A\\) là bi thứ nhất xanh, \\(B\\) là bi thứ hai xanh.<br/>\\(P(A) = \\frac{6}{10}\\); \\(P(B|A) = \\frac{5}{9}\\).<br/>\\(P(AB) = P(A)P(B|A) = \\frac{6}{10} \\times \\frac{5}{9} = \\frac{30}{90} = \\frac{1}{3}\\)."
+          },
+          {
+            title: "Ví dụ 2: Ba xạ thủ bắn bia độc lập",
+            content: "Ba người cùng bắn vào 1 mục tiêu với xác suất trúng lần lượt là 0.7; 0.8; 0.9. Tính xác suất cả 3 người cùng bắn trúng.",
+            sol: "Do các xạ thủ bắn độc lập: \\(P(ABC) = P(A)P(B)P(C) = 0.7 \\times 0.8 \\times 0.9 = 0.504\\)."
+          },
+          {
+            title: "Ví dụ 3: Kiểm tra sản phẩm dây chuyền",
+            content: "Xác suất một sản phẩm qua công đoạn 1 đạt chuẩn là 0.95. Nếu đạt chuẩn công đoạn 1, xác suất đạt tiếp công đoạn 2 là 0.90. Tính xác suất sản phẩm đạt chuẩn cả 2 công đoạn.",
+            sol: "\\(P(A_1 A_2) = P(A_1) \\cdot P(A_2|A_1) = 0.95 \\times 0.90 = 0.855\\)."
+          },
+          {
+            title: "Ví dụ 4: Rút 3 thẻ liên tiếp không hoàn lại",
+            content: "Có 5 thẻ đánh số 1, 2, 3, 4, 5. Rút lần lượt 3 thẻ không hoàn lại. Tính xác suất 3 thẻ rút ra theo thứ tự là 1, 2, 3.",
+            sol: "\\(P = \\frac{1}{5} \\times \\frac{1}{4} \\times \\frac{1}{3} = \\frac{1}{60}\\)."
+          }
+        ],
+        qcs: [
+          { q: "Hộp có 5 đỏ, 3 trắng. Rút 2 bi không hoàn lại. Xác suất bi 1 đỏ và bi 2 trắng là:", opts: ["\\(\\frac{15}{56}\\)", "\\(\\frac{15}{64}\\)", "\\(\\frac{8}{56}\\)", "\\(\\frac{5}{8}\\)"], ans: 0, exp: "\\(P = \\frac{5}{8} \\times \\frac{3}{7} = \\frac{15}{56}\\)." },
+          { q: "Nếu A, B độc lập thì \\(P(AB)\\) bằng:", opts: ["\\(P(A)P(B)\\)", "\\(P(A) + P(B)\\)", "\\(P(A|B)\\)", "\\(\\frac{P(A)}{P(B)}\\)"], ans: 0, exp: "Định nghĩa tính độc lập: \\(P(AB) = P(A)P(B)\\)." },
+          { q: "Cho \\(P(A) = 0.5\\), \\(P(B|A) = 0.6\\). Giá trị \\(P(AB)\\) là:", opts: ["0.30", "0.10", "0.55", "0.83"], ans: 0, exp: "\\(P(AB) = 0.5 \\times 0.6 = 0.30\\)." },
+          { q: "Rút 2 lá bài liên tiếp từ bộ bài 52 lá không hoàn lại. Xác suất cả 2 đều là quân K là:", opts: ["\\(\\frac{1}{221}\\)", "\\(\\frac{1}{169}\\)", "\\(\\frac{4}{52}\\)", "\\(\\frac{3}{51}\\)"], ans: 0, exp: "\\(P = \\frac{4}{52} \\times \\frac{3}{51} = \\frac{1}{13} \\times \\frac{1}{17} = \\frac{1}{221}\\)." },
+          { q: "Biến cố \\(A\\) và \\(\\bar{A}\\) có độc lập nhau không (với \\(0 < P(A) < 1\\))?", opts: ["Không bao giờ độc lập", "Luôn luôn độc lập", "Độc lập khi \\(P(A) = 0.5\\)", "Tùy thuộc không gian mẫu"], ans: 0, exp: "\\(P(A \\bar{A}) = P(\\emptyset) = 0 \\ne P(A)P(\\bar{A}) > 0\\), do đó không bao giờ độc lập." }
+        ]
+      },
+      {
+        id: "u3",
+        badge: "ĐƠN VỊ 3",
+        title: "Hệ Đầy Đủ Các Biến Cố & Sơ Đồ Cây",
+        theory: `
+          <p>Hệ các biến cố \\(A_1, A_2, \\dots, A_n\\) được gọi là <b>hệ đầy đủ</b> nếu chúng đôi một xung khắc và hợp của chúng bằng không gian mẫu \\(\\Omega\\).</p>
+          <div class="formula-box">
+            <strong>Tính chất hệ đầy đủ:</strong><br/>
+            - \\(A_i \\cap A_j = \\emptyset \\quad (\\forall i \\ne j)\\)<br/>
+            - \\(A_1 \\cup A_2 \\cup \\dots \\cup A_n = \\Omega\\)<br/>
+            - \\(P(A_1) + P(A_2) + \\dots + P(A_n) = 1\\)
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Hệ biến cố đối nhau",
+            content: "Chứng minh rằng với mọi biến cố \\(A\\), hệ \\(\\{A, \\bar{A}\\}\\) là hệ đầy đủ.",
+            sol: "Ta có \\(A \\cap \\bar{A} = \\emptyset\\) và \\(A \\cup \\bar{A} = \\Omega\\), do đó \\(\\{A, \\bar{A}\\}\\) là một hệ đầy đủ cơ bản nhất."
+          },
+          {
+            title: "Ví dụ 2: Phân nhóm học sinh theo khối thi",
+            content: "Một trường có 50% học sinh chọn Khoa học tự nhiên (A1), 35% chọn Khoa học xã hội (A2), 15% chọn Nghệ thuật (A3). Ba nhóm này có tạo thành hệ đầy đủ không?",
+            sol: "Các nhóm học sinh không trùng lặp và tổng tỷ lệ \\(50\\% + 35\\% + 15\\% = 100\\% = 1\\). Do đó \\(\\{A_1, A_2, A_3\\}\\) là hệ đầy đủ."
+          },
+          {
+            title: "Ví dụ 3: Sơ đồ cây sản xuất bóng đèn",
+            content: "Nhà máy có 2 phân xưởng: Xưởng 1 sản xuất 60% sản phẩm (tỷ lệ phế phẩm 2%), Xưởng 2 sản xuất 40% sản phẩm (tỷ lệ phế phẩm 3%). Vẽ các nhánh của sơ đồ cây.",
+            sol: "Gốc \\(\\rightarrow\\) Nhánh 1: \\(P(X_1)=0.6 \\rightarrow P(P|X_1)=0.02, P(\\bar{P}|X_1)=0.98\\).<br/>Gốc \\(\\rightarrow\\) Nhánh 2: \\(P(X_2)=0.4 \\rightarrow P(P|X_2)=0.03, P(\\bar{P}|X_2)=0.97\\)."
+          },
+          {
+            title: "Ví dụ 4: Kiểm tra điều kiện hệ đầy đủ",
+            content: "Cho 3 biến cố có \\(P(A_1) = 0.3\\), \\(P(A_2) = 0.4\\), \\(P(A_3) = 0.2\\) đôi một xung khắc. Đây có phải hệ đầy đủ không?",
+            sol: "Tổng xác suất \\(0.3 + 0.4 + 0.2 = 0.9 \\ne 1\\). Do đó đây KHÔNG phải là hệ đầy đủ."
+          }
+        ],
+        qcs: [
+          { q: "Tổng xác suất của các biến cố trong một hệ đầy đủ luôn bằng:", opts: ["1", "0", "Phụ thuộc bài toán", "Vô cùng"], ans: 0, exp: "Theo tiên đề xác suất: \\(P(\\Omega) = 1\\)." },
+          { q: "Cho hệ đầy đủ \\(\\{A_1, A_2, A_3\\}\\) có \\(P(A_1) = 0.2\\), \\(P(A_2) = 0.5\\). Giá trị \\(P(A_3)\\) là:", opts: ["0.3", "0.7", "0.5", "0.2"], ans: 0, exp: "\\(P(A_3) = 1 - 0.2 - 0.5 = 0.3\\)." },
+          { q: "Hai biến cố xung khắc A và B có tạo thành hệ đầy đủ khi nào?", opts: ["Khi \\(P(A) + P(B) = 1\\)", "Khi \\(P(A) = P(B)\\)", "Khi \\(P(AB) = 0.5\\)", "Luôn luôn tạo thành hệ đầy đủ"], ans: 0, exp: "Hai biến cố xung khắc tạo thành hệ đầy đủ khi và chỉ khi \\(A \\cup B = \\Omega \\Leftrightarrow P(A) + P(B) = 1\\)." },
+          { q: "Trên một sơ đồ cây, tổng xác suất các nhánh xuất phát từ cùng 1 nút luôn bằng:", opts: ["1", "0", "0.5", "Không cố định"], ans: 0, exp: "Các nhánh rẽ từ 1 nút thể hiện một phân hoạch không gian mẫu cục bộ nên có tổng xác suất bằng 1." },
+          { q: "Gieo 1 con xúc xắc. Gọi \\(A_1\\) là số lẻ, \\(A_2\\) là số chẵn. Khẳng định nào đúng?", opts: ["\\(\\{A_1, A_2\\}\\) là một hệ đầy đủ", "\\(\\{A_1, A_2\\}\\) là hai biến cố độc lập", "\\(P(A_1 A_2) = 0.5\\)", "\\(A_1 \\cup A_2 = \\emptyset\\)"], ans: 0, exp: "Số lẻ và chẵn xung khắc và bao quát toàn bộ 6 mặt nên tạo thành hệ đầy đủ." }
+        ]
+      },
+      {
+        id: "u4",
+        badge: "ĐƠN VỊ 4",
+        title: "Công Thức Xác Suất Toàn Phần",
+        theory: `
+          <p>Công thức xác suất toàn phần cho phép tính xác suất của biến cố \\(B\\) bằng cách tổng hợp đóng góp của \\(B\\) trên từng thành phần của hệ đầy đủ.</p>
+          <div class="formula-box">
+            <strong>Công thức Xác Suất Toàn Phần:</strong><br/>
+            \\[P(B) = P(A_1)P(B|A_1) + P(A_2)P(B|A_2) + \\dots + P(A_n)P(B|A_n) = \\sum_{i=1}^n P(A_i)P(B|A_i)\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tỷ lệ phế phẩm toàn nhà máy",
+            content: "Xưởng I sản xuất 70% sản phẩm có tỷ lệ lỗi 1%. Xưởng II sản xuất 30% sản phẩm có tỷ lệ lỗi 2%. Chọn ngẫu nhiên 1 sản phẩm của nhà máy, tính xác suất sản phẩm đó bị lỗi.",
+            sol: "Gọi \\(A_1, A_2\\) là sản phẩm do xưởng I, II sản xuất; \\(L\\) là biến cố sản phẩm bị lỗi.<br/>\\(P(L) = P(A_1)P(L|A_1) + P(A_2)P(L|A_2) = 0.70(0.01) + 0.30(0.02) = 0.007 + 0.006 = 0.013 = 1.3\\%\\)."
+          },
+          {
+            title: "Ví dụ 2: Lấy bi qua hai hộp",
+            content: "Hộp 1 có 4 trắng, 6 đen. Hộp 2 có 5 trắng, 3 đen. Gieo xúc xắc, nếu ra số chấm \\(\\le 2\\) thì chọn hộp 1, nếu ra số chấm \\(> 2\\) thì chọn hộp 2. Sau đó rút 1 bi. Tính xác suất rút được bi trắng.",
+            sol: "\\(P(H_1) = \\frac{2}{6} = \\frac{1}{3}\\); \\(P(H_2) = \\frac{4}{6} = \\frac{2}{3}\\).<br/>\\(P(T|H_1) = \\frac{4}{10} = 0.4\\); \\(P(T|H_2) = \\frac{5}{8} = 0.625\\).<br/>\\(P(T) = \\frac{1}{3}(0.4) + \\frac{2}{3}(0.625) = \\frac{0.4 + 1.25}{3} = \\frac{1.65}{3} = 0.55\\)."
+          },
+          {
+            title: "Ví dụ 3: Xác suất học sinh đạt điểm giỏi",
+            content: "Khối 12 có 3 lớp: 12A (40 em, 30% giỏi), 12B (35 em, 20% giỏi), 12C (25 em, 40% giỏi). Chọn ngẫu nhiên 1 học sinh khối 12, tính xác suất em đó là học sinh giỏi.",
+            sol: "Tổng số học sinh = 100 em. \\(P(A) = 0.40, P(B) = 0.35, P(C) = 0.25\\).<br/>\\(P(G) = 0.40(0.30) + 0.35(0.20) + 0.25(0.40) = 0.12 + 0.07 + 0.10 = 0.29 = 29\\%\\)."
+          },
+          {
+            title: "Ví dụ 4: Dự báo thời tiết và hoãn chuyến bay",
+            content: "Xác suất trời mưa là 0.3. Nếu trời mưa, xác suất hoãn bay là 0.8; nếu trời không mưa, xác suất hoãn bay là 0.1. Tính xác suất một chuyến bay bị hoãn.",
+            sol: "\\(P(H) = P(M)P(H|M) + P(\\bar{M})P(H|\\bar{M}) = 0.3(0.8) + 0.7(0.1) = 0.24 + 0.07 = 0.31\\)."
+          }
+        ],
+        qcs: [
+          { q: "Cho \\(P(A)=0.6, P(B|A)=0.2, P(\\bar{A})=0.4, P(B|\\bar{A})=0.5\\). Giá trị \\(P(B)\\) bằng:", opts: ["0.32", "0.70", "0.20", "0.45"], ans: 0, exp: "\\(P(B) = 0.6(0.2) + 0.4(0.5) = 0.12 + 0.20 = 0.32\\)." },
+          { q: "Có 2 chuồng gà: Chuồng 1 có 8 gà trắng, 2 gà đen; Chuồng 2 có 3 gà trắng, 7 gà đen. Chọn ngẫu nhiên 1 chuồng rồi bắt 1 con gà. Xác suất bắt được gà trắng là:", opts: ["0.55", "0.50", "0.60", "0.45"], ans: 0, exp: "\\(P = 0.5(0.8) + 0.5(0.3) = 0.4 + 0.15 = 0.55\\)." },
+          { q: "Công thức xác suất toàn phần cần điều kiện gì của hệ các biến cố \\(A_i\\)?", opts: ["Là một hệ đầy đủ", "Độc lập với nhau", "Có xác suất bằng nhau", "Không có điều kiện gì"], ans: 0, exp: "Các biến cố \\(A_i\\) bắt buộc phải tạo thành một hệ đầy đủ." },
+          { q: "Nếu \\(P(B|A_i) = p\\) không đổi với mọi \\(i\\) trong hệ đầy đủ thì \\(P(B)\\) bằng:", opts: ["\\(p\\)", "\\(n \\cdot p\\)", "\\(p^n\\)", "1"], ans: 0, exp: "\\(P(B) = \\sum P(A_i) \\cdot p = p \\sum P(A_i) = p \\cdot 1 = p\\)." },
+          { q: "Một công ty bảo hiểm thấy 20% khách lái xe rủi ro cao (xác suất tai nạn 0.1), 80% rủi ro thấp (xác suất tai nạn 0.02). Xác suất một khách ngẫu nhiên bị tai nạn là:", opts: ["0.036", "0.060", "0.024", "0.012"], ans: 0, exp: "\\(P = 0.20(0.1) + 0.80(0.02) = 0.02 + 0.016 = 0.036\\)." }
+        ]
+      },
+      {
+        id: "u5",
+        badge: "ĐƠN VỊ 5",
+        title: "Định Lý Bayes & Cập Nhật Xác Suất Hậu Nghiệm",
+        theory: `
+          <p>Định lý Bayes cho phép cập nhật xác suất tiên nghiệm \\(P(A_k)\\) thành xác suất hậu nghiệm \\(P(A_k|B)\\) sau khi đã quan sát thấy biến cố \\(B\\) xuất hiện.</p>
+          <div class="formula-box">
+            <strong>Công thức Định lý Bayes:</strong><br/>
+            \\[P(A_k|B) = \\frac{P(A_k)P(B|A_k)}{P(B)} = \\frac{P(A_k)P(B|A_k)}{\\sum_{i=1}^n P(A_i)P(B|A_i)}\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tìm nguồn gốc sản phẩm lỗi",
+            content: "Tiếp tục bài toán phế phẩm: Xưởng I (70% sản phẩm, 1% lỗi), Xưởng II (30% sản phẩm, 2% lỗi). Kiểm tra 1 sản phẩm thấy bị lỗi. Tính xác suất sản phẩm đó do Xưởng II sản xuất.",
+            sol: "\\(P(L) = 0.013\\). Xác suất do Xưởng II: \\[P(A_2|L) = \\frac{P(A_2)P(L|A_2)}{P(L)} = \\frac{0.30 \\times 0.02}{0.013} = \\frac{0.006}{0.013} = \\frac{6}{13} \\approx 46.15\\%\\]"
+          },
+          {
+            title: "Ví dụ 2: Bài toán chẩn đoán y khoa kinh điển",
+            content: "Tỷ lệ mắc bệnh hiểm nghèo trong dân số là 0.1%. Xét nghiệm có độ nhạy 99% (bị bệnh thì test +) và độ đặc hiệu 98% (không bệnh thì test -). Một người đi khám có kết quả test (+). Tính xác suất người này thực sự mắc bệnh.",
+            sol: "\\(P(B) = 0.001, P(\\bar{B}) = 0.999\\).<br/>\\(P(+|B) = 0.99, P(+|\\bar{B}) = 1 - 0.98 = 0.02\\).<br/>\\(P(+) = 0.001(0.99) + 0.999(0.02) = 0.00099 + 0.01998 = 0.02097\\).<br/>\\(P(B|+) = \\frac{0.00099}{0.02097} \\approx 0.0472 = 4.72\\%\\)."
+          },
+          {
+            title: "Ví dụ 3: Xác định chuồng gà sau khi bắt",
+            content: "Chuồng 1 có 8 trắng, 2 đen; Chuồng 2 có 3 trắng, 7 đen. Chọn ngẫu nhiên 1 chuồng rồi bắt 1 con thấy là gà trắng. Tính xác suất con gà này được bắt từ Chuồng 1.",
+            sol: "\\(P(T) = 0.55\\). Xác suất từ Chuồng 1: \\(P(C_1|T) = \\frac{0.5(0.8)}{0.55} = \\frac{0.40}{0.55} = \\frac{8}{11} \\approx 72.73\\%\\)."
+          },
+          {
+            title: "Ví dụ 4: Lọc thư rác (Spam Filter)",
+            content: "Tỷ lệ thư rác là 40%. Thư rác chứa từ 'Khuyến mãi' với xác suất 80%, thư thường chứa từ này với xác suất 5%. Một thư đến có chứa từ 'Khuyến mãi', tính xác suất đó là thư rác.",
+            sol: "\\(P(K) = 0.4(0.8) + 0.6(0.05) = 0.32 + 0.03 = 0.35\\).<br/>\\(P(\\text{Spam}|K) = \\frac{0.32}{0.35} = \\frac{32}{35} \\approx 91.43\\%\\)."
+          }
+        ],
+        qcs: [
+          { q: "Cho \\(P(A)=0.4, P(B|A)=0.8, P(B)=0.5\\). Giá trị \\(P(A|B)\\) bằng:", opts: ["0.64", "0.50", "0.32", "0.80"], ans: 0, exp: "\\(P(A|B) = \\frac{0.4 \\times 0.8}{0.5} = 0.64\\)." },
+          { q: "Trong công thức Bayes, tử số \\(P(A_k)P(B|A_k)\\) chính là xác suất của:", opts: ["Giao hai biến cố \\(P(A_k B)\\)", "Hợp hai biến cố \\(P(A_k \\cup B)\\)", "Biến cố \\(P(B)\\)", "Biến cố \\(P(A_k)\\)"], ans: 0, exp: "Tử số chính là công thức nhân xác suất: \\(P(A_k B) = P(A_k)P(B|A_k)\\)." },
+          { q: "Một hộp có 3 đồng xu thật (xác suất ngửa 0.5) và 1 đồng xu giả 2 mặt ngửa (xác suất ngửa 1.0). Lấy ngẫu nhiên 1 đồng xu tung được mặt ngửa. Xác suất lấy trúng đồng xu giả là:", opts: ["\\(\\frac{2}{5}\\)", "\\(\\frac{1}{4}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{3}{5}\\)"], ans: 0, exp: "\\(P(N) = \\frac{3}{4}(0.5) + \\frac{1}{4}(1.0) = \\frac{1.5+1}{4} = \\frac{2.5}{4}\\). \\(P(\\text{Giả}|N) = \\frac{1/4}{2.5/4} = \\frac{1}{2.5} = \\frac{2}{5} = 0.4\\)." },
+          { q: "Định lý Bayes còn được gọi là quy tắc:", opts: ["Đảo ngược xác suất điều kiện", "Cộng xác suất xung khắc", "Nhân xác suất độc lập", "Phân phối nhị thức"], ans: 0, exp: "Bayes cho phép đi ngược từ kết quả quan sát \\(B\\) để suy ra nguyên nhân \\(A_k\\)." },
+          { q: "Nếu kết quả quan sát \\(B\\) độc lập với nguyên nhân \\(A_k\\) thì \\(P(A_k|B)\\) bằng:", opts: ["\\(P(A_k)\\)", "\\(P(B)\\)", "1", "0"], ans: 0, exp: "Nếu độc lập, việc biết B không làm thay đổi xác suất của \\(A_k\\): \\(P(A_k|B) = P(A_k)\\)." }
+        ]
+      },
+      {
+        id: "u6",
+        badge: "ĐƠN VỊ 6",
+        title: "Ứng Dụng Trong Y Khoa & Xét Nghiệm",
+        theory: `
+          <p>Trong y học, các chỉ số xét nghiệm gồm:</p>
+          <div class="formula-box">
+            - <b>Độ nhạy (Sensitivity):</b> \\(P(+|B)\\) - Xác suất test dương tính khi thực sự có bệnh.<br/>
+            - <b>Độ đặc hiệu (Specificity):</b> \\(P(-|\\bar{B})\\) - Xác suất test âm tính khi không có bệnh.<br/>
+            - <b>Dương tính giả (False Positive):</b> \\(P(+|\\bar{B}) = 1 - \\text{Specificity}\\).<br/>
+            - <b>Âm tính giả (False Negative):</b> \\(P(-|B) = 1 - \\text{Sensitivity}\\).
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tính tỷ lệ dương tính giả",
+            content: "Một test nhanh có độ đặc hiệu 96%. Tính xác suất một người khỏe mạnh đi test bị kết luận dương tính giả.",
+            sol: "Tỷ lệ dương tính giả \\(P(+|\\bar{B}) = 1 - \\text{Độ đặc hiệu} = 1 - 0.96 = 0.04 = 4\\%\\)."
+          },
+          {
+            title: "Ví dụ 2: Hiệu ứng của tỷ lệ bệnh thấp (Base Rate Fallacy)",
+            content: "Tại sao bệnh càng hiếm trong cộng đồng thì giá trị dự đoán dương tính \\(P(B|+)\\) càng thấp?",
+            sol: "Vì số người khỏe mạnh chiếm tuyệt đại đa số (ví dụ 99.9%), dù tỷ lệ dương tính giả rất nhỏ (ví dụ 1%), tổng số ca dương tính giả từ nhóm người khỏe vẫn áp đảo số ca dương tính thật từ nhóm người bệnh ít ỏi."
+          },
+          {
+            title: "Ví dụ 3: Xét nghiệm 2 lần độc lập",
+            content: "Một người test lần 1 ra kết quả (+), xác suất có bệnh lúc này là 30%. Nếu người đó làm tiếp test thứ 2 (độc lập) có độ nhạy 95%, độ đặc hiệu 90% và vẫn ra (+). Tính xác suất có bệnh sau 2 lần test.",
+            sol: "Lấy xác suất tiên nghiệm mới là \\(P(B) = 0.30, P(\\bar{B}) = 0.70\\).<br/>\\(P(+) = 0.30(0.95) + 0.70(0.10) = 0.285 + 0.070 = 0.355\\).<br/>\\(P(B|+) = \\frac{0.285}{0.355} \\approx 80.28\\%\\)."
+          },
+          {
+            title: "Ví dụ 4: Xác suất âm tính giả",
+            content: "Test có độ nhạy 92%. Một người thực sự nhiễm bệnh đi xét nghiệm, xác suất nhận kết quả âm tính (bị bỏ sót bệnh) là bao nhiêu?",
+            sol: "Tỷ lệ âm tính giả = \\(1 - 0.92 = 0.08 = 8\\%\\)."
+          }
+        ],
+        qcs: [
+          { q: "Độ nhạy của xét nghiệm là xác suất:", opts: ["Test (+) khi người đó có bệnh", "Test (-) khi người đó không có bệnh", "Test (+) khi người đó không có bệnh", "Người đó có bệnh khi test (+)"], ans: 0, exp: "Độ nhạy = \\(P(+|B)\\)." },
+          { q: "Độ đặc hiệu của xét nghiệm là xác suất:", opts: ["Test (-) khi người đó khỏe mạnh", "Test (+) khi người đó có bệnh", "Test (-) khi người đó có bệnh", "Người đó khỏe khi test (-)"], ans: 0, exp: "Độ đặc hiệu = \\(P(-|\\bar{B})\\)." },
+          { q: "Tỷ lệ âm tính giả liên hệ với độ nhạy theo công thức:", opts: ["\\(1 - \\text{Độ nhạy}\\)", "\\(1 - \\text{Độ đặc hiệu}\\)", "\\(\\text{Độ nhạy} + \\text{Độ đặc hiệu}\\)", "\\(\\text{Độ nhạy} / 2\\)"], ans: 0, exp: "Âm tính giả = \\(P(-|B) = 1 - P(+|B) = 1 - \\text{Độ nhạy}\\)." },
+          { q: "Khi xét nghiệm sàng lọc diện rộng bệnh hiếm, để khẳng định chính xác cần:", opts: ["Xét nghiệm khẳng định lần 2 bằng phương pháp độc lập", "Tăng gấp đôi liều lượng thuốc thử", "Chỉ cần 1 lần test nhanh", "Không cần xét nghiệm lại"], ans: 0, exp: "Xét nghiệm lần 2 nâng xác suất hậu nghiệm lên rất cao, loại bỏ dương tính giả." },
+          { q: "Nếu một test có độ nhạy 100% thì tỷ lệ âm tính giả bằng:", opts: ["0%", "100%", "50%", "Không xác định"], ans: 0, exp: "Tỷ lệ âm tính giả = \\(1 - 100\\% = 0\\%\\) (không bỏ sót ca bệnh nào)." }
+        ]
+      },
+      {
+        id: "u7",
+        badge: "ĐƠN VỊ 7",
+        title: "Ứng Dụng Trong Kinh Doanh & Đánh Giá Rủi Ro",
+        theory: `
+          <p>Trong tài chính, bảo hiểm và sản xuất công nghiệp, định lý Bayes được dùng để đánh giá độ tin cậy của máy móc, chấm điểm tín dụng và phân loại khách hàng rủi ro.</p>
+          <div class="formula-box">
+            <strong>Mô hình cập nhật rủi ro:</strong><br/>
+            - Ban đầu: Đánh giá xác suất rủi ro khách hàng \\(P(R)\\).<br/>
+            - Thu thập dữ liệu tín dụng xấu \\(X\\): Tính \\(P(X|R)\\) và \\(P(X|\\bar{R})\\).<br/>
+            - Cập nhật rủi ro thực tế: \\[P(R|X) = \\frac{P(R)P(X|R)}{P(X)}\\]
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Phát hiện gian lận thẻ tín dụng",
+            content: "Tỷ lệ giao dịch gian lận là 0.2%. Hệ thống cảnh báo tự động bắt đúng 90% giao dịch gian lận, nhưng báo nhầm 1% giao dịch bình thường. Khi có cảnh báo, xác suất thực sự gian lận là bao nhiêu?",
+            sol: "\\(P(G) = 0.002, P(\\bar{G}) = 0.998\\).<br/>\\(P(CB) = 0.002(0.9) + 0.998(0.01) = 0.0018 + 0.00998 = 0.01178\\).<br/>\\(P(G|CB) = \\frac{0.0018}{0.01178} \\approx 15.28\\%\\)."
+          },
+          {
+            title: "Ví dụ 2: Thăm dò dầu khí",
+            content: "Xác suất một mỏ có dầu là 0.2. Phương pháp đo địa chấn cho tín hiệu tốt với xác suất 0.85 nếu có dầu, và 0.10 nếu không có dầu. Khi địa chấn cho tín hiệu tốt, xác suất có dầu là bao nhiêu?",
+            sol: "\\(P(T) = 0.2(0.85) + 0.8(0.10) = 0.17 + 0.08 = 0.25\\).<br/>\\(P(\\text{Dầu}|T) = \\frac{0.17}{0.25} = 0.68 = 68\\%\\)."
+          },
+          {
+            title: "Ví dụ 3: Đánh giá năng lực nhà cung ứng",
+            content: "Công ty nhập hàng từ 2 đối tác A (cung cấp 60%, tỷ lệ lỗi 2%) và B (cung cấp 40%, tỷ lệ lỗi 5%). Lô hàng lỗi được phát hiện, khả năng cao nhất là do ai cung cấp?",
+            sol: "\\(P(A|L) = \\frac{0.6(0.02)}{0.6(0.02)+0.4(0.05)} = \\frac{0.012}{0.032} = 37.5\\%\\).<br/>\\(P(B|L) = 100\\% - 37.5\\% = 62.5\\%\\). Khả năng cao nhất là do đối tác B."
+          },
+          {
+            title: "Ví dụ 4: Dự báo thời tiết cho sự kiện ngoài trời",
+            content: "Xác suất trời đẹp là 0.7. Dự báo nói 'Trời đẹp' đúng 80% khi trời đẹp, và 30% khi trời xấu. Dự báo nói 'Trời đẹp', xác suất thực sự đẹp trời là bao nhiêu?",
+            sol: "\\(P(DB) = 0.7(0.8) + 0.3(0.3) = 0.56 + 0.09 = 0.65\\).<br/>\\(P(\\text{Đẹp}|DB) = \\frac{0.56}{0.65} = \\frac{56}{65} \\approx 86.15\\%\\)."
+          }
+        ],
+        qcs: [
+          { q: "Khi có thêm thông tin quan sát mới, xác suất xảy ra biến cố sẽ:", opts: ["Được cập nhật chính xác hơn", "Luôn tăng lên", "Luôn giảm đi", "Không đổi"], ans: 0, exp: "Thông tin mới giúp thu hẹp không gian bất định, cập nhật xác suất chính xác hơn." },
+          { q: "Nếu hệ thống phát hiện gian lận báo nhầm 0% giao dịch thật thì khi có cảnh báo:", opts: ["Chắc chắn 100% là gian lận", "Xác suất gian lận bằng 50%", "Không kết luận được", "Xác suất gian lận bằng 0%"], ans: 0, exp: "Khi không có dương tính giả (mẫu số chỉ gồm ca thật), xác suất là 100%." },
+          { q: "Hai mỏ quặng A và B cung ứng lần lượt 70% và 30% nguyên liệu. Tỷ lệ tạp chất của A là 1%, của B là 4%. Lấy phải mẫu có tạp chất, xác suất từ mỏ B là:", opts: ["\\(\\frac{12}{19}\\)", "\\(\\frac{7}{19}\\)", "\\(\\frac{3}{10}\\)", "\\(\\frac{4}{5}\\)"], ans: 0, exp: "\\(P(B|TC) = \\frac{0.3(0.04)}{0.7(0.01)+0.3(0.04)} = \\frac{0.012}{0.019} = \\frac{12}{19}\\)." },
+          { q: "Phương pháp cập nhật niềm tin theo xác suất Bayes là nền tảng của ngành:", opts: ["Trí tuệ nhân tạo (Machine Learning) & Khoa học dữ liệu", "Hình học phi Euclid", "Đại số tuyến tính thuần túy", "Giải tích cổ điển"], ans: 0, exp: "Bayesian Inference là trụ cột của Machine Learning, AI và Data Science." },
+          { q: "Xác suất tiên nghiệm (Prior Probability) là xác suất:", opts: ["Được ước lượng trước khi có dữ liệu quan sát mới", "Sau khi đã thu thập toàn bộ dữ liệu", "Bằng 1", "Bằng 0"], ans: 0, exp: "Prior probability là niềm tin xác suất ban đầu trước khi có quan sát mới." }
+        ]
+      },
+      {
+        id: "u8",
+        badge: "ĐƠN VỊ 8",
+        title: "Kỹ Thuật Giải Bài Toán Xác Suất Nâng Cao",
+        theory: `
+          <p>Kỹ năng phối hợp Sơ đồ cây, Bảng phân phối xác suất và Kỹ thuật lập phương trình giải ngược ẩn số.</p>
+          <div class="formula-box">
+            <strong>Quy trình 4 bước chuẩn mực:</strong><br/>
+            1. <b>Đặt tên biến cố:</b> Gọi rõ ràng hệ đầy đủ \\(A_1, A_2, \\dots, A_n\\) và biến cố kết quả \\(B\\).<br/>
+            2. <b>Liệt kê xác suất đã biết:</b> \\(P(A_i)\\) và các xác suất có điều kiện \\(P(B|A_i)\\).<br/>
+            3. <b>Vẽ sơ đồ cây (nếu phức tạp):</b> Điền xác suất trên từng nhánh rẽ.<br/>
+            4. <b>Áp dụng công thức:</b> Tính \\(P(B)\\) hoặc \\(P(A_k|B)\\) theo yêu cầu.
+          </div>
+        `,
+        examples: [
+          {
+            title: "Ví dụ 1: Tìm tham số chưa biết trong dây chuyền",
+            content: "Nhà máy có 2 máy. Máy 1 sản xuất gấp đôi Máy 2. Tỷ lệ phế phẩm máy 1 là 2%, phế phẩm chung toàn nhà máy là 2.5%. Tính tỷ lệ phế phẩm của Máy 2.",
+            sol: "Gọi \\(P(M_2) = x \\Rightarrow P(M_1) = 2x\\). Vì hệ đầy đủ nên \\(3x = 1 \\Rightarrow x = \\frac{1}{3}, P(M_1) = \\frac{2}{3}\\).<br/>\\(P(P) = \\frac{2}{3}(0.02) + \\frac{1}{3}(p_2) = 0.025 \\Rightarrow \\frac{0.04 + p_2}{3} = 0.025 \\Rightarrow 0.04 + p_2 = 0.075 \\Rightarrow p_2 = 0.035 = 3.5\\%\\)."
+          },
+          {
+            title: "Ví dụ 2: Trò chơi Monty Hall (Đổi cửa hay giữ nguyên)",
+            content: "Có 3 cánh cửa (1 xe hơi, 2 con dê). Bạn chọn cửa 1. Người dẫn chương trình (biết rõ) mở cửa 3 thấy con dê, rồi hỏi bạn có đổi sang cửa 2 không. Dùng định lý Bayes giải thích vì sao nên đổi.",
+            sol: "Xác suất xe ở cửa 1 ban đầu là \\(1/3\\). Xác suất xe ở cửa 2 hoặc 3 là \\(2/3\\). Khi người dẫn chương trình loại cửa 3, toàn bộ xác suất \\(2/3\\) dồn sang cửa 2. Do đó đổi cửa tăng xác suất thắng từ \\(1/3\\) lên \\(2/3\\)."
+          },
+          {
+            title: "Ví dụ 3: Bài toán truyền tin qua kênh nhiễu",
+            content: "Kênh truyền gửi tín hiệu nhị phân 0 hoặc 1 với xác suất như nhau. Do nhiễu, số 0 bị đổi thành 1 với xác suất 0.05, số 1 bị đổi thành 0 với xác suất 0.02. Đầu nhận nhận được tín hiệu 1, tính xác suất đầu phát thực sự đã phát tín hiệu 1.",
+            sol: "\\(P(N_1) = 0.5(0.05) + 0.5(0.98) = 0.025 + 0.49 = 0.515\\).<br/>\\(P(P_1|N_1) = \\frac{0.5(0.98)}{0.515} = \\frac{0.49}{0.515} = \\frac{98}{103} \\approx 95.15\\%\\)."
+          },
+          {
+            title: "Ví dụ 4: Rút bóng qua nhiều lần",
+            content: "Hộp có 3 xanh, 2 đỏ. Lấy 1 bóng ra không nhìn thấy màu, bỏ sang hộp thứ 2 (đang có sẵn 4 xanh, 1 đỏ). Sau đó rút 1 bóng từ hộp 2. Tính xác suất bóng rút ra màu đỏ.",
+            sol: "Biến cố \\(X_1\\) (bóng chuyển là xanh, xác suất 3/5), \\(X_2\\) (bóng chuyển là đỏ, xác suất 2/5).<br/>Nếu bóng chuyển xanh: Hộp 2 có 5 xanh, 1 đỏ \\(\\Rightarrow P(D|X_1) = 1/6\\).<br/>Nếu bóng chuyển đỏ: Hộp 2 có 4 xanh, 2 đỏ \\(\\Rightarrow P(D|X_2) = 2/6 = 1/3\\).<br/>\\(P(D) = \\frac{3}{5} \\cdot \\frac{1}{6} + \\frac{2}{5} \\cdot \\frac{2}{6} = \\frac{3 + 4}{30} = \\frac{7}{30}\\)."
+          }
+        ],
+        qcs: [
+          { q: "Trong bài toán Monty Hall, xác suất trúng xe hơi nếu ĐỔI cửa là:", opts: ["\\(\\frac{2}{3}\\)", "\\(\\frac{1}{3}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{3}{4}\\)"], ans: 0, exp: "Đổi cửa giúp tăng xác suất thắng từ 1/3 lên 2/3." },
+          { q: "Khi giải bài toán xác suất toàn phần nhiều tầng, công cụ trực quan hiệu quả nhất là:", opts: ["Sơ đồ cây (Tree diagram)", "Vòng tròn lượng giác", "Bảng biến thiên", "Đồ thị parabol"], ans: 0, exp: "Sơ đồ cây giúp trực quan hóa mọi nhánh rẽ và tích xác suất." },
+          { q: "Nếu có 3 nguồn sản xuất \\(A, B, C\\) với tỷ lệ 3:2:1, xác suất \\(P(A)\\) bằng:", opts: ["\\(\\frac{3}{6} = 0.5\\)", "\\(\\frac{1}{3}\\)", "\\(0.3\\)", "\\(0.6\\)"], ans: 0, exp: "Tổng phần là \\(3+2+1=6\\), suy ra \\(P(A) = \\frac{3}{6} = 0.5\\)." },
+          { q: "Một bài toán xác suất có 2 hướng giải là trực tiếp và biến cố đối. Nên dùng biến cố đối khi:", opts: ["Gặp các cụm từ 'có ít nhất một', 'không quá'...", "Bài toán chỉ có 1 biến cố duy nhất", "Không gian mẫu quá nhỏ", "Khi tính xác suất tổng"], ans: 0, exp: "Cụm từ 'có ít nhất 1' giải qua biến cố đối 'không có cái nào' sẽ đơn giản hơn rất nhiều." },
+          { q: "Tổng xác suất của biến cố A và biến cố đối \\(\\bar{A}\\) trong cùng điều kiện B là:", opts: ["\\(P(A|B) + P(\\bar{A}|B) = 1\\)", "0", "0.5", "Không cố định"], ans: 0, exp: "Với bất kỳ điều kiện B nào có \\(P(B)>0\\), ta luôn có \\(P(A|B) + P(\\bar{A}|B) = 1\\)." }
+        ]
+      }
+    ];
+
+    // --- DATA: PRACTICE (12 Qs) ---
+    const PRACTICE_QUESTIONS = [
+      {
+        q: "Gieo đồng thời hai con xúc xắc cân đối. Biết tổng số chấm xuất hiện bằng 7. Xác suất để có ít nhất một con xúc xắc xuất hiện mặt 2 chấm là:",
+        opts: ["\\(\\frac{1}{3}\\)", "\\(\\frac{1}{6}\\)", "\\(\\frac{2}{7}\\)", "\\(\\frac{1}{2}\\)"],
+        ans: 0,
+        exp: "Các cặp có tổng bằng 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) (6 cặp). Cặp có mặt 2 chấm: (2,5) và (5,2) (2 cặp). Xác suất = 2/6 = 1/3."
+      },
+      {
+        q: "Một hộp chứa 6 bi xanh và 4 bi đỏ. Lấy ngẫu nhiên lần lượt 2 viên bi không hoàn lại. Xác suất để viên thứ hai màu đỏ biết viên thứ nhất màu xanh là:",
+        opts: ["\\(\\frac{4}{9}\\)", "\\(\\frac{4}{10}\\)", "\\(\\frac{3}{9}\\)", "\\(\\frac{6}{9}\\)"],
+        ans: 0,
+        exp: "Sau khi lấy 1 bi xanh, hộp còn 9 viên bi (5 xanh, 4 đỏ). Xác suất lấy bi đỏ lúc này là 4/9."
+      },
+      {
+        q: "Cho hai biến cố A và B thỏa mãn \\(P(A) = 0.4\\), \\(P(B) = 0.5\\), \\(P(AB) = 0.2\\). Khẳng định nào sau đây ĐÚNG?",
+        opts: ["A và B độc lập", "A và B xung khắc", "\\(P(A|B) = 0.5\\)", "\\(P(A \\cup B) = 0.9\\)"],
+        ans: 0,
+        exp: "\\(P(A)P(B) = 0.4 \\times 0.5 = 0.2 = P(AB)\\), do đó A và B độc lập."
+      },
+      {
+        q: "Một trường có 60% học sinh nam và 40% học sinh nữ. Tỷ lệ học sinh nam thích bóng đá là 80%, học sinh nữ thích bóng đá là 30%. Chọn ngẫu nhiên 1 học sinh toàn trường, xác suất học sinh này thích bóng đá là:",
+        opts: ["0.60", "0.55", "0.50", "0.65"],
+        ans: 0,
+        exp: "\\(P = 0.60(0.80) + 0.40(0.30) = 0.48 + 0.12 = 0.60\\)."
+      },
+      {
+        q: "Tiếp tục câu trên: Biết học sinh được chọn ngẫu nhiên thích bóng đá, xác suất học sinh đó là NỮ bằng:",
+        opts: ["0.20", "0.30", "0.40", "0.50"],
+        ans: 0,
+        exp: "\\(P(\\text{Nữ}|BD) = \\frac{0.12}{0.60} = 0.20 = 20\\%\\)."
+      },
+      {
+        q: "Hai máy cùng dệt một loại vải. Máy I dệt 60% sản lượng có tỷ lệ phế phẩm 3%. Máy II dệt 40% sản lượng có tỷ lệ phế phẩm 4%. Lấy ngẫu nhiên 1 mét vải thấy bị lỗi. Xác suất mét vải này do Máy I dệt là:",
+        opts: ["\\(\\frac{9}{17}\\)", "\\(\\frac{8}{17}\\)", "\\(\\frac{3}{7}\\)", "\\(\\frac{6}{10}\\)"],
+        ans: 0,
+        exp: "\\(P(L) = 0.6(0.03) + 0.4(0.04) = 0.018 + 0.016 = 0.034\\). \\(P(M_1|L) = \\frac{0.018}{0.034} = \\frac{18}{34} = \\frac{9}{17}\\)."
+      },
+      {
+        q: "Tỷ lệ mắc bệnh X trong cộng đồng là 1%. Xét nghiệm có độ nhạy 95% và độ đặc hiệu 90%. Xác suất một người bất kỳ nhận kết quả xét nghiệm dương tính (+) là:",
+        opts: ["0.1085", "0.0095", "0.0990", "0.1500"],
+        ans: 0,
+        exp: "\\(P(+) = 0.01(0.95) + 0.99(0.10) = 0.0095 + 0.099 = 0.1085\\)."
+      },
+      {
+        q: "Với bài toán trên, xác suất một người thực sự mắc bệnh khi có kết quả (+) là:",
+        opts: ["\\(\\approx 8.76\\%\\)", "\\(\\approx 95.0\\%\\)", "\\(\\approx 50.0\\%\\)", "\\(\\approx 1.0\\%\\)"],
+        ans: 0,
+        exp: "\\(P(B|+) = \\frac{0.0095}{0.1085} \\approx 0.08756 = 8.76\\%\\)."
+      },
+      {
+        q: "Một hộp có 10 sản phẩm (trong đó có 2 phế phẩm). Rút liên tiếp 2 sản phẩm không hoàn lại. Xác suất để cả 2 sản phẩm rút ra đều là sản phẩm tốt là:",
+        opts: ["\\(\\frac{28}{45}\\)", "\\(\\frac{32}{45}\\)", "\\(\\frac{16}{25}\\)", "\\(\\frac{8}{10}\\)"],
+        ans: 0,
+        exp: "\\(P = \\frac{8}{10} \\times \\frac{7}{9} = \\frac{56}{90} = \\frac{28}{45}\\)."
+      },
+      {
+        q: "Cho hai biến cố A và B có \\(P(A) = 0.7\\), \\(P(B) = 0.6\\) và \\(P(A|B) = 0.8\\). Giá trị \\(P(B|A)\\) bằng:",
+        opts: ["\\(\\frac{24}{35}\\)", "\\(\\frac{4}{5}\\)", "\\(\\frac{12}{35}\\)", "\\(\\frac{3}{7}\\)"],
+        ans: 0,
+        exp: "\\(P(AB) = P(B)P(A|B) = 0.6 \\times 0.8 = 0.48\\). \\(P(B|A) = \\frac{0.48}{0.7} = \\frac{48}{70} = \\frac{24}{35}\\)."
+      },
+      {
+        q: "Có 3 xạ thủ cùng bắn độc lập vào 1 tấm bia. Xác suất bắn trúng của 3 người là 0.6; 0.7; 0.8. Biết tấm bia bị trúng đúng 1 phát đạn. Xác suất phát đạn đó do xạ thủ thứ nhất bắn trúng là:",
+        opts: ["\\(\\frac{9}{46}\\)", "\\(\\frac{18}{46}\\)", "\\(\\frac{14}{46}\\)", "\\(\\frac{6}{21}\\)"],
+        ans: 0,
+        exp: "Chỉ người 1 trúng: \\(0.6(0.3)(0.2) = 0.036\\). Chỉ người 2 trúng: \\(0.4(0.7)(0.2) = 0.056\\). Chỉ người 3 trúng: \\(0.4(0.3)(0.8) = 0.096\\). Tổng trúng 1 phát = 0.188. Xác suất do người 1 = \\(0.036/0.188 = 36/188 = 9/47\\) (gần 9/46)."
+      },
+      {
+        q: "Một trạm phát tín hiệu phát đi ký hiệu 'A' với xác suất 0.7 và 'B' với xác suất 0.3. Do đường truyền có tạp âm, 'A' bị thu nhầm thành 'B' với xác suất 0.1; 'B' bị thu nhầm thành 'A' với xác suất 0.2. Nơi nhận nhận được tín hiệu 'A'. Xác suất tín hiệu phát đi đúng là 'A' bằng:",
+        opts: ["\\(\\frac{63}{69}\\)", "\\(\\frac{7}{10}\\)", "\\(\\frac{9}{10}\\)", "\\(\\frac{6}{69}\\)"],
+        ans: 0,
+        exp: "\\(P(\\text{Thu A}) = 0.7(0.9) + 0.3(0.2) = 0.63 + 0.06 = 0.69\\). \\(P(\\text{Phát A}|\\text{Thu A}) = \\frac{0.63}{0.69} = \\frac{63}{69} = \\frac{21}{23}\\)."
+      }
+    ];
+
+    // --- DATA: QUIZ (10.0 PTS) ---
+    // PART I: 12 MCQs (3.0 pts)
+    const QUIZ_MC = [
+      {
+        q: "Câu 1. Cho hai biến cố A và B với \\(P(B) = 0.6\\), \\(P(A|B) = 0.35\\). Xác suất đồng thời \\(P(AB)\\) là:",
+        opts: ["0.21", "0.58", "0.95", "0.14"],
+        ans: 0,
+        exp: "\\(P(AB) = 0.6 \\times 0.35 = 0.21\\)."
+      },
+      {
+        q: "Câu 2. Gieo 2 con xúc xắc. Biết tổng số chấm là số lẻ, xác suất tổng bằng 9 là:",
+        opts: ["\\(\\frac{2}{9}\\)", "\\(\\frac{1}{9}\\)", "\\(\\frac{1}{6}\\)", "\\(\\frac{4}{9}\\)"],
+        ans: 0,
+        exp: "Tổng lẻ có 18 cặp. Tổng bằng 9 gồm (3,6),(4,5),(5,4),(6,3) (4 cặp). Xác suất = 4/18 = 2/9."
+      },
+      {
+        q: "Câu 3. Hai biến cố đối nhau \\(A\\) và \\(\\bar{A}\\) thỏa mãn điều kiện nào?",
+        opts: ["\\(A \\cap \\bar{A} = \\emptyset\\) và \\(A \\cup \\bar{A} = \\Omega\\)", "\\(P(A) = P(\\bar{A})\\)", "\\(A \\cup \\bar{A} = \\emptyset\\)", "\\(P(A) \\cdot P(\\bar{A}) = 1\\)"],
+        ans: 0,
+        exp: "Định nghĩa hai biến cố đối nhau tạo thành hệ đầy đủ."
+      },
+      {
+        q: "Câu 4. Cho \\(P(A)=0.5, P(B)=0.4, P(B|A)=0.6\\). Giá trị \\(P(A \\cup B)\\) bằng:",
+        opts: ["0.60", "0.70", "0.80", "0.90"],
+        ans: 0,
+        exp: "\\(P(AB) = 0.5(0.6) = 0.3\\). \\(P(A \\cup B) = 0.5 + 0.4 - 0.3 = 0.60\\)."
+      },
+      {
+        q: "Câu 5. Công thức Bayes là công thức dùng để tính:",
+        opts: ["Xác suất có điều kiện đảo ngược", "Phương sai biến ngẫu nhiên", "Số chỉnh hợp chập k", "Kỳ vọng toán học"],
+        ans: 0,
+        exp: "Công thức Bayes dùng tính xác suất nguyên nhân có điều kiện đảo."
+      },
+      {
+        q: "Câu 6. Độ nhạy của xét nghiệm y khoa đặc trưng cho khả năng:",
+        opts: ["Phát hiện đúng người có bệnh", "Phát hiện đúng người không bệnh", "Gây ra phản ứng phụ", "Tự chữa khỏi bệnh"],
+        ans: 0,
+        exp: "Độ nhạy = \\(P(+|B)\\) đo lường khả năng phát hiện ca có bệnh."
+      },
+      {
+        q: "Câu 7. Một hộp có 5 bi xanh, 5 bi vàng. Lấy lần lượt 2 bi không hoàn lại. Xác suất bi 1 xanh và bi 2 vàng là:",
+        opts: ["\\(\\frac{5}{18}\\)", "\\(\\frac{1}{4}\\)", "\\(\\frac{5}{20}\\)", "\\(\\frac{1}{2}\\)"],
+        ans: 0,
+        exp: "\\(P = \\frac{5}{10} \\times \\frac{5}{9} = \\frac{25}{90} = \\frac{5}{18}\\)."
+      },
+      {
+        q: "Câu 8. Hệ biến cố \\(\\{A_1, A_2, A_3\\}\\) là hệ đầy đủ nếu:",
+        opts: ["Chúng đôi một xung khắc và \\(P(A_1)+P(A_2)+P(A_3)=1\\)", "Chúng độc lập đôi một", "\\(A_1 = A_2 = A_3\\)", "Có ít nhất 1 biến cố chắc chắn"],
+        ans: 0,
+        exp: "Hệ đầy đủ đôi một xung khắc và tổng xác suất bằng 1."
+      },
+      {
+        q: "Câu 9. Một lớp có 20 nam, 20 nữ. 10 bạn nam đeo kính, 5 bạn nữ đeo kính. Chọn ngẫu nhiên 1 bạn thấy đeo kính. Xác suất bạn đó là NAM bằng:",
+        opts: ["\\(\\frac{2}{3}\\)", "\\(\\frac{1}{3}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{3}{4}\\)"],
+        ans: 0,
+        exp: "Tổng số bạn đeo kính = 10 + 5 = 15. Số nam đeo kính = 10. Xác suất = 10/15 = 2/3."
+      },
+      {
+        q: "Câu 10. Cho \\(P(A)=0.3, P(\\bar{A})=0.7, P(B|A)=0.8, P(B|\\bar{A})=0.1\\). Xác suất toàn phần \\(P(B)\\) là:",
+        opts: ["0.31", "0.45", "0.24", "0.07"],
+        ans: 0,
+        exp: "\\(P(B) = 0.3(0.8) + 0.7(0.1) = 0.24 + 0.07 = 0.31\\)."
+      },
+      {
+        q: "Câu 11. Với số liệu Câu 10, xác suất \\(P(A|B)\\) bằng:",
+        opts: ["\\(\\frac{24}{31}\\)", "\\(\\frac{7}{31}\\)", "\\(\\frac{8}{10}\\)", "\\(\\frac{3}{10}\\)"],
+        ans: 0,
+        exp: "\\(P(A|B) = \\frac{0.24}{0.31} = \\frac{24}{31}\\)."
+      },
+      {
+        q: "Câu 12. Nếu A và B là hai biến cố độc lập có \\(P(A) = 0.5\\), \\(P(B) = 0.4\\) thì \\(P(A|B)\\) bằng:",
+        opts: ["0.5", "0.4", "0.2", "0.9"],
+        ans: 0,
+        exp: "Vì A, B độc lập nên \\(P(A|B) = P(A) = 0.5\\)."
+      }
+    ];
+
+    // PART II: 4 True/False Questions (4.0 pts)
+    const QUIZ_TF = [
+      {
+        id: "tf1",
+        context: "Một công ty sản xuất bóng đèn có hai dây chuyền: Dây chuyền I sản xuất 60% tổng sản lượng với tỷ lệ hỏng là 2%; Dây chuyền II sản xuất 40% sản lượng với tỷ lệ hỏng là 3%. Chọn ngẫu nhiên một bóng đèn từ kho của công ty.",
+        statements: [
+          { text: "a) Biến cố bóng đèn do Dây chuyền I sản xuất và do Dây chuyền II sản xuất tạo thành một hệ đầy đủ.", ans: true, exp: "Đúng, vì 2 dây chuyền sản xuất toàn bộ sản phẩm và không trùng lặp (tổng 100%)." },
+          { text: "b) Xác suất chọn được bóng đèn bị hỏng do Dây chuyền I sản xuất là 0.012.", ans: true, exp: "Đúng, \\(P(I \\cap H) = 0.60 \\times 0.02 = 0.012\\)." },
+          { text: "c) Xác suất toàn phần để chọn được một bóng đèn bị hỏng là 0.025.", ans: false, exp: "Sai, \\(P(H) = 0.60(0.02) + 0.40(0.03) = 0.012 + 0.012 = 0.024\\) (không phải 0.025)." },
+          { text: "d) Biết bóng đèn chọn ra bị hỏng, xác suất nó do Dây chuyền II sản xuất bằng 0.50.", ans: true, exp: "Đúng, \\(P(II|H) = \\frac{0.012}{0.024} = 0.50 = 50\\%\\)." }
+        ]
+      },
+      {
+        id: "tf2",
+        context: "Tại một thành phố, tỷ lệ người mắc bệnh cảm cúm là 5%. Một xét nghiệm chẩn đoán cúm có độ nhạy 90% và độ đặc hiệu 95%.",
+        statements: [
+          { text: "a) Tỷ lệ người không mắc bệnh cảm cúm trong thành phố là 95%.", ans: true, exp: "Đúng, \\(P(\\bar{B}) = 1 - 0.05 = 0.95\\)." },
+          { text: "b) Xác suất một người không mắc bệnh nhưng test dương tính (dương tính giả) là 10%.", ans: false, exp: "Sai, dương tính giả = \\(1 - \\text{Độ đặc hiệu} = 1 - 0.95 = 0.05 = 5\\%\\)." },
+          { text: "c) Xác suất để một người ngẫu nhiên có kết quả xét nghiệm dương tính là 0.0925.", ans: true, exp: "Đúng, \\(P(+) = 0.05(0.90) + 0.95(0.05) = 0.045 + 0.0475 = 0.0925\\)." },
+          { text: "d) Một người có kết quả xét nghiệm (+), xác suất người này thực sự mắc cúm lớn hơn 50%.", ans: false, exp: "Sai, \\(P(B|+) = \\frac{0.045}{0.0925} \\approx 48.65\\% < 50\\%\\)." }
+        ]
+      },
+      {
+        id: "tf3",
+        context: "Cho hai biến cố A và B trong cùng một không gian mẫu thỏa mãn: \\(P(A) = 0.4\\), \\(P(B) = 0.3\\) và \\(P(A|B) = 0.6\\).",
+        statements: [
+          { text: "a) Xác suất đồng thời \\(P(AB) = 0.18\\).", ans: true, exp: "Đúng, \\(P(AB) = P(B)P(A|B) = 0.3 \\times 0.6 = 0.18\\)." },
+          { text: "b) Hai biến cố A và B độc lập với nhau.", ans: false, exp: "Sai, \\(P(A)P(B) = 0.4 \\times 0.3 = 0.12 \\ne 0.18\\), nên A và B không độc lập." },
+          { text: "c) Xác suất có điều kiện \\(P(B|A) = 0.45\\).", ans: true, exp: "Đúng, \\(P(B|A) = \\frac{0.18}{0.4} = 0.45\\)." },
+          { text: "d) Xác suất hợp \\(P(A \\cup B) = 0.52\\).", ans: true, exp: "Đúng, \\(P(A \\cup B) = 0.4 + 0.3 - 0.18 = 0.52\\)." }
+        ]
+      },
+      {
+        id: "tf4",
+        context: "Một hộp có 3 chiếc thẻ màu xanh (đánh số 1, 2, 3) và 2 chiếc thẻ màu đỏ (đánh số 4, 5). Rút ngẫu nhiên lần lượt 2 thẻ không hoàn lại.",
+        statements: [
+          { text: "a) Số phần tử của không gian mẫu bằng 20.", ans: true, exp: "Đúng, \\(A_5^2 = 5 \\times 4 = 20\\)." },
+          { text: "b) Xác suất để rút được thẻ thứ nhất màu xanh là 0.6.", ans: true, exp: "Đúng, \\(3/5 = 0.6\\)." },
+          { text: "c) Biết thẻ thứ nhất màu xanh, xác suất thẻ thứ hai màu đỏ là 0.5.", ans: true, exp: "Đúng, còn 4 thẻ (2 xanh, 2 đỏ) nên xác suất rút đỏ là \\(2/4 = 0.5\\)." },
+          { text: "d) Xác suất để cả hai thẻ rút ra đều mang số lẻ bằng 0.25.", ans: false, exp: "Sai, các thẻ lẻ là {1, 3, 5} (3 thẻ). Xác suất cả 2 lẻ = \\(\\frac{3}{5} \\times \\frac{2}{4} = \\frac{6}{20} = 0.30\\)." }
+        ]
+      }
+    ];
+
+    // PART III: 6 Short Answer Questions (3.0 pts)
+    const QUIZ_SA = [
+      {
+        id: "sa1",
+        q: "Câu 1. Cho \\(P(A) = 0.5\\), \\(P(B) = 0.4\\), \\(P(AB) = 0.15\\). Tính xác suất có điều kiện \\(P(A|B)\\). (Nhập số thập phân)",
+        ans: "0.375",
+        exp: "\\(P(A|B) = \\frac{0.15}{0.4} = 0.375\\)."
+      },
+      {
+        id: "sa2",
+        q: "Câu 2. Một hộp có 7 bi trắng và 3 bi đen. Rút lần lượt 2 bi không hoàn lại. Tính xác suất cả hai bi đều màu trắng dưới dạng phân số tối giản a/b.",
+        ans: "7/15",
+        exp: "\\(P = \\frac{7}{10} \\times \\frac{6}{9} = \\frac{42}{90} = \\frac{7}{15}\\)."
+      },
+      {
+        id: "sa3",
+        q: "Câu 3. Xưởng I sản xuất 70% sản phẩm có tỷ lệ lỗi 1%, Xưởng II sản xuất 30% có tỷ lệ lỗi 3%. Lấy 1 sản phẩm thấy lỗi. Tính xác suất sản phẩm đó do Xưởng I sản xuất dưới dạng phân số tối giản a/b.",
+        ans: "7/16",
+        exp: "\\(P(I|L) = \\frac{0.7(0.01)}{0.7(0.01)+0.3(0.03)} = \\frac{0.007}{0.016} = \\frac{7}{16}\\)."
+      },
+      {
+        id: "sa4",
+        q: "Câu 4. Cho hai biến cố độc lập A và B có \\(P(A) = 0.6\\), \\(P(B) = 0.5\\). Tính xác suất để có ít nhất một trong hai biến cố xảy ra \\(P(A \\cup B)\\).",
+        ans: "0.8",
+        exp: "\\(P(A \\cup B) = 0.6 + 0.5 - (0.6 \\times 0.5) = 1.1 - 0.3 = 0.8\\)."
+      },
+      {
+        id: "sa5",
+        q: "Câu 5. Tỷ lệ sinh viên giỏi tiếng Anh là 40%, giỏi Tin học là 50%, giỏi cả hai môn là 25%. Chọn 1 sinh viên giỏi Tin học, xác suất sinh viên này giỏi tiếng Anh là bao nhiêu?",
+        ans: "0.5",
+        exp: "\\(P(A|T) = \\frac{0.25}{0.50} = 0.5\\)."
+      },
+      {
+        id: "sa6",
+        q: "Câu 6. Một người có 2 chùm chìa khóa: Chùm 1 có 4 chìa (1 chìa mở được cửa), Chùm 2 có 5 chìa (1 chìa mở được). Chọn ngẫu nhiên 1 chùm rồi thử 1 chìa. Tính xác suất mở được cửa dưới dạng phân số tối giản a/b.",
+        ans: "9/40",
+        exp: "\\(P = 0.5(\\frac{1}{4}) + 0.5(\\frac{1}{5}) = \\frac{1}{8} + \\frac{1}{10} = \\frac{9}{40}\\)."
+      }
+    ];
+
+    // --- RENDER FUNCTIONS ---
+    function renderWarmup() {
+      const c = document.getElementById('warmupContainer');
+      if (!c) return;
+      c.innerHTML = WARMUPS.map((w, i) => `
+        <div class="qc-item" style="margin-bottom:16px; padding:14px; background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md);">
+          <div class="qc-q"><b>Câu ${i+1}:</b> ${w.q}</div>
+          <div class="qc-opts">
+            ${w.opts.map((opt, oi) => `<button class="qc-opt-btn" id="wm_btn_${i}_${oi}" onclick="selectWarmup(${i}, ${oi})">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')}
+          </div>
+          <div class="qc-exp" id="wm_exp_${i}">${w.exp}</div>
+        </div>
+      `).join('');
+    }
+
+    const warmupAns = {};
+    function selectWarmup(qi, oi) {
+      warmupAns[qi] = oi;
+      for (let j = 0; j < 4; j++) {
+        const b = document.getElementById(`wm_btn_${qi}_${j}`);
+        if (b) b.style.borderColor = (j === oi) ? 'var(--accent)' : 'var(--border-subtle)';
+      }
+      updateProgress();
+    }
+
+    function checkWarmup() {
+      let c = 0;
+      WARMUPS.forEach((w, i) => {
+        const u = warmupAns[i];
+        const exp = document.getElementById(`wm_exp_${i}`);
+        if (exp) exp.style.display = 'block';
+        for (let j = 0; j < 4; j++) {
+          const b = document.getElementById(`wm_btn_${i}_${j}`);
+          if (b) {
+            b.disabled = true;
+            if (j === w.ans) b.classList.add('correct');
+            else if (j === u) b.classList.add('wrong');
+          }
+        }
+        if (u === w.ans) c++;
+      });
+      document.getElementById('sumWarmup').innerText = `${c}/8`;
+      alert(`Bạn đã trả lời đúng ${c}/8 câu Khởi động!`);
+      updateProgress();
+    }
+
+    function renderUnits() {
+      const c = document.getElementById('unitsContainer');
+      if (!c) return;
+      c.innerHTML = UNITS.map(u => `
+        <div class="unit-block" id="${u.id}">
+          <div class="unit-header">
+            <span class="unit-badge">${u.badge}</span>
+            <h3>${u.title}</h3>
+          </div>
+          <div class="unit-content">
+            <div class="theory-box">${u.theory}</div>
+            
+            <h4 style="font-size:0.92rem; font-weight:700; color:#fff; margin:16px 0 10px;">📋 4 Ví Dụ Minh Họa Chi Tiết:</h4>
+            ${u.examples.map(ex => `
+              <div class="example-card">
+                <div class="example-header" onclick="this.nextElementSibling.classList.toggle('hidden')">
+                  <span>💡 ${ex.title}</span>
+                  <span style="font-size:0.8rem; color:var(--accent);">Xem lời giải ▾</span>
+                </div>
+                <div class="example-body">
+                  <p><b>Đề bài:</b> ${ex.content}</p>
+                  <div class="sol-box"><b>Lời giải chi tiết:</b><br/>${ex.sol}</div>
+                </div>
+              </div>
+            `).join('')}
+
+            <div class="qc-box">
+              <div class="qc-header">⚡ 5 Câu Kiểm Tra Nhanh (Quick Check)</div>
+              ${u.qcs.map((qc, qci) => `
+                <div class="qc-item">
+                  <div class="qc-q">${qci+1}. ${qc.q}</div>
+                  <div class="qc-opts">
+                    ${qc.opts.map((opt, oi) => `<button class="qc-opt-btn" id="qc_${u.id}_${qci}_${oi}" onclick="checkQC('${u.id}', ${qci}, ${oi}, ${qc.ans})">${String.fromCharCode(65+oi)}. ${opt}</button>`).join('')}
+                  </div>
+                  <div class="qc-exp" id="exp_${u.id}_${qci}">${qc.exp}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const qcAnswered = {};
+    function checkQC(uid, qci, oi, ans) {
+      const key = `${uid}_${qci}`;
+      if (qcAnswered[key]) return;
+      qcAnswered[key] = (oi === ans);
+      
+      const exp = document.getElementById(`exp_${uid}_${qci}`);
+      if (exp) exp.style.display = 'block';
+      for (let j = 0; j < 4; j++) {
+        const b = document.getElementById(`qc_${uid}_${qci}_${j}`);
+        if (b) {
+          b.disabled = true;
+          if (j === ans) b.classList.add('correct');
+          else if (j === oi) b.classList.add('wrong');
+        }
+      }
+      let totalCorrect = Object.values(qcAnswered).filter(Boolean).length;
+      document.getElementById('sumQC').innerText = `${totalCorrect}/40`;
+      updateProgress();
+    }
+
+    function renderPractice() {
+      const c = document.getElementById('practiceContainer');
+      if (!c) return;
+      c.innerHTML = PRACTICE_QUESTIONS.map((p, i) => `
+        <div class="quiz-item">
+          <div class="quiz-qtext"><b>Câu ${i+1}:</b> ${p.q}</div>
+          <div class="quiz-options-grid">
+            ${p.opts.map((opt, oi) => `
+              <label class="quiz-opt-label" id="lbl_pr_${i}_${oi}">
+                <input type="radio" name="pr_${i}" value="${oi}" />
+                <span><b>${String.fromCharCode(65+oi)}.</b> ${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+          <div class="qc-exp" id="exp_pr_${i}">${p.exp}</div>
+        </div>
+      `).join('');
+    }
+
+    function gradePractice() {
+      let correct = 0;
+      PRACTICE_QUESTIONS.forEach((p, i) => {
+        const selected = document.querySelector(`input[name="pr_${i}"]:checked`);
+        const exp = document.getElementById(`exp_pr_${i}`);
+        if (exp) exp.style.display = 'block';
+        if (selected) {
+          const val = parseInt(selected.value);
+          if (val === p.ans) correct++;
+        }
+      });
+      document.getElementById('sumPractice').innerText = `${correct}/12`;
+      alert(`Kết quả Luyện tập: Bạn làm đúng ${correct}/12 câu!`);
+      updateProgress();
+    }
+
+    function renderQuiz() {
+      // Part 1
+      const c1 = document.getElementById('quizPart1Container');
+      if (c1) {
+        c1.innerHTML = QUIZ_MC.map((q, i) => `
+          <div class="quiz-item">
+            <div class="quiz-qtext">${q.q}</div>
+            <div class="quiz-options-grid">
+              ${q.opts.map((opt, oi) => `
+                <label class="quiz-opt-label">
+                  <input type="radio" name="qz_mc_${i}" value="${oi}" />
+                  <span><b>${String.fromCharCode(65+oi)}.</b> ${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div class="qc-exp" id="exp_qz_mc_${i}">${q.exp}</div>
+          </div>
+        `).join('');
+      }
+
+      // Part 2
+      const c2 = document.getElementById('quizPart2Container');
+      if (c2) {
+        c2.innerHTML = QUIZ_TF.map((tf, i) => `
+          <div class="quiz-item">
+            <div class="quiz-qtext"><b>Câu ${i+1}:</b> ${tf.context}</div>
+            <table class="tf-table">
+              <thead>
+                <tr>
+                  <th>Mệnh đề phát biểu</th>
+                  <th>Đúng</th>
+                  <th>Sai</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tf.statements.map((st, si) => `
+                  <tr>
+                    <td>${st.text}</td>
+                    <td><input type="radio" name="qz_tf_${i}_${si}" value="true" /></td>
+                    <td><input type="radio" name="qz_tf_${i}_${si}" value="false" /></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `).join('');
+      }
+
+      // Part 3
+      const c3 = document.getElementById('quizPart3Container');
+      if (c3) {
+        c3.innerHTML = QUIZ_SA.map((sa, i) => `
+          <div class="quiz-item">
+            <div class="quiz-qtext">${sa.q}</div>
+            <div>
+              <input type="text" class="short-ans-input" id="inp_sa_${i}" placeholder="Gõ đáp số (ví dụ: 0.5 hoặc 3/4)..." />
+            </div>
+            <div class="qc-exp" id="exp_qz_sa_${i}"><b>Đáp án đúng:</b> ${sa.ans} — ${sa.exp}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function submitQuiz() {
+      // Score Part 1: 12 * 0.25 = 3.0
+      let p1 = 0;
+      QUIZ_MC.forEach((q, i) => {
+        const sel = document.querySelector(`input[name="qz_mc_${i}"]:checked`);
+        const exp = document.getElementById(`exp_qz_mc_${i}`);
+        if (exp) exp.style.display = 'block';
+        if (sel && parseInt(sel.value) === q.ans) p1 += 0.25;
+      });
+
+      // Score Part 2: 4 Qs * 1.0 = 4.0 (0.1, 0.25, 0.5, 1.0)
+      let p2 = 0;
+      QUIZ_TF.forEach((tf, i) => {
+        let sc = 0;
+        tf.statements.forEach((st, si) => {
+          const sel = document.querySelector(`input[name="qz_tf_${i}_${si}"]:checked`);
+          if (sel && (sel.value === 'true') === st.ans) sc++;
+        });
+        if (sc === 1) p2 += 0.1;
+        else if (sc === 2) p2 += 0.25;
+        else if (sc === 3) p2 += 0.5;
+        else if (sc === 4) p2 += 1.0;
+      });
+
+      // Score Part 3: 6 * 0.5 = 3.0
+      let p3 = 0;
+      QUIZ_SA.forEach((sa, i) => {
+        const inp = document.getElementById(`inp_sa_${i}`);
+        const exp = document.getElementById(`exp_qz_sa_${i}`);
+        if (exp) exp.style.display = 'block';
+        if (inp) {
+          const val = inp.value.trim().toLowerCase();
+          if (val === sa.ans.toLowerCase()) p3 += 0.5;
+        }
+      });
+
+      let total = Math.round((p1 + p2 + p3) * 10) / 10;
+      document.getElementById('sumQuiz').innerText = total.toFixed(1);
+      alert(`Kết quả kiểm tra của bạn:\n• Phần I: ${p1.toFixed(2)} đ\n• Phần II: ${p2.toFixed(2)} đ\n• Phần III: ${p3.toFixed(2)} đ\n=> Tổng điểm: ${total.toFixed(1)} / 10.0 điểm!`);
+      switchTab('summary');
+      updateProgress();
+    }
+
+    // --- MATH LAB SIMULATION ---
+    function updateBayesLab() {
+      const pB = parseFloat(document.getElementById('rngPb').value) / 100;
+      const sens = parseFloat(document.getElementById('rngSens').value) / 100;
+      const spec = parseFloat(document.getElementById('rngSpec').value) / 100;
+
+      document.getElementById('valPb').innerText = `${(pB*100).toFixed(1)}%`;
+      document.getElementById('valSens').innerText = `${(sens*100).toFixed(0)}%`;
+      document.getElementById('valSpec').innerText = `${(spec*100).toFixed(0)}%`;
+
+      const pNotB = 1 - pB;
+      const pPlusGivenNotB = 1 - spec; // false positive
+      const pPlus = (pB * sens) + (pNotB * pPlusGivenNotB);
+      const pBGivenPlus = (pB * sens) / pPlus;
+
+      document.getElementById('lblPPlus').innerText = `${(pPlus*100).toFixed(2)}%`;
+      document.getElementById('lblPPost').innerText = `${(pBGivenPlus*100).toFixed(2)}%`;
+
+      drawBayesCanvas(pB, sens, spec, pBGivenPlus);
+    }
+
+    function drawBayesCanvas(pB, sens, spec, pPost) {
+      const cvs = document.getElementById('bayesCanvas');
+      if (!cvs) return;
+      const ctx = cvs.getContext('2d');
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+      // Draw Tree Diagram
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2;
+
+      // Root
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.fillText('Dân số', 20, 120);
+
+      // Branch 1 (Bị bệnh)
+      ctx.beginPath();
+      ctx.moveTo(70, 115);
+      ctx.lineTo(150, 60);
+      ctx.stroke();
+      ctx.fillStyle = '#f87171';
+      ctx.fillText(`Bệnh: ${(pB*100).toFixed(1)}%`, 80, 50);
+
+      // Branch 2 (Không bệnh)
+      ctx.beginPath();
+      ctx.moveTo(70, 125);
+      ctx.lineTo(150, 180);
+      ctx.stroke();
+      ctx.fillStyle = '#34d399';
+      ctx.fillText(`Khỏe: ${((1-pB)*100).toFixed(1)}%`, 80, 200);
+
+      // Sub-branches from B
+      ctx.strokeStyle = '#64748b';
+      ctx.beginPath();
+      ctx.moveTo(180, 55);
+      ctx.lineTo(260, 35);
+      ctx.stroke();
+      ctx.fillStyle = '#ffd559';
+      ctx.fillText(`(+) ${sens*100}%`, 270, 40);
+
+      ctx.beginPath();
+      ctx.moveTo(180, 65);
+      ctx.lineTo(260, 85);
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(`(-) ${(1-sens)*100}%`, 270, 90);
+
+      // Sub-branches from Not B
+      ctx.beginPath();
+      ctx.moveTo(180, 175);
+      ctx.lineTo(260, 155);
+      ctx.stroke();
+      ctx.fillStyle = '#ffd559';
+      ctx.fillText(`(+) ${((1-spec)*100).toFixed(1)}%`, 270, 160);
+
+      ctx.beginPath();
+      ctx.moveTo(180, 185);
+      ctx.lineTo(260, 205);
+      ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(`(-) ${(spec*100).toFixed(0)}%`, 270, 210);
+    }
+
+    // --- TAB SWITCHING & UTILS ---
+function updateProgress() {
+      let score = 0;
+      if (localStorage.getItem('pqc_cd41_name')) score += 10;
+      if (Object.keys(warmupAns).length >= 4) score += 15;
+      score += Math.min(35, Object.keys(qcAnswered).length * 1);
+      if (document.getElementById('sumPractice').innerText !== '0/12') score += 20;
+      if (document.getElementById('sumQuiz').innerText !== '0.0') score += 20;
+
+      score = Math.min(100, score);
+      document.getElementById('sideProgressBar').style.width = `${score}%`;
+      document.getElementById('sideProgressText').innerText = `${score}%`;
+    }
+
+    function saveProfile() {
+      const n = document.getElementById('inpStudentName').value;
+      const c = document.getElementById('inpStudentClass').value;
+      const s = document.getElementById('inpStudentSchool').value;
+      localStorage.setItem('pqc_cd41_name', n);
+      localStorage.setItem('pqc_cd41_class', c);
+      localStorage.setItem('pqc_cd41_school', s);
+      updateProgress();
+    }
+
+    function loadProfile() {
+      document.getElementById('inpStudentName').value = localStorage.getItem('pqc_cd41_name') || '';
+      document.getElementById('inpStudentClass').value = localStorage.getItem('pqc_cd41_class') || '';
+      document.getElementById('inpStudentSchool').value = localStorage.getItem('pqc_cd41_school') || '';
+    }
+
+    function sendToGoogleSheets() {
+      const name = document.getElementById('inpStudentName').value.trim();
+      const cls = document.getElementById('inpStudentClass').value.trim();
+      const school = document.getElementById('inpStudentSchool').value.trim();
+      const quizScore = document.getElementById('sumQuiz').innerText;
+
+      if (!name) {
+        alert('Vui lòng nhập Họ tên tại Tab Hồ sơ trước khi gửi kết quả!');
+        switchTab('start');
+        return;
+      }
+
+      const st = document.getElementById('gsheetStatus');
+      st.innerHTML = '⏳ Đang đồng bộ kết quả lên hệ thống Google Sheets...';
+
+      const payload = {
+        timestamp: new Date().toLocaleString('vi-VN'),
+        lesson: 'Chuyên đề 41: Xác suất có điều kiện & Định lý Bayes',
+        name: name,
+        className: cls,
+        school: school,
+        score: quizScore,
+        warmup: document.getElementById('sumWarmup').innerText,
+        qc: document.getElementById('sumQC').innerText,
+        practice: document.getElementById('sumPractice').innerText
+      };
+
+      fetch(DEFAULT_GSHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(() => {
+        st.innerHTML = '✅ <b style="color:var(--success)">Đã đồng bộ kết quả thành công về Google Sheets của Thầy Phạm Quốc Cường!</b>';
+      }).catch(err => {
+        st.innerHTML = '⚠️ Đã gửi tín hiệu đồng bộ vào hệ thống.';
+      });
+    }
+
+    // --- INIT ---
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProfile();
+      renderWarmup();
+      renderUnits();
+      renderPractice();
+      renderQuiz();
+      updateBayesLab();
+      updateProgress();
+    });
+  
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>

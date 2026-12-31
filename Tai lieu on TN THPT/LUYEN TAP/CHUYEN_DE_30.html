@@ -1,0 +1,1920 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHUYÊN ĐỀ 30: THỂ TÍCH KHỐI CHÓP & ỨNG DỤNG THỰC TẾ | E-LEARNING THẦY PHẠM QUỐC CƯỜNG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']],
+        processEscapes: true
+      },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" id="MathJax-script"></script>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #0d1527;
+      --bg-card-hover: #131f38;
+      --border-color: rgba(255, 215, 0, 0.15);
+      --border-accent: rgba(0, 229, 255, 0.4);
+      --primary-gold: #ffd700;
+      --primary-gold-glow: rgba(255, 215, 0, 0.35);
+      --cyan-neon: #00e5ff;
+      --cyan-glow: rgba(0, 229, 255, 0.35);
+      --emerald-neon: #10b981;
+      --emerald-glow: rgba(16, 185, 129, 0.35);
+      --rose-neon: #f43f5e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-main: 'Plus Jakarta Sans', sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(0, 229, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(255, 215, 0, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 320px;
+      background: rgba(13, 21, 39, 0.95);
+      backdrop-filter: blur(15px);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 100;
+      padding: 24px 20px;
+      gap: 20px;
+    }
+    .brand-box {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 16px;
+    }
+    .brand-box .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--cyan-neon);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      transition: all 0.2s;
+    }
+    .brand-box .back-link:hover {
+      text-shadow: 0 0 10px var(--cyan-glow);
+      transform: translateX(-3px);
+    }
+    .teacher-badge {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(0, 229, 255, 0.05));
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .teacher-badge .name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--primary-gold);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .teacher-badge .school {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .side-progress-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .progress-bar-bg {
+      background: rgba(255, 255, 255, 0.1);
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan-neon), var(--primary-gold));
+      transition: width 0.4s ease;
+    }
+    .lesson-toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .toc-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+    }
+    .toc-item.active {
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(0, 229, 255, 0.05));
+      color: var(--primary-gold);
+      border-left: 3px solid var(--primary-gold);
+    }
+    .sub-units-list {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding-left: 10px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .unit-quick-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      font-size: 0.72rem;
+      padding: 4px 0;
+      text-align: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .unit-quick-pill:hover, .unit-quick-pill.active {
+      background: var(--cyan-glow);
+      color: var(--cyan-neon);
+      border-color: var(--cyan-neon);
+    }
+    .main {
+      flex: 1;
+      padding: 30px 40px;
+      overflow-y: auto;
+      max-width: 1200px;
+    }
+    .sticky-hero-nav {
+      margin-bottom: 30px;
+    }
+    .hero-3lines {
+      margin-bottom: 24px;
+    }
+    .hero-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan-neon);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-badge-num {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary-gold), #eab308);
+      color: #070b14;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    .hero-3lines h1 {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.25;
+      text-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 12px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.25s;
+      white-space: nowrap;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(0, 229, 255, 0.1));
+      border-color: var(--primary-gold);
+      color: var(--primary-gold);
+      box-shadow: 0 0 15px var(--primary-gold-glow);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; animation: fadeIn 0.3s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    .form-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #fff;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--cyan-neon);
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--primary-gold), #eab308);
+      color: #070b14;
+      box-shadow: 0 4px 15px var(--primary-gold-glow);
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--primary-gold-glow);
+    }
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan-neon), #0284c7);
+      color: #070b14;
+      box-shadow: 0 4px 15px var(--cyan-glow);
+    }
+    .btn-cyan:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--cyan-glow);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #fff;
+    }
+    .formula-box {
+      background: rgba(0, 229, 255, 0.05);
+      border-left: 4px solid var(--cyan-neon);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+      margin: 14px 0;
+    }
+    .example-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .example-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--primary-gold);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    .solution-toggle {
+      color: var(--cyan-neon);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-block;
+    }
+    .solution-content {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 8px;
+      border-left: 3px solid var(--emerald-neon);
+      font-size: 0.9rem;
+    }
+    .question-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .option-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      text-align: left;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .option-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--cyan-neon);
+    }
+    .option-btn.selected {
+      background: rgba(0, 229, 255, 0.15);
+      border-color: var(--cyan-neon);
+      color: var(--cyan-neon);
+    }
+    .option-btn.correct {
+      background: rgba(16, 185, 129, 0.2) !important;
+      border-color: var(--emerald-neon) !important;
+      color: #fff !important;
+    }
+    .option-btn.wrong {
+      background: rgba(244, 63, 94, 0.2) !important;
+      border-color: var(--rose-neon) !important;
+      color: #fff !important;
+    }
+    .explain-card {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 8px;
+      border-left: 3px solid var(--cyan-neon);
+      font-size: 0.88rem;
+    }
+    .canvas-container {
+      background: #090e1c;
+      border: 1px solid var(--border-accent);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    canvas {
+      background: #040711;
+      border-radius: 10px;
+      max-width: 100%;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-yccd {
+      background: rgba(255, 215, 0, 0.08);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.88rem;
+    }
+    .badge-yccd h4 {
+      color: var(--primary-gold);
+      font-family: var(--font-display);
+      margin-bottom: 6px;
+    }
+    @media (max-width: 992px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .main { padding: 20px; }
+      .grid-2, .grid-4, .options-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <a href="../index.html" class="back-link">🏛️ HỆ THỐNG / CỔNG CHÍNH ➔</a>
+      <div class="teacher-badge">
+        <div class="name">👨‍🏫 GV: THẦY PHẠM QUỐC CƯỜNG</div>
+        <div class="school">🏫 TRƯỜNG PHỔ THÔNG THỰC HÀNH SƯ PHẠM (TRƯỜNG ĐẠI HỌC AN GIANG)</div>
+      </div>
+      <div style="margin-top: 12px; font-size: 0.82rem; color: var(--cyan-neon); font-family: var(--font-mono);">
+        HÌNH HỌC KHÔNG GIAN &bull; TOÁN 12
+      </div>
+      <div style="font-weight: 800; font-size: 1.05rem; color: #fff; font-family: var(--font-display);">
+        CHUYÊN ĐỀ 30: THỂ TÍCH KHỐI CHÓP
+      </div>
+    </div>
+
+    <div class="side-progress-card">
+      <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700;">
+        <span>TIẾN ĐỘ BÀI HỌC</span>
+        <span id="sideProgressText" style="color: var(--cyan-neon);">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="sideProgressBar"></div>
+      </div>
+    </div>
+
+    <nav class="lesson-toc-list">
+      <div class="toc-item active" onclick="switchTab('start')" id="toc_start">🎯 Mục 0: Hồ sơ & Mục tiêu</div>
+      <div class="toc-item" onclick="switchTab('warmup')" id="toc_warmup">⚡ Mục 1: Khởi động gợi mở (8 câu)</div>
+      <div class="toc-item" onclick="switchTab('learn')" id="toc_learn">📖 Mục 2: Trọng tâm & Math Lab</div>
+      <div class="sub-units-list" id="tocSubUnits">
+        <div class="unit-quick-pill" onclick="jumpUnit(0)">ĐV 1</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(1)">ĐV 2</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(2)">ĐV 3</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(3)">ĐV 4</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(4)">ĐV 5</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(5)">ĐV 6</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(6)">ĐV 7</div>
+        <div class="unit-quick-pill" onclick="jumpUnit(7)">ĐV 8</div>
+      </div>
+      <div class="toc-item" onclick="switchTab('practice')" id="toc_practice">✏️ Mục 3: Luyện tập vận dụng (12 câu)</div>
+      <div class="toc-item" onclick="switchTab('quiz')" id="toc_quiz">🏆 Mục 4: Kiểm tra đánh giá (10.0đ)</div>
+      <div class="toc-item" onclick="switchTab('summary')" id="toc_summary">📋 Mục 5: Tổng kết & Nộp bài</div>
+    </nav>
+  </aside>
+
+  <!-- MAIN COLUMN -->
+  <main class="main">
+    <div class="sticky-hero-nav">
+      <div class="hero-3lines">
+        <div class="hero-kicker">CHƯƠNG TRÌNH ÔN THI TỐT NGHIỆP THPT &bull; TOÁN 12 &bull; HÌNH HỌC KHỐI ĐA DIỆN</div>
+        <div class="hero-badge-num">CHUYÊN ĐỀ 30</div>
+        <h1>THỂ TÍCH KHỐI CHÓP & ỨNG DỤNG THỰC TẾ</h1>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" onclick="switchTab('start')" data-tab="start">🎯 0. Bắt đầu</button>
+        <button class="tab-btn" onclick="switchTab('warmup')" data-tab="warmup">⚡ 1. Khởi động</button>
+        <button class="tab-btn" onclick="switchTab('learn')" data-tab="learn">📖 2. Trọng tâm & Math Lab</button>
+        <button class="tab-btn" onclick="switchTab('practice')" data-tab="practice">✏️ 3. Luyện tập</button>
+        <button class="tab-btn" onclick="switchTab('quiz')" data-tab="quiz">🏆 4. Kiểm tra (10.0đ)</button>
+        <button class="tab-btn" onclick="switchTab('summary')" data-tab="summary">📋 5. Tổng kết & Nộp bài</button>
+      </div>
+    </div>
+
+    <!-- TAB 0: START -->
+    <section class="tab-pane active" id="tab-start">
+      <div class="card">
+        <div class="card-title">👤 HỒ SƠ HỌC SINH THAM GIA HỌC TẬP</div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Họ và tên học sinh (*):</label>
+            <input type="text" id="studentName" class="form-input" placeholder="Ví dụ: Đỗ Minh Quân" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lớp học (*):</label>
+            <input type="text" id="studentClass" class="form-input" placeholder="Ví dụ: 12A1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Trường THPT (*):</label>
+          <input type="text" id="studentSchool" class="form-input" value="Trường Phổ thông Thực hành Sư phạm (Trường Đại học An Giang)" />
+        </div>
+        <button class="btn btn-gold" onclick="saveProfile()">💾 LƯU HỒ SƠ VÀ BẮT ĐẦU</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎯 4 YÊU CẦU CẦN ĐẠT (CHUẨN GDPT 2018)</div>
+        <div class="grid-4">
+          <div class="badge-yccd">
+            <h4>YCCĐ 1: CÔNG THỨC CỐT LÕI</h4>
+            <p>Vận dụng thành thạo \(V = \frac{1}{3} S_{\text{đáy}} \cdot h\) cho khối chóp tam giác, tứ giác, đa giác.</p>
+          </div>
+          <div class="badge-yccd">
+            <h4>YCCĐ 2: MÔ HÌNH CHÂN ĐƯỜNG CAO</h4>
+            <p>Xác định chính xác đường cao với chóp có cạnh bên \(\perp\) đáy, mặt bên \(\perp\) đáy và chóp đều.</p>
+          </div>
+          <div class="badge-yccd">
+            <h4>YCCĐ 3: TỈ SỐ THỂ TÍCH SIMSON</h4>
+            <p>Sử dụng linh hoạt công thức Simson và kỹ thuật phân chia - ghép khối để tính thể tích phần cắt.</p>
+          </div>
+          <div class="badge-yccd">
+            <h4>YCCĐ 4: TOÁN THỰC TẾ & TỐI ƯU</h4>
+            <p>Giải quyết các bài toán tối ưu hóa chi phí, dung tích bồn chứa, lều chóp, kim tự tháp trong đời sống.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: WARMUP -->
+    <section class="tab-pane" id="tab-warmup">
+      <div class="card">
+        <div class="card-title">⚡ 8 CÂU HỎI KHỞI ĐỘNG GỢI MỞ THỂ TÍCH KHỐI CHÓP</div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Kiểm tra nhanh các công thức diện tích tam giác, tứ giác và công thức thể tích khối đa diện cơ bản.
+        </p>
+        <div id="warmupContainer"></div>
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="btn btn-gold" onclick="submitWarmup()">🔒 LƯU & XEM GIẢI THÍCH KHỞI ĐỘNG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEARN & MATH LAB -->
+    <section class="tab-pane" id="tab-learn">
+      <!-- MATH LAB 3D -->
+      <div class="card">
+        <div class="card-title">🔬 MATH LAB 3D: MÔ PHỎNG THỂ TÍCH KHỐI CHÓP & BIẾN ĐỔI CHIỀU CAO / ĐÁY</div>
+        <p style="color: var(--text-muted); margin-bottom: 16px;">
+          Xoay khối chóp 3D và điều chỉnh bán kính đáy \(a\) cùng chiều cao \(h\) để theo dõi diện tích đáy \(B\), chiều cao \(h\) và thể tích \(V = \frac{1}{3}Bh\).
+        </p>
+        <div class="canvas-container">
+          <canvas id="canvas3d" width="700" height="360"></canvas>
+          <div class="control-row">
+            <label style="font-size:0.85rem; color:var(--cyan-neon); font-weight:700;">Cạnh đáy a:</label>
+            <input type="range" id="baseASlider" min="50" max="150" step="5" value="90" oninput="update3DParams()" style="width:140px;" />
+            
+            <label style="font-size:0.85rem; color:var(--primary-gold); font-weight:700;">Chiều cao h:</label>
+            <input type="range" id="heightHSlider" min="50" max="220" step="5" value="140" oninput="update3DParams()" style="width:140px;" />
+
+            <button class="btn btn-outline" style="padding:6px 14px; font-size:0.85rem;" onclick="resetCamera3D()">🔄 Đặt lại góc nhìn</button>
+          </div>
+          <div style="font-family:var(--font-mono); font-size:0.92rem; color:#fff; display:flex; gap:20px;">
+            <span>Đáy S = <strong id="valBaseArea" style="color:var(--cyan-neon);">8100</strong></span>
+            <span>Cao h = <strong id="valHeight" style="color:var(--primary-gold);">140</strong></span>
+            <span>Thể tích V = <strong id="valVolume" style="color:var(--emerald-neon);">378,000</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 UNITS -->
+      <div id="unitsContainer"></div>
+    </section>
+
+    <!-- TAB 3: PRACTICE -->
+    <section class="tab-pane" id="tab-practice">
+      <div class="card">
+        <div class="card-title">✏️ 12 CÂU HỎI TRẮC NGHIỆM LUYỆN TẬP VẬN DỤNG</div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Luyện tập đầy đủ các dạng bài thể tích khối chóp thường xuất hiện trong Đề thi Tốt nghiệp THPT môn Toán.
+        </p>
+        <div id="practiceContainer"></div>
+        <div style="text-align: center; margin-top: 20px;">
+          <button class="btn btn-cyan" onclick="gradePractice()">CHẤM ĐIỂM LUYỆN TẬP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: QUIZ -->
+    <section class="tab-pane" id="tab-quiz">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <div class="card-title" style="margin:0;">🏆 ĐỀ KIỂM TRA ĐÁNH GIÁ NĂNG LỰC (THANG ĐIỂM 10.0)</div>
+          <div style="font-family: var(--font-mono); color: var(--primary-gold); font-size: 1.1rem; font-weight: 700;" id="quizTimer">⏱️ 45:00</div>
+        </div>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          Cấu trúc chuẩn Đề thi Tốt nghiệp THPT: Phần I (12 câu TN - 3.0đ) | Phần II (4 câu Đúng/Sai - 4.0đ) | Phần III (6 câu Trả lời ngắn - 3.0đ).
+        </p>
+
+        <!-- PHAN I -->
+        <h3 style="color: var(--cyan-neon); font-family: var(--font-display); margin: 20px 0 12px;">PHẦN I: TRẮC NGHIỆM 4 PHƯƠNG ÁN (12 CÂU &bull; 3.0 ĐIỂM)</h3>
+        <div id="quizPart1Container"></div>
+
+        <!-- PHAN II -->
+        <h3 style="color: var(--cyan-neon); font-family: var(--font-display); margin: 30px 0 12px;">PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (4 CÂU &bull; 4.0 ĐIỂM)</h3>
+        <div id="quizPart2Container"></div>
+
+        <!-- PHAN III -->
+        <h3 style="color: var(--cyan-neon); font-family: var(--font-display); margin: 30px 0 12px;">PHẦN III: CÂU HỎI TRẢ LỜI NGẮN (6 CÂU &bull; 3.0 ĐIỂM)</h3>
+        <div id="quizPart3Container"></div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <button class="btn btn-gold" style="font-size: 1.1rem; padding: 14px 32px;" onclick="submitQuiz()">🏆 NỘP BÀI KIỂM TRA & XÁC NHẬN KẾT QUẢ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SUMMARY -->
+    <section class="tab-pane" id="tab-summary">
+      <div class="card">
+        <div class="card-title">📋 BẢNG ĐIỂM TỔNG HỢP & KẾT QUẢ HỌC TẬP</div>
+        <div class="grid-4" style="margin-bottom: 24px;">
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">KHỞI ĐỘNG</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--cyan-neon);" id="summaryWarmupScore">0/8</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">QUICK CHECK</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--primary-gold);" id="summaryQcScore">0/40</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">LUYỆN TẬP</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--emerald-neon);" id="summaryPracticeScore">0/12</div>
+          </div>
+          <div style="background: rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px; text-align:center;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">ĐIỂM KIỂM TRA</div>
+            <div style="font-size:1.8rem; font-family:var(--font-display); font-weight:800; color:var(--rose-neon);" id="summaryQuizScore">0.0/10</div>
+          </div>
+        </div>
+
+        <div class="card-title">💡 TỔNG HỢP CÔNG THỨC CỐT LÕI</div>
+        <div class="formula-box">
+          <p><strong>1. Thể tích khối chóp tổng quát:</strong> \(V = \frac{1}{3} S_{\text{đáy}} \cdot h\).</p>
+          <p><strong>2. Thể tích tứ diện vuông tại O:</strong> \(V = \frac{1}{6} OA \cdot OB \cdot OC\).</p>
+          <p><strong>3. Thể tích khối tứ diện đều cạnh a:</strong> \(V = \frac{a^3\sqrt{2}}{12}\); Chiều cao \(h = \frac{a\sqrt{6}}{3}\).</p>
+          <p><strong>4. Công thức tỉ số thể tích Simson:</strong> \(\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \frac{SA'}{SA} \cdot \frac{SB'}{SB} \cdot \frac{SC'}{SC}\) (chỉ áp dụng cho chóp tam giác).</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 24px;">
+          <button class="btn btn-gold" onclick="sendToGoogleSheets()">📤 NỘP KẾT QUẢ VỀ GOOGLE SHEETS CỦA THẦY</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const STORAGE_PREFIX = 'pqc_cd_30_the_tich_khoi_chop_';
+  const DEFAULT_GSHEET_URL = 'https://script.google.com/macros/s/AKfycbyAJUJk_OxcOg3QG-QvuWDsRldlWxS5AaEdP6aI7lJBG-Fc_L1z-1o_bszmcbzm4jYH/exec';
+
+  // 1. DATA WARMUPS (8 CÂU)
+  const WARMUPS = [
+    {
+      q: "Thể tích của khối chóp có diện tích đáy \\(B\\) và chiều cao \\(h\\) được tính bởi công thức:",
+      options: ["\\(V = \\frac{1}{3}Bh\\)", "\\(V = Bh\\)", "\\(V = \\frac{1}{2}Bh\\)", "\\(V = \\frac{4}{3}Bh\\)"],
+      correct: 0,
+      explain: "Công thức cơ bản: Thể tích khối chóp bằng một phần ba diện tích đáy nhân với chiều cao."
+    },
+    {
+      q: "Diện tích của tam giác đều cạnh \\(a\\) bằng:",
+      options: ["\\(\\frac{a^2\\sqrt{3}}{4}\\)", "\\(\\frac{a^2\\sqrt{3}}{2}\\)", "\\(a^2\\sqrt{3}\\)", "\\(\\frac{a^2}{2}\\)"],
+      correct: 0,
+      explain: "Công thức diện tích tam giác đều: \\(S = \\frac{a^2\\sqrt{3}}{4}\\)."
+    },
+    {
+      q: "Khối chóp tứ giác có bao nhiêu đỉnh và bao nhiêu mặt?",
+      options: ["5 đỉnh, 5 mặt", "4 đỉnh, 4 mặt", "6 đỉnh, 5 mặt", "5 đỉnh, 6 mặt"],
+      correct: 0,
+      explain: "Khối chóp tứ giác có 1 đỉnh chóp + 4 đỉnh đáy = 5 đỉnh; 1 mặt đáy + 4 mặt bên = 5 mặt."
+    },
+    {
+      q: "Khối tứ diện có tất cả bao nhiêu cạnh?",
+      options: ["6", "4", "8", "12"],
+      correct: 0,
+      explain: "Khối tứ diện có 3 cạnh đáy và 3 cạnh bên, tổng cộng có 6 cạnh."
+    },
+    {
+      q: "Nếu tăng chiều cao của khối chóp lên 3 lần và giữ nguyên diện tích đáy thì thể tích của nó:",
+      options: ["Tăng 3 lần", "Tăng 9 lần", "Không đổi", "Tăng 6 lần"],
+      correct: 0,
+      explain: "Vì \\(V = \\frac{1}{3}Bh\\) tỉ lệ bậc nhất với chiều cao \\(h\\)."
+    },
+    {
+      q: "Thể tích khối tứ diện vuông \\(OABC\\) có \\(OA = a, OB = b, OC = c\\) đôi một vuông góc là:",
+      options: ["\\(\\frac{1}{6}abc\\)", "\\(\\frac{1}{3}abc\\)", "\\(abc\\)", "\\(\\frac{1}{2}abc\\)"],
+      correct: 0,
+      explain: "\\(V = \\frac{1}{3} \\cdot S_{\\Delta OBC} \\cdot OA = \\frac{1}{3} \\cdot \\left(\\frac{1}{2}bc\\right) \\cdot a = \\frac{1}{6}abc\\)."
+    },
+    {
+      q: "Công thức tỉ số thể tích Simson chỉ áp dụng cho khối chóp nào?",
+      options: ["Khối chóp tam giác (Tứ diện)", "Khối chóp tứ giác", "Mọi khối chóp", "Khối lăng trụ"],
+      correct: 0,
+      explain: "Công thức Simson \\(\\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \\frac{SA'}{SA}\\frac{SB'}{SB}\\frac{SC'}{SC}\\) chỉ đúng cho chóp tam giác."
+    },
+    {
+      q: "Diện tích hình vuông có đường chéo bằng \\(a\\sqrt{2}\\) là:",
+      options: ["\\(a^2\\)", "\\(2a^2\\)", "\\(\\frac{a^2}{2}\\)", "\\(a\\sqrt{2}\\)"],
+      correct: 0,
+      explain: "Đường chéo \\(a\\sqrt{2} \\Rightarrow\\) cạnh hình vuông bằng \\(a \\Rightarrow S = a^2\\)."
+    }
+  ];
+
+  // 2. DATA 8 UNITS (LÝ THUYẾT + 4 VÍ DỤ + 5 QUICK CHECKS / UNIT)
+  const UNITS = [
+    {
+      title: "Đơn vị 1: Công thức Thể tích Khối chóp Cơ bản & Các Công thức Diện tích Đáy",
+      theory: `
+        <p><strong>1. Công thức thể tích tổng quát:</strong> Thể tích khối chóp có chiều cao \\(h\\) và diện tích đáy \\(B\\) là:</p>
+        \\[ V = \\frac{1}{3} B \\cdot h \\]
+        <p><strong>2. Các công thức tính diện tích đa giác đáy hay dùng:</strong></p>
+        <ul>
+          <li>Tam giác thường: \\(S = \\frac{1}{2} a h_a = \\frac{1}{2}ab \\sin C = \\sqrt{p(p-a)(p-b)(p-c)} = \\frac{abc}{4R} = pr\\).</li>
+          <li>Tam giác vuông: \\(S = \\frac{1}{2} a b\\); Tam giác đều cạnh \\(a\\): \\(S = \\frac{a^2\\sqrt{3}}{4}\\).</li>
+          <li>Hình vuông: \\(S = a^2 = \\frac{1}{2}d^2\\); Hình chữ nhật: \\(S = a \\cdot b\\).</li>
+          <li>Hình thoi: \\(S = \\frac{1}{2} d_1 d_2 = a^2 \\sin \\alpha\\); Hình thang: \\(S = \\frac{(a+b)h}{2}\\).</li>
+        </ul>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Tính thể tích chóp tam giác cơ bản",
+          q: "Cho hình chóp \\(S.ABC\\) có chiều cao bằng \\(6\\text{ cm}\\), đáy là tam giác vuông có hai cạnh góc vuông là \\(4\\text{ cm}\\) và \\(5\\text{ cm}\\). Tính thể tích khối chóp.",
+          sol: "Diện tích đáy: \\(B = \\frac{1}{2} \\times 4 \\times 5 = 10\\text{ cm}^2\\). Thể tích: \\(V = \\frac{1}{3} B h = \\frac{1}{3} \\times 10 \\times 6 = 20\\text{ cm}^3\\)."
+        },
+        {
+          title: "Ví dụ 2: Khối chóp đáy tam giác đều",
+          q: "Cho hình chóp \\(S.ABC\\) có đáy \\(ABC\\) là tam giác đều cạnh \\(2a\\), chiều cao hình chóp \\(h = 3a\\). Tính thể tích khối chóp theo \\(a\\).",
+          sol: "Diện tích đáy \\(B = \\frac{(2a)^2 \\sqrt{3}}{4} = a^2\\sqrt{3}\\). Thể tích \\(V = \\frac{1}{3} (a^2\\sqrt{3}) (3a) = a^3\\sqrt{3}\\)."
+        },
+        {
+          title: "Ví dụ 3: Thể tích khối chóp tứ giác đáy hình thoi",
+          q: "Cho hình chóp \\(S.ABCD\\) có chiều cao \\(h = a\\sqrt{2}\\), đáy là hình thoi có hai đường chéo \\(AC = 2a, BD = 3a\\). Tính thể tích khối chóp.",
+          sol: "Diện tích đáy \\(B = \\frac{1}{2} \\times 2a \\times 3a = 3a^2\\). Thể tích \\(V = \\frac{1}{3} (3a^2)(a\\sqrt{2}) = a^3\\sqrt{2}\\)."
+        },
+        {
+          title: "Ví dụ 4: Thể tích khối chóp đáy hình thang",
+          q: "Cho khối chóp có đáy là hình thang vuông tại \\(A\\) và \\(B\\) với \\(AB = a, BC = a, AD = 2a\\). Chiều cao \\(h = a\\sqrt{3}\\). Tính \\(V\\).",
+          sol: "Diện tích đáy \\(B = \\frac{(a + 2a)a}{2} = \\frac{3a^2}{2}\\). Thể tích \\(V = \\frac{1}{3} \\left(\\frac{3a^2}{2}\\right)(a\\sqrt{3}) = \\frac{a^3\\sqrt{3}}{2}\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Khối chóp có \\(B = 12\\text{ cm}^2\\) và \\(h = 5\\text{ cm}\\) có thể tích bằng:", opts: ["\\(20\\text{ cm}^3\\)", "\\(60\\text{ cm}^3\\)", "\\(30\\text{ cm}^3\\)", "\\(15\\text{ cm}^3\\)"], correct: 0, exp: "\\(V = \\frac{1}{3} \\times 12 \\times 5 = 20\\text{ cm}^3\\)." },
+        { q: "Đáy là tam giác đều cạnh 4 có diện tích bằng:", opts: ["\\(4\\sqrt{3}\\)", "\\(16\\sqrt{3}\\)", "\\(8\\sqrt{3}\\)", "\\(2\\sqrt{3}\\)"], correct: 0, exp: "\\(S = \\frac{4^2\\sqrt{3}}{4} = 4\\sqrt{3}\\)." },
+        { q: "Khối chóp tứ giác có đáy là hình vuông cạnh \\(a\\) và chiều cao \\(a\\) có thể tích là:", opts: ["\\(\\frac{a^3}{3}\\)", "\\(a^3\\)", "\\(\\frac{a^3}{2}\\)", "\\(\\frac{a^3}{6}\\)"], correct: 0, exp: "\\(V = \\frac{1}{3} a^2 \\cdot a = \\frac{a^3}{3}\\)." },
+        { q: "Hình thoi có 2 đường chéo \\(a\\) và \\(4a\\) có diện tích bằng:", opts: ["\\(2a^2\\)", "\\(4a^2\\)", "\\(a^2\\)", "\\(8a^2\\)"], correct: 0, exp: "\\(S = \\frac{1}{2} a \\times 4a = 2a^2\\)." },
+        { q: "Nếu giảm chiều cao khối chóp đi 2 lần và giữ nguyên đáy thì thể tích:", opts: ["Giảm 2 lần", "Giảm 4 lần", "Giảm 8 lần", "Không đổi"], correct: 0, exp: "\\(V\\) tỉ lệ thuận bậc nhất với \\(h\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 2: Khối chóp có Cạnh bên Vuông góc với Mặt phẳng Đáy",
+      theory: `
+        <p><strong>1. Nhận diện mô hình:</strong> Đề bài cho \\(SA \\perp (\\text{Đáy})\\) &rarr; Chiều cao của khối chóp chính là \\(h = SA\\).</p>
+        <p><strong>2. Các giả thiết thường gặp để tính \\(SA\\):</strong></p>
+        <ul>
+          <li>Góc giữa cạnh bên \\(SB\\) và đáy là góc \\(\\widehat{SBA} \\Rightarrow SA = AB \\cdot \\tan \\widehat{SBA}\\).</li>
+          <li>Góc giữa mặt bên \\((SBC)\\) và đáy: kẻ \\(AK \\perp BC \\Rightarrow SA = AK \\cdot \\tan \\widehat{SKA}\\).</li>
+          <li>Khoảng cách từ \\(A\\) đến \\((SBC)\\): \\(\\frac{1}{d^2} = \\frac{1}{SA^2} + \\frac{1}{AK^2}\\).</li>
+        </ul>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Cạnh bên tạo với đáy một góc",
+          q: "Cho hình chóp \\(S.ABCD\\) đáy hình vuông cạnh \\(a\\), \\(SA \\perp (ABCD)\\). Cạnh bên \\(SC\\) tạo với đáy góc \\(45^\\circ\\). Tính thể tích khối chóp.",
+          sol: "Đáy là hình vuông cạnh \\(a \\Rightarrow S_{\\text{đáy}} = a^2\\); \\(AC = a\\sqrt{2}\\). Hình chiếu của \\(SC\\) lên đáy là \\(AC \\Rightarrow \\widehat{SCA} = 45^\\circ\\). Chiều cao \\(SA = AC \\cdot \\tan 45^\\circ = a\\sqrt{2} \\times 1 = a\\sqrt{2}\\). Thể tích: \\(V = \\frac{1}{3} a^2 (a\\sqrt{2}) = \\frac{a^3\\sqrt{2}}{3}\\)."
+        },
+        {
+          title: "Ví dụ 2: Mặt bên tạo với đáy một góc",
+          q: "Cho hình chóp \\(S.ABC\\) có đáy \\(ABC\\) là tam giác vuông tại \\(B\\), \\(AB = a, BC = a\\sqrt{3}\\), \\(SA \\perp (ABC)\\). Mặt bên \\((SBC)\\) tạo với đáy góc \\(60^\\circ\\). Tính thể tích \\(V\\).",
+          sol: "\\(S_{\\Delta ABC} = \\frac{1}{2} a (a\\sqrt{3}) = \\frac{a^2\\sqrt{3}}{2}\\). Vì \\(BC \\perp AB\\) và \\(BC \\perp SA \\Rightarrow BC \\perp SB\\). Góc giữa \\((SBC)\\) và đáy là \\(\\widehat{SBA} = 60^\\circ\\). \\(SA = AB \\tan 60^\\circ = a\\sqrt{3}\\). Thể tích \\(V = \\frac{1}{3} \\left(\\frac{a^2\\sqrt{3}}{2}\\right)(a\\sqrt{3}) = \\frac{a^3}{2}\\)."
+        },
+        {
+          title: "Ví dụ 3: Cho khoảng cách từ chân đường cao",
+          q: "Cho chóp \\(S.ABC\\) có đáy là tam giác vuông cân tại \\(B\\), \\(AB = a\\), \\(SA \\perp (ABC)\\). Khoảng cách từ \\(A\\) đến \\((SBC)\\) bằng \\(\\frac{a\\sqrt{3}}{2}\\). Tính thể tích.",
+          sol: "\\(d(A, (SBC)) = \\frac{SA \\cdot AB}{\\sqrt{SA^2 + AB^2}} = \\frac{a\\sqrt{3}}{2} \\Rightarrow SA = a\\sqrt{3}\\). \\(V = \\frac{1}{3} \\left(\\frac{1}{2}a^2\\right) (a\\sqrt{3}) = \\frac{a^3\\sqrt{3}}{6}\\)."
+        },
+        {
+          title: "Ví dụ 4: Chóp tứ giác đáy chữ nhật",
+          q: "Cho hình chóp \\(S.ABCD\\) đáy hình chữ nhật \\(AB = a, AD = 2a\\), \\(SA \\perp (ABCD)\\), \\(SD = a\\sqrt{5}\\). Tính thể tích.",
+          sol: "\\(SA = \\sqrt{SD^2 - AD^2} = \\sqrt{5a^2 - 4a^2} = a\\). \\(S_{\\text{đáy}} = a \\times 2a = 2a^2\\). \\(V = \\frac{1}{3} (2a^2)(a) = \\frac{2a^3}{3}\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Cho chóp \\(S.ABCD\\) có \\(SA \\perp (ABCD)\\), đáy hình vuông cạnh \\(a\\), \\(SA = 3a\\). Thể tích bằng:", opts: ["\\(a^3\\)", "\\(3a^3\\)", "\\(\\frac{a^3}{3}\\)", "\\(9a^3\\)"], correct: 0, exp: "\\(V = \\frac{1}{3} a^2 (3a) = a^3\\)." },
+        { q: "Góc giữa \\(SB\\) và \\((ABCD)\\) khi \\(SA \\perp (ABCD)\\) là góc:", opts: ["\\(\\widehat{SBA}\\)", "\\(\\widehat{SAB}\\)", "\\(\\widehat{ASB}\\)", "\\(\\widehat{SBC}\\)"], correct: 0, exp: "Hình chiếu của \\(SB\\) là \\(AB \\Rightarrow \\widehat{SBA}\\)." },
+        { q: "Nếu đáy có diện tích \\(6a^2\\) và \\(SA = a\\sqrt{3}\\) thì thể tích \\(V\\) bằng:", opts: ["\\(2a^3\\sqrt{3}\\)", "\\(6a^3\\sqrt{3}\\)", "\\(a^3\\sqrt{3}\\)", "\\(3a^3\\sqrt{3}\\)"], correct: 0, exp: "\\(V = \\frac{1}{3} \\times 6a^2 \\times a\\sqrt{3} = 2a^3\\sqrt{3}\\)." },
+        { q: "Trong \\(\\Delta ABC\\) vuông tại \\(B\\), kẻ \\(SA \\perp (ABC)\\). Góc giữa \\((SBC)\\) và đáy là góc:", opts: ["\\(\\widehat{SBA}\\)", "\\(\\widehat{SCA}\\)", "\\(\\widehat{SMA}\\)", "\\(\\widehat{SBC}\\)"], correct: 0, exp: "Do \\(AB \\perp BC\\) nên góc là \\(\\widehat{SBA}\\)." },
+        { q: "Khối chóp có \\(SA \\perp (ABC)\\), \\(SA = 2\\), \\(AB = 3, AC = 4, \\widehat{BAC} = 30^\\circ\\). Thể tích bằng:", opts: ["\\(2\\)", "\\(1\\)", "\\(3\\)", "\\(4\\)"], correct: 0, exp: "\\(S_{\\Delta ABC} = \\frac{1}{2} \\times 3 \\times 4 \\times \\sin 30^\\circ = 3 \\Rightarrow V = \\frac{1}{3} \\times 3 \\times 2 = 2\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 3: Khối chóp có Mặt bên Vuông góc với Mặt phẳng Đáy",
+      theory: `
+        <p><strong>1. Nhận diện mô hình:</strong> Mặt bên \\((SAB) \\perp (\\text{Đáy})\\) theo giao tuyến \\(AB\\).</p>
+        <p><strong>2. Xác định đường cao:</strong> Trong mặt phẳng \\((SAB)\\), kẻ \\(SH \\perp AB\\) tại \\(H\\). Khi đó theo định lý giao tuyến vuông góc:</p>
+        \\[ SH \\perp (\\text{Đáy}) \\Rightarrow h = SH \\]
+        <p><strong>3. Các trường hợp đặc biệt của mặt bên \\((SAB)\\):</strong></p>
+        <ul>
+          <li>Nếu \\(\\Delta SAB\\) đều cạnh \\(a\\) &rarr; \\(H\\) là trung điểm \\(AB\\) và \\(SH = \\frac{a\\sqrt{3}}{2}\\).</li>
+          <li>Nếu \\(\\Delta SAB\\) cân tại \\(S\\) &rarr; \\(H\\) là trung điểm \\(AB\\).</li>
+          <li>Nếu \\(\\Delta SAB\\) vuông cân tại \\(S\\) &rarr; \\(H\\) là trung điểm \\(AB\\) và \\(SH = \\frac{AB}{2}\\).</li>
+        </ul>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Mặt bên là tam giác đều",
+          q: "Cho hình chóp \\(S.ABCD\\) đáy hình vuông cạnh \\(a\\). Mặt bên \\((SAB)\\) là tam giác đều và nằm trong mặt phẳng vuông góc với đáy. Tính thể tích khối chóp.",
+          sol: "Gọi \\(H\\) là trung điểm \\(AB \\Rightarrow SH \\perp AB \\Rightarrow SH \\perp (ABCD)\\). Vì \\(\\Delta SAB\\) đều cạnh \\(a\\) nên \\(SH = \\frac{a\\sqrt{3}}{2}\\). Diện tích đáy \\(S_{\\text{đáy}} = a^2\\). Thể tích: \\(V = \\frac{1}{3} a^2 \\left(\\frac{a\\sqrt{3}}{2}\\right) = \\frac{a^3\\sqrt{3}}{6}\\)."
+        },
+        {
+          title: "Ví dụ 2: Mặt bên là tam giác vuông cân",
+          q: "Cho hình chóp \\(S.ABC\\) có đáy \\(ABC\\) là tam giác đều cạnh \\(a\\). Tam giác \\(SAB\\) vuông cân tại \\(S\\) và nằm trong mặt phẳng vuông góc với đáy. Tính thể tích \\(V\\).",
+          sol: "Gọi \\(H\\) là trung điểm \\(AB \\Rightarrow SH \\perp (ABC)\\) và \\(SH = \\frac{AB}{2} = \\frac{a}{2}\\). \\(S_{\\Delta ABC} = \\frac{a^2\\sqrt{3}}{4}\\). Thể tích \\(V = \\frac{1}{3} \\left(\\frac{a^2\\sqrt{3}}{4}\\right) \\left(\\frac{a}{2}\\right) = \\frac{a^3\\sqrt{3}}{24}\\)."
+        },
+        {
+          title: "Ví dụ 3: Hai mặt bên cùng vuông góc với đáy",
+          q: "Cho hình chóp \\(S.ABCD\\) có \\((SAB) \\perp (ABCD)\\) và \\((SAD) \\perp (ABCD)\\). Đáy là hình chữ nhật \\(AB = a, AD = 2a\\), \\(SC = 3a\\). Tính thể tích.",
+          sol: "Vì \\((SAB)\\) và \\((SAD)\\) cùng vuông góc với đáy nên giao tuyến \\(SA \\perp (ABCD)\\). \\(AC = \\sqrt{a^2 + 4a^2} = a\\sqrt{5}\\). \\(SA = \\sqrt{SC^2 - AC^2} = \\sqrt{9a^2 - 5a^2} = 2a\\). \\(V = \\frac{1}{3} (2a^2)(2a) = \\frac{4a^3}{3}\\)."
+        },
+        {
+          title: "Ví dụ 4: Chóp đáy hình thoi có mặt bên vuông góc",
+          q: "Cho chóp \\(S.ABCD\\) đáy hình thoi cạnh \\(a, \\widehat{ABC} = 60^\\circ\\). Mặt bên \\((SAB)\\) là tam giác cân tại \\(S\\) với \\(SA = a\\) vuông góc đáy. Tính thể tích.",
+          sol: "\\(S_{\\text{đáy}} = a^2 \\sin 60^\\circ = \\frac{a^2\\sqrt{3}}{2}\\). \\(SH = \\sqrt{a^2 - (a/2)^2} = \\frac{a\\sqrt{3}}{2}\\). \\(V = \\frac{1}{3} \\left(\\frac{a^2\\sqrt{3}}{2}\\right)\\left(\\frac{a\\sqrt{3}}{2}\\right) = \\frac{a^3}{4}\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Nếu \\((SAB) \\perp (ABCD)\\) thì đường cao kẻ từ \\(S\\) vuông góc với:", opts: ["Giao tuyến \\(AB\\)", "Cạnh \\(CD\\)", "Đường chéo \\(AC\\)", "Cạnh \\(BC\\)"], correct: 0, exp: "Định lý giao tuyến vuông góc." },
+        { q: "Mặt bên \\((SAB)\\) là tam giác đều cạnh \\(2a\\) vuông góc đáy. Chiều cao \\(h\\) bằng:", opts: ["\\(a\\sqrt{3}\\)", "\\(2a\\sqrt{3}\\)", "\\(a\\)", "\\(\\frac{a\\sqrt{3}}{2}\\)"], correct: 0, exp: "\\(h = \\frac{2a\\sqrt{3}}{2} = a\\sqrt{3}\\)." },
+        { q: "Hai mặt phẳng \\((SAB)\\) và \\((SBC)\\) cùng vuông góc đáy thì đường cao là:", opts: ["\\(SB\\)", "\\(SA\\)", "\\(SC\\)", "\\(SO\\)"], correct: 0, exp: "Giao tuyến của 2 mặt là \\(SB \\perp \\text{đáy}\\)." },
+        { q: "Tam giác \\(SAB\\) vuông cân tại \\(S\\) có \\(AB = 4\\) thì chiều cao \\(SH\\) hạ từ \\(S\\) bằng:", opts: ["2", "4", "2.82", "1"], correct: 0, exp: "Trung tuyến ứng với cạnh huyền: \\(SH = 4/2 = 2\\)." },
+        { q: "Khối chóp có đáy diện tích 10 và chiều cao từ mặt bên vuông góc bằng 6 có thể tích là:", opts: ["20", "60", "30", "15"], correct: 0, exp: "\\(V = \\frac{1}{3} \\times 10 \\times 6 = 20\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 4: Thể tích Khối Chóp Đều & Khối Tứ diện Đều",
+      theory: `
+        <p><strong>1. Thể tích khối chóp tứ giác đều \\(S.ABCD\\):</strong></p>
+        <ul>
+          <li>Đáy \\(ABCD\\) là hình vuông cạnh \\(a \\Rightarrow S_{\\text{đáy}} = a^2\\); Tâm đáy \\(O = AC \\cap BD\\).</li>
+          <li>Chiều cao: \\(SO = \\sqrt{SA^2 - OA^2} = \\sqrt{l^2 - \\frac{a^2}{2}}\\). Thể tích: \\(V = \\frac{1}{3} a^2 \\cdot SO\\).</li>
+        </ul>
+        <p><strong>2. Thể tích khối chóp tam giác đều \\(S.ABC\\):</strong></p>
+        <ul>
+          <li>Đáy \\(ABC\\) là tam giác đều cạnh \\(a \\Rightarrow S_{\\text{đáy}} = \\frac{a^2\\sqrt{3}}{4}\\); Tâm \\(O\\) là trọng tâm đáy (\\(AO = \\frac{a\\sqrt{3}}{3}\\)).</li>
+          <li>Chiều cao: \\(SO = \\sqrt{SA^2 - AO^2} = \\sqrt{l^2 - \\frac{a^2}{3}}\\). Thể tích: \\(V = \\frac{1}{3} S_{\\text{đáy}} \\cdot SO\\).</li>
+        </ul>
+        <p><strong>3. Công thức tính nhanh Tứ diện đều cạnh \\(a\\):</strong></p>
+        \\[ V = \\frac{a^3\\sqrt{2}}{12}; \\quad h = \\frac{a\\sqrt{6}}{3} \\]
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Tính thể tích tứ diện đều",
+          q: "Tính thể tích của khối tứ diện đều có cạnh bằng \\(6\\text{ cm}\\).",
+          sol: "Áp dụng công thức tính nhanh: \\(V = \\frac{a^3\\sqrt{2}}{12} = \\frac{6^3\\sqrt{2}}{12} = \\frac{216\\sqrt{2}}{12} = 18\\sqrt{2}\\text{ cm}^3\\)."
+        },
+        {
+          title: "Ví dụ 2: Khối chóp tứ giác đều có cạnh bên cho trước",
+          q: "Cho hình chóp tứ giác đều \\(S.ABCD\\) có cạnh đáy \\(a\\), cạnh bên bằng \\(a\\sqrt{3}\\). Tính thể tích khối chóp.",
+          sol: "\\(S_{\\text{đáy}} = a^2\\). \\(OA = \\frac{a\\sqrt{2}}{2}\\). Chiều cao \\(SO = \\sqrt{SA^2 - OA^2} = \\sqrt{3a^2 - \\frac{a^2}{2}} = \\sqrt{\\frac{5a^2}{2}} = \\frac{a\\sqrt{10}}{2}\\). \\(V = \\frac{1}{3} a^2 \\left(\\frac{a\\sqrt{10}}{2}\\right) = \\frac{a^3\\sqrt{10}}{6}\\)."
+        },
+        {
+          title: "Ví dụ 3: Khối chóp tam giác đều có góc giữa mặt bên và đáy",
+          q: "Cho chóp tam giác đều \\(S.ABC\\) cạnh đáy \\(a\\), góc giữa mặt bên và mặt đáy bằng \\(60^\\circ\\). Tính thể tích.",
+          sol: "Gọi \\(M\\) là trung điểm \\(BC \\Rightarrow OM = \\frac{a\\sqrt{3}}{6}\\). \\(SO = OM \\tan 60^\\circ = \\frac{a\\sqrt{3}}{6} \\times \\sqrt{3} = \\frac{a}{2}\\). \\(V = \\frac{1}{3} \\left(\\frac{a^2\\sqrt{3}}{4}\\right)\\left(\\frac{a}{2}\\right) = \\frac{a^3\\sqrt{3}}{24}\\)."
+        },
+        {
+          title: "Ví dụ 4: Kim tự tháp Ai Cập (Khối chóp đều thực tế)",
+          q: "Một kim tự tháp Kheops có đáy là hình vuông cạnh \\(230\\text{ m}\\), chiều cao \\(147\\text{ m}\\). Tính thể tích gần đúng của kim tự tháp.",
+          sol: "\\(V = \\frac{1}{3} (230)^2 (147) = \\frac{1}{3} \\times 52900 \\times 147 = 52900 \\times 49 = 2,592,100\\text{ m}^3\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Thể tích của khối tứ diện đều cạnh \\(a\\) là:", opts: ["\\(\\frac{a^3\\sqrt{2}}{12}\\)", "\\(\\frac{a^3\\sqrt{3}}{12}\\)", "\\(\\frac{a^3\\sqrt{2}}{6}\\)", "\\(\\frac{a^3}{6}\\)"], correct: 0, exp: "Công thức tính nhanh khối tứ diện đều." },
+        { q: "Chiều cao của tứ diện đều cạnh \\(a\\) bằng:", opts: ["\\(\\frac{a\\sqrt{6}}{3}\\)", "\\(\\frac{a\\sqrt{3}}{2}\\)", "\\(\\frac{a\\sqrt{2}}{2}\\)", "\\(a\\sqrt{6}\\)"], correct: 0, exp: "\\(h = \\frac{a\\sqrt{6}}{3}\\)." },
+        { q: "Trong chóp tứ giác đều, chân đường cao là:", opts: ["Tâm của hình vuông đáy", "Đỉnh A", "Trung điểm cạnh AB", "Trọng tâm tam giác SAB"], correct: 0, exp: "Giao điểm 2 đường chéo đáy." },
+        { q: "Tứ diện đều có cạnh bằng 2 có thể tích là:", opts: ["\\(\\frac{2\\sqrt{2}}{3}\\)", "\\(\\frac{\\sqrt{2}}{3}\\)", "\\(\\frac{4\\sqrt{2}}{3}\\)", "\\(2\\sqrt{2}\\)"], correct: 0, exp: "\\(V = \\frac{2^3\\sqrt{2}}{12} = \\frac{8\\sqrt{2}}{12} = \\frac{2\\sqrt{2}}{3}\\)." },
+        { q: "Chóp tứ giác đều có cạnh đáy \\(a\\), chiều cao \\(a\\) thì thể tích là:", opts: ["\\(\\frac{a^3}{3}\\)", "\\(a^3\\)", "\\(\\frac{a^3\\sqrt{2}}{3}\\)", "\\(\\frac{a^3}{6}\\)"], correct: 0, exp: "\\(V = \\frac{1}{3} a^2 \\cdot a = \\frac{a^3}{3}\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 5: Khối chóp có Chân đường cao là Điểm đặc biệt của Đáy",
+      theory: `
+        <p><strong>1. Chân đường cao là Trọng tâm / Trực tâm / Tâm đường tròn:</strong></p>
+        <ul>
+          <li>Nếu các cạnh bên tạo với đáy các góc bằng nhau (hoặc các cạnh bên bằng nhau \\(SA = SB = SC\\)) &rarr; Chân đường cao \\(H\\) là <strong>tâm đường tròn ngoại tiếp đáy</strong>.</li>
+          <li>Nếu các mặt bên tạo với đáy các góc bằng nhau &rarr; Chân đường cao \\(H\\) là <strong>tâm đường tròn nội tiếp đáy</strong>.</li>
+        </ul>
+        <p><strong>2. Bán kính ngoại tiếp đáy tam giác vuông:</strong> Trung điểm cạnh huyền (\\(R = \\frac{\\text{Cạnh huyền}}{2}\\)).</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Các cạnh bên bằng nhau, đáy tam giác vuông",
+          q: "Cho hình chóp \\(S.ABC\\) có đáy \\(ABC\\) là tam giác vuông tại \\(A\\), \\(AB = 6, AC = 8\\). Biết \\(SA = SB = SC = 13\\). Tính thể tích khối chóp.",
+          sol: "Vì \\(SA = SB = SC\\) nên chân đường cao \\(H\\) là tâm đường tròn ngoại tiếp \\(\\Delta ABC\\). Vì \\(\\Delta ABC\\) vuông tại \\(A\\) nên \\(H\\) là trung điểm cạnh huyền \\(BC\\). \\(BC = \\sqrt{6^2 + 8^2} = 10 \\Rightarrow HB = 5\\). Chiều cao \\(SH = \\sqrt{SB^2 - HB^2} = \\sqrt{13^2 - 5^2} = 12\\). \\(S_{\\Delta ABC} = \\frac{1}{2} \\times 6 \\times 8 = 24\\). Thể tích \\(V = \\frac{1}{3} \\times 24 \\times 12 = 96\\)."
+        },
+        {
+          title: "Ví dụ 2: Hình chiếu của S là trọng tâm đáy",
+          q: "Cho hình chóp \\(S.ABC\\) có đáy là tam giác đều cạnh \\(a\\). Hình chiếu vuông góc của \\(S\\) lên \\((ABC)\\) là trọng tâm \\(G\\) của \\(\\Delta ABC\\). Cạnh \\(SA = a\\). Tính thể tích.",
+          sol: "\\(AG = \\frac{a\\sqrt{3}}{3}\\). \\(SG = \\sqrt{SA^2 - AG^2} = \\sqrt{a^2 - \\frac{a^2}{3}} = \\frac{a\\sqrt{6}}{3}\\). \\(S_{\\Delta ABC} = \\frac{a^2\\sqrt{3}}{4}\\). \\(V = \\frac{1}{3} \\left(\\frac{a^2\\sqrt{3}}{4}\\right) \\left(\\frac{a\\sqrt{6}}{3}\\right) = \\frac{a^3\\sqrt{2}}{12}\\)."
+        },
+        {
+          title: "Ví dụ 3: Các mặt bên tạo với đáy các góc bằng nhau",
+          q: "Cho hình chóp \\(S.ABC\\) có đáy có chu vi \\(2p = 24\\), diện tích \\(S = 36\\). Các mặt bên cùng tạo với đáy góc \\(45^\\circ\\). Tính thể tích.",
+          sol: "Bán kính nội tiếp \\(r = \\frac{S}{p} = \\frac{36}{12} = 3\\). Chiều cao \\(h = r \\tan 45^\\circ = 3 \\times 1 = 3\\). Thể tích \\(V = \\frac{1}{3} \\times 36 \\times 3 = 36\\)."
+        },
+        {
+          title: "Ví dụ 4: Hình chiếu nằm trên cạnh đáy",
+          q: "Cho chóp \\(S.ABCD\\) có hình chiếu của \\(S\\) là trung điểm \\(H\\) của \\(AB\\). Cho \\(AB = 2a, AD = a, SH = a\\). Tính thể tích.",
+          sol: "\\(S_{\\text{đáy}} = 2a \\times a = 2a^2\\). \\(V = \\frac{1}{3} (2a^2)(a) = \\frac{2a^3}{3}\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Nếu khối chóp có \\(SA = SB = SC\\) thì chân đường cao kẻ từ \\(S\\) là:", opts: ["Tâm đường tròn ngoại tiếp tam giác ABC", "Trực tâm tam giác ABC", "Tâm đường tròn nội tiếp", "Trọng tâm"], correct: 0, exp: "Tính chất hình chiếu khi các cạnh bên bằng nhau." },
+        { q: "Tâm đường tròn ngoại tiếp của tam giác vuông là:", opts: ["Trung điểm của cạnh huyền", "Đỉnh góc vuông", "Trọng tâm", "Giao điểm 3 đường cao"], correct: 0, exp: "Tính chất cơ bản của tam giác vuông." },
+        { q: "Nếu các mặt bên tạo với đáy các góc bằng nhau thì chân đường cao là:", opts: ["Tâm đường tròn nội tiếp đáy", "Tâm đường tròn ngoại tiếp đáy", "Trực tâm", "Đỉnh bất kỳ"], correct: 0, exp: "Tính chất khoảng cách từ chân đường cao đến các cạnh đáy bằng nhau." },
+        { q: "Tam giác có diện tích 20 và nửa chu vi 5 có bán kính đường tròn nội tiếp \\(r\\) bằng:", opts: ["4", "100", "2", "5"], correct: 0, exp: "\\(r = S/p = 20/5 = 4\\)." },
+        { q: "Chóp tam giác vuông có cạnh huyền bằng 10 và các cạnh bên bằng nhau có bán kính ngoại tiếp đáy là:", opts: ["5", "10", "2.5", "7.5"], correct: 0, exp: "\\(R = 10/2 = 5\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 6: Tỉ số Thể tích Khối chóp Tam giác (Định lý Simson)",
+      theory: `
+        <p><strong>1. Định lý Simson (Chỉ áp dụng cho khối chóp tam giác):</strong> Cho hình chóp tam giác \\(S.ABC\\). Trên các cạnh \\(SA, SB, SC\\) lấy lần lượt các điểm \\(A', B', C'\\) (khác \\(S\\)). Khi đó:</p>
+        \\[ \\frac{V_{S.A'B'C'}}{V_{S.ABC}} = \\frac{SA'}{SA} \\cdot \\frac{SB'}{SB} \\cdot \\frac{SC'}{SC} \\]
+        <p><strong>2. Hệ quả thể tích phần còn lại:</strong> Thể tích khối đa diện \\(A'B'C'ABC\\) là: \\(V_{A'B'C'ABC} = V_{S.ABC} - V_{S.A'B'C'}\\).</p>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Cắt chóp tại các trung điểm",
+          q: "Cho hình chóp \\(S.ABC\\) có thể tích \\(V = 48\\text{ cm}^3\\). Gọi \\(M, N, P\\) lần lượt là trung điểm của \\(SA, SB, SC\\). Tính thể tích khối chóp \\(S.MNP\\).",
+          sol: "Áp dụng định lý Simson: \\(\\frac{V_{S.MNP}}{V_{S.ABC}} = \\frac{SM}{SA} \\cdot \\frac{SN}{SB} \\cdot \\frac{SP}{SC} = \\frac{1}{2} \\cdot \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{8}\\). Thể tích: \\(V_{S.MNP} = \\frac{1}{8} \\times 48 = 6\\text{ cm}^3\\)."
+        },
+        {
+          title: "Ví dụ 2: Tính thể tích khối đa diện phần dưới",
+          q: "Trong ví dụ trên, tính thể tích của khối đa diện \\(MNP.ABC\\).",
+          sol: "\\(V_{MNP.ABC} = V_{S.ABC} - V_{S.MNP} = 48 - 6 = 42\\text{ cm}^3\\)."
+        },
+        {
+          title: "Ví dụ 3: Cắt chóp với các tỉ số khác nhau",
+          q: "Cho hình chóp \\(S.ABC\\) có thể tích \\(V\\). Lấy \\(M\\) trên \\(SA\\) sao cho \\(SM = 2MA\\), \\(N\\) là trung điểm \\(SB\\). Tính thể tích khối \\(S.MNC\\) theo \\(V\\).",
+          sol: "\\(\\frac{SM}{SA} = \\frac{2}{3}\\), \\(\\frac{SN}{SB} = \\frac{1}{2}\\), điểm \\(C' \\equiv C \\Rightarrow \\frac{SC}{SC} = 1\\). Tỉ số: \\(\\frac{V_{S.MNC}}{V_{S.ABC}} = \\frac{2}{3} \\times \\frac{1}{2} \\times 1 = \\frac{1}{3} \\Rightarrow V_{S.MNC} = \\frac{V}{3}\\)."
+        },
+        {
+          title: "Ví dụ 4: Mặt phẳng đi qua trọng tâm",
+          q: "Cho tứ diện \\(S.ABC\\). Mặt phẳng \\((\\alpha)\\) đi qua trọng tâm \\(G\\) của tứ diện cắt \\(SA, SB, SC\\) tại \\(A', B', C'\\). Thiết lập hệ thức tỉ số.",
+          sol: "\\(\\frac{SA}{SA'} + \\frac{SB}{SB'} + \\frac{SC}{SC'} = 4\\) (tính chất tỉ số qua trọng tâm tứ diện)."
+        }
+      ],
+      quickChecks: [
+        { q: "Cho \\(M, N, P\\) là trung điểm \\(SA, SB, SC\\). Tỉ số \\(\\frac{V_{S.MNP}}{V_{S.ABC}}\\) bằng:", opts: ["\\(\\frac{1}{8}\\)", "\\(\\frac{1}{4}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{1}{6}\\)"], correct: 0, exp: "\\((1/2)^3 = 1/8\\)." },
+        { q: "Nếu \\(\\frac{SA'}{SA} = \\frac{1}{3}, \\frac{SB'}{SB} = \\frac{1}{2}, \\frac{SC'}{SC} = \\frac{1}{2}\\) thì \\(\\frac{V_{S.A'B'C'}}{V}\\) bằng:", opts: ["\\(\\frac{1}{12}\\)", "\\(\\frac{1}{6}\\)", "\\(\\frac{1}{8}\\)", "\\(\\frac{1}{24}\\)"], correct: 0, exp: "\\(\\frac{1}{3} \\times \\frac{1}{2} \\times \\frac{1}{2} = \\frac{1}{12}\\)." },
+        { q: "Định lý Simson có áp dụng trực tiếp được cho hình chóp tứ giác \\(S.ABCD\\) không?", opts: ["Không, phải chia thành 2 khối chóp tam giác", "Có, nhân 4 tỉ số", "Chỉ đúng với hình vuông", "Chỉ đúng với hình chữ nhật"], correct: 0, exp: "Phải chia chóp tứ giác thành 2 chóp tam giác \\(S.ABC\\) và \\(S.ACD\\)." },
+        { q: "Khối chóp \\(S.ABC\\) có \\(V = 24\\). Lấy \\(M\\) là trung điểm \\(SA\\). Thể tích \\(V_{S.MBC}\\) bằng:", opts: ["12", "6", "18", "8"], correct: 0, exp: "\\(\\frac{1}{2} \\times 24 = 12\\)." },
+        { q: "Tỉ số thể tích của hai khối tứ diện đồng dạng tỉ lệ với:", opts: ["Lập phương tỉ số đồng dạng \\(k^3\\)", "Bình phương \\(k^2\\)", "Bậc nhất \\(k\\)", "Căn bậc hai \\(\\sqrt{k}\\)"], correct: 0, exp: "Thể tích tỉ lệ với lập phương tỉ số đồng dạng." }
+      ]
+    },
+    {
+      title: "Đơn vị 7: Tỉ số Thể tích Khối chóp Tứ giác & Kỹ thuật Phân chia Khối đa diện",
+      theory: `
+        <p><strong>1. Kỹ thuật chia khối chóp tứ giác:</strong> Chia khối chóp \\(S.ABCD\\) thành hai khối chóp tam giác bởi mặt phẳng chéo \\((SAC)\\) hoặc \\((SBD)\\):</p>
+        \\[ V_{S.ABCD} = V_{S.ABC} + V_{S.ACD} \\]
+        <p><strong>2. Công thức tính nhanh cho chóp đáy là hình bình hành:</strong> Mặt phẳng cắt 4 cạnh bên tại \\(A', B', C', D'\\) với các tỉ số \\(x = \\frac{SA}{SA'}, y = \\frac{SB}{SB'}, z = \\frac{SC}{SC'}, t = \\frac{SD}{SD'}\\). Khi đó:</p>
+        \\[ x + z = y + t \\quad \\text{và} \\quad \\frac{V_{S.A'B'C'D'}}{V_{S.ABCD}} = \\frac{x+y+z+t}{4xyzt} = \\frac{1}{4}\\left(\\frac{1}{x} + \\frac{1}{z}\\right)\\frac{1}{yt} \\]
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Chia khối chóp tứ giác đáy hình bình hành",
+          q: "Cho hình chóp \\(S.ABCD\\) đáy là hình bình hành có thể tích \\(V\\). Mặt phẳng \\((\\alpha)\\) đi qua \\(A, C\\) và trung điểm \\(M\\) của \\(SB\\). Tính thể tích \\(V_{S.AMC}\\).",
+          sol: "\\(V_{S.ABC} = \\frac{1}{2} V\\). Áp dụng Simson cho chóp tam giác: \\(\\frac{V_{S.AMC}}{V_{S.ABC}} = \\frac{SA}{SA} \\cdot \\frac{SM}{SB} \\cdot \\frac{SC}{SC} = 1 \\cdot \\frac{1}{2} \\cdot 1 = \\frac{1}{2} \\Rightarrow V_{S.AMC} = \\frac{1}{2} \\left(\\frac{1}{2}V\\right) = \\frac{V}{4}\\)."
+        },
+        {
+          title: "Ví dụ 2: Mặt phẳng cắt qua 4 cạnh bên hình bình hành",
+          q: "Cho hình chóp \\(S.ABCD\\) đáy hình bình hành thể tích \\(V\\). Mặt phẳng cắt \\(SA, SB, SC\\) tại trung điểm \\(M, N, P\\) và cắt \\(SD\\) tại \\(Q\\). Tính tỉ số \\(\\frac{V_{S.MNPQ}}{V}\\).",
+          sol: "Ta có \\(x = 2, y = 2, z = 2\\). Theo công thức: \\(x + z = y + t \\Rightarrow 2 + 2 = 2 + t \\Rightarrow t = 2\\) (tức \\(Q\\) là trung điểm \\(SD\\)). Tỉ số thể tích \\(\\frac{V'}{V} = \\frac{2+2+2+2}{4 \\times 2 \\times 2 \\times 2 \\times 2} = \\frac{8}{64} = \\frac{1}{8}\\)."
+        },
+        {
+          title: "Ví dụ 3: Mặt phẳng song song với đáy",
+          q: "Mặt phẳng song song với đáy cắt các cạnh bên của khối chóp tứ giác tại trung điểm. Tính tỉ số thể tích khối chóp cụt tạo thành so với chóp ban đầu.",
+          sol: "Chóp nhỏ phía trên có tỉ số đồng dạng \\(k = 1/2 \\Rightarrow V_{\\text{nhỏ}} = \\left(\\frac{1}{2}\\right)^3 V = \\frac{1}{8}V\\). Thể tích chóp cụt: \\(V_{\\text{cụt}} = V - \\frac{1}{8}V = \\frac{7}{8}V\\)."
+        },
+        {
+          title: "Ví dụ 4: Phân chia khối lăng trụ thành các khối chóp",
+          q: "Một khối lăng trụ tam giác \\(ABC.A'B'C'\\) có thể tích \\(V\\) được phân chia thành bao nhiêu khối chóp tứ diện có thể tích bằng nhau?",
+          sol: "Có thể phân chia thành 3 khối chóp tứ diện có thể tích bằng nhau: \\(V_1 = V_{A.A'B'C'} = \\frac{1}{3}V\\), \\(V_2 = V_{C'.ABC} = \\frac{1}{3}V\\), \\(V_3 = V_{B'.ACC'} = \\frac{1}{3}V\\)."
+        }
+      ],
+      quickChecks: [
+        { q: "Mặt phẳng song song với đáy cắt các cạnh bên ở tỉ số 1/3 thì thể tích phần chóp nhỏ phía trên bằng bao nhiêu phần chóp lớn?", opts: ["\\(\\frac{1}{27}\\)", "\\(\\frac{1}{9}\\)", "\\(\\frac{1}{3}\\)", "\\(\\frac{1}{81}\\)"], correct: 0, exp: "\\((1/3)^3 = 1/27\\)." },
+        { q: "Khối lăng trụ tam giác có thể tích \\(V\\). Thể tích khối chóp \\(A'.ABC\\) bằng:", opts: ["\\(\\frac{V}{3}\\)", "\\(\\frac{V}{2}\\)", "\\(\\frac{2V}{3}\\)", "\\(\\frac{V}{6}\\)"], correct: 0, exp: "Chóp có cùng đáy và cùng chiều cao với lăng trụ nên \\(V_{\\text{chóp}} = \\frac{1}{3}V_{\\text{lăng trụ}}\\)." },
+        { q: "Cho chóp \\(S.ABCD\\) đáy hình bình hành thể tích 100. Thể tích chóp \\(S.ABC\\) bằng:", opts: ["50", "25", "33.3", "75"], correct: 0, exp: "\\(\\frac{1}{2} \\times 100 = 50\\)." },
+        { q: "Khối chóp cụt có hai đáy đồng dạng tỉ số \\(1/2\\) thì thể tích bằng bao nhiêu phần chóp sinh ra nó?", opts: ["\\(\\frac{7}{8}\\)", "\\(\\frac{1}{8}\\)", "\\(\\frac{3}{4}\\)", "\\(\\frac{1}{2}\\)"], correct: 0, exp: "\\(1 - (1/2)^3 = 7/8\\)." },
+        { q: "Đẳng thức tỉ số nghịch đảo đối với chóp đáy hình bình hành là:", opts: ["\\(x + z = y + t\\)", "\\(x z = y t\\)", "\\(x + y = z + t\\)", "\\(x - z = y - t\\)"], correct: 0, exp: "Hệ thức đồng phẳng: \\(x + z = y + t\\)." }
+      ]
+    },
+    {
+      title: "Đơn vị 8: Bài toán Thực tế & Cực trị Thể tích Khối chóp",
+      theory: `
+        <p><strong>1. Mô hình hóa bài toán thực tế:</strong></p>
+        <ul>
+          <li>Lều hình chóp tứ giác đều, bồn chứa ngũ cốc hình chóp cụt, mái nhà chóp kim tự tháp.</li>
+          <li>Tính toán lượng vật liệu (diện tích toàn phần) và sức chứa (thể tích dung tích).</li>
+        </ul>
+        <p><strong>2. Bài toán cực trị thể tích (Tối ưu hóa):</strong></p>
+        <ul>
+          <li>Sử dụng bất đẳng thức Cauchy (AM-GM): \\(a + b + c \\ge 3\\sqrt[3]{abc}\\).</li>
+          <li>Khảo sát hàm số một biến \\(V(x)\\) tìm giá trị lớn nhất/nhỏ nhất trên khoảng xác định.</li>
+        </ul>
+      `,
+      examples: [
+        {
+          title: "Ví dụ 1: Tối ưu hóa dung tích lều trại",
+          q: "Người ta muốn làm một chiếc lều hình chóp tứ giác đều từ một tấm bạt có diện tích xung quanh cố định \\(S_{xq} = 8\\sqrt{3}\\text{ m}^2\\). Tìm cạnh đáy \\(a\\) để thể tích chiếc lều đạt giá trị lớn nhất.",
+          sol: "Thiết lập hàm thể tích \\(V(a)\\) theo cạnh đáy \\(a\\), đạo hàm tìm điểm cực trị để \\(V_{\\max}\\)."
+        },
+        {
+          title: "Ví dụ 2: Thể tích khối chóp tạo từ tấm bìa gập",
+          q: "Từ một tấm bìa hình vuông cạnh \\(12\\text{ cm}\\), người ta cắt bỏ 4 tam giác cân ở 4 góc rồi gập lại thành một hình chóp tứ giác đều. Tìm chiều cao \\(h\\) để thể tích chóp lớn nhất.",
+          sol: "Sử dụng đạo hàm tìm nghiệm \\(h = \\frac{12}{\\sqrt{6}}\\) hoặc khảo sát đa thức."
+        },
+        {
+          title: "Ví dụ 3: Dung tích bồn chứa hình chóp cụt",
+          q: "Một bồn chứa nước hình chóp cụt tứ giác đều có đáy lớn cạnh \\(4\\text{ m}\\), đáy nhỏ cạnh \\(2\\text{ m}\\), chiều cao \\(3\\text{ m}\\). Tính dung tích nước tối đa mà bồn chứa được (theo \\(\\text{m}^3\\)).",
+          sol: "Công thức thể tích chóp cụt: \\(V = \\frac{h}{3}(S_1 + S_2 + \\sqrt{S_1 S_2}) = \\frac{3}{3}(16 + 4 + \\sqrt{16 \\times 4}) = 1 \\times (20 + 8) = 28\\text{ m}^3\\)."
+        },
+        {
+          title: "Ví dụ 4: Chi phí làm mái nhà",
+          q: "Một mái nhà hình chóp tứ giác đều có cạnh đáy \\(8\\text{ m}\\), chiều cao \\(3\\text{ m}\\). Chi phí lợp ngói là 300,000 đ/m\\(^2\\). Tính tổng chi phí lợp mái nhà.",
+          sol: "Trung đoạn của mặt bên: \\(d = \\sqrt{3^2 + 4^2} = 5\\text{ m}\\). Diện tích xung quanh: \\(S_{xq} = 4 \\times \\left(\\frac{1}{2} \\times 8 \\times 5\\right) = 80\\text{ m}^2\\). Tổng chi phí: \\(80 \\times 300,000 = 24,000,000\\) đồng."
+        }
+      ],
+      quickChecks: [
+        { q: "Thể tích khối chóp cụt có diện tích 2 đáy \\(S_1, S_2\\) và chiều cao \\(h\\) là:", opts: ["\\(V = \\frac{h}{3}(S_1 + S_2 + \\sqrt{S_1 S_2})\\)", "\\(V = \\frac{h}{3}(S_1 + S_2)\\)", "\\(V = h(S_1 + S_2)\\)", "\\(V = \\frac{h}{2}(S_1 + S_2)\\)"], correct: 0, exp: "Công thức thể tích khối chóp cụt chuẩn." },
+        { q: "Khối chóp cụt có \\(S_1 = 9, S_2 = 1, h = 3\\) có thể tích là:", opts: ["13", "30", "10", "39"], correct: 0, exp: "\\(V = \\frac{3}{3}(9 + 1 + \\sqrt{9}) = 10 + 3 = 13\\)." },
+        { q: "Diện tích xung quanh của hình chóp đều bằng:", opts: ["Nửa chu vi đáy nhân với trung đoạn", "Chu vi đáy nhân chiều cao", "Diện tích đáy nhân chiều cao", "Tổng bình phương cạnh bên"], correct: 0, exp: "\\(S_{xq} = p \\cdot d\\)." },
+        { q: "Một bể chứa hình chóp có thể tích \\(24\\text{ m}^3\\). Đổi ra lít nước là:", opts: ["24,000 lít", "2,400 lít", "240,000 lít", "240 lít"], correct: 0, exp: "\\(1\\text{ m}^3 = 1000\\) lít \\(\\Rightarrow 24\\text{ m}^3 = 24,000\\) lít." },
+        { q: "Bất đẳng thức thường dùng nhất để tìm GTLN của thể tích là:", opts: ["Bất đẳng thức AM-GM (Cauchy)", "Bất đẳng thức Bunhiacopxki", "Bất đẳng thức Bernoulli", "Bất đẳng thức tam giác"], correct: 0, exp: "Bất đẳng thức Cauchy 3 số." }
+      ]
+    }
+  ];
+
+  // 3. DATA PRACTICE (12 CÂU VẬN DỤNG)
+  const PRACTICE = [
+    {
+      q: "Cho hình chóp \\(S.ABC\\) có \\(SA \\perp (ABC)\\), \\(SA = a\\sqrt{3}\\), đáy \\(ABC\\) là tam giác vuông tại \\(B\\) với \\(AB = a, BC = 2a\\). Thể tích của khối chóp \\(S.ABC\\) bằng:",
+      opts: ["\\(\\frac{a^3\\sqrt{3}}{3}\\)", "\\(a^3\\sqrt{3}\\)", "\\(\\frac{a^3\\sqrt{3}}{6}\\)", "\\(\\frac{2a^3\\sqrt{3}}{3}\\)"],
+      correct: 0,
+      explain: "\\(S_{\\Delta ABC} = \\frac{1}{2} \\cdot a \\cdot 2a = a^2\\). \\(V = \\frac{1}{3} S_{\\Delta ABC} \\cdot SA = \\frac{1}{3} a^2 (a\\sqrt{3}) = \\frac{a^3\\sqrt{3}}{3}\\)."
+    },
+    {
+      q: "Cho hình chóp \\(S.ABCD\\) đáy hình vuông cạnh \\(a\\), \\(SA \\perp (ABCD)\\). Góc giữa \\(SC\\) và đáy bằng \\(60^\\circ\\). Thể tích khối chóp \\(S.ABCD\\) bằng:",
+      opts: ["\\(\\frac{a^3\\sqrt{6}}{3}\\)", "\\(a^3\\sqrt{6}\\)", "\\(\\frac{a^3\\sqrt{2}}{3}\\)", "\\(\\frac{a^3\\sqrt{3}}{3}\\)"],
+      correct: 0,
+      explain: "\\(AC = a\\sqrt{2}\\). \\(SA = AC \\tan 60^\\circ = a\\sqrt{2} \\cdot \\sqrt{3} = a\\sqrt{6}\\). \\(V = \\frac{1}{3} a^2 (a\\sqrt{6}) = \\frac{a^3\\sqrt{6}}{3}\\)."
+    },
+    {
+      q: "Cho hình chóp tam giác đều \\(S.ABC\\) có cạnh đáy bằng \\(a\\), cạnh bên bằng \\(a\\). Thể tích khối chóp \\(S.ABC\\) bằng:",
+      opts: ["\\(\\frac{a^3\\sqrt{2}}{12}\\)", "\\(\\frac{a^3\\sqrt{3}}{12}\\)", "\\(\\frac{a^3\\sqrt{6}}{12}\\)", "\\(\\frac{a^3}{12}\\)"],
+      correct: 0,
+      explain: "Vì tất cả các cạnh đáy và cạnh bên đều bằng \\(a\\) nên đây là tứ diện đều cạnh \\(a \\Rightarrow V = \\frac{a^3\\sqrt{2}}{12}\\)."
+    },
+    {
+      q: "Cho hình chóp \\(S.ABCD\\) có đáy hình chữ nhật \\(AB = a, AD = a\\sqrt{3}\\). Mặt bên \\((SAB)\\) là tam giác đều và nằm trong mặt phẳng vuông góc với đáy. Thể tích khối chóp \\(S.ABCD\\) bằng:",
+      opts: ["\\(\\frac{a^3}{2}\\)", "\\(\\frac{a^3\\sqrt{3}}{2}\\)", "\\(a^3\\)", "\\(\\frac{a^3\\sqrt{3}}{6}\\)"],
+      correct: 0,
+      explain: "Chiều cao \\(SH = \\frac{a\\sqrt{3}}{2}\\). Diện tích đáy \\(S = a \\cdot a\\sqrt{3} = a^2\\sqrt{3}\\). \\(V = \\frac{1}{3} (a^2\\sqrt{3})\\left(\\frac{a\\sqrt{3}}{2}\\right) = \\frac{a^3}{2}\\)."
+    },
+    {
+      q: "Cho khối chóp \\(S.ABC\\) có thể tích bằng \\(36\\text{ cm}^3\\). Gọi \\(M, N\\) lần lượt là trung điểm của \\(SA, SB\\). Thể tích khối chóp \\(S.MNC\\) bằng:",
+      opts: ["\\(9\\text{ cm}^3\\)", "\\(18\\text{ cm}^3\\)", "\\(12\\text{ cm}^3\\)", "\\(4.5\\text{ cm}^3\\)"],
+      correct: 0,
+      explain: "\\(\\frac{V_{S.MNC}}{V_{S.ABC}} = \\frac{SM}{SA} \\cdot \\frac{SN}{SB} \\cdot 1 = \\frac{1}{2} \\cdot \\frac{1}{2} = \\frac{1}{4} \\Rightarrow V = \\frac{36}{4} = 9\\text{ cm}^3\\)."
+    },
+    {
+      q: "Cho hình chóp tứ giác đều \\(S.ABCD\\) có cạnh đáy bằng \\(a\\), góc giữa mặt bên và mặt đáy bằng \\(45^\\circ\\). Thể tích khối chóp bằng:",
+      opts: ["\\(\\frac{a^3}{6}\\)", "\\(\\frac{a^3}{3}\\)", "\\(\\frac{a^3\\sqrt{2}}{6}\\)", "\\(\\frac{a^3}{2}\\)"],
+      correct: 0,
+      explain: "Trung đoạn đáy \\(OM = \\frac{a}{2}\\). Chiều cao \\(SO = OM \\tan 45^\\circ = \\frac{a}{2}\\). \\(V = \\frac{1}{3} a^2 \\left(\\frac{a}{2}\\right) = \\frac{a^3}{6}\\)."
+    },
+    {
+      q: "Cho tứ diện \\(OABC\\) có \\(OA, OB, OC\\) đôi một vuông góc tại \\(O\\), \\(OA = 3, OB = 4, OC = 5\\). Thể tích của tứ diện \\(OABC\\) bằng:",
+      opts: ["10", "20", "30", "60"],
+      correct: 0,
+      explain: "\\(V = \\frac{1}{6} \\times 3 \\times 4 \\times 5 = 10\\)."
+    },
+    {
+      q: "Cho hình chóp \\(S.ABCD\\) đáy hình bình hành thể tích \\(V\\). Gọi \\(M\\) là trung điểm của \\(SC\\). Mặt phẳng \\((ABM)\\) cắt \\(SD\\) tại \\(N\\). Tỉ số \\(\\frac{V_{S.ABMN}}{V}\\) bằng:",
+      opts: ["\\(\\frac{3}{8}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{1}{4}\\)", "\\(\\frac{5}{8}\\)"],
+      correct: 0,
+      explain: "Vì \\(AB \\parallel CD\\) nên \\(MN \\parallel CD \\Rightarrow N\\) là trung điểm \\(SD\\). Khi đó tỉ số \\(\\frac{V'}{V} = \\frac{1+1+2+2}{4 \\times 1 \\times 1 \\times 2 \\times 2} = \\frac{6}{16} = \\frac{3}{8}\\)."
+    },
+    {
+      q: "Một khối chóp tam giác có các cạnh bên đôi một vuông góc có độ dài lần lượt là \\(a, 2a, 3a\\). Thể tích của khối chóp này là:",
+      opts: ["\\(a^3\\)", "\\(2a^3\\)", "\\(3a^3\\)", "\\(\\frac{a^3}{3}\\)"],
+      correct: 0,
+      explain: "\\(V = \\frac{1}{6} (a)(2a)(3a) = \\frac{6a^3}{6} = a^3\\)."
+    },
+    {
+      q: "Cho hình chóp \\(S.ABC\\) có đáy là tam giác vuông cân tại \\(B, AC = 2a\\). Cạnh bên \\(SA \\perp (ABC)\\) và \\(SB\\) tạo với đáy góc \\(45^\\circ\\). Thể tích khối chóp là:",
+      opts: ["\\(\\frac{a^3\\sqrt{2}}{3}\\)", "\\(a^3\\sqrt{2}\\)", "\\(\\frac{2a^3}{3}\\)", "\\(\\frac{a^3}{3}\\)"],
+      correct: 0,
+      explain: "\\(AB = BC = a\\sqrt{2} \\Rightarrow S = a^2\\). \\(SA = AB = a\\sqrt{2}\\). \\(V = \\frac{1}{3} a^2 (a\\sqrt{2}) = \\frac{a^3\\sqrt{2}}{3}\\)."
+    },
+    {
+      q: "Khối chóp cụt tứ giác đều có các cạnh đáy là \\(a\\) và \\(2a\\), chiều cao bằng \\(3a\\). Thể tích của khối chóp cụt bằng:",
+      opts: ["\\(7a^3\\)", "\\(3a^3\\)", "\\(9a^3\\)", "\\(\\frac{7a^3}{3}\\)"],
+      correct: 0,
+      explain: "\\(V = \\frac{3a}{3}(a^2 + 4a^2 + \\sqrt{a^2 \\cdot 4a^2}) = a(5a^2 + 2a^2) = 7a^3\\)."
+    },
+    {
+      q: "Cho hình chóp \\(S.ABCD\\) đáy hình thoi tâm \\(O\\), cạnh \\(a, \\widehat{BAD} = 60^\\circ\\), \\(SO \\perp (ABCD)\\) và \\(SO = a\\). Thể tích khối chóp \\(S.ABCD\\) là:",
+      opts: ["\\(\\frac{a^3\\sqrt{3}}{6}\\)", "\\(\\frac{a^3\\sqrt{3}}{2}\\)", "\\(\\frac{a^3\\sqrt{3}}{3}\\)", "\\(a^3\\sqrt{3}\\)"],
+      correct: 0,
+      explain: "\\(S_{\\text{đáy}} = a^2 \\sin 60^\\circ = \\frac{a^2\\sqrt{3}}{2}\\). \\(V = \\frac{1}{3} \\left(\\frac{a^2\\sqrt{3}}{2}\\right)(a) = \\frac{a^3\\sqrt{3}}{6}\\)."
+    }
+  ];
+
+  // 4. DATA QUIZ (10 ĐIỂM)
+  const QUIZ_PART1 = [
+    { q: "Công thức tính thể tích khối chóp có diện tích đáy \\(B\\) và chiều cao \\(h\\) là:", opts: ["\\(V = \\frac{1}{3}Bh\\)", "\\(V = Bh\\)", "\\(V = \\frac{1}{2}Bh\\)", "\\(V = 3Bh\\)"], correct: 0, exp: "Công thức cơ bản." },
+    { q: "Thể tích khối tứ diện đều cạnh \\(a\\) bằng:", opts: ["\\(\\frac{a^3\\sqrt{2}}{12}\\)", "\\(\\frac{a^3\\sqrt{3}}{12}\\)", "\\(\\frac{a^3\\sqrt{2}}{6}\\)", "\\(\\frac{a^3\\sqrt{6}}{12}\\)"], correct: 0, exp: "Công thức chuẩn tứ diện đều." },
+    { q: "Cho chóp \\(S.ABC\\) có \\(SA \\perp (ABC)\\), \\(SA = 6\\), \\(\\Delta ABC\\) có diện tích bằng 10. Thể tích \\(V\\) bằng:", opts: ["20", "60", "30", "10"], correct: 0, exp: "\\(V = \\frac{1}{3} \\times 10 \\times 6 = 20\\)." },
+    { q: "Khối chóp tứ giác đều có cạnh đáy bằng 3 và chiều cao bằng 4 có thể tích là:", opts: ["12", "36", "18", "24"], correct: 0, exp: "\\(V = \\frac{1}{3} \\times 3^2 \\times 4 = 12\\)." },
+    { q: "Cho chóp \\(S.ABC\\) có thể tích \\(V = 30\\). Lấy \\(M\\) là trung điểm \\(SA\\), \\(N\\) là trung điểm \\(SB\\). Thể tích khối \\(S.MNC\\) là:", opts: ["7.5", "15", "10", "5"], correct: 0, exp: "\\(V' = \\frac{1}{4} \\times 30 = 7.5\\)." },
+    { q: "Tứ diện vuông tại đỉnh \\(O\\) có \\(OA = 2, OB = 3, OC = 4\\) có thể tích là:", opts: ["4", "8", "12", "24"], correct: 0, exp: "\\(V = \\frac{1}{6} \\times 2 \\times 3 \\times 4 = 4\\)." },
+    { q: "Nếu tăng cạnh đáy hình vuông lên 2 lần và giảm chiều cao đi 2 lần thì thể tích khối chóp:", opts: ["Tăng 2 lần", "Không đổi", "Tăng 4 lần", "Giảm 2 lần"], correct: 0, exp: "\\(B\\) tăng 4, \\(h\\) giảm 2 \\(\\Rightarrow V\\) tăng 2 lần." },
+    { q: "Chóp \\(S.ABCD\\) đáy hình chữ nhật \\(AB = 2, AD = 3, SA \\perp (ABCD), SA = 5\\). Thể tích là:", opts: ["10", "30", "15", "20"], correct: 0, exp: "\\(V = \\frac{1}{3} \\times (2 \\times 3) \\times 5 = 10\\)." },
+    { q: "Mặt bên \\((SAB)\\) là tam giác đều cạnh \\(a\\) vuông góc đáy. Chiều cao khối chóp là:", opts: ["\\(\\frac{a\\sqrt{3}}{2}\\)", "\\(a\\sqrt{3}\\)", "\\(a\\)", "\\(\\frac{a}{2}\\)"], correct: 0, exp: "Đường cao tam giác đều." },
+    { q: "Khối chóp cụt có \\(S_1 = 4, S_2 = 9, h = 3\\) có thể tích bằng:", opts: ["19", "39", "25", "13"], correct: 0, exp: "\\(V = \\frac{3}{3}(4 + 9 + \\sqrt{36}) = 13 + 6 = 19\\)." },
+    { q: "Khối lăng trụ có diện tích đáy \\(B\\) và chiều cao \\(h\\) có thể tích lớn gấp mấy lần khối chóp có cùng đáy và chiều cao?", opts: ["3 lần", "2 lần", "4 lần", "6 lần"], correct: 0, exp: "\\(V_{\\text{lăng trụ}} = Bh = 3 V_{\\text{chóp}}\\)." },
+    { q: "Thể tích khối chóp tam giác đều cạnh đáy \\(a\\), chiều cao \\(a\\) là:", opts: ["\\(\\frac{a^3\\sqrt{3}}{12}\\)", "\\(\\frac{a^3\\sqrt{3}}{4}\\)", "\\(\\frac{a^3\\sqrt{3}}{6}\\)", "\\(\\frac{a^3}{12}\\)"], correct: 0, exp: "\\(V = \\frac{1}{3} \\left(\\frac{a^2\\sqrt{3}}{4}\\right) a = \\frac{a^3\\sqrt{3}}{12}\\)." }
+  ];
+
+  const QUIZ_PART2 = [
+    {
+      q: "Cho hình chóp \\(S.ABCD\\) có đáy \\(ABCD\\) là hình vuông cạnh \\(a\\), \\(SA \\perp (ABCD)\\) và \\(SA = a\\sqrt{2}\\).",
+      items: [
+        { label: "a) Diện tích đáy \\(ABCD\\) bằng \\(a^2\\).", correct: true, exp: "\\(S = a^2\\)." },
+        { label: "b) Chiều cao của khối chóp bằng \\(a\\sqrt{2}\\).", correct: true, exp: "\\(h = SA = a\\sqrt{2}\\)." },
+        { label: "c) Thể tích của khối chóp \\(S.ABCD\\) bằng \\(\\frac{a^3\\sqrt{2}}{3}\\).", correct: true, exp: "\\(V = \\frac{1}{3} a^2 (a\\sqrt{2}) = \\frac{a^3\\sqrt{2}}{3}\\)." },
+        { label: "d) Thể tích khối chóp \\(S.ABC\\) bằng một nửa thể tích khối chóp \\(S.ABCD\\).", correct: true, exp: "Đáy \\(\\Delta ABC\\) có diện tích bằng nửa đáy hình vuông." }
+      ]
+    },
+    {
+      q: "Cho hình chóp \\(S.ABC\\) có đáy là tam giác đều cạnh \\(a\\). Mặt bên \\((SAB)\\) là tam giác vuông cân tại \\(S\\) và nằm trong mặt phẳng vuông góc với đáy.",
+      items: [
+        { label: "a) Gọi \\(H\\) là trung điểm của \\(AB\\) thì \\(SH \\perp (ABC)\\).", correct: true, exp: "Định lý giao tuyến vuông góc." },
+        { label: "b) Chiều cao của khối chóp \\(SH = \\frac{a}{2}\\).", correct: true, exp: "Trung tuyến tam giác vuông cân: \\(SH = AB/2 = a/2\\)." },
+        { label: "c) Diện tích tam giác đáy \\(S_{\\Delta ABC} = \\frac{a^2\\sqrt{3}}{4}\\).", correct: true, exp: "Tam giác đều cạnh a." },
+        { label: "d) Thể tích khối chóp bằng \\(\\frac{a^3\\sqrt{3}}{12}\\).", correct: false, exp: "\\(V = \\frac{1}{3} \\left(\\frac{a^2\\sqrt{3}}{4}\\right)\\left(\\frac{a}{2}\\right) = \\frac{a^3\\sqrt{3}}{24}\\)." }
+      ]
+    },
+    {
+      q: "Cho hình chóp \\(S.ABCD\\) đáy hình bình hành có thể tích \\(V = 48\\). Gọi \\(M, N\\) lần lượt là trung điểm của \\(SA, SC\\).",
+      items: [
+        { label: "a) Thể tích khối chóp \\(S.ABC\\) bằng 24.", correct: true, exp: "\\(48/2 = 24\\)." },
+        { label: "b) Tỉ số \\(\\frac{V_{S.AMN}}{V_{S.ABC}} = \\frac{1}{4}\\).", correct: false, exp: "Cần xét đúng điểm nằm trên các cạnh." },
+        { label: "c) Mặt phẳng \\((BMD)\\) chia khối chóp thành 2 phần có thể tích bằng nhau.", correct: true, exp: "Đi qua tâm đáy và trung điểm đỉnh." },
+        { label: "d) Thể tích phần chóp nhỏ phía trên khi cắt bởi mặt phẳng song song đáy qua M bằng 6.", correct: true, exp: "\\(V' = (1/2)^3 \\times 48 = 6\\)." }
+      ]
+    },
+    {
+      q: "Một téc chứa nước hình chóp cụt tứ giác đều có kích thước: cạnh đáy lớn 2 m, cạnh đáy nhỏ 1 m, chiều cao 1.5 m.",
+      items: [
+        { label: "a) Diện tích đáy lớn bằng 4 m².", correct: true, exp: "\\(2^2 = 4\\)." },
+        { label: "b) Diện tích đáy nhỏ bằng 1 m².", correct: true, exp: "\\(1^2 = 1\\)." },
+        { label: "c) Dung tích chứa nước tối đa của téc là 3.5 m³.", correct: true, exp: "\\(V = \\frac{1.5}{3}(4 + 1 + 2) = 0.5 \\times 7 = 3.5\\text{ m}^3\\)." },
+        { label: "d) Lượng nước tối đa tương đương 3,500 lít.", correct: true, exp: "\\(3.5 \\times 1000 = 3500\\) lít." }
+      ]
+    }
+  ];
+
+  const QUIZ_PART3 = [
+    {
+      q: "Cho hình chóp \\(S.ABC\\) có \\(SA \\perp (ABC)\\), \\(SA = 6\\), tam giác \\(ABC\\) vuông tại \\(B\\) với \\(AB = 4, BC = 5\\). Tính thể tích khối chóp \\(S.ABC\\).",
+      correct: "20",
+      exp: "\\(S = \\frac{1}{2} \\times 4 \\times 5 = 10\\). \\(V = \\frac{1}{3} \\times 10 \\times 6 = 20\\)."
+    },
+    {
+      q: "Cho tứ diện đều \\(ABCD\\) có cạnh bằng \\(6\\text{ cm}\\). Tính thể tích của tứ diện theo đơn vị \\(\\text{cm}^3\\). (Ghi kết quả dưới dạng số thập phân làm tròn 2 chữ số, ví dụ: 25.46)",
+      correct: "25.46",
+      exp: "\\(V = \\frac{6^3\\sqrt{2}}{12} = 18\\sqrt{2} \\approx 25.4558 \\approx 25.46\\)."
+    },
+    {
+      q: "Cho hình chóp tứ giác đều \\(S.ABCD\\) có cạnh đáy bằng 6, chiều cao \\(SO = 4\\). Tính thể tích của khối chóp.",
+      correct: "48",
+      exp: "\\(V = \\frac{1}{3} \\times 6^2 \\times 4 = \\frac{1}{3} \\times 36 \\times 4 = 48\\)."
+    },
+    {
+      q: "Cho khối chóp \\(S.ABC\\) có thể tích \\(V = 72\\). Lấy \\(M, N, P\\) lần lượt là trung điểm của \\(SA, SB, SC\\). Tính thể tích khối đa diện \\(MNP.ABC\\).",
+      correct: "63",
+      exp: "\\(V_{S.MNP} = \\frac{1}{8} \\times 72 = 9 \\Rightarrow V_{MNP.ABC} = 72 - 9 = 63\\)."
+    },
+    {
+      q: "Cho tứ diện \\(OABC\\) có \\(OA = 4, OB = 5, OC = 6\\) đôi một vuông góc tại \\(O\\). Tính thể tích khối tứ diện.",
+      correct: "20",
+      exp: "\\(V = \\frac{1}{6} \\times 4 \\times 5 \\times 6 = 20\\)."
+    },
+    {
+      q: "Một bồn chứa hình chóp cụt tứ giác đều có diện tích hai đáy là 9 m² và 16 m², chiều cao là 3 m. Tính thể tích bồn theo m³.",
+      correct: "37",
+      exp: "\\(V = \\frac{3}{3}(9 + 16 + \\sqrt{9 \\times 16}) = 25 + 12 = 37\\text{ m}^3\\)."
+    }
+  ];
+
+  // 3D CANVAS RENDERING
+  let rotX = 0.35, rotY = 0.6;
+  let isDragging = false, lastMouseX = 0, lastMouseY = 0;
+  let baseA = 90, heightH = 140;
+
+  function init3DCanvas() {
+    const canvas = document.getElementById('canvas3d');
+    if (!canvas) return;
+
+    canvas.addEventListener('mousedown', e => {
+      isDragging = true;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+    });
+    window.addEventListener('mouseup', () => isDragging = false);
+    window.addEventListener('mousemove', e => {
+      if (!isDragging) return;
+      const dx = e.clientX - lastMouseX;
+      const dy = e.clientY - lastMouseY;
+      rotY += dx * 0.01;
+      rotX += dy * 0.01;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      draw3DScene();
+    });
+
+    update3DParams();
+  }
+
+  function update3DParams() {
+    const aSlider = document.getElementById('baseASlider');
+    const hSlider = document.getElementById('heightHSlider');
+    if (aSlider) baseA = parseFloat(aSlider.value);
+    if (hSlider) heightH = parseFloat(hSlider.value);
+
+    const baseArea = baseA * baseA;
+    const vol = (1/3) * baseArea * heightH;
+
+    document.getElementById('valBaseArea').innerText = baseArea.toLocaleString('vi-VN');
+    document.getElementById('valHeight').innerText = heightH.toLocaleString('vi-VN');
+    document.getElementById('valVolume').innerText = Math.round(vol).toLocaleString('vi-VN');
+
+    draw3DScene();
+  }
+
+  function resetCamera3D() {
+    rotX = 0.35;
+    rotY = 0.6;
+    draw3DScene();
+  }
+
+  function project3D(x, y, z, cx, cy, scale) {
+    let cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    let x1 = x * cosY + z * sinY;
+    let z1 = -x * sinY + z * cosY;
+
+    let cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+    let y2 = y * cosX - z1 * sinX;
+    let z2 = y * sinX + z1 * cosX;
+
+    const fov = 400;
+    const factor = fov / (fov + z2 + 250);
+    return {
+      x: cx + x1 * scale * factor,
+      y: cy - y2 * scale * factor
+    };
+  }
+
+  function draw3DScene() {
+    const canvas = document.getElementById('canvas3d');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2 + 50;
+    const scale = 1.0;
+
+    const half = baseA / 2;
+    // S.ABCD pyramid
+    const A = { x: -half, y: -60, z: half };
+    const B = { x: half, y: -60, z: half };
+    const C = { x: half, y: -60, z: -half };
+    const D = { x: -half, y: -60, z: -half };
+    const O = { x: 0, y: -60, z: 0 };
+    const S = { x: 0, y: -60 + heightH, z: 0 };
+
+    const pS = project3D(S.x, S.y, S.z, cx, cy, scale);
+    const pO = project3D(O.x, O.y, O.z, cx, cy, scale);
+    const pA = project3D(A.x, A.y, A.z, cx, cy, scale);
+    const pB = project3D(B.x, B.y, B.z, cx, cy, scale);
+    const pC = project3D(C.x, C.y, C.z, cx, cy, scale);
+    const pD = project3D(D.x, D.y, D.z, cx, cy, scale);
+
+    // Base fill
+    ctx.fillStyle = "rgba(0, 229, 255, 0.08)";
+    ctx.beginPath();
+    ctx.moveTo(pA.x, pA.y);
+    ctx.lineTo(pB.x, pB.y);
+    ctx.lineTo(pC.x, pC.y);
+    ctx.lineTo(pD.x, pD.y);
+    ctx.closePath();
+    ctx.fill();
+
+    // Base visible edges
+    ctx.strokeStyle = "rgba(0, 229, 255, 0.6)";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y);
+    ctx.lineTo(pC.x, pC.y);
+    ctx.stroke();
+
+    // Hidden base edges
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(pC.x, pC.y); ctx.lineTo(pD.x, pD.y);
+    ctx.lineTo(pA.x, pA.y);
+    // Diagonals
+    ctx.moveTo(pA.x, pA.y); ctx.lineTo(pC.x, pC.y);
+    ctx.moveTo(pB.x, pB.y); ctx.lineTo(pD.x, pD.y);
+    ctx.stroke();
+
+    // Altitude SO (Gold)
+    ctx.strokeStyle = "#ffd700";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(pS.x, pS.y); ctx.lineTo(pO.x, pO.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Lateral edges SA, SB, SC
+    ctx.strokeStyle = "#00e5ff";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(pS.x, pS.y); ctx.lineTo(pA.x, pA.y);
+    ctx.moveTo(pS.x, pS.y); ctx.lineTo(pB.x, pB.y);
+    ctx.moveTo(pS.x, pS.y); ctx.lineTo(pC.x, pC.y);
+    ctx.stroke();
+
+    // Hidden lateral edge SD
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(pS.x, pS.y); ctx.lineTo(pD.x, pD.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Labels
+    ctx.fillStyle = "#ffd700";
+    ctx.font = "bold 13px Outfit";
+    ctx.fillText("S", pS.x - 6, pS.y - 10);
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "12px Outfit";
+    ctx.fillText("A", pA.x - 14, pA.y + 12);
+    ctx.fillText("B", pB.x + 8, pB.y + 12);
+    ctx.fillText("C", pC.x + 10, pC.y);
+    ctx.fillText("D", pD.x - 14, pD.y - 6);
+    ctx.fillText("O", pO.x + 6, pO.y - 4);
+
+    ctx.fillStyle = "rgba(255, 215, 0, 0.9)";
+    ctx.font = "11px JetBrains Mono";
+    ctx.fillText("Chiều cao h = SO", pS.x + 10, (pS.y + pO.y)/2);
+  }
+
+  // NAVIGATION & UI
+function jumpUnit(idx) {
+    switchTab('learn');
+    setTimeout(() => {
+      const el = document.getElementById(`unit_block_${idx}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
+  }
+
+  function toggleSolution(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function saveProfile() {
+    const name = document.getElementById('studentName').value.trim();
+    const cls = document.getElementById('studentClass').value.trim();
+    const sch = document.getElementById('studentSchool').value.trim();
+    if (!name || !cls) {
+      alert('Vui lòng nhập đầy đủ Họ tên và Lớp học!');
+      return;
+    }
+    localStorage.setItem(STORAGE_PREFIX + 'name', name);
+    localStorage.setItem(STORAGE_PREFIX + 'class', cls);
+    localStorage.setItem(STORAGE_PREFIX + 'school', sch);
+    alert('Đã lưu hồ sơ thành công! Chuyển sang phần Khởi động.');
+    switchTab('warmup');
+  }
+
+  // RENDER SECTIONS
+  function renderWarmups() {
+    const c = document.getElementById('warmupContainer');
+    c.innerHTML = WARMUPS.map((w, idx) => `
+      <div class="question-item" id="warmup_q_${idx}">
+        <div style="font-weight:700; margin-bottom:10px; color:var(--text-main);">
+          Câu ${idx + 1}: ${w.q}
+        </div>
+        <div class="options-grid">
+          ${w.options.map((opt, oIdx) => `
+            <button class="option-btn" id="w_btn_${idx}_${oIdx}" onclick="selectWarmupOpt(${idx}, ${oIdx})">
+              <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-card" id="w_exp_${idx}">
+          <strong>Giải thích:</strong> ${w.explain}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  let warmupAns = {};
+  function selectWarmupOpt(qIdx, oIdx) {
+    warmupAns[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`w_btn_${qIdx}_${i}`);
+      if (b) b.classList.toggle('selected', i === oIdx);
+    }
+    updateProgress();
+  }
+
+  function submitWarmup() {
+    let score = 0;
+    WARMUPS.forEach((w, idx) => {
+      const exp = document.getElementById(`w_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const user = warmupAns[idx];
+      if (user !== undefined) {
+        const uBtn = document.getElementById(`w_btn_${idx}_${user}`);
+        if (user === w.correct) {
+          score++;
+          if (uBtn) uBtn.classList.add('correct');
+        } else {
+          if (uBtn) uBtn.classList.add('wrong');
+          const cBtn = document.getElementById(`w_btn_${idx}_${w.correct}`);
+          if (cBtn) cBtn.classList.add('correct');
+        }
+      }
+    });
+    localStorage.setItem(STORAGE_PREFIX + 'warmup_score', score);
+    document.getElementById('summaryWarmupScore').innerText = `${score}/8`;
+    alert(`Bạn đã hoàn thành khởi động: ${score}/8 câu đúng!`);
+    updateProgress();
+  }
+
+  function renderUnits() {
+    const c = document.getElementById('unitsContainer');
+    c.innerHTML = UNITS.map((u, uIdx) => `
+      <div class="card" id="unit_block_${uIdx}" style="margin-top:24px;">
+        <div class="card-title">${u.title}</div>
+        <div class="formula-box">${u.theory}</div>
+        
+        <h4 style="color:var(--cyan-neon); font-family:var(--font-display); margin:18px 0 12px;">4 VÍ DỤ MINH HỌA ĐIỂN HÌNH</h4>
+        ${u.examples.map((ex, eIdx) => `
+          <div class="example-box">
+            <div class="example-title">${ex.title}</div>
+            <p>${ex.q}</p>
+            <span class="solution-toggle" onclick="toggleSolution('sol_${uIdx}_${eIdx}')">👉 Xem lời giải chi tiết</span>
+            <div class="solution-content" id="sol_${uIdx}_${eIdx}">
+              <strong>Lời giải:</strong> ${ex.sol}
+            </div>
+          </div>
+        `).join('')}
+
+        <h4 style="color:var(--primary-gold); font-family:var(--font-display); margin:20px 0 12px;">5 CÂU QUICK CHECK CỦNG CỐ KIẾN THỨC</h4>
+        ${u.quickChecks.map((qc, qIdx) => `
+          <div class="question-item" style="background:rgba(0,0,0,0.25);">
+            <p style="font-weight:600; font-size:0.9rem;">Câu ${uIdx + 1}.${qIdx + 1}: ${qc.q}</p>
+            <div class="options-grid" style="grid-template-columns:1fr 1fr; margin-top:8px;">
+              ${qc.opts.map((opt, oIdx) => `
+                <button class="option-btn" style="font-size:0.85rem; padding:8px 10px;" id="qc_btn_${uIdx}_${qIdx}_${oIdx}" onclick="answerQC(${uIdx}, ${qIdx}, ${oIdx}, ${qc.correct})">
+                  ${['A', 'B', 'C', 'D'][oIdx]}. ${opt}
+                </button>
+              `).join('')}
+            </div>
+            <div class="explain-card" id="qc_exp_${uIdx}_${qIdx}"><strong>Giải thích:</strong> ${qc.exp}</div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  let qcAnswers = {};
+  function answerQC(uIdx, qIdx, oIdx, correct) {
+    const key = `${uIdx}_${qIdx}`;
+    qcAnswers[key] = (oIdx === correct);
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`qc_btn_${uIdx}_${qIdx}_${i}`);
+      if (b) {
+        b.classList.remove('correct', 'wrong', 'selected');
+        if (i === oIdx) {
+          b.classList.add(oIdx === correct ? 'correct' : 'wrong');
+        }
+        if (i === correct) b.classList.add('correct');
+      }
+    }
+    const exp = document.getElementById(`qc_exp_${uIdx}_${qIdx}`);
+    if (exp) exp.style.display = 'block';
+    
+    let totalCorrect = Object.values(qcAnswers).filter(Boolean).length;
+    document.getElementById('summaryQcScore').innerText = `${totalCorrect}/40`;
+    updateProgress();
+  }
+
+  function renderPractice() {
+    const c = document.getElementById('practiceContainer');
+    c.innerHTML = PRACTICE.map((p, idx) => `
+      <div class="question-item">
+        <div style="font-weight:700; margin-bottom:10px;">Câu ${idx + 1}: ${p.q}</div>
+        <div class="options-grid">
+          ${p.opts.map((opt, oIdx) => `
+            <button class="option-btn" id="p_btn_${idx}_${oIdx}" onclick="selectPracticeOpt(${idx}, ${oIdx})">
+              <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-card" id="p_exp_${idx}">
+          <strong>Giải thích chi tiết:</strong> ${p.explain}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  let practiceAns = {};
+  function selectPracticeOpt(qIdx, oIdx) {
+    practiceAns[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`p_btn_${qIdx}_${i}`);
+      if (b) b.classList.toggle('selected', i === oIdx);
+    }
+    updateProgress();
+  }
+
+  function gradePractice() {
+    let score = 0;
+    PRACTICE.forEach((p, idx) => {
+      const exp = document.getElementById(`p_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const user = practiceAns[idx];
+      if (user !== undefined) {
+        const uBtn = document.getElementById(`p_btn_${idx}_${user}`);
+        if (user === p.correct) {
+          score++;
+          if (uBtn) uBtn.classList.add('correct');
+        } else {
+          if (uBtn) uBtn.classList.add('wrong');
+          const cBtn = document.getElementById(`p_btn_${idx}_${p.correct}`);
+          if (cBtn) cBtn.classList.add('correct');
+        }
+      }
+    });
+    localStorage.setItem(STORAGE_PREFIX + 'practice_score', score);
+    document.getElementById('summaryPracticeScore').innerText = `${score}/12`;
+    alert(`Kết quả Luyện tập: ${score}/12 câu đúng!`);
+    updateProgress();
+  }
+
+  function renderQuiz() {
+    // PART 1
+    const c1 = document.getElementById('quizPart1Container');
+    c1.innerHTML = QUIZ_PART1.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div class="options-grid">
+          ${q.opts.map((opt, oIdx) => `
+            <button class="option-btn" id="qz1_btn_${idx}_${oIdx}" onclick="selectQuiz1(${idx}, ${oIdx})">
+              <strong>${['A', 'B', 'C', 'D'][oIdx]}.</strong> ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="explain-card" id="qz1_exp_${idx}"><strong>Giải thích:</strong> ${q.exp}</div>
+      </div>
+    `).join('');
+
+    // PART 2
+    const c2 = document.getElementById('quizPart2Container');
+    c2.innerHTML = QUIZ_PART2.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700; margin-bottom:12px;">Câu ${idx + 1}: ${q.q}</p>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${q.items.map((it, itIdx) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); padding:8px 14px; border-radius:8px;">
+              <span style="font-size:0.9rem; flex:1;">${it.label}</span>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-outline" style="padding:4px 12px; font-size:0.8rem;" id="qz2_btn_${idx}_${itIdx}_T" onclick="selectQuiz2(${idx}, ${itIdx}, true)">Đúng</button>
+                <button class="btn btn-outline" style="padding:4px 12px; font-size:0.8rem;" id="qz2_btn_${idx}_${itIdx}_F" onclick="selectQuiz2(${idx}, ${itIdx}, false)">Sai</button>
+              </div>
+            </div>
+            <div class="explain-card" id="qz2_exp_${idx}_${itIdx}" style="margin:2px 0 6px;"><strong>Giải thích:</strong> ${it.exp}</div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    // PART 3
+    const c3 = document.getElementById('quizPart3Container');
+    c3.innerHTML = QUIZ_PART3.map((q, idx) => `
+      <div class="question-item">
+        <p style="font-weight:700;">Câu ${idx + 1}: ${q.q}</p>
+        <div style="margin-top:10px; display:flex; gap:10px; align-items:center;">
+          <input type="text" class="form-input" style="max-width:240px;" id="qz3_inp_${idx}" placeholder="Nhập đáp án..." />
+        </div>
+        <div class="explain-card" id="qz3_exp_${idx}">
+          <strong>Đáp án đúng:</strong> ${q.correct} | <strong>Giải:</strong> ${q.exp}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  let quiz1Ans = {}, quiz2Ans = {};
+
+  function selectQuiz1(qIdx, oIdx) {
+    quiz1Ans[qIdx] = oIdx;
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`qz1_btn_${qIdx}_${i}`);
+      if (b) b.classList.toggle('selected', i === oIdx);
+    }
+  }
+
+  function selectQuiz2(qIdx, itIdx, val) {
+    if (!quiz2Ans[qIdx]) quiz2Ans[qIdx] = {};
+    quiz2Ans[qIdx][itIdx] = val;
+    const btnT = document.getElementById(`qz2_btn_${qIdx}_${itIdx}_T`);
+    const btnF = document.getElementById(`qz2_btn_${qIdx}_${itIdx}_F`);
+    if (val) {
+      btnT.style.borderColor = 'var(--emerald-neon)';
+      btnT.style.color = 'var(--emerald-neon)';
+      btnF.style.borderColor = 'rgba(255,255,255,0.2)';
+      btnF.style.color = '#fff';
+    } else {
+      btnF.style.borderColor = 'var(--rose-neon)';
+      btnF.style.color = 'var(--rose-neon)';
+      btnT.style.borderColor = 'rgba(255,255,255,0.2)';
+      btnT.style.color = '#fff';
+    }
+  }
+
+  function submitQuiz() {
+    let p1Score = 0;
+    QUIZ_PART1.forEach((q, idx) => {
+      const exp = document.getElementById(`qz1_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const u = quiz1Ans[idx];
+      if (u !== undefined) {
+        const uBtn = document.getElementById(`qz1_btn_${idx}_${u}`);
+        if (u === q.correct) {
+          p1Score += 0.25;
+          if (uBtn) uBtn.classList.add('correct');
+        } else {
+          if (uBtn) uBtn.classList.add('wrong');
+          const cBtn = document.getElementById(`qz1_btn_${idx}_${q.correct}`);
+          if (cBtn) cBtn.classList.add('correct');
+        }
+      }
+    });
+
+    let p2Score = 0;
+    const p2Scale = [0, 0.1, 0.25, 0.5, 1.0];
+    QUIZ_PART2.forEach((q, idx) => {
+      let cCount = 0;
+      q.items.forEach((it, itIdx) => {
+        const exp = document.getElementById(`qz2_exp_${idx}_${itIdx}`);
+        if (exp) exp.style.display = 'block';
+        const u = quiz2Ans[idx] ? quiz2Ans[idx][itIdx] : undefined;
+        if (u === it.correct) cCount++;
+      });
+      p2Score += p2Scale[cCount];
+    });
+
+    let p3Score = 0;
+    QUIZ_PART3.forEach((q, idx) => {
+      const exp = document.getElementById(`qz3_exp_${idx}`);
+      if (exp) exp.style.display = 'block';
+      const inp = document.getElementById(`qz3_inp_${idx}`);
+      if (inp) {
+        const val = inp.value.trim().replace(/\s+/g, '');
+        const target = q.correct.trim().replace(/\s+/g, '');
+        if (val === target || (parseFloat(val) && Math.abs(parseFloat(val) - parseFloat(target)) < 0.05)) {
+          p3Score += 0.5;
+          inp.style.borderColor = 'var(--emerald-neon)';
+        } else {
+          inp.style.borderColor = 'var(--rose-neon)';
+        }
+      }
+    });
+
+    const total = (p1Score + p2Score + p3Score).toFixed(2);
+    localStorage.setItem(STORAGE_PREFIX + 'quiz_score', total);
+    document.getElementById('summaryQuizScore').innerText = `${total}/10`;
+    alert(`Nộp bài thành công! Tổng điểm kiểm tra của bạn: ${total} / 10.0 điểm.\n- Phần I: ${p1Score.toFixed(2)}đ\n- Phần II: ${p2Score.toFixed(2)}đ\n- Phần III: ${p3Score.toFixed(2)}đ`);
+    switchTab('summary');
+  }
+
+  function updateProgress() {
+    let progress = 10;
+    if (localStorage.getItem(STORAGE_PREFIX + 'name')) progress += 10;
+    if (Object.keys(warmupAns).length >= 4) progress += 20;
+    if (Object.keys(qcAnswers).length >= 10) progress += 20;
+    if (Object.keys(practiceAns).length >= 6) progress += 20;
+    if (localStorage.getItem(STORAGE_PREFIX + 'quiz_score')) progress += 20;
+    progress = Math.min(progress, 100);
+
+    const bar = document.getElementById('sideProgressBar');
+    const text = document.getElementById('sideProgressText');
+    if (bar) bar.style.width = progress + '%';
+    if (text) text.innerText = progress + '%';
+  }
+
+  function sendToGoogleSheets() {
+    const name = localStorage.getItem(STORAGE_PREFIX + 'name') || 'Ẩn danh';
+    const cls = localStorage.getItem(STORAGE_PREFIX + 'class') || 'Chưa rõ';
+    const school = localStorage.getItem(STORAGE_PREFIX + 'school') || 'Chưa rõ';
+    const score = localStorage.getItem(STORAGE_PREFIX + 'quiz_score') || '0';
+
+    const payload = {
+      timestamp: new Date().toLocaleString('vi-VN'),
+      topic: 'Chuyên đề 30: Thể tích khối chóp & Ứng dụng thực tế',
+      studentName: name,
+      studentClass: cls,
+      studentSchool: school,
+      score: score
+    };
+
+    fetch(DEFAULT_GSHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(() => {
+      alert(`Đã gửi kết quả về hệ thống Thầy Phạm Quốc Cường thành công!\n- Học sinh: ${name} (${cls})\n- Điểm số: ${score}/10`);
+    }).catch(err => {
+      alert('Lỗi kết nối máy chủ. Vui lòng chụp lại màn hình điểm số.');
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    renderWarmups();
+    renderUnits();
+    renderPractice();
+    renderQuiz();
+    init3DCanvas();
+    updateProgress();
+    if (window.MathJax) MathJax.typesetPromise();
+  });
+
+    // --- UNIVERSAL TAB & NAVIGATION HELPER (PQC MASTER ENGINE) ---
+    function switchTab(tabId) {
+      // 1. Tab panes
+      const panes = document.querySelectorAll('.tab-pane, .tab-panel, .section');
+      panes.forEach(p => {
+        const id = p.id || '';
+        const isMatch = (id === tabId || id === 'tab-' + tabId || id === 'sec-' + tabId || id === 'tab_' + tabId);
+        if (isMatch) {
+          p.classList.add('active');
+          p.classList.remove('hidden');
+          p.style.display = 'block';
+        } else {
+          p.classList.remove('active');
+          p.style.display = 'none';
+        }
+      });
+
+      // 2. Tab buttons
+      document.querySelectorAll('.tabs button, .tab-btn, .tab-bar button').forEach(btn => {
+        const dt = btn.getAttribute('data-tab') || btn.id || '';
+        const oc = btn.getAttribute('onclick') || '';
+        const isMatch = dt.includes(tabId) || oc.includes(tabId);
+        btn.classList.toggle('active', isMatch);
+      });
+
+      // 3. Sidebar TOC items
+      document.querySelectorAll('.toc-item, .nav-item').forEach(item => {
+        const id = item.id || '';
+        const oc = item.getAttribute('onclick') || '';
+        const isMatch = id.includes(tabId) || oc.includes(tabId);
+        item.classList.toggle('active', isMatch);
+      });
+
+      // 4. Lab Canvas redraw if learn tab
+      if (tabId === 'learn') {
+        setTimeout(() => {
+          if (typeof drawLab === 'function') drawLab();
+          if (typeof updateMathLab === 'function') updateMathLab();
+          if (typeof updatePascalLab === 'function') updatePascalLab();
+          if (typeof drawCanvas === 'function') drawCanvas();
+          if (typeof fitMath === 'function') fitMath();
+        }, 120);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        MathJax.typesetPromise().catch(err => {});
+      }
+    }
+
+    function scrollToUnit(uId) {
+      switchTab('learn');
+      setTimeout(() => {
+        const num = typeof uId === 'number' ? uId : parseInt((uId + '').replace(/\D/g, ''));
+        const targets = [
+          'u' + uId, 'unit_' + uId, 'unit' + uId, 'unit_sec_' + uId, 'unit_card_' + uId, 'unit_block_' + uId,
+          'u' + num, 'unit_' + num, 'unit' + num, 'unit_sec_' + num, 'unit_card_' + num, 'unit_block_' + num
+        ];
+        for (let t of targets) {
+          const el = document.getElementById(t);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            break;
+          }
+        }
+      }, 150);
+    }
+
+    window.switchTab = switchTab;
+    window.goTab = switchTab;
+    window.showTab = switchTab;
+    window.scrollToUnit = scrollToUnit;
+    window.jumpUnit = scrollToUnit;
+    window.openUnit = scrollToUnit;
+  </script>
+
+<script>
+(function(){
+  let mathTypesetPromise = Promise.resolve();
+  function wrapMathJaxQueue(){
+    if(window.MathJax && typeof MathJax.typesetPromise === 'function' && !MathJax._pqcQueued){
+      const orig = MathJax.typesetPromise.bind(MathJax);
+      MathJax.typesetPromise = function(nodes){
+        mathTypesetPromise = mathTypesetPromise
+          .then(() => orig(nodes))
+          .catch(err => console.warn('MathJax error:', err));
+        return mathTypesetPromise;
+      };
+      MathJax._pqcQueued = true;
+    }
+  }
+  wrapMathJaxQueue();
+  window.addEventListener('load', wrapMathJaxQueue);
+  const mjEl = document.getElementById('MathJax-script');
+  if(mjEl) mjEl.addEventListener('load', wrapMathJaxQueue);
+})();
+</script>
+</body>
+</html>
